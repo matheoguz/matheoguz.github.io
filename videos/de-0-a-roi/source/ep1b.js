@@ -292,7 +292,7 @@ const PELI = SUIT;
   const braise = new THREE.Mesh(new THREE.SphereGeometry(.04, 8, 6), basic(0xff7a2a)); braise.position.set(.38, -.16, .55); MAXI.head.add(braise); }
 const SMOKE = []; for (let i = 0; i < 8; i++) { const m = new THREE.Mesh(new THREE.SphereGeometry(.12, 8, 6), basic(0xdddddd, { transparent: true, opacity: .5, depthWrite: false })); scene.add(m); SMOKE.push(m); }
 function smoke(origin, t) { SMOKE.forEach((m, i) => { const k = ((t * .45 + i / 8) % 1); m.visible = true; m.position.set(origin.x + Math.sin(i * 3 + t) * .2 * k, origin.y + k * 1.4, origin.z + k * .2); m.scale.setScalar(.6 + k * 2.2); m.material.opacity = .45 * (1 - k); }); }
-const PHONE = new THREE.Mesh(new THREE.BoxGeometry(.08, .16, .03), basic(0x111111)); NICO.arms[1].add(PHONE); PHONE.position.set(0, -.62, .05);
+const PHONE = new THREE.Group(); { const b = new THREE.Mesh(new THREE.BoxGeometry(.2, .03, .34), toon(0x111111)); PHONE.add(b); const sc = new THREE.Mesh(new THREE.PlaneGeometry(.17, .3), basic(0x9fd3ff)); sc.rotation.x = -Math.PI / 2; sc.position.y = .017; PHONE.add(sc); } scene.add(PHONE);
 
 function pose(ch, x, z, ry, face, y = 0) {
   ch.g.visible = true; ch.g.position.set(x, y, z); ch.g.rotation.set(0, ry, 0);
@@ -344,13 +344,7 @@ function drawHUD() {
     ctx.fillStyle = 'rgba(0,0,0,.78)'; ctx.beginPath(); ctx.roundRect(60, y - 70, W - 120, sub ? 140 : 100, 18); ctx.fill();
     ctx.fillStyle = col; ctx.fillRect(60, y - 70, W - 120, 8);
     stroked(title, W / 2, y - 8, '900 46px Inter', col, 10); if (sub) stroked(sub, W / 2, y + 44, '800 32px Inter', '#fff', 8); ctx.restore(); }
-  if (HUD.phone) { const k = HUD.phone; const y = 430; ctx.save(); ctx.globalAlpha = clamp(k * 4);
-    ctx.fillStyle = 'rgba(15,15,20,.88)'; ctx.beginPath(); ctx.roundRect(110, y - 64, W - 220, 128, 30); ctx.fill();
-    ctx.fillStyle = '#2bd15a'; ctx.beginPath(); ctx.arc(190, y, 36 + Math.sin(T * 18) * 4, 0, 7); ctx.fill(); stroked('📞', 190, y + 14, '40px "Noto Color Emoji"', '#fff', 0);
-    stroked('Numéro masqué', 250, y - 6, '900 38px Inter', '#fff', 0, 'left'); stroked('nouveau message', 250, y + 32, '700 26px Inter', '#9fe8b0', 0, 'left');
-    if (HUD.msg) { const k2 = clamp(HUD.msg * 4); ctx.globalAlpha = k2; ctx.fillStyle = '#2bd15a'; ctx.beginPath(); ctx.roundRect(130, y + 84, W - 260, 116, 26); ctx.fill();
-      stroked('« Vieux garage du port.', W / 2, y + 132, '800 30px Inter', '#06210f', 0); stroked('Minuit. Venez seuls. »', W / 2, y + 172, '800 30px Inter', '#06210f', 0); }
-    ctx.restore(); }
+  if (HUD.phone) drawPhone(HUD.phone, HUD.msg);
   if (HUD.card) { const { name, sub, col, k } = HUD.card; const x0 = -W + ease(clamp(k * 3)) * W; ctx.save(); ctx.translate(x0, 0);
     ctx.fillStyle = col; ctx.beginPath(); ctx.moveTo(0, 640); ctx.lineTo(W * .82, 620); ctx.lineTo(W * .76, 760); ctx.lineTo(0, 770); ctx.fill();
     stroked(name, 40, 710, 'italic 900 78px Inter', '#fff', 12, 'left'); stroked(sub, 44, 752, '800 30px Inter', '#ffd21f', 8, 'left'); ctx.restore(); }
@@ -398,6 +392,28 @@ function drawIntro({ name, l1, l2, col, k, droite }) {
   ctx.fillStyle = '#ffd21f'; ctx.fillRect(droite ? x0 - 330 : x0, 546, 330, 8);
   stroked(l1, x0, 600, 'italic 900 38px Inter', '#ffd21f', 10, al);
   stroked(l2, x0, 648, '800 32px Inter', '#ffffff', 8, al);
+  ctx.restore();
+}
+
+// téléphone façon GTA (en bas à droite)
+function drawPhone(k, km) {
+  const a = ease(clamp(k * 3)); const pw = 250, ph = 470, x = W - pw - 26, y = H - ph - 250 + (1 - a) * 500;
+  ctx.save(); ctx.globalAlpha = clamp(k * 4);
+  ctx.fillStyle = '#0b0b10'; ctx.beginPath(); ctx.roundRect(x, y, pw, ph, 34); ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#3a3a48'; ctx.stroke();
+  const sx = x + 12, sy = y + 12, sw = pw - 24, sh = ph - 24;
+  const g = ctx.createLinearGradient(0, sy, 0, sy + sh); g.addColorStop(0, '#1b1f3a'); g.addColorStop(1, '#0f1222'); ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 24); ctx.fill();
+  ctx.fillStyle = '#000'; ctx.beginPath(); ctx.roundRect(x + pw / 2 - 34, sy + 6, 68, 16, 8); ctx.fill(); // encoche
+  ctx.font = '700 15px Inter'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('23:47', sx + 16, sy + 20); ctx.textAlign = 'right'; ctx.fillText('▮▮▮ 4G', sx + sw - 14, sy + 20);
+  ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.fillRect(sx, sy + 34, sw, 58);
+  ctx.fillStyle = '#5a5f78'; ctx.beginPath(); ctx.arc(sx + 34, sy + 63, 18, 0, 7); ctx.fill(); ctx.font = '900 20px Inter'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.fillText('?', sx + 34, sy + 70);
+  ctx.textAlign = 'left'; ctx.font = '800 17px Inter'; ctx.fillText('Numéro masqué', sx + 62, sy + 60); ctx.font = '600 12px Inter'; ctx.fillStyle = '#9aa3c7'; ctx.fillText(km > 0 ? 'Message reçu' : 'en train d\'écrire…', sx + 62, sy + 78);
+  if (!km) { const bx = sx + 16, by = sy + 120; ctx.fillStyle = '#2c3150'; ctx.beginPath(); ctx.roundRect(bx, by, 74, 36, 18); ctx.fill();
+    for (let d = 0; d < 3; d++) { ctx.fillStyle = `rgba(255,255,255,${.35 + .65 * ((Math.floor(T * 6) % 3) === d)})`; ctx.beginPath(); ctx.arc(bx + 20 + d * 17, by + 18, 5, 0, 7); ctx.fill(); } }
+  else { const b = ease(clamp(km * 4)); const bx = sx + 14, by = sy + 116; ctx.globalAlpha *= b; ctx.fillStyle = '#2c3150'; ctx.beginPath(); ctx.roundRect(bx, by + (1 - b) * 20, sw - 50, 104, 18); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.font = '700 17px Inter'; ['Vieux garage du port.', 'Minuit.', 'Venez seuls.'].forEach((l, n) => ctx.fillText(l, bx + 14, by + 32 + n * 26 + (1 - b) * 20));
+    ctx.font = '600 11px Inter'; ctx.fillStyle = '#9aa3c7'; ctx.fillText('23:47', bx + sw - 100, by + 98); }
+  ctx.globalAlpha = clamp(k * 4); ctx.fillStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.roundRect(sx + 12, sy + sh - 52, sw - 24, 38, 19); ctx.fill();
+  ctx.font = '600 13px Inter'; ctx.fillStyle = '#9aa3c7'; ctx.textAlign = 'left'; ctx.fillText('Message…', sx + 28, sy + sh - 28);
   ctx.restore();
 }
 function screen(v) { const p = v.clone().project(camera); return [(p.x + 1) / 2 * W, (1 - p.y) / 2 * H]; }
@@ -554,9 +570,10 @@ const SHOTS = [
     HUD.intro = t > .7 ? { name: 'LINA', l1: '21 ANS · LE CERVEAU', l2: 'Pas un plan ne lui échappe.', col: '#7a45c2', k: (t - .7) / .5, droite: true } : null; focus(V(23, 0, 105)); } },
   { d: 4.8, txt: ['Un soir,', 'un *message* arrive.', '*Numéro masqué*.'], f(u, t) {
     mode('sunset'); HERO.position.set(20.5, 0, 107); HERO.rotation.y = -.5; HUD.phone = u + .01; HUD.msg = u > .35 ? u - .35 : 0; HUD.route = HUD.maxi = u > .5;
-    pose(NICO, 25.2, 108.8, Math.PI, u < .4 ? 'neutral' : 'surprised', 1.0); NICO.arms[1].rotation.set(-1.2, 0, -.5); PHONE.visible = true;
-    pose(LINA, 26.6, 108.9, Math.PI + .5, u < .5 ? 'neutral' : 'determined', 1.0); LINA.head.rotation.y = .4;
-    cam(V(25.4, 2.9, 104.6), V(25.5, 2.8, 105.2), V(25.6, 2.4, 108.8), V(25.6, 2.4, 108.8), u, 46); focus(V(25, 0, 108)); } },
+    pose(NICO, 25.4, 108.8, Math.PI, u < .45 ? 'neutral' : 'surprised', 1.0); NICO.arms[0].rotation.set(-1.15, 0, -.32); NICO.arms[1].rotation.set(-1.15, 0, .32); NICO.head.rotation.x = .38;
+    PHONE.visible = true; PHONE.position.copy(rel(NICO.g, 0, 1.12, .52)); PHONE.rotation.set(-.6, NICO.g.rotation.y, 0);
+    pose(LINA, 26.3, 109.2, Math.PI - .55, u < .5 ? 'neutral' : 'determined', 1.0); LINA.head.rotation.set(.3, -.35, 0); HUD.capY = .3;
+    cam(V(25.4, 2.9, 104.3), V(25.5, 2.8, 104.8), V(25.8, 1.9, 108.9), V(25.8, 1.9, 108.9), u, 50); focus(V(25, 0, 108)); } },
   { d: 5.8, txt: ['*Minuit*.', 'Le vieux garage', 'du port nord.'], f(u, t) {
     mode('night'); GLAMP.intensity = 25 + Math.sin(t * 40) * 6 * (Math.sin(t * 3) > .7 ? 1 : 0);
     if (u < .55) { // conduite : caméra derrière la voiture, comme dans GTA
@@ -576,7 +593,7 @@ const SHOTS = [
     const gz = 34 + ease(clamp(u * 1.05)) * 24; GOLD.position.set(-63, 0, gz); GOLD.rotation.y = Math.PI; GOLDL.intensity = 70; flares([rel(GOLD, -.7, .85, -2.35), rel(GOLD, .7, .85, -2.35)]);
     if (u > .82) { const k = (u - .82) / .18; guards(58 - 1.2 * k); walk(GARDES[0], t * 6, .4); walk(GARDES[1], t * 6 + 1.5, .4); }
     cam(V(-60.5, 1.7, 63.5), V(-60.6, 1.7, 63), V(-61.5, 1.4, 50), V(-62.5, 1.2, 54), u, 52); focus(V(-61, 0, 55)); } },
-  { d: 4.6, txt: ['*Maximo*.', 'Le chef', 'de *Porto Soleil*.'], f(u, t) {
+  { d: 4.6, maxi: true, txt: ['*Maximo*.', 'Le chef', 'de *Porto Soleil*.'], f(u, t) {
     mode('night'); GLAMP.intensity = 25; HUD.maxi = true; GOLD.position.set(-63, 0, 58); GOLD.rotation.y = Math.PI; GOLDL.intensity = 30;
     HERO.position.set(-58, 0, 52); HERO.rotation.y = Math.PI;
     const mz = 55.6 - ease(clamp(u * 1.5)) * 1.2; pose(MAXI, -61.6, mz, Math.PI, 'cool'); if (u < .66) walk(MAXI, t * 6, .35); guards(mz + 1.1);
@@ -638,7 +655,7 @@ function caption(t) {
   const words = c.x.split(' ').map(w => ({ hi: w.includes('*'), w: w.replace(/\*/g, '') }));
   ctx.save(); ctx.font = '900 62px Inter'; ctx.lineJoin = 'round'; const space = 16; let lines = [[]], lw = [0];
   for (const w of words) { const wd = ctx.measureText(w.w).width; if (lw[lw.length - 1] + wd > W * .84 && lines[lines.length - 1].length) { lines.push([]); lw.push(0); } lines[lines.length - 1].push(w); lw[lw.length - 1] += wd + space; }
-  ctx.translate(W / 2, H * .66 - (lines.length - 1) * 38); ctx.scale(sc, sc);
+  ctx.translate(W / 2, H * (HUD.capY || .66) - (lines.length - 1) * 38); ctx.scale(sc, sc);
   lines.forEach((ln, li) => { let x = -(lw[li] - space) / 2; const y = li * 76;
     for (const w of ln) { const wd = ctx.measureText(w.w).width; ctx.lineWidth = 14; ctx.strokeStyle = '#000'; ctx.strokeText(w.w, x, y); ctx.fillStyle = w.hi ? '#ffd21f' : '#fff'; ctx.fillText(w.w, x, y); x += wd + space; } });
   ctx.restore();
@@ -648,7 +665,7 @@ window.renderFrame = function (i) {
   chars.forEach(c => c.g.visible = false); [HERO, BLACK].forEach(c => { c.position.set(0, -50, 0); c.rotation.set(0, 0, 0); });
   GOLD.position.set(0, -50, 0); GOLDL.intensity = 0; GLAMP.intensity = 0; WRECK.visible = true; FOLD.forEach(f => f.visible = false); SMOKE.forEach(m => m.visible = false);
   PKG.visible = false; PKG.rotation.set(0, 0, 0); PHONE.visible = false; CARTONS.forEach(b => { b.position.copy(b.userData.base); b.rotation.set(0, 0, 0); });
-  Object.assign(HUD, { intro: null, gps: true, route: false, maxi: false, msg: 0, vote: 0, money: 0, stars: 0, map: false, timer: null, popup: null, red: 0, card: null, phone: 0, zz: [] });
+  Object.assign(HUD, { capY: 0, intro: null, gps: true, route: false, maxi: false, msg: 0, vote: 0, money: 0, stars: 0, map: false, timer: null, popup: null, red: 0, card: null, phone: 0, zz: [] });
   [VENTO, ...POLS].forEach(c => { c.position.set(0, -50, 0); c.rotation.set(0, 0, 0); }); POLS.forEach(P => { P.userData.pr.intensity = P.userData.pb.intensity = 0; }); CASE.visible = false; HUD.flares = null;
   ambient(T);
   const t = T - s.t0; s.f(clamp(t / s.d), t);

@@ -20,7 +20,7 @@ Les phrases entre « » sont dites par Maximo : voix grave et lente.
 | 0:58 | Une mallette pleine. Deux missions. (Maximo) « Une seule. Choisissez bien. » |
 | 1:03 | (silence, écran « À toi de choisir : A ou B ? ») |
 
-La vidéo a déjà sa musique (beat style GTA). Dans CapCut, baisse la musique à environ 30 % pendant que tu parles. La version sans musique est aussi là : `episode-1-sans-musique.mp4`.
+La musique ne joue que pendant les présentations de Nico, Lina et Maximo : le reste est libre pour ta voix. La version sans musique est aussi là : `episode-1-sans-musique.mp4`.
 
 ## Description TikTok
 « Épisode 1 : ils ont 0 €, un cabanon et une épave… et Maximo leur propose deux missions. A ou B ? Le plus demandé en commentaire devient l'épisode 2 👑 #serie #histoire #animation »
