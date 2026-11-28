@@ -533,19 +533,19 @@ const SHOTS = [
     seat(NICO, VENTO, -1, 'grin'); seat(LINA, VENTO, 1, 'smug'); LINA.arms[0].rotation.set(-2.8, 0, .4);
     POLS[0].position.set(-3.6 + Math.sin(t * 2 + 1) * .5, 0, z + 7.5); POLS[1].position.set(.4 + Math.sin(t * 2.2) * .4, 0, z + 12.5);
     camera.position.set(2.2 + Math.sin(t * .7) * .3, 2.6, z - 8.5 + u * 1.2); camera.lookAt(-1.4, .9, z + 6); camera.fov = 58; camera.updateProjectionMatrix(); focus(V(-1.5, 0, z)); } },
-  { d: 3.2, txt: ['Et cette *ville*', 'est *à eux*.'], f(u, t) {
+  { d: 3.0, txt: ['Et cette *ville*', 'est *à eux*.'], f(u, t) {
     mode('night'); HUD.money = 8400000; HUD.stars = 5;
     pose(NICO, -35.7, -197.9, 0, 'smug', 93.2); pose(LINA, -33.1, -198.0, 0, 'smile', 93.2);
     LINA.head.rotation.y = .3; NICO.arms[1].rotation.set(0, 0, -.8);
     cam(V(-34.4, 96.4, -202.2), V(-34.4, 96.6, -201.2), V(-28, 76, -160), V(-27, 74, -158), u, 62, .4); focus(V(-34, 92, -199)); } },
-  { d: 4.6, txt: ['Mais *un an plus tôt*...', 'ils avaient', '*zéro* euro.'], f(u, t) {
+  { d: 3.9, txt: ['Mais *un an plus tôt*...', 'ils avaient', '*zéro* euro.'], f(u, t) {
     mode('day'); HUD.red = u > .6 ? Math.abs(Math.sin((u - .6) * 22)) * (1 - (u - .6) * 2) : 0;
     HERO.position.set(20.5, 0, 107); HERO.rotation.y = -.5;
     pose(NICO, 25.2, 109.3, Math.PI, 'sleep', 1.0); pose(LINA, 27.1, 109.4, Math.PI, 'neutral', 1.0); NICO.legs.forEach(l => l.rotation.x = -1.4); NICO.g.position.y = .78; NICO.head.rotation.z = .35;
     LINA.arms[0].rotation.set(-1.4, 0, .1); LINA.arms[1].rotation.set(-1.4, 0, -.1);
     cam(V(17, 3.6, 97), V(18.5, 2.9, 99.5), V(24, 2, 110), V(24, 2, 110), u, 52); focus(V(24, 0, 108));
     const hp = screen(rel(NICO.head, 0, .6, 0)); HUD.zz = [0, 1, 2].map(i => { const k = ((t * .8 + i / 3) % 1); return { t: 'Z', x: hp[0] + 20 + k * 50, y: hp[1] - 10 - k * 100, s: 24 + k * 26 }; }); } },
-  { d: 5.2, txt: ['Leur maison :', 'un *cabanon*', 'qui prend l\'eau.', 'Leur voiture :', 'une épave *rouillée*.'], f(u, t) {
+  { d: 8.4, txt: ['Leur maison :', 'un *cabanon*', 'qui prend l\'eau.', 'Leur voiture :', 'une épave *rouillée*.'], f(u, t) {
     mode('day'); HERO.position.set(20.5, 0, 107); HERO.rotation.y = -.5;
     if (u < .5) { pose(LINA, 27.0, 107.5, 0, 'neutral', 1.0); LINA.head.rotation.x = -.5; LINA.arms[1].rotation.set(0, 0, -2.4);
       const drop = ((t * 1.6) % 1); FOLD[0].visible = false;
@@ -554,27 +554,27 @@ const SHOTS = [
       if (u > .7) smoke(rel(HERO, 0, 1.2, -1.8), (u - .7) * 8);
       cam(V(17.6, 2.3, 101.2), V(17.9, 2.3, 101.6), V(21.6, 1.3, 105.6), V(21.6, 1.3, 105.6), (u - .5) * 2, 50); }
     focus(V(23, 0, 107)); } },
-  { d: 5.4, intro: 'nico', txt: ['Vous allez être *Nico*.', 'Le pilote.', 'Il fonce', 'sans *réfléchir*.'], f(u, t) {
+  { d: 5.1, intro: 'nico', txt: ['Vous allez être *Nico*.', 'Le pilote.', 'Il fonce', 'sans *réfléchir*.'], f(u, t) {
     mode('day'); HERO.position.set(20.5, 0, 107); HERO.rotation.y = -.5; HUD.gps = false; const tf = Math.min(t, .7);
     pose(NICO, 22.4, 104.6, Math.PI - .5, 'grin'); NICO.arms[1].rotation.set(0, 0, -2.6 + Math.sin(tf * 8) * .25); NICO.g.position.y = 0;
     pose(LINA, 25, 104.8, Math.PI + .3, 'smile');
     const z = t < .7 ? 0 : ease(clamp((t - .7) / .5)) * .5;
     cam(V(21.0, 1.9, 100.6 + z), V(21.0, 1.9, 100.6 + z), V(23.15, 1.5, 104.6), V(23.15, 1.5, 104.6), 0, 46, 0);
     HUD.intro = t > .7 ? { name: 'NICO', l1: '22 ANS · LE PILOTE', l2: 'Fonce sans réfléchir.', col: '#d8443a', k: (t - .7) / .5 } : null; focus(V(23, 0, 105)); } },
-  { d: 5.4, intro: 'lina', txt: ['Et vous allez être *Lina*.', 'Le cerveau.', 'Pas un plan', 'ne lui *échappe*.'], f(u, t) {
+  { d: 4.9, intro: 'lina', txt: ['Et vous allez être *Lina*.', 'Le cerveau.', 'Pas un plan', 'ne lui *échappe*.'], f(u, t) {
     mode('day'); HERO.position.set(20.5, 0, 107); HERO.rotation.y = -.5; HUD.gps = false; const tf = Math.min(t, .7);
     pose(LINA, 25, 104.8, Math.PI + .3 - (1 - ease(clamp(tf / .7))) * .6, 'smug'); LINA.arms[0].rotation.set(-1.5, -.6, .9); LINA.arms[1].rotation.set(-1.5, .6, -.9); LINA.g.position.y = 0;
     pose(NICO, 22.4, 104.6, Math.PI - .5, 'neutral');
     const z = t < .7 ? 0 : ease(clamp((t - .7) / .5)) * .5;
     cam(V(26.2, 1.9, 100.9 + z), V(26.2, 1.9, 100.9 + z), V(24.25, 1.5, 104.8), V(24.25, 1.5, 104.8), 0, 46, 0);
     HUD.intro = t > .7 ? { name: 'LINA', l1: '21 ANS · LE CERVEAU', l2: 'Pas un plan ne lui échappe.', col: '#7a45c2', k: (t - .7) / .5, droite: true } : null; focus(V(23, 0, 105)); } },
-  { d: 4.8, txt: ['Un soir,', 'un *message* arrive.', '*Numéro masqué*.'], f(u, t) {
-    mode('sunset'); HERO.position.set(20.5, 0, 107); HERO.rotation.y = -.5; HUD.phone = u + .01; HUD.msg = u > .35 ? u - .35 : 0; HUD.route = HUD.maxi = u > .5;
+  { d: 6.6, txt: ['Un soir,', 'un *message* arrive.', '*Numéro masqué*.'], f(u, t) {
+    mode('sunset'); HERO.position.set(20.5, 0, 107); HERO.rotation.y = -.5; HUD.phone = u + .01; HUD.msg = u > .5 ? u - .5 : 0; HUD.route = HUD.maxi = u > .55;
     pose(NICO, 25.4, 108.8, Math.PI, u < .45 ? 'neutral' : 'surprised', 1.0); NICO.arms[0].rotation.set(-1.15, 0, -.32); NICO.arms[1].rotation.set(-1.15, 0, .32); NICO.head.rotation.x = .38;
     PHONE.visible = true; PHONE.position.copy(rel(NICO.g, 0, 1.12, .52)); PHONE.rotation.set(-.6, NICO.g.rotation.y, 0);
     pose(LINA, 26.3, 109.2, Math.PI - .55, u < .5 ? 'neutral' : 'determined', 1.0); LINA.head.rotation.set(.3, -.35, 0); HUD.capY = .3;
     cam(V(25.4, 2.9, 104.3), V(25.5, 2.8, 104.8), V(25.8, 1.9, 108.9), V(25.8, 1.9, 108.9), u, 50); focus(V(25, 0, 108)); } },
-  { d: 5.8, txt: ['*Minuit*.', 'Le vieux garage', 'du port nord.'], f(u, t) {
+  { d: 2.3, txt: ['*Minuit*.', 'Le vieux garage', 'du port nord.'], f(u, t) {
     mode('night'); GLAMP.intensity = 25 + Math.sin(t * 40) * 6 * (Math.sin(t * 3) > .7 ? 1 : 0);
     if (u < .55) { // conduite : caméra derrière la voiture, comme dans GTA
       const k = u / .55, x = -14 - k * 44; HUD.route = HUD.maxi = true;
@@ -586,25 +586,25 @@ const SHOTS = [
       pose(NICO, -61.3, z, 0, 'determined'); walk(NICO, t * 7.5, .5); pose(LINA, -60.0, z - .5, 0, 'neutral'); walk(LINA, t * 7.5 + 1.5, .5);
       camera.position.set(-60.4, 2.9, z - 4.4); camera.lookAt(-61.0, 1.6, z + 5); camera.fov = 58; camera.updateProjectionMatrix(); focus(V(-61, 0, z)); }
   } },
-  { d: 4.4, txt: ['Et là...', 'une voiture *en or*', 'entre dans le garage.'], f(u, t) {
+  { d: 3.2, txt: ['Et là...', 'une voiture *en or*', 'entre dans le garage.'], f(u, t) {
     mode('night'); GLAMP.intensity = 25; HUD.maxi = true;
     HERO.position.set(-58, 0, 52); HERO.rotation.y = Math.PI;
     pose(NICO, -61.2, 51.6, Math.PI, 'surprised'); pose(LINA, -59.8, 51.4, Math.PI, 'surprised');
     const gz = 34 + ease(clamp(u * 1.05)) * 24; GOLD.position.set(-63, 0, gz); GOLD.rotation.y = Math.PI; GOLDL.intensity = 70; flares([rel(GOLD, -.7, .85, -2.35), rel(GOLD, .7, .85, -2.35)]);
     if (u > .82) { const k = (u - .82) / .18; guards(58 - 1.2 * k); walk(GARDES[0], t * 6, .4); walk(GARDES[1], t * 6 + 1.5, .4); }
     cam(V(-60.5, 1.7, 63.5), V(-60.6, 1.7, 63), V(-61.5, 1.4, 50), V(-62.5, 1.2, 54), u, 52); focus(V(-61, 0, 55)); } },
-  { d: 4.6, maxi: true, txt: ['*Maximo*.', 'Le chef', 'de *Porto Soleil*.'], f(u, t) {
+  { d: 2.6, maxi: true, txt: ['*Maximo*.', 'Le chef', 'de *Porto Soleil*.'], f(u, t) {
     mode('night'); GLAMP.intensity = 25; HUD.maxi = true; GOLD.position.set(-63, 0, 58); GOLD.rotation.y = Math.PI; GOLDL.intensity = 30;
     HERO.position.set(-58, 0, 52); HERO.rotation.y = Math.PI;
     const mz = 55.6 - ease(clamp(u * 1.5)) * 1.2; pose(MAXI, -61.6, mz, Math.PI, 'cool'); if (u < .66) walk(MAXI, t * 6, .35); guards(mz + 1.1);
     smoke(rel(MAXI.head, .4, -.1, .56), t);
     HUD.card = { name: 'MAXIMO', sub: 'le chef de Porto Soleil', col: '#c99a1e', k: u * 1.6 };
     cam(V(-61.2, 1.05, 50.2), V(-61.3, 1.2, 50.6), V(-61.6, 2.1, mz), V(-61.6, 2.1, mz), u, 46); focus(V(-61, 0, 55)); } },
-  { d: 5.2, txt: ['Toute cette *ville*', 'est à *lui*.', 'Et chaque ville', 'a son *chef*...'], f(u, t) {
+  { d: 3.3, txt: ['Toute cette *ville*', 'est à *lui*.', 'Et chaque ville', 'a son *chef*...'], f(u, t) {
     mode('night'); GLAMP.intensity = 25; HUD.maxi = true; GOLD.position.set(-63, 0, 58); GOLD.rotation.y = Math.PI; HERO.position.set(-57.6, 0, 43.5); HERO.rotation.y = Math.PI;
     const e = ease(u); camera.position.set(lerp(-28, -22, e), lerp(34, 46, e), lerp(96, 70, e));
     camera.lookAt(lerp(-62, -34, e), lerp(2, 40, e), lerp(58, -205, e)); camera.fov = 58; camera.updateProjectionMatrix(); focus(V(-62, 0, 58)); } },
-  { d: 5.8, txt: ['« Personne', 'ne vous *connaît*.', 'C\'est *parfait*.', 'J\'ai *deux* boulots', 'pour vous. »'], f(u, t) {
+  { d: 4.1, txt: ['« Personne', 'ne vous *connaît*.', 'C\'est *parfait*.', 'J\'ai *deux* boulots', 'pour vous. »'], f(u, t) {
     mode('night'); GLAMP.intensity = 25; HUD.maxi = true; GOLD.position.set(-63, 0, 58); GOLD.rotation.y = Math.PI; GOLDL.intensity = 30;
     HERO.position.set(-58, 0, 52); HERO.rotation.y = Math.PI;
     pose(MAXI, -61.6, 54.4, Math.PI, 'cool'); talkFace(MAXI, t, 'cooltalk', 'cool'); guards(55.6); MAXI.arms[0].rotation.set(-.9 - Math.sin(t * 3) * .2, 0, .3);
@@ -613,7 +613,7 @@ const SHOTS = [
     if (u < .55) cam(V(-62.2, 2.25, 52.0), V(-62.3, 2.2, 52.3), V(-61.6, 2.1, 54.4), V(-61.6, 2.1, 54.4), u / .55, 44);
     else cam(V(-60.3, 2.2, 54.6), V(-60.4, 2.15, 54.3), V(-60.5, 1.8, 51.5), V(-60.5, 1.8, 51.5), (u - .55) / .45, 46);
     focus(V(-61, 0, 54)); } },
-  { d: 5.4, txt: ['Une mallette *pleine*.', '*Deux* missions.', '« Une seule.', 'Choisissez *bien*. »'], f(u, t) {
+  { d: 5.3, txt: ['Une mallette *pleine*.', '*Deux* missions.', '« Une seule.', 'Choisissez *bien*. »'], f(u, t) {
     mode('night'); GLAMP.intensity = 25; HUD.maxi = true; GOLD.position.set(-63, 0, 58); GOLD.rotation.y = Math.PI; GOLDL.intensity = 30;
     pose(MAXI, -61.6, 55.2, Math.PI + .3, 'cool'); if (u > .6) talkFace(MAXI, t, 'cooltalk', 'cool'); guards(57.6, Math.PI, true, [-65.2, -60.6]);
     CASE.visible = true; CASE.position.copy(rel(GOLD, 0, 1.02, 1.72)); CASE.rotation.y = Math.PI; CASE.scale.setScalar(.72); CASE.children[1].rotation.x = -.25 - (1 - ease(clamp(u / .25))) * 1.3;
@@ -622,7 +622,7 @@ const SHOTS = [
     else { pose(NICO, -61.2, 51.6, 0, 'grin'); pose(LINA, -59.8, 51.4, -.2, 'smug'); smoke(rel(MAXI.head, .4, -.1, .56), t);
       cam(V(-60.6, 1.9, 48.4), V(-60.7, 1.95, 48.8), V(-61.6, 1.8, 55.2), V(-61.6, 1.8, 55.2), (u - .6) / .4, 50); }
     focus(V(-62, 0, 55)); } },
-  { d: 5.0, txt: [], f(u, t) {
+  { d: 7.4, txt: [], f(u, t) {
     mode('night'); GLAMP.intensity = 25; HUD.maxi = true; GOLD.position.set(-63, 0, 58); GOLD.rotation.y = Math.PI; GOLDL.intensity = 30;
     guards(57.6, Math.PI, true, [-65.2, -60.6]);
     FOLD.forEach((f, i) => { f.visible = true; f.position.copy(hood(GOLD, i)); f.rotation.set(0, Math.PI + (i ? .15 : -.1), 0); });
@@ -645,9 +645,8 @@ function drawVote(k) {
 }
 let acc = 0; SHOTS.forEach(s => { s.t0 = acc; acc += s.d; });
 const TOTAL = acc; window.TOTAL = TOTAL; window.FPS = FPS;
-const CHUNKS = [];
-SHOTS.forEach(s => { const lens = s.txt.map(x => x.replace(/\*/g, '').length + 6); const sum = lens.reduce((a, b) => a + b, 0); let a = s.t0 + .05;
-  s.txt.forEach((x, i) => { const d = (s.d - .1) * lens[i] / sum; CHUNKS.push({ t0: a, t1: a + d, x }); a += d; }); });
+const VOICE = [[0, 1.02, "*Porto Soleil*."], [1.35, 3.31, "Les plus *recherchés* de toute la ville."], [3.81, 4.62, "Et aujourd'hui…"], [5.05, 6.12, "cette ville est *à eux*."], [6.74, 7.66, "Mais *un an plus tôt*…"], [8.19, 8.81, "ils n'avaient *rien*."], [9.3, 10.06, "*Zéro* euro."], [10.65, 11.34, "Leur *maison* :"], [11.65, 13.1, "un vieux *cabanon* sur la plage,"], [13.1, 14.67, "qui prend l'eau dès qu'il pleut."], [15.1, 15.81, "Leur *voiture* :"], [16.13, 17.3, "une épave *rouillée*"], [17.3, 18.58, "qui fume plus qu'elle ne roule."], [19.17, 20.46, "Vous allez être *Nico*."], [20.98, 21.63, "Le *pilote*."], [21.94, 23.76, "Il fonce sans jamais *réfléchir*."], [24.23, 25.54, "Et vous allez être *Lina*."], [25.96, 26.63, "Le *cerveau*."], [26.98, 28.51, "Pas un plan ne lui *échappe*."], [29.02, 29.54, "Un soir,"], [29.82, 30.7, "un *message* arrive."], [31.05, 31.84, "*Numéro masqué*."], [32.26, 33.4, "« Vieux garage du port."], [33.75, 34.17, "*Minuit*."], [34.55, 35.26, "Venez *seuls*. »"], [35.76, 36.3, "Ils y vont."], [36.69, 37.26, "*Évidemment*."], [37.82, 38.17, "Et là…"], [38.52, 40.67, "une voiture *en or* entre dans le garage."], [41.02, 41.68, "*Maximo*."], [42.0, 43.34, "Le chef de *Porto Soleil*."], [43.73, 44.89, "Toute cette ville est *à lui*."], [45.25, 46.67, "Et chaque ville a son *chef*…"], [47.09, 48.17, "« Personne ne vous *connaît*."], [48.56, 49.15, "C'est *parfait*."], [49.56, 50.7, "J'ai *deux* boulots pour vous. »"], [51.27, 52.6, "Une mallette *pleine* de billets."], [52.88, 53.49, "*Deux* missions."], [53.88, 54.65, "« Une *seule*."], [54.98, 55.92, "Choisissez *bien*. »"]];
+const CHUNKS = VOICE.map(([t0, t1, x]) => ({ t0, t1: Math.max(t1 + .15, t0 + .5), x }));
 window.CHUNKS = CHUNKS;
 function caption(t) {
   const c = CHUNKS.find(c => t >= c.t0 && t < c.t1); if (!c) return;
