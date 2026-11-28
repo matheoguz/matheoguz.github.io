@@ -138,22 +138,55 @@ const BULB = basic(0xfff3c8);
 const CARTONS = []; for (let i = 0; i < 9; i++) { const b = box(.8, .8, .8, toon(i % 2 ? 0xc0925e : 0xa97b4a), 0, 0, 0); b.userData.base = V(-5.4 + (i % 3) * .85 - .85, .4 + Math.floor(i / 3) * .82, -58 + (i % 2) * .3); CARTONS.push(b); }
 
 // ---------- voitures ----------
-function car({ col, convertible, black }) {
-  const g = new THREE.Group(); const body = toon(col);
-  const b = new THREE.Mesh(new THREE.BoxGeometry(2.1, .7, 4.6), body); b.position.y = .75; g.add(b);
-  const nose = new THREE.Mesh(new THREE.BoxGeometry(2.0, .25, 1.3), body); nose.position.set(0, 1.2, -1.6); nose.rotation.x = .08; g.add(nose);
-  if (convertible) {
-    for (const x of [-.45, .45]) { const s = new THREE.Mesh(new THREE.BoxGeometry(.7, .7, .3), toon(0x7a2e22)); s.position.set(x, 1.3, .55); g.add(s); }
-    const ws = new THREE.Mesh(new THREE.BoxGeometry(1.9, .55, .06), basic(0xbfe6ff, { transparent: true, opacity: .45 })); ws.position.set(0, 1.4, -.65); ws.rotation.x = -.35; g.add(ws);
-    const sw = new THREE.Mesh(new THREE.TorusGeometry(.17, .035, 6, 16), toon(0x111111)); sw.position.set(-.45, 1.32, -.3); sw.rotation.x = -1; g.add(sw);
-    for (let i = 0; i < 6; i++) { const r = new THREE.Mesh(new THREE.CircleGeometry(.12 + rnd() * .12, 6), toon(0x8a4a2a)); r.position.set(1.051, .6 + rnd() * .35, -2 + i * .8); r.rotation.y = Math.PI / 2; g.add(r); } // rouille
+const CARP = {
+  sedan: { xF: 2.3, xR: -2.45, R: .37, y0: .24, hb: .86, hood: .8, gF: .55, gTF: .02, gTR: -.75, gR: -1.3, roof: 1.4, nez: .3 },
+  coupe: { xF: 2.35, xR: -2.3, R: .38, y0: .2, hb: .76, hood: .66, gF: .62, gTF: -.05, gTR: -.9, gR: -1.7, roof: 1.2, nez: .5 },
+  cabrio: { xF: 2.25, xR: -2.25, R: .36, y0: .24, hb: .84, hood: .8, gF: .42, gTF: .2, gTR: .2, gR: .4, roof: 1.3, nez: .28, cabrio: true },
+};
+function profil(p) {
+  const s = new THREE.Shape(); const ra = p.R + .07; const a0 = Math.asin(Math.max(-.95, (p.y0 - p.R) / ra));
+  const wf = p.xF - .78 - p.R * .4, wr = p.xR + .72 + p.R * .3; p.wf = wf; p.wr = wr;
+  s.moveTo(p.xF - .05, p.y0 + .06); s.lineTo(wf + ra * Math.cos(a0), p.y0); s.absarc(wf, p.R, ra, a0, Math.PI - a0, false);
+  s.lineTo(wr + ra * Math.cos(a0), p.y0); s.absarc(wr, p.R, ra, a0, Math.PI - a0, false); s.lineTo(p.xR + .1, p.y0);
+  s.quadraticCurveTo(p.xR - .04, p.y0 + .05, p.xR, p.y0 + .28); s.lineTo(p.xR + .02, p.hb - .1); s.quadraticCurveTo(p.xR + .04, p.hb, p.xR + .3, p.hb);
+  s.lineTo(p.gR, p.hb + .02); s.lineTo(p.gF, p.hb + .02); s.lineTo(p.xF - p.nez - .3, p.hood);
+  s.quadraticCurveTo(p.xF - .05, p.hood - .02, p.xF + .02, p.hood - .2); s.quadraticCurveTo(p.xF + .06, p.y0 + .2, p.xF - .05, p.y0 + .06); return s;
+}
+function ext(shape, w, mat, b = .07) { const g = new THREE.ExtrudeGeometry(shape, { depth: w, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 18 }); g.translate(0, 0, -w / 2); const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; return m; }
+function car({ col, convertible, type, rust }) {
+  const g = new THREE.Group(); const inner = new THREE.Group(); inner.rotation.y = Math.PI / 2; g.add(inner); // modèle en x (avant +x) -> avant -z
+  const t = convertible ? 'cabrio' : (type || 'sedan'); const p = { ...CARP[t] }; const W = 1.86;
+  const paint = toon(col); const glass = toon(0x1d2a3a, { emissive: 0x0a1220 }); const chrome = toon(0xd9dde3, { emissive: 0x222222 }); const noir = toon(0x111214);
+  inner.add(ext(profil(p), W, paint, .08));
+  if (!p.cabrio) {
+    const v = new THREE.Shape(); v.moveTo(p.gF + .04, p.hb); v.lineTo(p.gTF, p.roof - .05); v.lineTo(p.gTR, p.roof - .05); v.lineTo(p.gR - .04, p.hb); v.closePath(); inner.add(ext(v, 1.5, glass, .05));
+    const r = new THREE.Shape(); r.moveTo(p.gTF + .06, p.roof - .07); r.lineTo(p.gTF + .02, p.roof); r.lineTo(p.gTR - .02, p.roof); r.lineTo(p.gTR - .06, p.roof - .07); r.closePath(); inner.add(ext(r, 1.5, paint, .05));
+    const pil = new THREE.Mesh(new THREE.BoxGeometry(.08, p.roof - p.hb, 1.56), paint); pil.position.set((p.gTF + p.gTR) / 2 + .1, (p.roof + p.hb) / 2, 0); inner.add(pil);
   } else {
-    const cab = new THREE.Mesh(new THREE.BoxGeometry(1.8, .7, 2.3), toon(0x0c0d10)); cab.position.set(0, 1.45, .3); g.add(cab);
+    const ws = new THREE.Mesh(new THREE.BoxGeometry(.05, .5, 1.6), toon(0xbfe6ff, { transparent: true, opacity: .45 })); ws.position.set(p.gF - .05, p.hb + .27, 0); ws.rotation.z = .55; inner.add(ws);
+    const fr = new THREE.Mesh(new THREE.BoxGeometry(.06, .04, 1.62), chrome); fr.position.set(p.gF - .19, p.hb + .5, 0); inner.add(fr);
+    for (const z of [-.42, .42]) { const se = new THREE.Mesh(new THREE.BoxGeometry(.5, .5, .55), toon(0xf1e3cf)); se.position.set(-.55, p.hb + .05, z); inner.add(se); const d = new THREE.Mesh(new THREE.BoxGeometry(.14, .5, .55), toon(0xf1e3cf)); d.position.set(-.82, p.hb + .32, z); d.rotation.z = -.15; inner.add(d); }
+    const vol = new THREE.Mesh(new THREE.TorusGeometry(.17, .03, 6, 18), noir); vol.position.set(.05, p.hb + .3, -.42); vol.rotation.y = Math.PI / 2; vol.rotation.x = .5; inner.add(vol);
+    const fl = new THREE.Mesh(new THREE.BoxGeometry(1.6, .1, 1.5), toon(0x2a1d18)); fl.position.set(-.2, p.hb - .04, 0); inner.add(fl);
   }
-  for (const [x, z] of [[-1.02, 1.45], [1.02, 1.45], [-1.02, -1.45], [1.02, -1.45]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .3, 14), toon(0x1a1a1a)); w.rotation.z = Math.PI / 2; w.position.set(x, .42, z); g.add(w); }
-  for (const x of [-.7, .7]) { const h = new THREE.Mesh(new THREE.BoxGeometry(.4, .18, .05), basic(0xfff6d0)); h.position.set(x, .85, -2.31); g.add(h);
-    const r = new THREE.Mesh(new THREE.BoxGeometry(.4, .16, .05), basic(0xff2a2a)); r.position.set(x, .85, 2.31); g.add(r); }
-  g.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(g); return g;
+  for (const z of [-.64, .64]) {
+    const ph = new THREE.Mesh(new THREE.CapsuleGeometry(.07, .24, 4, 8), basic(0xfff6d0)); ph.rotation.x = Math.PI / 2; ph.position.set(p.xF - .01, p.hood - .17, z); inner.add(ph);
+    const fe = new THREE.Mesh(new THREE.BoxGeometry(.05, .1, .46), basic(0xff2a2a)); fe.position.set(p.xR - .05, p.hb - .2, z * .95); inner.add(fe);
+    const re = new THREE.Mesh(new THREE.BoxGeometry(.18, .12, .16), paint); re.position.set(p.gF - .12, p.hb + .1, z * 1.6); inner.add(re);
+    const po = new THREE.Mesh(new THREE.BoxGeometry(.16, .035, .03), chrome); po.position.set(-.15, p.hb - .14, z * 1.52); inner.add(po);
+  }
+  const fc = new THREE.Mesh(new THREE.BoxGeometry(.04, .035, 1.2), basic(0xff2a2a)); fc.position.set(p.xR - .05, p.hb - .2, 0); inner.add(fc);
+  const cal = new THREE.Mesh(new THREE.BoxGeometry(.05, .16, .9), noir); cal.position.set(p.xF + .02, p.hood - .34, 0); inner.add(cal);
+  const pare = new THREE.Mesh(new THREE.BoxGeometry(.08, .08, 1.7), chrome); pare.position.set(p.xF + .04, p.y0 + .12, 0); inner.add(pare);
+  for (const z of [-.5, .5]) { const e = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, .2, 10), chrome); e.rotation.z = Math.PI / 2; e.position.set(p.xR - .05, p.y0 + .1, z); inner.add(e); }
+  for (const x of [p.wf, p.wr]) for (const z of [-1, 1]) {
+    const w = new THREE.Group(); w.position.set(x, p.R, z * (W / 2 - .02));
+    const tire = new THREE.Mesh(new THREE.CylinderGeometry(p.R, p.R, .3, 22), toon(0x151515)); tire.rotation.x = Math.PI / 2; w.add(tire);
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(p.R * .62, p.R * .62, .32, 18), chrome); rim.rotation.x = Math.PI / 2; w.add(rim);
+    for (let k = 0; k < 5; k++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(.06, p.R * .58, .02), noir); const a = k / 5 * Math.PI * 2; sp.position.set(Math.cos(a) * p.R * .3, Math.sin(a) * p.R * .3, z * .17); sp.rotation.z = a + Math.PI / 2; w.add(sp); }
+    w.traverse(o => o.castShadow = true); inner.add(w); }
+  if (rust || convertible && col === 0xe07a3a) for (let i = 0; i < 7; i++) for (const z of [-1, 1]) { const r = new THREE.Mesh(new THREE.CircleGeometry(.08 + rnd() * .1, 7), toon(0x7a3a1e)); r.position.set(-1.8 + i * .55 + rnd() * .2, .4 + rnd() * .35, z * (W / 2 + .085)); if (z < 0) r.rotation.y = Math.PI; inner.add(r); }
+  g.userData.roofY = p.cabrio ? 1.2 : p.roof + .05; g.traverse(o => { if (o.isMesh) o.castShadow = true; }); scene.add(g); return g;
 }
 const HERO = car({ col: 0xe07a3a, convertible: true });
 const BLACK = car({ col: 0x16171b });
@@ -371,7 +404,7 @@ function screen(v) { const p = v.clone().project(camera); return [(p.x + 1) / 2 
 
 
 // ---------- nouveaux décors : le cabanon et le garage abandonné ----------
-const GOLD = car({ col: 0xd4a52b });
+const GOLD = car({ col: 0xd4a52b, type: 'sedan' });
 GOLD.traverse(o => { if (o.isMesh && o.material.color && o.material.color.getHex() === 0xd4a52b) o.material = new THREE.MeshToonMaterial({ color: 0xe0b23a, gradientMap: gm, emissive: 0x3a2800 }); });
 const GOLDL = new THREE.SpotLight(0xfff2c8, 0, 40, .5, .5, 1.2); GOLD.add(GOLDL); GOLDL.position.set(0, 1, -2.4); const GT = new THREE.Object3D(); GOLD.add(GT); GT.position.set(0, 0, -12); GOLDL.target = GT;
 function planks(col, w = 256) { const [c, x] = cnv(w, w); x.fillStyle = col; x.fillRect(0, 0, w, w); for (let i = 0; i < 8; i++) { x.fillStyle = `rgba(0,0,0,${.08 + (i % 3) * .05})`; x.fillRect(0, i * w / 8, w, 3); } for (let i = 0; i < 30; i++) { x.fillStyle = 'rgba(60,30,10,.25)'; x.fillRect(rnd() * w, rnd() * w, 2, 10 + rnd() * 30); } const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
@@ -432,7 +465,7 @@ const WRECK = car({ col: 0x6b4a3a }); WRECK.position.set(-68, -.25, 64); WRECK.r
 const FOLD = ['A', 'B'].map((L, i) => { const [c, x] = cnv(256, 320); x.fillStyle = i ? '#c8402e' : '#e9c46a'; x.fillRect(0, 0, 256, 320); x.fillStyle = 'rgba(0,0,0,.75)'; x.font = '900 200px Inter'; x.textAlign = 'center'; x.fillText(L, 128, 230);
   x.fillStyle = '#111'; x.fillRect(20, 20, 216, 18); x.font = '900 30px Inter'; x.fillStyle = '#fff'; x.fillText('CONFIDENTIEL', 128, 300);
   const m = new THREE.Mesh(new THREE.BoxGeometry(.5, .03, .64), [toon(0x333), toon(0x333), toon(0xffffff, { map: tex(c) }), toon(0x333), toon(0x333), toon(0x333)]); m.castShadow = true; scene.add(m); return m; });
-function hood(g, i) { return rel(g, (i ? .66 : -.66), 1.13, 1.95); }
+function hood(g, i) { return rel(g, (i ? .6 : -.6), 1.0, 1.75); }
 
 
 // ================= ville vivante =================
@@ -453,12 +486,12 @@ function ambient(t) {
 }
 // ================= police et course-poursuite =================
 function police() { const P = car({ col: 0xf2f2ee });
-  const toit = new THREE.Mesh(new THREE.BoxGeometry(1.8, .05, 2.3), toon(0x111111)); toit.position.set(0, 1.82, .3); P.add(toit);
-  const lr = new THREE.Mesh(new THREE.BoxGeometry(.6, .18, .35), basic(0xff2030)); lr.position.set(-.32, 1.95, .3); P.add(lr);
-  const lb = new THREE.Mesh(new THREE.BoxGeometry(.6, .18, .35), basic(0x2060ff)); lb.position.set(.32, 1.95, .3); P.add(lb);
-  const pr = new THREE.PointLight(0xff2030, 0, 16, 1.4); pr.position.set(-.6, 2.3, .3); P.add(pr); const pb = new THREE.PointLight(0x2060ff, 0, 16, 1.4); pb.position.set(.6, 2.3, .3); P.add(pb);
+  const toit = new THREE.Mesh(new THREE.BoxGeometry(1.8, .05, 2.3), toon(0x111111)); toit.position.set(0, P.userData.roofY - .02, .25); P.add(toit); const RY = P.userData.roofY;
+  const lr = new THREE.Mesh(new THREE.BoxGeometry(.6, .18, .35), basic(0xff2030)); lr.position.set(-.32, RY + .1, .25); P.add(lr);
+  const lb = new THREE.Mesh(new THREE.BoxGeometry(.6, .18, .35), basic(0x2060ff)); lb.position.set(.32, RY + .1, .25); P.add(lb);
+  const pr = new THREE.PointLight(0xff2030, 0, 16, 1.4); pr.position.set(-.6, RY + .4, .3); P.add(pr); const pb = new THREE.PointLight(0x2060ff, 0, 16, 1.4); pb.position.set(.6, RY + .4, .3); P.add(pb);
   const [c, x] = cnv(256, 64); x.fillStyle = '#1d3a8a'; x.fillRect(0, 0, 256, 64); x.fillStyle = '#fff'; x.font = '900 44px Inter'; x.textAlign = 'center'; x.fillText('POLICE', 128, 48);
-  for (const s2 of [-1, 1]) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(2, .5), basic(0xffffff, { map: tex(c) })); pl.position.set(s2 * 1.06, .85, 0); pl.rotation.y = s2 * Math.PI / 2; P.add(pl); }
+  for (const s2 of [-1, 1]) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(2, .5), basic(0xffffff, { map: tex(c) })); pl.position.set(s2 * 1.02, .6, 0); pl.scale.set(.9, .8, 1); pl.rotation.y = s2 * Math.PI / 2; P.add(pl); }
   P.userData = { lr, lb, pr, pb }; return P; }
 const POLS = [police(), police()];
 function sirens(t) { POLS.forEach((P, i) => { const on = Math.floor(t * 7 + i) % 2; P.userData.pr.intensity = on ? 45 : 0; P.userData.pb.intensity = on ? 0 : 45; P.userData.lr.material.color.set(on ? 0xff2030 : 0x400008); P.userData.lb.material.color.set(on ? 0x101840 : 0x2060ff); }); }
@@ -543,14 +576,14 @@ const SHOTS = [
     const gz = 34 + ease(clamp(u * 1.05)) * 24; GOLD.position.set(-63, 0, gz); GOLD.rotation.y = Math.PI; GOLDL.intensity = 70; flares([rel(GOLD, -.7, .85, -2.35), rel(GOLD, .7, .85, -2.35)]);
     if (u > .82) { const k = (u - .82) / .18; guards(58 - 1.2 * k); walk(GARDES[0], t * 6, .4); walk(GARDES[1], t * 6 + 1.5, .4); }
     cam(V(-60.5, 1.7, 63.5), V(-60.6, 1.7, 63), V(-61.5, 1.4, 50), V(-62.5, 1.2, 54), u, 52); focus(V(-61, 0, 55)); } },
-  { d: 4.6, txt: ['*Maximo*.', 'Le patron', 'du *quartier du port*.'], f(u, t) {
+  { d: 4.6, txt: ['*Maximo*.', 'Le chef', 'de *Porto Soleil*.'], f(u, t) {
     mode('night'); GLAMP.intensity = 25; HUD.maxi = true; GOLD.position.set(-63, 0, 58); GOLD.rotation.y = Math.PI; GOLDL.intensity = 30;
     HERO.position.set(-58, 0, 52); HERO.rotation.y = Math.PI;
     const mz = 55.6 - ease(clamp(u * 1.5)) * 1.2; pose(MAXI, -61.6, mz, Math.PI, 'cool'); if (u < .66) walk(MAXI, t * 6, .35); guards(mz + 1.1);
     smoke(rel(MAXI.head, .4, -.1, .56), t);
-    HUD.card = { name: 'MAXIMO', sub: 'le patron du quartier du port', col: '#c99a1e', k: u * 1.6 };
+    HUD.card = { name: 'MAXIMO', sub: 'le chef de Porto Soleil', col: '#c99a1e', k: u * 1.6 };
     cam(V(-61.2, 1.05, 50.2), V(-61.3, 1.2, 50.6), V(-61.6, 2.1, mz), V(-61.6, 2.1, mz), u, 46); focus(V(-61, 0, 55)); } },
-  { d: 5.2, txt: ['Le port,', 'c\'est *son* quartier.', 'Et ce n\'est que', 'le *premier* chef...'], f(u, t) {
+  { d: 5.2, txt: ['Toute cette *ville*', 'est à *lui*.', 'Et chaque ville', 'a son *chef*...'], f(u, t) {
     mode('night'); GLAMP.intensity = 25; HUD.maxi = true; GOLD.position.set(-63, 0, 58); GOLD.rotation.y = Math.PI; HERO.position.set(-57.6, 0, 43.5); HERO.rotation.y = Math.PI;
     const e = ease(u); camera.position.set(lerp(-28, -22, e), lerp(34, 46, e), lerp(96, 70, e));
     camera.lookAt(lerp(-62, -34, e), lerp(2, 40, e), lerp(58, -205, e)); camera.fov = 58; camera.updateProjectionMatrix(); focus(V(-62, 0, 58)); } },
@@ -566,7 +599,7 @@ const SHOTS = [
   { d: 5.4, txt: ['Une mallette *pleine*.', '*Deux* missions.', '« Une seule.', 'Choisissez *bien*. »'], f(u, t) {
     mode('night'); GLAMP.intensity = 25; HUD.maxi = true; GOLD.position.set(-63, 0, 58); GOLD.rotation.y = Math.PI; GOLDL.intensity = 30;
     pose(MAXI, -61.6, 55.2, Math.PI + .3, 'cool'); if (u > .6) talkFace(MAXI, t, 'cooltalk', 'cool'); guards(57.6, Math.PI, true, [-65.2, -60.6]);
-    CASE.visible = true; CASE.position.copy(rel(GOLD, 0, 1.18, 1.92)); CASE.rotation.y = Math.PI; CASE.scale.setScalar(.72); CASE.children[1].rotation.x = -.25 - (1 - ease(clamp(u / .25))) * 1.3;
+    CASE.visible = true; CASE.position.copy(rel(GOLD, 0, 1.02, 1.72)); CASE.rotation.y = Math.PI; CASE.scale.setScalar(.72); CASE.children[1].rotation.x = -.25 - (1 - ease(clamp(u / .25))) * 1.3;
     FOLD.forEach((f, i) => { f.visible = true; const k = ease(clamp((u - .1 - i * .12) / .2)); const end = hood(GOLD, i); f.position.set(lerp(-61.6, end.x, k), lerp(2.6, end.y, k) + Math.sin(k * Math.PI) * .5, lerp(55.0, end.z, k)); f.rotation.set(0, Math.PI + (i ? .15 : -.1), 0); });
     if (u < .6) cam(V(-63.4, 3.3, 52.8), V(-63.3, 3.2, 53.3), V(-63, 1.1, 56.1), V(-63, 1.1, 56.1), u / .6, 46);
     else { pose(NICO, -61.2, 51.6, 0, 'grin'); pose(LINA, -59.8, 51.4, -.2, 'smug'); smoke(rel(MAXI.head, .4, -.1, .56), t);
@@ -576,7 +609,7 @@ const SHOTS = [
     mode('night'); GLAMP.intensity = 25; HUD.maxi = true; GOLD.position.set(-63, 0, 58); GOLD.rotation.y = Math.PI; GOLDL.intensity = 30;
     guards(57.6, Math.PI, true, [-65.2, -60.6]);
     FOLD.forEach((f, i) => { f.visible = true; f.position.copy(hood(GOLD, i)); f.rotation.set(0, Math.PI + (i ? .15 : -.1), 0); });
-    CASE.visible = true; CASE.position.copy(rel(GOLD, 0, 1.18, 1.92)); CASE.rotation.y = Math.PI; CASE.scale.setScalar(.72);
+    CASE.visible = true; CASE.position.copy(rel(GOLD, 0, 1.02, 1.72)); CASE.rotation.y = Math.PI; CASE.scale.setScalar(.72);
     cam(V(-63.4, 3.3, 52.8), V(-63.3, 3.0, 53.4), V(-63, 1.1, 56.1), V(-63, 1.1, 56.1), u, 46); HUD.vote = u + .01; HUD.gps = false; focus(V(-62, 0, 56)); } },
 ];
 

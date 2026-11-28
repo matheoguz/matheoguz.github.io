@@ -17,7 +17,7 @@ Leur maison : un cabanon qui prend l'eau. Leur voiture : une épave rouillée.
 Un soir, un message arrive. Numéro masqué.
 [mystérieux] Minuit. Le vieux garage du port nord.
 Et là… une voiture en or entre dans le garage.
-Maximo. Le patron du quartier du port. [pause] Et ce n'est que le premier chef…
+Maximo. Le chef de Porto Soleil. [pause] Toute cette ville est à lui. Et chaque ville a son chef…
 [voix grave et lente] « Personne ne vous connaît. C'est parfait. J'ai deux boulots pour vous. »
 Une mallette pleine. Deux missions.
 [voix grave et lente] « Une seule. Choisissez bien. »

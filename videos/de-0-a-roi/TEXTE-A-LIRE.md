@@ -14,8 +14,8 @@ Les phrases entre « » sont dites par Maximo : voix grave et lente.
 | 0:27 | Un soir, un message arrive. Numéro masqué. |
 | 0:32 | Minuit. Le vieux garage du port nord. (la voiture roule, puis ils marchent jusqu'au garage) |
 | 0:38 | Et là… une voiture en or entre dans le garage. |
-| 0:42 | Maximo. Le patron du quartier du port. |
-| 0:47 | Le port, c'est son quartier. Et ce n'est que le premier chef… |
+| 0:42 | Maximo. Le chef de Porto Soleil. |
+| 0:47 | Toute cette ville est à lui. Et chaque ville a son chef… |
 | 0:52 | (Maximo) « Personne ne vous connaît. C'est parfait. J'ai deux boulots pour vous. » |
 | 0:58 | Une mallette pleine. Deux missions. (Maximo) « Une seule. Choisissez bien. » |
 | 1:03 | (silence, écran « À toi de choisir : A ou B ? ») |
