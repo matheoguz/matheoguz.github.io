@@ -6,20 +6,20 @@
 <title>Facto · Devis et factures pour auto-entrepreneurs</title>
 <meta name="description" content="Facto : devis, factures et déclaration URSSAF pour les auto-entrepreneurs, en 2 minutes, sur téléphone. Mentions légales remplies toutes seules.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#1f4e8c">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='38' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4e8c'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='38' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#f5f6fa;--surface:#fff;--surface2:#f9fafc;--ink:#14162b;--muted:#5d6280;--line:rgba(20,22,43,.1);
-  --accent:#4f46e5;--accent-ink:#fff;--soft:rgba(79,70,229,.08);
+  --bg:#f3f5f8;--surface:#fff;--surface2:#f8f9fb;--ink:#1b2430;--muted:#5b6675;--line:rgba(27,36,48,.12);
+  --accent:#1f4e8c;--accent-ink:#fff;--soft:rgba(31,78,140,.08);
   --ok:#15803d;--ok-bg:#e8f5ec;--warn:#a16207;--warn-bg:#fdf5e1;--err:#b42318;--err-bg:#fdecea;--info:#1d4ed8;--info-bg:#eaf0fe;
   --r:14px;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.05);
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0e1020;--surface:#161930;--surface2:#1b1f3a;--ink:#eceefa;--muted:#a0a5c4;--line:rgba(236,238,250,.1);
-  --accent:#8b85ff;--accent-ink:#0e1020;--soft:rgba(139,133,255,.13);
+  --bg:#11151b;--surface:#181d25;--surface2:#1d232c;--ink:#e8ecf1;--muted:#9aa5b3;--line:rgba(232,236,241,.12);
+  --accent:#7ea6e0;--accent-ink:#0f1620;--soft:rgba(126,166,224,.13);
   --ok:#4ade80;--ok-bg:rgba(74,222,128,.12);--warn:#fbbf24;--warn-bg:rgba(251,191,36,.12);--err:#f87171;--err-bg:rgba(248,113,113,.12);--info:#93b4fd;--info-bg:rgba(147,180,253,.12);
   --shadow:none;
 }}
@@ -93,13 +93,13 @@ textarea{min-height:70px;resize:vertical}
 .note{background:var(--info-bg);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:.88rem}
 .alert{background:var(--warn-bg);border-radius:12px;padding:12px 14px;font-size:.9rem;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
 /* Document */
-.doc{background:#fff;color:#14162b;border-radius:6px;padding:48px 52px;box-shadow:0 2px 30px rgba(0,0,0,.12);font-size:13px;line-height:1.5;max-width:800px;margin:0 auto}
+.doc{background:#fff;color:#1b2430;border-radius:6px;padding:48px 52px;box-shadow:0 2px 30px rgba(0,0,0,.12);font-size:13px;line-height:1.5;max-width:800px;margin:0 auto}
 .doc .top{display:flex;justify-content:space-between;gap:24px;margin-bottom:36px}
-.doc h3{font-size:26px;letter-spacing:-.02em;color:#4f46e5}
+.doc h3{font-size:26px;letter-spacing:-.02em;color:#1f4e8c}
 .doc .who b{font-size:15px}
 .doc .meta{text-align:right;color:#5c665f}
 .doc .meta b{color:#17201a}
-.doc .cli{background:#f3f3fb;border-radius:8px;padding:14px 16px;margin-left:auto;width:55%;margin-bottom:28px}
+.doc .cli{background:#f3f5f8;border-radius:8px;padding:14px 16px;margin-left:auto;width:55%;margin-bottom:28px}
 .doc table{width:100%;border-collapse:collapse;margin-bottom:18px}
 .doc th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#5c665f;border-bottom:2px solid #14162b;padding:8px 6px}
 .doc td{padding:10px 6px;border-bottom:1px solid #e3e1d9;vertical-align:top}
@@ -110,6 +110,16 @@ textarea{min-height:70px;resize:vertical}
 .doc .legal p+p{margin-top:4px}
 .doc .made{margin-top:18px;text-align:center;color:#9aa39c;font-size:10px}
 .mtop{margin-top:14px}
+.tel{display:inline-flex;align-items:center;gap:7px;background:var(--soft);color:var(--accent);font-weight:700;text-decoration:none;padding:8px 12px;border-radius:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tel svg{width:16px;height:16px}.tel:hover{background:var(--accent);color:var(--accent-ink)}
+.rcrow{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.rcrow:last-child{border-bottom:0}
+.rcrow .t{font-weight:650}.rcrow .m{color:var(--muted);font-size:.85rem}
+.rc{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.chk{flex-direction:row;align-items:center;gap:8px;color:var(--ink);font-size:.95rem}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.span2{grid-column:1/-1}
+@media (max-width:860px){.rcrow{grid-template-columns:auto 1fr}.rcrow>div:first-child{grid-column:1/-1}.rcrow .btn{justify-self:start}.row .tel{grid-column:1;justify-self:start}.row,.rcrow{min-width:0}.row>div,.rcrow>div{min-width:0}}
 .demo{background:var(--soft);border:1px solid var(--accent);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px;font-size:.9rem}
 .modal{position:fixed;inset:0;background:rgba(10,15,12,.45);display:grid;place-items:center;padding:16px;z-index:50}
 .modal .card{max-width:440px;width:100%}
@@ -161,6 +171,7 @@ textarea{min-height:70px;resize:vertical}
 /* ---------- Données ---------- */
 const KEY="facto:v1";
 const ICONS={
+  phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
   home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   docs:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
   users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .7 3.2 2.5 3.6 5.2"/>',
@@ -190,7 +201,7 @@ function exemple(){
   const L=(d,q,pu)=>({d,q,pu});
   return{demo:true,compteurs:{},plus:null,
    ent:{nom:"Camille Martin",commercial:"Atelier Martin",siret:"123 456 789 00012",adresse:"12 rue des Lilas\n69003 Lyon",email:"contact@atelier-martin.fr",tel:"06 12 34 56 78",activite:"services",iban:"FR76 3000 6000 0112 3456 7890 189"},
-   clients:[{id:c1,nom:"Boulangerie Dupont",adresse:"4 place du Marché\n69002 Lyon",email:"dupont@exemple.fr",siret:"987 654 321 00011"},{id:c2,nom:"Sophie Bernard",adresse:"8 avenue Jean Jaurès\n69007 Lyon",email:"sophie@exemple.fr"},{id:c3,nom:"Salon Lumière",adresse:"21 rue Victor Hugo\n69002 Lyon",email:"salon@exemple.fr",siret:"456 789 123 00025"}],
+   clients:[{id:c1,nom:"Boulangerie Dupont",contact:"Paul Dupont",tel:"04 78 12 34 56",adresse:"4 place du Marché\n69002 Lyon",email:"dupont@exemple.fr",siret:"987 654 321 00011",recontacter:true,quand:addDays(t,2),pourquoi:"Proposer la maintenance du site"},{id:c2,nom:"Sophie Bernard",adresse:"8 avenue Jean Jaurès\n69007 Lyon",email:"sophie@exemple.fr"},{id:c3,nom:"Salon Lumière",contact:"Julie Moreau",tel:"06 98 76 54 32",recontacter:true,quand:t,pourquoi:"Relancer la facture en retard et parler du devis",adresse:"21 rue Victor Hugo\n69002 Lyon",email:"salon@exemple.fr",siret:"456 789 123 00025"}],
    docs:[
     {id:"ex1",type:"facture",num:"F-"+t.slice(0,4)+"-001",client:c1,date:addDays(t,-20),echeance:addDays(t,10),payeLe:t,lignes:[L("Site vitrine 3 pages",1,450),L("Nom de domaine (1 an)",1,15)],notes:"Merci pour votre confiance !",cree:1},
     {id:"ex2",type:"facture",num:"F-"+t.slice(0,4)+"-002",client:c3,date:addDays(t,-40),echeance:addDays(t,-10),lignes:[L("Refonte de la page d'accueil",1,280),L("Séance photo du salon",2,60)],notes:"",cree:2},
@@ -299,7 +310,7 @@ function accueil(){
     <div class="card kpi"><div class="l">Cotisations estimées</div><div class="v">${eur(encM*taux/100)}</div><div class="d">${String(taux).replace(".",",")} % du chiffre du mois</div></div>
   </div>
   <div class="grid two">
-    <div class="card"><h2>Derniers documents</h2>${recents.length?`<div class="list">${recents.map(rowDoc).join("")}</div>`:`<div class="empty"><b>Aucun document pour l'instant</b>Crée ton premier devis ou ta première facture.</div>`}</div>
+    ${blocRecontacter()}<div class="card"><h2>Derniers documents</h2>${recents.length?`<div class="list">${recents.map(rowDoc).join("")}</div>`:`<div class="empty"><b>Aucun document pour l'instant</b>Crée ton premier devis ou ta première facture.</div>`}</div>
     <div class="card"><h2>Plafond de l'année ${y}</h2>
       <div class="kpi"><div class="v">${eur(encA)}</div><div class="d">sur ${eur(plafond)} autorisés</div></div>
       <div class="bar" style="height:10px;margin:12px 0"><span style="width:${pct}%;${pct>85?"background:var(--err)":""}"></span></div>
@@ -307,6 +318,18 @@ function accueil(){
       <p class="hint mtop">Taux et plafond indicatifs pour « ${esc(act.nom)} ». Vérifie-les sur autoentrepreneur.urssaf.fr et modifie-les dans Réglages.</p>
     </div>
   </div>`;
+}
+function telLien(n){return n?`<a class="tel" href="tel:${esc(n.replace(/[^0-9+]/g,""))}" aria-label="Appeler le ${esc(n)}">${ico("phone")}${esc(n)}</a>`:`<span class="hint">Pas de numéro</span>`}
+function listeRecontacter(){return S.clients.filter(c=>c.recontacter).sort((a,b)=>(a.quand||"").localeCompare(b.quand||""))}
+function rowRecontacter(c){
+  const retard=c.quand&&c.quand<today(),auj=c.quand===today();
+  return`<div class="rcrow"><div><div class="t">${esc(c.nom)}${c.contact?` · <span style="font-weight:500">${esc(c.contact)}</span>`:""}</div>
+  <div class="m">${c.quand?`<span class="tag ${retard?"err":auj?"warn":"info"}" style="margin-right:6px">${retard?"En retard":auj?"Aujourd'hui":fdate(c.quand)}</span>`:""}${esc(c.pourquoi||"")}</div></div>
+  ${telLien(c.tel)}<button class="btn s" data-fait="${c.id}">Fait</button></div>`;
+}
+function blocRecontacter(){
+  const l=listeRecontacter();if(!l.length)return"";
+  return`<div class="card span2"><div class="head" style="margin-bottom:6px"><h2 style="margin:0">À recontacter (${l.length})</h2><button class="btn s" data-go="clients">Tout voir</button></div>${l.map(rowRecontacter).join("")}</div>`;
 }
 function rowDoc(d){
   const c=client(d.client),[s,k]=statut(d);
@@ -323,13 +346,14 @@ function documents(){
 }
 
 function clients(){
+  const l=listeRecontacter();
   return`<div class="head"><h1>Clients</h1><button class="btn p" data-client="new">${ico("plus")}Client</button></div>
-  <div class="card">${S.clients.length?`<div class="list">${S.clients.map(c=>{
+  ${l.length?`<div class="card" style="margin-bottom:14px"><h2>À recontacter (${l.length})</h2>${l.map(rowRecontacter).join("")}</div>`:""}
+  <div class="card"><h2>Tous les clients</h2>${S.clients.length?`<div class="list">${S.clients.map(c=>{
     const ds=S.docs.filter(d=>d.client===c.id&&d.type==="facture");
-    return`<div class="row" data-client="${c.id}"><div><div class="t">${esc(c.nom)}</div><div class="m">${esc(c.email||c.adresse?.split("\n").pop()||"")}</div></div><span class="tag mute">${ds.length} facture${ds.length>1?"s":""}</span><div class="a">${eur(ds.filter(d=>d.payeLe).reduce((s,d)=>s+total(d),0))}</div></div>`}).join("")}</div>`
+    return`<div class="row" data-client="${c.id}"><div><div class="t">${esc(c.nom)}</div><div class="m">${esc(c.contact||c.email||c.adresse?.split("\n").pop()||"")}</div></div>${c.tel?telLien(c.tel):`<span class="tag mute">${ds.length} facture${ds.length>1?"s":""}</span>`}<div class="a">${eur(ds.filter(d=>d.payeLe).reduce((s,d)=>s+total(d),0))}</div></div>`}).join("")}</div>`
   :`<div class="empty"><b>Pas encore de client</b>Ajoute-le ici ou directement en créant un devis.</div>`}</div>`;
 }
-
 function reglages(){
   const e=S.ent,act=ACTIVITES[e.activite]||ACTIVITES.services;
   return`<div class="head"><h1>Réglages</h1></div>
@@ -444,9 +468,12 @@ function modalClient(id){
   const c=id&&id!=="new"?client(id):{};
   modal(`<h2 style="font-size:1.2rem">${c.id?"Modifier le client":"Nouveau client"}</h2>
   <form class="stack" data-form="client" data-id="${c.id||""}">
-  <label>Nom ou entreprise<input name="nom" required value="${esc(c.nom)}"></label>
+  <div class="f2"><label>Nom de l'entreprise (ou du client)<input name="nom" required value="${esc(c.nom)}"></label><label>Personne à contacter<input name="contact" value="${esc(c.contact)}" placeholder="Paul Dupont"></label></div>
+  <label>Téléphone<input name="tel" type="tel" inputmode="tel" value="${esc(c.tel)}" placeholder="06 12 34 56 78"></label>
   <label>Adresse<textarea name="adresse">${esc(c.adresse)}</textarea></label>
   <div class="f2"><label>E-mail<input name="email" type="email" value="${esc(c.email)}"></label><label>SIRET (si c'est une entreprise)<input name="siret" value="${esc(c.siret)}"></label></div>
+  <div class="rc"><label class="chk"><input type="checkbox" name="recontacter" ${c.recontacter?"checked":""}> À recontacter</label>
+  <div class="f2"><label>Quand<input type="date" name="quand" value="${esc(c.quand||today())}"></label><label>Pourquoi<input name="pourquoi" value="${esc(c.pourquoi)}" placeholder="Relancer le devis"></label></div></div>
   <div class="actions"><button class="btn p" type="submit">Enregistrer</button><button class="btn" type="button" data-close>Annuler</button>
   ${c.id?`<button class="btn d" type="button" data-delclient="${c.id}">Supprimer</button>`:""}</div></form>`);
 }
@@ -485,7 +512,8 @@ function actionDoc(act){
 }
 
 document.addEventListener("click",e=>{
-  const t=e.target.closest("[data-go],[data-new],[data-doc],[data-edit],[data-back],[data-filtre],[data-client],[data-delclient],[data-ligne],[data-del],[data-act],[data-plus],[data-close]");
+  const t=e.target.closest("[data-fait],[data-go],[data-new],[data-doc],[data-edit],[data-back],[data-filtre],[data-client],[data-delclient],[data-ligne],[data-del],[data-act],[data-plus],[data-close]");
+  if(e.target.closest('a[href^="tel:"]'))return;
   if(!t)return;
   if(t.matches(".modal")&&e.target!==t)return;
   const D=t.dataset;
@@ -496,6 +524,7 @@ document.addEventListener("click",e=>{
   else if(D.edit){brouillon=null;go("edit",D.edit)}
   else if("back" in D){history.length>1?history.back():go("accueil")}
   else if(D.filtre){filtre=D.filtre;go("documents")}
+  else if(D.fait){const c=client(D.fait);c.recontacter=false;sauver();toast("C'est noté");render()}
   else if(D.client){if(vue.p==="edit")lireForm();modalClient(D.client)}
   else if(D.delclient){if(S.docs.some(d=>d.client===D.delclient)){toast("Ce client a des documents : impossible de le supprimer");return}S.clients=S.clients.filter(c=>c.id!==D.delclient);sauver();fermer();render()}
   else if("ligne" in D){lireForm();brouillon.lignes.push({d:"",q:1,pu:""});render();document.querySelector(".line:last-child input").focus()}
@@ -524,7 +553,7 @@ document.addEventListener("submit",e=>{
     S.ent={...S.ent,...v};sauver();toast(nouv?"Ta fiche est prête":"Enregistré");go("accueil");
   }
   if(k==="client"){
-    const id=f.dataset.id;
+    const id=f.dataset.id;v.recontacter=!!v.recontacter;
     if(id)Object.assign(client(id),v);else{const c={id:uid(),...v};S.clients.push(c);if(brouillon&&vue.p==="edit")brouillon.client=c.id}
     sauver();fermer();render();
   }
