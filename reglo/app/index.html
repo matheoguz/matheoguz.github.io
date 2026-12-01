@@ -266,7 +266,10 @@ const total=d=>d.lignes.reduce((s,l)=>s+(+l.q||0)*(+l.pu||0),0);
 const client=id=>S.clients.find(c=>c.id===id);
 const aPayer=d=>d.type==="facture"&&!d.payeLe&&!d.annulee&&d.nature!=="avoir";
 const titreDoc=d=>d.type==="devis"?"Devis":d.nature==="avoir"?"Avoir":d.nature==="acompte"?"Facture d'acompte":"Facture";
-const plusActif=()=>S.demo||(S.plus&&S.plus.fin>=today());
+// Paiement de Réglo+ par Lemon Squeezy (clé de licence) : remplir quand le compte existe.
+const PAIEMENT={lien:"",produit:""}; // lien : page de paiement Lemon Squeezy ; produit : numéro du produit (vérifie que la clé vient bien de Réglo+)
+const licenceOk=()=>S.licence&&S.licence.ok&&(!S.licence.expire||S.licence.expire>=today());
+const plusActif=()=>S.demo||licenceOk()||(S.plus&&S.plus.fin>=today());
 
 function statut(d){
   if(d.type==="devis"){
@@ -303,6 +306,7 @@ function navHTML(){
 }
 function planHTML(){
   if(S.demo)return`<b>Mode exemple</b><br>Rien n'est enregistré.<br><a href="#" data-go="fiche">Commencer avec mes infos</a>`;
+  if(licenceOk())return`<b>Réglo+ actif</b><br>Merci de ton soutien !`;
   if(plusActif())return`<b>Réglo+ actif</b><br>jusqu'au ${fdate(S.plus.fin)}`;
   const n=facturesDuMois();
   return`<b>Version gratuite</b><div class="bar"><span style="width:${Math.min(100,n/LIMITE_GRATUITE*100)}%"></span></div>${n}/${LIMITE_GRATUITE} factures ce mois<br><a href="#" data-plus>Passer à Réglo+</a>`;
@@ -418,6 +422,8 @@ function reglages(){
   <label>Validité des devis (jours)<input name="validiteJ" type="number" value="${e.validiteJ??30}"></label></div>
   <label>Je déclare à l'URSSAF<select name="periodicite"><option value="mensuelle" ${(e.periodicite||"mensuelle")==="mensuelle"?"selected":""}>Chaque mois</option><option value="trimestrielle" ${e.periodicite==="trimestrielle"?"selected":""}>Chaque trimestre</option></select></label>
   <div><button class="btn p" type="submit">Enregistrer</button></div></form>
+  ${!S.demo?`<div class="card stack mtop"><h2>Réglo+</h2>${licenceOk()?`<p>Réglo+ est actif${S.licence.expire?" jusqu'au "+fdate(S.licence.expire):""}. Merci !</p><div class="actions"><button class="btn s" data-ia="sanscle">Retirer la clé de cet appareil</button></div>`
+   :`<p class="sub">${S.plus&&S.plus.fin>=today()?"Essai gratuit en cours jusqu'au "+fdate(S.plus.fin)+".":"Tu utilises la version gratuite."}</p><div class="actions"><button class="btn" data-plus>Voir Réglo+</button>${PAIEMENT.lien?`<button class="btn" data-ia="cle">J'ai une clé</button>`:""}</div>`}</div>`:""}
   <div class="card stack mtop"><h2>Sauvegarde</h2>
   <p class="sub">Tes données sont enregistrées uniquement sur cet appareil. Télécharge une sauvegarde de temps en temps.</p>
   <div class="actions"><button class="btn" data-act="export">Télécharger une sauvegarde</button><label class="btn" style="flex-direction:row">Restaurer<input type="file" accept=".json" data-act="import" hidden></label></div></div>
@@ -546,12 +552,38 @@ function voirDoc(id){
 function modal(html){document.getElementById("modal").innerHTML=`<div class="modal" data-close><div class="card" role="dialog" aria-modal="true">${html}</div></div>`;const f=document.querySelector(".modal input");if(f)f.focus()}
 function fermer(){document.getElementById("modal").innerHTML=""}
 function modalPlus(){
-  const n=facturesDuMois(),limite=n>=LIMITE_GRATUITE&&!plusActif();
+  const n=facturesDuMois(),limite=n>=LIMITE_GRATUITE&&!plusActif(),essaiPris=!!(S.plus&&S.plus.essai);
   modal(`<h2 style="font-size:1.3rem">${limite?"Tu as fait tes 3 factures gratuites du mois":"Réglo+"}</h2>
-  <p class="sub">Réglo+ pour 4,99 € par mois, sans engagement.</p>
-  <ul class="pro"><li>Factures et devis illimités</li><li>Plus de mention « Fait avec Réglo » sur tes documents</li><li>Relances de paiement prêtes à envoyer</li><li>Ton logo sur tes devis et factures</li></ul>
-  <p class="note">Le paiement en ligne arrive bientôt. En attendant, tu peux essayer Réglo+ gratuitement pendant 14 jours.</p>
-  <div class="actions mtop"><button class="btn p" data-act="essai">Essayer 14 jours gratuitement</button><button class="btn" data-close>Plus tard</button></div>`);
+  <p class="sub">4,99 € par mois, sans engagement.</p>
+  <ul class="pro"><li>Factures illimitées (les devis le sont déjà en gratuit)</li><li>Ton logo sur tes devis et factures</li><li>Plus de mention « Fait avec Réglo » sur tes documents</li><li>Tu soutiens une appli française indépendante</li></ul>
+  ${PAIEMENT.lien?`<div class="stack mtop"><a class="btn p big" href="${PAIEMENT.lien}" target="_blank" rel="noopener">Passer à Réglo+</a><p class="hint" style="text-align:center">Après le paiement, tu reçois une clé par mail : colle-la ici.</p><button class="btn" data-ia="cle">J'ai une clé Réglo+</button></div>`
+   :`<p class="note">Le paiement en ligne arrive très bientôt.${essaiPris?"":" En attendant, tu peux essayer Réglo+ gratuitement pendant 14 jours."}</p>`}
+  <div class="actions mtop">${!essaiPris&&!licenceOk()?`<button class="btn${PAIEMENT.lien?"":" p"}" data-act="essai">Essayer 14 jours gratuitement</button>`:""}<button class="btn" data-close>Plus tard</button></div>`);
+}
+function modalCle(){
+  modal(`<h2 style="font-size:1.2rem">Activer Réglo+</h2><p class="sub">Colle la clé reçue par mail après ton paiement.</p>
+  <form class="stack mtop" data-form="cle"><label>Clé de licence<input name="cle" required autocomplete="off" placeholder="XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"></label>
+  <div class="actions"><button class="btn p" type="submit">Activer</button><button class="btn" type="button" data-close>Annuler</button></div></form>`);
+}
+const LS="https://api.lemonsqueezy.com/v1/licenses/";
+async function appelLS(action,champs){
+  const r=await fetch(LS+action,{method:"POST",headers:{Accept:"application/json"},body:new URLSearchParams(champs)});
+  return r.json();
+}
+async function activerLicence(cle){
+  const j=await appelLS("activate",{license_key:cle.trim(),instance_name:"Réglo · "+(navigator.platform||"appareil")});
+  if(!j.activated)throw new Error(j.error||"Clé refusée");
+  if(PAIEMENT.produit&&String(j.meta?.product_id)!==String(PAIEMENT.produit))throw new Error("Cette clé n'est pas une clé Réglo+");
+  S.licence={cle:cle.trim(),instance:j.instance?.id,ok:true,statut:j.license_key?.status,expire:j.license_key?.expires_at?j.license_key.expires_at.slice(0,10):null,verifie:today()};
+  sauver();
+}
+// vérifie la clé une fois par semaine ; sans internet, on garde l'accès 30 jours
+async function verifierLicence(){
+  if(!S.licence||!S.licence.instance)return;
+  if(S.licence.verifie&&jours(S.licence.verifie,today())<7)return;
+  try{const j=await appelLS("validate",{license_key:S.licence.cle,instance_id:S.licence.instance});
+    S.licence.ok=!!j.valid;S.licence.statut=j.license_key?.status;S.licence.expire=j.license_key?.expires_at?j.license_key.expires_at.slice(0,10):null;S.licence.verifie=today();sauver();render();
+  }catch(e){if(jours(S.licence.verifie||today(),today())>30){S.licence.ok=false;sauver();render()}}
 }
 function modalClient(id){
   const c=id&&id!=="new"?client(id):{};
@@ -664,6 +696,8 @@ document.addEventListener("submit",e=>{
     if(S.ent&&v.activite!==S.ent.activite){delete v.taux;delete v.plafond}
     S.ent={...S.ent,...v};sauver();toast(nouv?"Ta fiche est prête":"Enregistré");go("accueil");
   }
+  if(k==="cle"){const btn=f.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Vérification…";
+    activerLicence(v.cle).then(()=>{fermer();toast("Réglo+ activé. Merci !");render()},e=>{btn.disabled=false;btn.textContent="Activer";toast(e.message==="Failed to fetch"?"Pas de connexion : réessaie":e.message)});return}
   if(k==="paiement"){const d=S.docs.find(x=>x.id===vue.arg);if(d){d.payeLe=v.date||today();d.mode=v.mode;sauver();fermer();toast("Paiement enregistré");render()}return}
   if(k==="acompte"){
     const d=S.docs.find(x=>x.id===vue.arg);if(!d)return;
@@ -1094,6 +1128,8 @@ document.addEventListener("click",e=>{
   if(act==="convertir"&&d){vue={p:"doc",arg:d.id};actionDoc("convertir")}
   if(act==="declare"){(S.declare=S.declare||[]).push(id);sauver();toast("Déclaration notée");render()}
   if(act==="sauvegarde")exporter();
+  if(act==="cle")modalCle();
+  if(act==="sanscle"){delete S.licence;sauver();toast("Clé retirée");render()}
   if(act==="sanslogo"){delete S.ent.logo;sauver();render()}
   if(act==="livreCSV")livreCSV(+id);
 });
@@ -1175,6 +1211,7 @@ if(!S.ent&&!S.docs.length)S=exemple();
 (()=>{const [p,a]=location.hash.slice(1).split("/");if(p&&p!=="edit")vue={p,arg:a}})();
 render();
 // demande au navigateur de ne pas effacer les données de l'appli
+if(!S.demo)verifierLicence();
 if(!S.demo&&navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulateur cotisations URSSAF auto-entrepreneur 2026 (gratuit)</title>
+<meta name="description" content="Calculez en 10 secondes vos cotisations URSSAF d'auto-entrepreneur en 2026 : vente, prestations de services ou libéral, avec ou sans versement libératoire. Gratuit, sans inscription.">
+<link rel="canonical" href="https://matheoguz.github.io/reglo/simulateur-cotisations-urssaf/">
+<meta property="og:title" content="Simulateur de cotisations URSSAF auto-entrepreneur 2026">
+<meta property="og:description" content="Combien je vais payer à l'URSSAF ? Réponse en 10 secondes.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../app/icon.svg">
+<link rel="stylesheet" href="../style.css">
+<style>
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+.sim label{display:flex;flex-direction:column;gap:6px;font-weight:650;font-size:.95rem}
+.sim input,.sim select{font:inherit;font-size:1.05rem;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%}
+.sim input:focus,.sim select:focus{outline:2px solid var(--ink);outline-offset:-1px}
+.choix{display:flex;gap:8px;flex-wrap:wrap}
+.choix label{flex-direction:row;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;font-weight:600}
+.choix input{width:auto;accent-color:var(--ink)}
+.res{background:var(--ink);color:var(--bg);border-radius:18px;padding:24px}
+.res .l{opacity:.75;font-size:.92rem}
+.res .big{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:2px 0 14px}
+.res table{width:100%;border-collapse:collapse;font-size:.97rem}
+.res td{padding:7px 0;border-top:1px solid rgba(127,127,127,.35)}.res td:last-child{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.alerte{margin-top:14px;font-size:.9rem;border:1px solid rgba(127,127,127,.5);border-radius:10px;padding:10px 12px}
+@media (max-width:860px){.sim{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Simulateur de cotisations URSSAF auto-entrepreneur","url":"https://matheoguz.github.io/reglo/simulateur-cotisations-urssaf/","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"inLanguage":"fr"}
+</script>
+</head>
+<body>
+<div class="w">
+<header><a class="logo" href="../"><i>R</i>Réglo</a><nav><a class="h" href="../guides/">Guides</a><a class="btn s" href="../app/">Ouvrir Réglo</a></nav></header>
+<main class="art" style="max-width:980px;padding:24px 0 60px">
+<span class="tag">Gratuit · taux 2026</span>
+<h1 style="margin-top:12px;max-width:20ch">Combien je vais payer à l'URSSAF ?</h1>
+<p class="lead">Entrez votre chiffre d'affaires encaissé et votre activité : le simulateur calcule vos cotisations sociales, l'impôt si vous avez choisi le versement libératoire, et ce qu'il vous reste.</p>
+
+<div class="sim">
+  <div class="stack" style="display:flex;flex-direction:column;gap:18px">
+    <label>Chiffre d'affaires encaissé (€)<input id="ca" type="number" inputmode="decimal" min="0" step="10" value="2000"></label>
+    <div><div style="font-weight:650;font-size:.95rem;margin-bottom:6px">Sur quelle période ?</div>
+      <div class="choix"><label><input type="radio" name="per" value="mois" checked>Un mois</label><label><input type="radio" name="per" value="trimestre">Un trimestre</label><label><input type="radio" name="per" value="an">Une année</label></div></div>
+    <label>Votre activité<select id="act">
+      <option value="services">Prestations de services : artisan, commerçant (BIC)</option>
+      <option value="liberal">Profession libérale (BNC)</option>
+      <option value="vente">Vente de marchandises, restauration, hébergement</option></select></label>
+    <div class="choix"><label><input type="checkbox" id="vl">J'ai choisi le versement libératoire de l'impôt</label></div>
+  </div>
+  <div class="res" aria-live="polite">
+    <div class="l">Vous gardez</div><div class="big" id="reste">–</div>
+    <table><tr><td>Chiffre d'affaires</td><td id="r-ca"></td></tr><tr><td id="l-cot">Cotisations sociales</td><td id="r-cot"></td></tr><tr id="tr-vl"><td id="l-vl">Impôt (versement libératoire)</td><td id="r-vl"></td></tr><tr><td><b>Total à payer à l'URSSAF</b></td><td id="r-tot"></td></tr></table>
+    <div class="alerte" id="alerte" hidden></div>
+  </div>
+</div>
+
+<div class="cta-box"><span><b>Ne calculez plus à la main</b><br><span style="color:var(--muted)">Réglo fait ce calcul tout seul chaque mois à partir de vos factures payées, et vous rappelle la date limite.</span></span><a class="btn" href="../app/">Essayer Réglo gratuitement</a></div>
+
+<h2>Les taux utilisés (2026)</h2>
+<ul class="check">
+  <li><b>Vente de marchandises</b> : 12,3 % de cotisations, 1 % d'impôt avec le versement libératoire.</li>
+  <li><b>Prestations de services (BIC)</b> : 21,2 % de cotisations, 1,7 % avec le versement libératoire.</li>
+  <li><b>Professions libérales (BNC, régime général)</b> : 25,6 % de cotisations, 2,2 % avec le versement libératoire.</li>
+</ul>
+<p>Ces taux s'appliquent au <b>chiffre d'affaires encaissé</b>, pas au bénéfice. À cela s'ajoute la contribution à la formation professionnelle (quelques dixièmes de pourcent), non comptée ici. Les libéraux qui cotisent à la CIPAV ont un taux différent.</p>
+<h2>Sans versement libératoire</h2>
+<p>Vous ne payez pas d'impôt à l'URSSAF : votre chiffre d'affaires, après un abattement forfaitaire, s'ajoute à vos autres revenus dans votre déclaration d'impôt annuelle.</p>
+<h2>Avec l'ACRE</h2>
+<p>Si vous bénéficiez de l'ACRE (aide à la création), vos cotisations sont réduites au début de votre activité. Le simulateur ne la prend pas en compte : vérifiez votre taux sur autoentrepreneur.urssaf.fr.</p>
+<p style="color:var(--muted);font-size:.9rem">Estimation donnée à titre indicatif (décembre 2026). Le montant exact est calculé par l'URSSAF lors de votre déclaration.</p>
+<p>À lire aussi : <a href="../guides/declarer-chiffre-affaires-urssaf/">Comment déclarer son chiffre d'affaires à l'URSSAF</a></p>
+</main>
+</div>
+<footer><div class="w"><span><a href="../">Réglo</a> · un projet de <a href="../../">matheoguz.github.io</a></span><span><a href="../guides/">Guides</a> · <a href="../mentions-legales/">Mentions légales</a></span></div></footer>
+<script>
+const T={vente:{c:12.3,vl:1,pl:203100,tva:85000},services:{c:21.2,vl:1.7,pl:83600,tva:37500},liberal:{c:25.6,vl:2.2,pl:83600,tva:37500}};
+const eur=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const $=id=>document.getElementById(id);
+function calc(){
+  const ca=Math.max(0,parseFloat($("ca").value)||0),a=T[$("act").value],vl=$("vl").checked,per=document.querySelector("[name=per]:checked").value;
+  const cot=ca*a.c/100,imp=vl?ca*a.vl/100:0,tot=cot+imp;
+  $("reste").textContent=eur(ca-tot);$("r-ca").textContent=eur(ca);$("r-cot").textContent=eur(cot);$("l-cot").textContent=`Cotisations sociales (${String(a.c).replace(".",",")} %)`;
+  $("tr-vl").hidden=!vl;$("r-vl").textContent=eur(imp);$("l-vl").textContent=`Impôt (versement libératoire ${String(a.vl).replace(".",",")} %)`;$("r-tot").textContent=eur(tot);
+  const an=ca*({mois:12,trimestre:4,an:1}[per]),al=$("alerte");
+  al.hidden=true;
+  if(an>a.pl){al.hidden=false;al.textContent=`Sur une année, ce rythme ferait ${eur(an)} : au-dessus du plafond de la micro-entreprise (${eur(a.pl)}).`}
+  else if(an>a.tva){al.hidden=false;al.textContent=`Sur une année, ce rythme ferait ${eur(an)} : au-dessus du seuil de la TVA (${eur(a.tva)}). Il faudrait alors facturer la TVA.`}
+}
+document.addEventListener("input",calc);document.addEventListener("change",calc);calc();
+</script>
+</body>
+</html>
