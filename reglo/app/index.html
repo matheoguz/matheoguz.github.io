@@ -110,6 +110,15 @@ textarea{min-height:70px;resize:vertical}
 .doc .legal p+p{margin-top:4px}
 .doc .made{margin-top:18px;text-align:center;color:#9aa39c;font-size:10px}
 .mtop{margin-top:14px}
+.btn.big{padding:14px 20px;font-size:1.02rem;justify-content:center;border-radius:12px}
+.btn.big svg{width:19px;height:19px}
+.docbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 10px}
+@media (max-width:860px){
+  .docbar{position:fixed;left:0;right:0;bottom:calc(58px + env(safe-area-inset-bottom));z-index:35;background:var(--surface);border-top:1px solid var(--line);padding:10px 12px;margin:0;flex-wrap:nowrap}
+  .docbar .btn{flex:1}.docbar .hint{display:none}
+  body:has(.docbar) main{padding-bottom:180px}
+  body:has(.docbar) .toast{bottom:150px}
+}
 .logo-doc{display:block;max-width:150px;max-height:70px;object-fit:contain;margin-bottom:10px}
 .qrpay{display:flex;gap:16px;align-items:center;margin-top:22px;padding:14px;border:1px solid #e3e3e3;border-radius:10px;font-size:12px;color:#444}
 .qrpay [data-qr]{width:110px;height:110px;flex:none}.qrpay svg{width:110px;height:110px;display:block}
@@ -204,6 +213,7 @@ label.btn.s{font-size:.88rem}
 /* ---------- Données ---------- */
 const KEY="facto:v1";
 const ICONS={
+  share:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
   spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>',
   phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
@@ -308,7 +318,7 @@ function render(){
   const p={accueil,assistant,documents,clients,reglages,livre,doc:voirDoc,edit:editer}[vue.p]||accueil;
   m.innerHTML=`<div class="mobtop"><i>R</i>Réglo</div>`+(S.demo?`<div class="demo"><span><b>Tu regardes un exemple.</b> Clique partout, rien n'est enregistré pour de vrai.</span><button class="btn p s" data-go="fiche">Commencer avec mes infos</button></div>`:"")+p(vue.arg);
   if(vue.p==="edit")majTotaux();
-  if(vue.p==="doc")remplirQR(m);
+  if(vue.p==="doc"){remplirQR(m);const d=S.docs.find(x=>x.id===vue.arg);if(d)setTimeout(()=>{if(vue.p==="doc"&&vue.arg===d.id)preparerPDF(d).then(()=>{if(window._proposerEnvoi===d.id&&vue.arg===d.id){window._proposerEnvoi=null;modalPret(d)}}).catch(()=>{})},150)}
 }
 
 function onboarding(){
@@ -494,15 +504,15 @@ function voirDoc(id){
   const pro=!!c.siret;
   return`<div class="head noprint"><div><button class="btn s" data-back>${ico("back")}Retour</button>
   <h1 class="mtop">${titreDoc(d)} ${esc(d.num)} <span class="tag ${k}" style="vertical-align:middle">${s}</span></h1></div>
+  <div class="docbar"><button class="btn p big" data-ia="partager:${d.id}">${ico("share")}Envoyer le PDF</button><button class="btn big" data-act="print">${ico("print")}Imprimer</button><span class="hint" data-pdfetat></span></div>
   <div class="actions">
    ${aPayer(d)?`<button class="btn p" data-act="paye">Marquer payée</button>`:""}
    ${fac&&d.payeLe&&d.nature!=="avoir"?`<button class="btn" data-act="nonpaye">Annuler le paiement</button>`:""}
-   <button class="btn" data-ia="envoyer:${d.id}">Envoyer</button>
+   <button class="btn" data-ia="envoyer:${d.id}">Mail prêt à envoyer</button>
    ${aPayer(d)||(!fac&&!d.converti&&d.etat!=="refuse")?`<button class="btn" data-ia="relance:${d.id}">Relancer${d.relances?.length?" ("+d.relances.length+")":""}</button>`:""}
    ${!fac&&!d.converti?`<button class="btn p" data-act="convertir">Transformer en facture</button><button class="btn" data-act="acompte">Facture d'acompte</button>`:""}
    ${fac&&d.nature!=="avoir"&&!d.annulee&&!d.avoir?`<button class="btn" data-act="avoir">Faire un avoir</button>`:""}
    ${!fac&&!d.converti&&d.etat!=="accepte"?`<button class="btn" data-act="accepte">Accepté</button>`:""}
-   <button class="btn" data-act="print">${ico("print")}PDF / Imprimer</button>
    <button class="btn" data-edit="${d.id}">Modifier</button>
    <button class="btn" data-act="dupliquer">Dupliquer</button>
    <button class="btn d" data-act="suppr">Supprimer</button>
@@ -578,7 +588,7 @@ function actionDoc(act){
     S.docs.push(a);sauver();fermer();toast("Avoir "+a.num+" créé");go("doc",a.id);return}
   if(act==="nonpaye"){d.payeLe=null;sauver();render()}
   if(act==="accepte"){d.etat="accepte";sauver();render()}
-  if(act==="print")window.print();
+  if(act==="print"){fermer();setTimeout(()=>window.print(),80)}
   if(act==="relance"){relancer(d);return}
   if(act==="relanceAncienne"){
     const c=client(d.client)||{},e=S.ent;
@@ -676,7 +686,8 @@ document.addEventListener("submit",e=>{
     delete b.texteScan;
     if(b.id){const i=S.docs.findIndex(x=>x.id===b.id);S.docs[i]=b}
     else{b.id=uid();b.cree=Date.now();b.num=numero(b.type,b.date);S.docs.push(b)}
-    sauver();brouillon=null;toast("Enregistré");go("doc",b.id);
+    const nouveauDoc=!S.docs.some(x=>x.id===b.id&&x.cree<Date.now()-3000);
+    sauver();brouillon=null;window._proposerEnvoi=nouveauDoc?b.id:null;toast("Enregistré");go("doc",b.id);
   }
 });
 
@@ -1109,7 +1120,7 @@ async function fairePDF(d){
   const art=tmp.querySelector("article.doc");art.style.cssText="box-shadow:none;border-radius:0;max-width:none;width:794px;padding:56px 60px";
   box.appendChild(art);document.body.appendChild(box);await remplirQR(box);
   try{
-    const cv=await h2c(art,{scale:2,backgroundColor:"#ffffff"});
+    const cv=await h2c(art,{scale:2.5,backgroundColor:"#ffffff"});
     const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"mm",format:"a4"});
     const W=210,H=297,pageH=Math.floor(cv.width*H/W);
     for(let y=0,i=0;y<cv.height;y+=pageH,i++){
@@ -1117,21 +1128,46 @@ async function fairePDF(d){
       part.getContext("2d").drawImage(cv,0,y,cv.width,part.height,0,0,cv.width,part.height);
       if(i)pdf.addPage();pdf.addImage(part.toDataURL("image/jpeg",.92),"JPEG",0,0,W,part.height*W/cv.width);
     }
-    pdf.setProperties({title:`${d.type==="facture"?"Facture":"Devis"} ${d.num}`,author:S.ent.commercial||S.ent.nom});
+    pdf.setProperties({title:`${titreDoc(d)} ${d.num}`,author:S.ent.commercial||S.ent.nom});
     return pdf.output("blob");
   }finally{box.remove()}
 }
+// Le PDF est préparé dès qu'on ouvre le document : le partage part alors au premier appui
+// (sur iPhone, le menu de partage doit s'ouvrir tout de suite après l'appui).
+let pdfPret={cle:null,file:null,enCours:null};
+const clePDF=d=>JSON.stringify([d,S.ent,plusActif()]);
+const nomPDF=d=>`${titreDoc(d)} ${d.num}${client(d.client)?" - "+client(d.client).nom:""}`.replace(/[\\/:*?"<>|]+/g," ").trim()+".pdf";
+function preparerPDF(d){
+  const cle=clePDF(d);
+  if(pdfPret.cle===cle&&(pdfPret.file||pdfPret.enCours))return pdfPret.enCours||Promise.resolve(pdfPret.file);
+  pdfPret={cle,file:null,enCours:null};
+  pdfPret.enCours=fairePDF(d).then(blob=>{if(pdfPret.cle!==cle)return null;pdfPret.file=new File([blob],nomPDF(d),{type:"application/pdf"});pdfPret.enCours=null;majBoutonsPDF();return pdfPret.file})
+    .catch(e=>{if(pdfPret.cle===cle)pdfPret={cle:null,file:null,enCours:null};majBoutonsPDF();throw e});
+  majBoutonsPDF();return pdfPret.enCours;
+}
+function majBoutonsPDF(){document.querySelectorAll("[data-pdfetat]").forEach(el=>{el.textContent=pdfPret.file?"PDF prêt":pdfPret.enCours?"Préparation du PDF…":""})}
+function envoyerFichier(d,file){
+  const titre=`${titreDoc(d)} ${d.num}${S.ent.commercial?" · "+S.ent.commercial:""}`;
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    return navigator.share({files:[file],title:titre,text:titre}).then(()=>{if(!d.envoyeLe){d.envoyeLe=today();sauver()}},e=>{if(e.name==="NotAllowedError")modalPret(d);});
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast("PDF téléchargé");if(!d.envoyeLe){d.envoyeLe=today();sauver()}
+}
+function modalPret(d){
+  modal(`<h2 style="font-size:1.25rem">${esc(titreDoc(d))} prêt</h2><p class="sub">${esc(d.num)} · ${esc(client(d.client)?.nom||"")} · ${eur(total(d))}</p>
+  <div class="stack mtop"><button class="btn p big" data-ia="partager:${d.id}">${ico("share")}Envoyer le PDF</button>
+  <p class="hint" style="text-align:center">AirDrop, WhatsApp, Messages, Mail… au choix</p>
+  <button class="btn big" data-act="print">${ico("print")}Imprimer</button><button class="btn" data-close>Plus tard</button></div>`);
+}
 async function partagerPDF(d,b){
-  const old=b.textContent;b.disabled=true;b.textContent="Création du PDF…";
-  try{
-    const nom=`${d.type==="facture"?"Facture":"Devis"}-${d.num}.pdf`,file=new File([await fairePDF(d)],nom,{type:"application/pdf"});
-    const c=client(d.client)||{};
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      try{await navigator.share({files:[file],title:nom,text:document.getElementById("msg")?.value||""})}catch(e){if(e.name==="AbortError")return}
-    }else{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("PDF téléchargé : joins-le à ton mail")}
-    if(!d.envoyeLe){d.envoyeLe=today();sauver()}
+  if(pdfPret.file&&pdfPret.cle===clePDF(d)){envoyerFichier(d,pdfPret.file);return}
+  const old=b.innerHTML;b.disabled=true;b.textContent="Préparation du PDF…";
+  try{const f=await preparerPDF(d);
+    // l'appui a expiré pendant la préparation : on propose un nouvel appui, qui partira tout de suite
+    if(navigator.canShare&&navigator.canShare({files:[f]}))modalPret(d);else envoyerFichier(d,f);
   }catch(e){toast("Impossible de créer le PDF : vérifie ta connexion")}
-  finally{b.disabled=false;b.textContent=old}
+  finally{b.disabled=false;b.innerHTML=old}
 }
 
 /* ---------- Démarrage ---------- */
