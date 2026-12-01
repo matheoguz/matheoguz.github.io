@@ -601,9 +601,11 @@ document.addEventListener("submit",e=>{
 /* ---------- Scanner un devis (photo, image ou PDF) ---------- */
 // Tout se passe dans le navigateur : rien n'est envoyé à un serveur.
 const LIBS={
-  tesseract:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
-  pdf:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
-  pdfWorker:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
+  tesseract:"https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js",
+  pdf:"https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.min.mjs",
+  pdfWorker:"https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs",
+  canvas:"https://cdn.jsdelivr.net/npm/html2canvas-pro@2.6.6/dist/html2canvas-pro.min.js",
+  jspdf:"https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"
 };
 const chargées={};
 function charge(src){return chargées[src]||(chargées[src]=new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{delete chargées[src];ko(new Error("Pas de connexion"))};document.head.appendChild(s)}))}
@@ -615,7 +617,8 @@ async function lireImage(src){
   return r.data.text;
 }
 async function lirePDF(file){
-  await charge(LIBS.pdf);pdfjsLib.GlobalWorkerOptions.workerSrc=LIBS.pdfWorker;
+  let pdfjsLib;try{pdfjsLib=await import(LIBS.pdf)}catch(e){throw new Error("Pas de connexion")}
+  pdfjsLib.GlobalWorkerOptions.workerSrc=LIBS.pdfWorker;
   const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
   let texte="";
   for(let i=1;i<=Math.min(pdf.numPages,5);i++){
@@ -839,8 +842,8 @@ function modalMessage(titre,sous,objet,texte,c,doc){
   const sms=c&&c.tel?`sms:${c.tel.replace(/[^0-9+]/g,"")}?&body=${encodeURIComponent(texte.length>600?texte.slice(0,600)+"…":texte)}`:"";
   modal(`<h2 style="font-size:1.2rem">${esc(titre)}</h2>${sous?`<p class="sub">${sous}</p>`:""}
   <textarea id="msg" style="min-height:230px;margin-top:10px">${esc(texte)}</textarea>
-  ${doc?`<p class="hint mtop">Pour joindre le document : clique sur « PDF / Imprimer », choisis « Enregistrer en PDF », puis ajoute le fichier à ton mail.</p>`:""}
-  <div class="actions mtop"><a class="btn p" href="${mail}" data-envoye>Ouvrir dans mon mail</a>${sms?`<a class="btn" href="${sms}" data-envoye>Envoyer par SMS</a>`:""}<button class="btn" data-ia="copier">Copier</button><button class="btn" data-close>Fermer</button></div>`);
+  ${doc?`<p class="hint mtop">« Partager le PDF » crée le document et l'envoie directement (mail, WhatsApp, Messages…). Sur ordinateur, le PDF est téléchargé : joins-le à ton mail.</p>`:""}
+  <div class="actions mtop">${doc?`<button class="btn p" data-ia="partager:${doc}">${navigator.canShare?"Partager le PDF":"Télécharger le PDF"}</button>`:""}<a class="btn${doc?"":" p"}" href="${mail}" data-envoye>Ouvrir dans mon mail</a>${sms?`<a class="btn" href="${sms}" data-envoye>Envoyer par SMS</a>`:""}<button class="btn" data-ia="copier">Copier</button><button class="btn" data-close>Fermer</button></div>`);
 }
 function relancer(d){
   const r=relanceTexte(d),c=client(d.client);
@@ -854,7 +857,7 @@ function envoyer(d){
   const bonjour=c.contact?`Bonjour ${c.contact.split(" ")[0]},`:"Bonjour,";
   const texte=fac?`${bonjour}\n\nVeuillez trouver ci-joint la facture n° ${d.num} d'un montant de ${eur(total(d))}, à régler avant le ${fdate(d.echeance)}.${e.iban?"\n\nRèglement par virement : IBAN "+e.iban:""}\n\nMerci pour votre confiance,\n${e.nom}${e.tel?"\n"+e.tel:""}`
    :`${bonjour}\n\nComme convenu, voici le devis n° ${d.num} d'un montant de ${eur(total(d))}, valable jusqu'au ${fdate(d.validite)}.\n\nPour l'accepter, il suffit de me le renvoyer signé avec la mention « Bon pour accord », ou de me répondre par mail.\n\nJe reste disponible pour toute question.\n\nBonne journée,\n${e.nom}${e.tel?"\n"+e.tel:""}`;
-  modalMessage(fac?"Envoyer la facture":"Envoyer le devis",c.email?"À "+esc(c.email):"Ce client n'a pas d'adresse mail : ajoute-la dans sa fiche.",`${fac?"Facture":"Devis"} ${d.num}${e.commercial?" · "+e.commercial:""}`,texte,c,true);
+  modalMessage(fac?"Envoyer la facture":"Envoyer le devis",c.email?"À "+esc(c.email):"Ce client n'a pas d'adresse mail : ajoute-la dans sa fiche.",`${fac?"Facture":"Devis"} ${d.num}${e.commercial?" · "+e.commercial:""}`,texte,c,d.id);
   window._envoiDoc=d.id;
 }
 
@@ -990,6 +993,7 @@ document.addEventListener("click",e=>{
   if(act==="copier"){const v=document.getElementById("msg").value;navigator.clipboard?.writeText(v).then(()=>toast("Copié"),()=>{document.getElementById("msg").select();toast("Sélectionné : fais Copier")});const rd=window._relanceDoc&&S.docs.find(x=>x.id===window._relanceDoc);if(rd){(rd.relances=rd.relances||[]).push(today());sauver();window._relanceDoc=null}return}
   if(act==="relance"&&d)relancer(d);
   if(act==="envoyer"&&d)envoyer(d);
+  if(act==="partager"&&d)partagerPDF(d,b);
   if(act==="paye"&&d){d.payeLe=today();sauver();toast("Bien noté, facture payée");render()}
   if(act==="accepte"&&d){d.etat="accepte";sauver();toast("Devis accepté");render()}
   if(act==="convertir"&&d){vue={p:"doc",arg:d.id};actionDoc("convertir")}
@@ -998,10 +1002,46 @@ document.addEventListener("click",e=>{
 });
 function exporter(){const bl=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="facto-sauvegarde-"+today()+".json";a.click();S.sauvegarde=today();sauver();render()}
 
+/* ---------- PDF : créé dans le téléphone, puis partagé ---------- */
+async function fairePDF(d){
+  await Promise.all([charge(LIBS.canvas),charge(LIBS.jspdf)]);
+  const h=window.html2canvas,h2c=typeof h==="function"?h:(h.default||h.html2canvas);
+  const box=document.createElement("div");box.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff";
+  const tmp=document.createElement("div");tmp.innerHTML=voirDoc(d.id);
+  const art=tmp.querySelector("article.doc");art.style.cssText="box-shadow:none;border-radius:0;max-width:none;width:794px;padding:56px 60px";
+  box.appendChild(art);document.body.appendChild(box);
+  try{
+    const cv=await h2c(art,{scale:2,backgroundColor:"#ffffff"});
+    const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"mm",format:"a4"});
+    const W=210,H=297,pageH=Math.floor(cv.width*H/W);
+    for(let y=0,i=0;y<cv.height;y+=pageH,i++){
+      const part=document.createElement("canvas");part.width=cv.width;part.height=Math.min(pageH,cv.height-y);
+      part.getContext("2d").drawImage(cv,0,y,cv.width,part.height,0,0,cv.width,part.height);
+      if(i)pdf.addPage();pdf.addImage(part.toDataURL("image/jpeg",.92),"JPEG",0,0,W,part.height*W/cv.width);
+    }
+    pdf.setProperties({title:`${d.type==="facture"?"Facture":"Devis"} ${d.num}`,author:S.ent.commercial||S.ent.nom});
+    return pdf.output("blob");
+  }finally{box.remove()}
+}
+async function partagerPDF(d,b){
+  const old=b.textContent;b.disabled=true;b.textContent="Création du PDF…";
+  try{
+    const nom=`${d.type==="facture"?"Facture":"Devis"}-${d.num}.pdf`,file=new File([await fairePDF(d)],nom,{type:"application/pdf"});
+    const c=client(d.client)||{};
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:nom,text:document.getElementById("msg")?.value||""})}catch(e){if(e.name==="AbortError")return}
+    }else{const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=nom;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("PDF téléchargé : joins-le à ton mail")}
+    if(!d.envoyeLe){d.envoyeLe=today();sauver()}
+  }catch(e){toast("Impossible de créer le PDF : vérifie ta connexion")}
+  finally{b.disabled=false;b.textContent=old}
+}
+
 /* ---------- Démarrage ---------- */
 if(!S.ent&&!S.docs.length)S=exemple();
 (()=>{const [p,a]=location.hash.slice(1).split("/");if(p&&p!=="edit")vue={p,arg:a}})();
 render();
+// demande au navigateur de ne pas effacer les données de l'appli
+if(!S.demo&&navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
