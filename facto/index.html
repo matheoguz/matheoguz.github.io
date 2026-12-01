@@ -103,13 +103,24 @@ textarea{min-height:70px;resize:vertical}
 .doc table{width:100%;border-collapse:collapse;margin-bottom:18px}
 .doc th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#5c665f;border-bottom:2px solid #14162b;padding:8px 6px}
 .doc td{padding:10px 6px;border-bottom:1px solid #e3e1d9;vertical-align:top}
-.doc .r{text-align:right;font-variant-numeric:tabular-nums}
+.doc .r{text-align:right}
 .doc .sum{display:flex;justify-content:flex-end}
 .doc .sum div{min-width:240px;border-top:2px solid #14162b;padding-top:10px;display:flex;justify-content:space-between;font-size:17px;font-weight:750}
 .doc .legal{margin-top:34px;padding-top:14px;border-top:1px solid #e3e1d9;color:#5c665f;font-size:11px}
 .doc .legal p+p{margin-top:4px}
 .doc .made{margin-top:18px;text-align:center;color:#9aa39c;font-size:10px}
 .mtop{margin-top:14px}
+.scan{white-space:pre-wrap;font:12px/1.45 ui-monospace,Menlo,monospace;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:220px;overflow:auto;margin-top:8px}
+.chat{display:flex;flex-direction:column;gap:12px;min-height:60vh}
+.fil{flex:1;display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:55vh;padding:4px}
+.bulle{max-width:85%;padding:10px 14px;border-radius:14px;line-height:1.5}
+.bulle.ia{background:var(--surface2);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.bulle.moi{background:var(--accent);color:var(--accent-ink);align-self:flex-end;border-bottom-right-radius:4px}
+.bulle .tel{padding:3px 8px;margin:2px 0;font-size:.88rem}
+.ex{display:flex;gap:6px;flex-wrap:wrap}
+.tabs-b{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--muted);font-size:.85rem}
+.tabs-b:hover{color:var(--ink);border-color:var(--muted)}
+.ask{display:flex;gap:8px}
 .tel{display:inline-flex;align-items:center;gap:7px;background:var(--soft);color:var(--accent);font-weight:700;text-decoration:none;padding:8px 12px;border-radius:10px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tel svg{width:16px;height:16px}.tel:hover{background:var(--accent);color:var(--accent-ink)}
 .rcrow{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
@@ -171,6 +182,8 @@ textarea{min-height:70px;resize:vertical}
 /* ---------- Données ---------- */
 const KEY="facto:v1";
 const ICONS={
+  spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  scan:'<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/>',
   phone:'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
   home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   docs:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
@@ -241,7 +254,7 @@ function numero(type,date){
 }
 
 /* ---------- Navigation ---------- */
-const PAGES=[["accueil","Accueil","home"],["documents","Documents","docs"],["clients","Clients","users"],["reglages","Réglages","gear"]];
+const PAGES=[["accueil","Accueil","home"],["assistant","Assistant","spark"],["documents","Documents","docs"],["clients","Clients","users"],["reglages","Réglages","gear"]];
 let vue={p:"accueil"};
 function go(p,arg){vue={p,arg};location.hash=p+(arg?"/"+arg:"");render();scrollTo(0,0)}
 window.addEventListener("hashchange",()=>{const [p,a]=location.hash.slice(1).split("/");if(p&&(p!==vue.p||a!==vue.arg)){vue={p,arg:a};render()}});
@@ -264,7 +277,7 @@ function render(){
   document.getElementById("plan").innerHTML=planHTML();
   const m=document.getElementById("main");
   if(!S.ent||vue.p==="fiche"){m.innerHTML=onboarding();return}
-  const p={accueil,documents,clients,reglages,doc:voirDoc,edit:editer}[vue.p]||accueil;
+  const p={accueil,assistant,documents,clients,reglages,doc:voirDoc,edit:editer}[vue.p]||accueil;
   m.innerHTML=`<div class="mobtop"><i>F</i>Facto</div>`+(S.demo?`<div class="demo"><span><b>Tu regardes un exemple.</b> Clique partout, rien n'est enregistré pour de vrai.</span><button class="btn p s" data-go="fiche">Commencer avec mes infos</button></div>`:"")+p(vue.arg);
   if(vue.p==="edit")majTotaux();
 }
@@ -301,7 +314,7 @@ function accueil(){
   const recents=[...S.docs].sort((a,b)=>b.cree-a.cree).slice(0,6);
   const prenom=(S.ent.nom||"").split(" ")[0];
   return`<div class="head"><div><h1>Bonjour ${esc(prenom)}</h1><p class="sub">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</p></div>
-  <div class="actions"><button class="btn" data-new="devis">${ico("plus")}Devis</button><button class="btn p" data-new="facture">${ico("plus")}Facture</button></div></div>
+  <div class="actions">${boutonScan()}<button class="btn" data-new="devis">${ico("plus")}Devis</button><button class="btn p" data-new="facture">${ico("plus")}Facture</button></div></div>
   ${retard.length?`<div class="alert"><span><b>${retard.length} facture${retard.length>1?"s":""} en retard</b> · ${eur(retard.reduce((s,d)=>s+total(d),0))} à relancer</span><button class="btn s" data-filtre="retard">Voir</button></div>`:""}
   <div class="grid kpis">
     <div class="card kpi"><div class="l">Encaissé ce mois</div><div class="v">${eur(encM)}</div><div class="d">factures payées</div></div>
@@ -340,7 +353,7 @@ let filtre="tous";
 function documents(){
   const F={tous:["Tous",()=>true],devis:["Devis",d=>d.type==="devis"],factures:["Factures",d=>d.type==="facture"],attente:["À payer",d=>d.type==="facture"&&!d.payeLe],retard:["En retard",d=>d.type==="facture"&&!d.payeLe&&d.echeance<today()]};
   const docs=[...S.docs].filter(F[filtre][1]).sort((a,b)=>b.date.localeCompare(a.date)||b.cree-a.cree);
-  return`<div class="head"><h1>Documents</h1><div class="actions"><button class="btn" data-new="devis">${ico("plus")}Devis</button><button class="btn p" data-new="facture">${ico("plus")}Facture</button></div></div>
+  return`<div class="head"><h1>Documents</h1><div class="actions">${boutonScan()}<button class="btn" data-new="devis">${ico("plus")}Devis</button><button class="btn p" data-new="facture">${ico("plus")}Facture</button></div></div>
   <div class="tabs">${Object.entries(F).map(([k,[n]])=>`<button data-filtre="${k}" aria-pressed="${filtre===k}">${n}</button>`).join("")}</div>
   <div class="card">${docs.length?`<div class="list">${docs.map(rowDoc).join("")}</div>`:`<div class="empty"><b>Rien ici</b>Aucun document dans cette catégorie.</div>`}</div>`;
 }
@@ -390,6 +403,7 @@ function editer(id){
     <label>Objet (facultatif)<input name="objet" value="${esc(b.objet)}" placeholder="Création d'un site vitrine"></label></div></div>
   <div class="card"><h2>Ce que tu factures</h2><div class="lines" id="lines">${b.lignes.map(ligneHTML).join("")}</div>
   <button type="button" class="btn s mtop" data-ligne>${ico("plus")}Ajouter une ligne</button>
+  ${b.texteScan?`<details class="mtop"><summary class="hint" style="cursor:pointer">Voir le texte lu sur le document</summary><pre class="scan">${esc(b.texteScan)}</pre></details>`:""}
   <div class="totals">Total <b id="tot">0 €</b></div><p class="hint" style="text-align:right">TVA non applicable, art. 293 B du CGI</p></div>
   <div class="card"><label>Note pour le client (facultatif)<textarea name="notes" placeholder="Merci pour votre confiance !">${esc(b.notes)}</textarea></label></div>
   <div class="actions"><button class="btn p" type="submit">Enregistrer et voir</button><button class="btn" type="button" data-back>Annuler</button></div>
@@ -562,11 +576,230 @@ document.addEventListener("submit",e=>{
     b.lignes=b.lignes.filter(l=>l.d.trim()||+l.pu);
     if(!b.client){toast("Choisis un client");return}
     if(!b.lignes.length){toast("Ajoute au moins une ligne");render();return}
+    delete b.texteScan;
     if(b.id){const i=S.docs.findIndex(x=>x.id===b.id);S.docs[i]=b}
     else{b.id=uid();b.cree=Date.now();b.num=numero(b.type,b.date);S.docs.push(b)}
     sauver();brouillon=null;toast("Enregistré");go("doc",b.id);
   }
 });
+
+/* ---------- Scanner un devis (photo, image ou PDF) ---------- */
+// Tout se passe dans le navigateur : rien n'est envoyé à un serveur.
+const LIBS={
+  tesseract:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js",
+  pdf:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+  pdfWorker:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
+};
+const chargées={};
+function charge(src){return chargées[src]||(chargées[src]=new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{delete chargées[src];ko(new Error("Pas de connexion"))};document.head.appendChild(s)}))}
+function attente(t,pct){modal(`<h2 style="font-size:1.15rem">Lecture du document…</h2><p class="sub">${esc(t)}</p><div class="bar" style="height:8px;margin-top:14px"><span style="width:${pct||5}%"></span></div>`)}
+
+async function lireImage(src){
+  await charge(LIBS.tesseract);
+  const r=await Tesseract.recognize(src,"fra",{logger:m=>{if(m.status==="recognizing text")attente("Je lis le texte de l'image",Math.round(m.progress*100))}});
+  return r.data.text;
+}
+async function lirePDF(file){
+  await charge(LIBS.pdf);pdfjsLib.GlobalWorkerOptions.workerSrc=LIBS.pdfWorker;
+  const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+  let texte="";
+  for(let i=1;i<=Math.min(pdf.numPages,5);i++){
+    const page=await pdf.getPage(i),c=await page.getTextContent();
+    // regroupe les morceaux par ligne (même hauteur)
+    const lignes={};const ys=[];c.items.filter(it=>it.str.trim()).forEach(it=>{const y0=it.transform[5],h=Math.abs(it.transform[3])||10;let y=ys.find(v=>Math.abs(v-y0)<h*.5);if(y===undefined){y=y0;ys.push(y)}(lignes[y]=lignes[y]||[]).push(it)});
+    texte+=Object.keys(lignes).sort((a,b)=>b-a).map(y=>{
+      let l="",fin=null;
+      lignes[y].sort((a,b)=>a.transform[4]-b.transform[4]).forEach(it=>{
+        const x=it.transform[4],h=Math.abs(it.transform[3])||10;
+        if(fin!==null){const g=x-fin;l+=g>h*1.5?"   ":g>h*.2?" ":""}
+        l+=it.str;fin=x+(it.width||0);
+      });
+      return l.replace(/\s+$/,"");
+    }).join("\n")+"\n";
+  }
+  if(texte.replace(/\s/g,"").length>30&&analyser(texte).lignes.length)return texte;
+  attente("Je lis le PDF comme une image",10);
+  // PDF scanné (une image) : on le dessine puis on le lit comme une photo
+  const page=await pdf.getPage(1),vp=page.getViewport({scale:2}),cv=document.createElement("canvas");
+  cv.width=vp.width;cv.height=vp.height;await page.render({canvasContext:cv.getContext("2d"),viewport:vp}).promise;
+  return lireImage(cv);
+}
+
+const montant=s=>{const m=String(s).replace(/\s|€|EUR/gi,"").replace(/(\d)\.(\d{3})(?!\d)/g,"$1$2").replace(",",".");return parseFloat(m)};
+// Découpe la fin d'une ligne (« 12 15,00 € 180,00 € », « 1 1 690,00 1 690,00 ») en quantité, prix unitaire et total.
+function decouper(run){
+  const nb=t=>parseFloat(t.replace(",","."));
+  const groupe=ts=>{ // « 1 690,00 » = 1690
+    if(ts.length>1&&!ts.slice(1).every(t=>/^\d{3}([.,]\d{1,2})?$/.test(t)))return null;
+    if(ts.slice(0,-1).some(t=>/[.,]/.test(t)))return null;
+    return nb(ts.join(""));
+  };
+  const n=run.length;let best=null;
+  const essai=(parts,score)=>{if(parts.some(v=>v===null||isNaN(v)))return;if(!best||score>best.score)best={parts,score}};
+  for(let i=1;i<=n;i++){
+    const T=groupe(run.slice(n-i));if(T===null)continue;
+    const reste=run.slice(0,n-i);
+    if(!reste.length){essai([1,T,T],1);continue}
+    for(let j=1;j<=reste.length;j++){
+      const P=groupe(reste.slice(reste.length-j)),avant=reste.slice(0,reste.length-j);
+      if(P===null)continue;
+      if(avant.length===1){const Q=nb(avant[0]);if(Math.abs(Q*P-T)<=0.011*Math.max(T,1))essai([Q,P,T],5)}
+      if(!avant.length){if(Math.abs(P-T)<0.01)essai([1,P,T],4);else if(Number.isInteger(P)&&P<1000&&Math.abs(T)>0&&!/[.,]/.test(reste[0]))essai([P,T,P*T],2)}
+    }
+  }
+  return best?best.parts:null;
+}
+function analyser(texte){
+  const res={lignes:[],date:null,siret:null,email:null};
+  const d=texte.match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+  if(d)res.date=`${d[3]}-${d[2].padStart(2,"0")}-${d[1].padStart(2,"0")}`;
+  const em=texte.match(/[\w.+-]+@[\w-]+\.[\w.]+/);if(em)res.email=em[0];
+  const ignorer=/total|tva|t\.v\.a|sous-total|acompte|net à payer|montant|reste à|siret|siren|iban|bic\b|capital|tél|tel\b|page \d|date|n°|numéro|échéance|rcs|ape|naf|pénalit|indemnit|recouvrement|@|www\.|http|valable|signature/i;
+  texte.split(/\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    if(ignorer.test(l))return;
+    if(!/€|eur\b|\d[.,]\d{2}\b/i.test(l))return;
+    const toks=l.replace(/€|eur\b|euros?/gi," ").replace(/[|]/g," ").split(/\s+/).filter(Boolean);
+    let k=toks.length;while(k>0&&/^\d+([.,]\d+)?$/.test(toks[k-1]))k--;
+    const run=toks.slice(k),desc=toks.slice(0,k).join(" ").replace(/[:;\-–_*•x]+$/i,"").replace(/^[\-–•*\d.)]+\s*/,"").trim();
+    if(!run.length||desc.length<3||!/[a-zà-ÿ]{3}/i.test(desc))return;
+    const r=decouper(run);if(!r)return;
+    const [q,pu]=r;if(!(pu>0)||pu>1e6)return;
+    res.lignes.push({d:desc.slice(0,120),q:String(Math.round(q*100)/100),pu:String(Math.round(pu*100)/100)});
+  });
+  return res;
+}
+async function scanner(file){
+  if(!file)return;
+  try{
+    attente(/pdf/i.test(file.type)?"J'ouvre le PDF":"Je prépare la photo");
+    const texte=/pdf/i.test(file.type)?await lirePDF(file):await lireImage(file);
+    const r=analyser(texte);
+    const delai=S.ent?.delai??30,val=S.ent?.validiteJ??30,date=r.date&&r.date<=today()?r.date:today();
+    const nt=" "+norm(texte)+" ";
+    let cli=S.clients.find(c=>c.email&&texte.includes(c.email))||S.clients.find(c=>norm(c.nom).length>3&&nt.includes(" "+norm(c.nom)+" "));
+    brouillon={id:null,type:"devis",client:cli?.id||"",date,echeance:addDays(date,delai),validite:addDays(date,val),
+      lignes:r.lignes.length?r.lignes:[{d:"",q:1,pu:""}],notes:"",texteScan:texte.trim()};
+    fermer();go("edit","new");
+    toast(r.lignes.length?`${r.lignes.length} ligne${r.lignes.length>1?"s":""} trouvée${r.lignes.length>1?"s":""} : vérifie avant d'enregistrer`:"Je n'ai pas trouvé de lignes avec un prix : complète à la main");
+  }catch(err){
+    modal(`<h2>Je n'ai pas réussi à lire ce document</h2><p class="sub">${esc(err.message==="Pas de connexion"?"Il faut être connecté à internet la première fois pour lire un document.":"Essaie avec une photo plus nette, bien droite et bien éclairée, ou un PDF.")}</p><div class="actions mtop"><button class="btn" data-close>Fermer</button></div>`);
+  }
+}
+const boutonScan=()=>`<label class="btn" title="Photo, image ou PDF">${ico("scan")}Scanner<input type="file" accept="image/*,application/pdf" data-scan hidden></label>`;
+
+/* ---------- Assistant ---------- */
+// Comprend des demandes simples en français et fait l'action. Pas d'IA en ligne pour l'instant.
+let fil=[{de:"ia",t:"Bonjour ! Dis-moi ce que tu veux faire, par exemple « facture de 300 € pour Dupont pour un site vitrine » ou « qui me doit de l'argent ? »."}];
+const EXEMPLES=["Facture de 450 € pour Boulangerie Dupont pour un site vitrine","Devis de 690 € pour Salon Lumière","Qui me doit de l'argent ?","Combien j'ai encaissé ce mois ?","Combien je dois payer à l'URSSAF ?","Qui je dois rappeler ?","Rappeler Sophie Bernard demain","Marque la facture de Dupont payée","Relance Salon Lumière","Ajoute le client Garage Petit 06 11 22 33 44"];
+const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+function trouverClient(q){
+  const n=" "+norm(q)+" ";let best=null,score=0;
+  S.clients.forEach(c=>{
+    const mots=norm(c.nom+" "+(c.contact||"")).split(" ").filter(m=>m.length>2);
+    const s=mots.filter(m=>n.includes(" "+m+" ")||n.includes(" "+m)).length;
+    if(s>score){score=s;best=c}
+  });
+  return best;
+}
+function trouverMontant(q){const m=q.match(/(\d[\d\s. ]*(?:[.,]\d{1,2})?)\s*(?:€|euros?|eur)/i)||q.match(/\b(\d+(?:[.,]\d{1,2})?)\b/);return m?montant(m[1]):null}
+function trouverDate(q){
+  const n=norm(q),t=today();
+  if(/apres demain/.test(n))return addDays(t,2);
+  if(/demain/.test(n))return addDays(t,1);
+  if(/aujourd/.test(n))return t;
+  const jours=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+  for(let i=0;i<7;i++)if(n.includes(jours[i])){let d=(i-new Date().getDay()+7)%7||7;return addDays(t,d)}
+  const m=q.match(/(\d{1,2})[\/.](\d{1,2})(?:[\/.](\d{2,4}))?/);
+  if(m){const y=m[3]?(m[3].length===2?"20"+m[3]:m[3]):t.slice(0,4);return`${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`}
+  if(/semaine prochaine/.test(n))return addDays(t,7);
+  return null;
+}
+const lienDoc=d=>`<a href="#" data-doc="${d.id}">${d.type==="devis"?"Devis":"Facture"} ${esc(d.num)}</a>`;
+function repondre(q){
+  const n=norm(q),c=trouverClient(q),fac=S.docs.filter(d=>d.type==="facture"),m=today().slice(0,7),y=today().slice(0,4);
+  const nonPayees=fac.filter(d=>!d.payeLe);
+  // créer un devis ou une facture
+  if(/\b(facture|facturer|devis)\b/.test(n)&&/\b(fai[st]?|cree|nouvelle?|un|une|de|pour)\b/.test(n)&&!/(payee|relance|retard|combien|qui|rappel|recontact|appeler)/.test(n)){
+    const type=/devis/.test(n)?"devis":"facture";
+    if(type==="facture"&&!plusActif()&&facturesDuMois()>=LIMITE_GRATUITE){modalPlus();return"Tu as atteint tes 3 factures gratuites du mois."}
+    const pu=trouverMontant(q);
+    const morceaux=q.split(/\s(?:pour|de|concernant)\s/i).slice(1).map(x=>x.replace(/^(un|une|des|le|la|l')\s+/i,"").replace(/[.?!]+$/,"").trim());
+    const nc=c?norm(c.nom):"";
+    const desc=morceaux.reverse().find(x=>x&&!/^\d/.test(x)&&!/€|euro/i.test(x)&&(!c||!nc.includes(norm(x).split(" ")[0])&&!norm(x).includes(nc.split(" ")[0])))||"";
+    const delai=S.ent.delai??30;
+    brouillon={id:null,type,client:c?.id||"",date:today(),echeance:addDays(today(),delai),validite:addDays(today(),S.ent.validiteJ??30),lignes:[{d:desc?desc[0].toUpperCase()+desc.slice(1):"",q:1,pu:pu?String(pu):""}],notes:""};
+    setTimeout(()=>go("edit","new"),700);
+    return`Je prépare ${type==="devis"?"le devis":"la facture"}${c?" pour <b>"+esc(c.nom)+"</b>":""}${pu?" de <b>"+eur(pu)+"</b>":""}. ${c?"":"Je n'ai pas reconnu le client : choisis-le dans la liste. "}Vérifie et clique sur « Enregistrer ».`;
+  }
+  // ajouter un client
+  if(/(ajoute|nouveau|cree|enregistre).*(client|contact|prospect)/.test(n)){
+    const tel=(q.match(/(\+?\d[\d .]{8,}\d)/)||[])[1];
+    let nom=q.replace(/.*?(client|contact|prospect)\s*/i,"").replace(tel||"§","").replace(/\s+(au|tel|tél|téléphone|numero|numéro)\s*$/i,"").trim().replace(/[,.:]+$/,"");
+    if(!nom)return"Donne-moi le nom : « ajoute le client Garage Petit 06 11 22 33 44 ».";
+    const cl={id:uid(),nom:nom[0].toUpperCase()+nom.slice(1),tel:tel||"",recontacter:false};S.clients.push(cl);sauver();
+    return`Client <b>${esc(cl.nom)}</b> ajouté${tel?" avec le numéro "+esc(tel):""}.`;
+  }
+  // rappeler / recontacter quelqu'un
+  if(/(rappel|recontact|appeler|relancer par tel)/.test(n)&&c&&!/qui/.test(n)){
+    const d=trouverDate(q)||today();c.recontacter=true;c.quand=d;
+    const pq=(q.match(/pour (.+)$/i)||[])[1];if(pq)c.pourquoi=pq;sauver();
+    return`C'est noté : rappeler <b>${esc(c.nom)}</b> ${d===today()?"aujourd'hui":"le "+fdate(d)}.${c.tel?" "+telLien(c.tel):""}`;
+  }
+  if(/(qui).*(rappel|appeler|recontact|contacter)|a recontacter|a rappeler/.test(n)){
+    const l=listeRecontacter();
+    return l.length?"À recontacter :<br>"+l.map(x=>`• <b>${esc(x.nom)}</b>${x.quand?" ("+fdate(x.quand)+")":""}${x.pourquoi?" : "+esc(x.pourquoi):""} ${telLien(x.tel)}`).join("<br>"):"Personne à recontacter pour l'instant.";
+  }
+  // marquer payée
+  if(/payee|paye|regle|reglee|encaisse/.test(n)&&/(marque|a paye|est paye|met)/.test(n)){
+    const cand=nonPayees.filter(d=>!c||d.client===c.id);
+    if(!cand.length)return c?`Aucune facture en attente pour ${esc(c.nom)}.`:"Aucune facture en attente.";
+    if(cand.length>1&&!c)return"Plusieurs factures sont en attente. Dis-moi pour quel client.";
+    const d=cand.sort((a,b)=>a.date.localeCompare(b.date))[0];d.payeLe=today();sauver();
+    return`${lienDoc(d)} de ${eur(total(d))} marquée payée aujourd'hui.`;
+  }
+  // relance
+  if(/relan/.test(n)){
+    const cand=nonPayees.filter(d=>(!c||d.client===c.id)).sort((a,b)=>a.echeance.localeCompare(b.echeance));
+    if(!cand.length)return"Aucune facture à relancer.";
+    const d=cand[0];vue={p:"doc",arg:d.id};actionDoc("relance");vue={p:"assistant"};
+    return`J'ai copié un message de relance pour ${lienDoc(d)} (${esc(client(d.client)?.nom||"")}, ${eur(total(d))}). Colle-le dans ton mail ou ton SMS.`;
+  }
+  // argent
+  if(/(urssaf|cotisation|declar)/.test(n)){
+    const act=ACTIVITES[S.ent.activite]||ACTIVITES.services,taux=S.ent.taux??act.taux;
+    const enc=fac.filter(d=>d.payeLe&&d.payeLe.slice(0,7)===m).reduce((s,d)=>s+total(d),0);
+    return`Ce mois-ci tu as encaissé <b>${eur(enc)}</b>. C'est ce chiffre que tu déclares. Cotisations estimées : <b>${eur(enc*taux/100)}</b> (${String(taux).replace(".",",")} %, taux indicatif à vérifier sur autoentrepreneur.urssaf.fr).`;
+  }
+  if(/(doit|dois).*(argent|payer)|impaye|en retard|pas paye|en attente|a encaisser/.test(n)){
+    if(!nonPayees.length)return"Personne ne te doit d'argent. 🎉";
+    const tot=nonPayees.reduce((s,d)=>s+total(d),0);
+    return`On te doit <b>${eur(tot)}</b> :<br>`+nonPayees.map(d=>`• ${esc(client(d.client)?.nom||"?")} : ${eur(total(d))}, ${lienDoc(d)}${d.echeance<today()?' <span class="tag err">en retard</span>':""}`).join("<br>");
+  }
+  if(/(combien|chiffre|gagne|encaisse|ca\b)/.test(n)){
+    const an=/annee|an\b|cette annee/.test(n);
+    const enc=fac.filter(d=>d.payeLe&&(an?d.payeLe.slice(0,4)===y:d.payeLe.slice(0,7)===m)).reduce((s,d)=>s+total(d),0);
+    return`Tu as encaissé <b>${eur(enc)}</b> ${an?"cette année":"ce mois-ci"}${c?"":""}.`;
+  }
+  if(c&&/(info|qui est|numero|telephone|tel\b|appel)/.test(n))return`<b>${esc(c.nom)}</b>${c.contact?" · "+esc(c.contact):""}<br>${telLien(c.tel)}${c.email?"<br>"+esc(c.email):""}`;
+  if(/^(bonjour|salut|coucou|hello|merci)/.test(n))return"Avec plaisir ! Qu'est-ce que je fais pour toi ?";
+  return`Je n'ai pas compris. Je sais faire ces choses-là :<br>${EXEMPLES.slice(0,6).map(e=>"• "+esc(e)).join("<br>")}<br><span class="hint">Une IA plus intelligente arrive bientôt dans Facto+.</span>`;
+}
+function assistant(){
+  return`<div class="head"><div><h1>Assistant</h1><p class="sub">Demande-lui quelque chose, il le fait.</p></div></div>
+  <div class="card chat"><div class="fil" id="fil">${fil.map(x=>`<div class="bulle ${x.de}">${x.t}</div>`).join("")}</div>
+  <div class="ex" ${fil.length>1?"hidden":""}>${EXEMPLES.slice(0,5).map(e=>`<button class="tabs-b" data-ex="${esc(e)}">${esc(e)}</button>`).join("")}</div>
+  <form data-form="ia" class="ask"><input name="q" autocomplete="off" placeholder="Ex. : facture de 300 € pour Dupont" aria-label="Ta demande"><button class="btn p" type="submit">Envoyer</button></form></div>`;
+}
+function demander(q){
+  q=q.trim();if(!q)return;
+  fil.push({de:"moi",t:esc(q)});
+  let r;try{r=repondre(q)}catch(e){r="Oups, je n'ai pas réussi. Essaie autrement."}
+  fil.push({de:"ia",t:r});
+  if(vue.p==="assistant"){render();const f=document.getElementById("fil");if(f)f.scrollTop=f.scrollHeight;document.querySelector('[data-form="ia"] input')?.focus()}
+}
+document.addEventListener("submit",e=>{if(e.target.dataset.form==="ia"){e.preventDefault();demander(e.target.elements.q.value)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ex]");if(b){e.preventDefault();demander(b.dataset.ex)}});
+document.addEventListener("change",e=>{if(e.target.matches("[data-scan]")){scanner(e.target.files[0]);e.target.value=""}});
 
 /* ---------- Démarrage ---------- */
 if(!S.ent&&!S.docs.length)S=exemple();
