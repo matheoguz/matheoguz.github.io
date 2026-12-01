@@ -6,20 +6,20 @@
 <title>Facto · Devis et factures pour auto-entrepreneurs</title>
 <meta name="description" content="Facto : devis, factures et déclaration URSSAF pour les auto-entrepreneurs, en 2 minutes, sur téléphone. Mentions légales remplies toutes seules.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#4f46e5">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314532d'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='38' font-weight='800' fill='%23f6f4ee' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='38' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EF%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#f6f4ee;--surface:#fff;--surface2:#fbfaf6;--ink:#17201a;--muted:#5c665f;--line:rgba(23,32,26,.12);
-  --accent:#14532d;--accent-ink:#f6f4ee;--soft:rgba(20,83,45,.08);
+  --bg:#f5f6fa;--surface:#fff;--surface2:#f9fafc;--ink:#14162b;--muted:#5d6280;--line:rgba(20,22,43,.1);
+  --accent:#4f46e5;--accent-ink:#fff;--soft:rgba(79,70,229,.08);
   --ok:#15803d;--ok-bg:#e8f5ec;--warn:#a16207;--warn-bg:#fdf5e1;--err:#b42318;--err-bg:#fdecea;--info:#1d4ed8;--info-bg:#eaf0fe;
   --r:14px;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.05);
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#101512;--surface:#171d19;--surface2:#1b221d;--ink:#e9eee9;--muted:#9eaaa1;--line:rgba(233,238,233,.12);
-  --accent:#4ade80;--accent-ink:#0c1a11;--soft:rgba(74,222,128,.1);
+  --bg:#0e1020;--surface:#161930;--surface2:#1b1f3a;--ink:#eceefa;--muted:#a0a5c4;--line:rgba(236,238,250,.1);
+  --accent:#8b85ff;--accent-ink:#0e1020;--soft:rgba(139,133,255,.13);
   --ok:#4ade80;--ok-bg:rgba(74,222,128,.12);--warn:#fbbf24;--warn-bg:rgba(251,191,36,.12);--err:#f87171;--err-bg:rgba(248,113,113,.12);--info:#93b4fd;--info-bg:rgba(147,180,253,.12);
   --shadow:none;
 }}
@@ -93,23 +93,24 @@ textarea{min-height:70px;resize:vertical}
 .note{background:var(--info-bg);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:.88rem}
 .alert{background:var(--warn-bg);border-radius:12px;padding:12px 14px;font-size:.9rem;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
 /* Document */
-.doc{background:#fff;color:#17201a;border-radius:6px;padding:48px 52px;box-shadow:0 2px 30px rgba(0,0,0,.12);font-size:13px;line-height:1.5;max-width:800px;margin:0 auto}
+.doc{background:#fff;color:#14162b;border-radius:6px;padding:48px 52px;box-shadow:0 2px 30px rgba(0,0,0,.12);font-size:13px;line-height:1.5;max-width:800px;margin:0 auto}
 .doc .top{display:flex;justify-content:space-between;gap:24px;margin-bottom:36px}
-.doc h3{font-size:26px;letter-spacing:-.02em;color:#14532d}
+.doc h3{font-size:26px;letter-spacing:-.02em;color:#4f46e5}
 .doc .who b{font-size:15px}
 .doc .meta{text-align:right;color:#5c665f}
 .doc .meta b{color:#17201a}
-.doc .cli{background:#f6f4ee;border-radius:8px;padding:14px 16px;margin-left:auto;width:55%;margin-bottom:28px}
+.doc .cli{background:#f3f3fb;border-radius:8px;padding:14px 16px;margin-left:auto;width:55%;margin-bottom:28px}
 .doc table{width:100%;border-collapse:collapse;margin-bottom:18px}
-.doc th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#5c665f;border-bottom:2px solid #17201a;padding:8px 6px}
+.doc th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#5c665f;border-bottom:2px solid #14162b;padding:8px 6px}
 .doc td{padding:10px 6px;border-bottom:1px solid #e3e1d9;vertical-align:top}
 .doc .r{text-align:right;font-variant-numeric:tabular-nums}
 .doc .sum{display:flex;justify-content:flex-end}
-.doc .sum div{min-width:240px;border-top:2px solid #17201a;padding-top:10px;display:flex;justify-content:space-between;font-size:17px;font-weight:750}
+.doc .sum div{min-width:240px;border-top:2px solid #14162b;padding-top:10px;display:flex;justify-content:space-between;font-size:17px;font-weight:750}
 .doc .legal{margin-top:34px;padding-top:14px;border-top:1px solid #e3e1d9;color:#5c665f;font-size:11px}
 .doc .legal p+p{margin-top:4px}
 .doc .made{margin-top:18px;text-align:center;color:#9aa39c;font-size:10px}
 .mtop{margin-top:14px}
+.demo{background:var(--soft);border:1px solid var(--accent);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:18px;font-size:.9rem}
 .modal{position:fixed;inset:0;background:rgba(10,15,12,.45);display:grid;place-items:center;padding:16px;z-index:50}
 .modal .card{max-width:440px;width:100%}
 .pro{list-style:none;margin:14px 0;display:flex;flex-direction:column;gap:7px}
@@ -184,7 +185,20 @@ function charger(){
   return {ent:null,clients:[],docs:[],compteurs:{},plus:null};
 }
 let S=charger();
-function sauver(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Impossible d'enregistrer sur cet appareil")}}
+function exemple(){
+  const t=today(),c1="ex-c1",c2="ex-c2",c3="ex-c3";
+  const L=(d,q,pu)=>({d,q,pu});
+  return{demo:true,compteurs:{},plus:null,
+   ent:{nom:"Camille Martin",commercial:"Atelier Martin",siret:"123 456 789 00012",adresse:"12 rue des Lilas\n69003 Lyon",email:"contact@atelier-martin.fr",tel:"06 12 34 56 78",activite:"services",iban:"FR76 3000 6000 0112 3456 7890 189"},
+   clients:[{id:c1,nom:"Boulangerie Dupont",adresse:"4 place du Marché\n69002 Lyon",email:"dupont@exemple.fr",siret:"987 654 321 00011"},{id:c2,nom:"Sophie Bernard",adresse:"8 avenue Jean Jaurès\n69007 Lyon",email:"sophie@exemple.fr"},{id:c3,nom:"Salon Lumière",adresse:"21 rue Victor Hugo\n69002 Lyon",email:"salon@exemple.fr",siret:"456 789 123 00025"}],
+   docs:[
+    {id:"ex1",type:"facture",num:"F-"+t.slice(0,4)+"-001",client:c1,date:addDays(t,-20),echeance:addDays(t,10),payeLe:t,lignes:[L("Site vitrine 3 pages",1,450),L("Nom de domaine (1 an)",1,15)],notes:"Merci pour votre confiance !",cree:1},
+    {id:"ex2",type:"facture",num:"F-"+t.slice(0,4)+"-002",client:c3,date:addDays(t,-40),echeance:addDays(t,-10),lignes:[L("Refonte de la page d'accueil",1,280),L("Séance photo du salon",2,60)],notes:"",cree:2},
+    {id:"ex3",type:"facture",num:"F-"+t.slice(0,4)+"-003",client:c2,date:addDays(t,-3),echeance:addDays(t,27),lignes:[L("Logo et carte de visite",1,180)],notes:"",cree:3},
+    {id:"ex4",type:"devis",num:"D-"+t.slice(0,4)+"-001",client:c3,date:addDays(t,-1),validite:addDays(t,29),lignes:[L("Site vitrine 5 pages",1,690),L("Maintenance mensuelle",12,15)],notes:"",cree:4}
+   ]};
+}
+function sauver(){if(S.demo)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Impossible d'enregistrer sur cet appareil")}}
 
 const uid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 const today=()=>new Date().toISOString().slice(0,10);
@@ -194,7 +208,7 @@ const fdate=d=>d?new Date(d+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const total=d=>d.lignes.reduce((s,l)=>s+(+l.q||0)*(+l.pu||0),0);
 const client=id=>S.clients.find(c=>c.id===id);
-const plusActif=()=>S.plus&&S.plus.fin>=today();
+const plusActif=()=>S.demo||(S.plus&&S.plus.fin>=today());
 
 function statut(d){
   if(d.type==="devis"){
@@ -226,6 +240,7 @@ function navHTML(){
   return PAGES.map(([id,n,i])=>`<button class="nav" data-go="${id}" ${cur===id?'aria-current="page"':""}>${ico(i)}${n}</button>`).join("");
 }
 function planHTML(){
+  if(S.demo)return`<b>Mode exemple</b><br>Rien n'est enregistré.<br><a href="#" data-go="fiche">Commencer avec mes infos</a>`;
   if(plusActif())return`<b>Facto+ actif</b><br>jusqu'au ${fdate(S.plus.fin)}`;
   const n=facturesDuMois();
   return`<b>Version gratuite</b><div class="bar"><span style="width:${Math.min(100,n/LIMITE_GRATUITE*100)}%"></span></div>${n}/${LIMITE_GRATUITE} factures ce mois<br><a href="#" data-plus>Passer à Facto+</a>`;
@@ -237,9 +252,9 @@ function render(){
   document.getElementById("mob").innerHTML=navHTML();
   document.getElementById("plan").innerHTML=planHTML();
   const m=document.getElementById("main");
-  if(!S.ent){m.innerHTML=onboarding();return}
+  if(!S.ent||vue.p==="fiche"){m.innerHTML=onboarding();return}
   const p={accueil,documents,clients,reglages,doc:voirDoc,edit:editer}[vue.p]||accueil;
-  m.innerHTML=`<div class="mobtop"><i>F</i>Facto</div>`+p(vue.arg);
+  m.innerHTML=`<div class="mobtop"><i>F</i>Facto</div>`+(S.demo?`<div class="demo"><span><b>Tu regardes un exemple.</b> Clique partout, rien n'est enregistré pour de vrai.</span><button class="btn p s" data-go="fiche">Commencer avec mes infos</button></div>`:"")+p(vue.arg);
   if(vue.p==="edit")majTotaux();
 }
 
@@ -248,7 +263,7 @@ function onboarding(){
   <div class="logo" style="padding:0 0 18px"><i>F</i>Facto</div>
   <h1>Bienvenue. On remplit ta fiche une fois.</h1>
   <p class="sub" style="margin:6px 0 20px">Ces infos apparaissent sur tes devis et factures, avec les mentions obligatoires. Tout reste sur ton appareil, pas de compte à créer.</p>
-  <form class="card stack" data-form="ent">${champsEnt({})}<button class="btn p" type="submit">C'est parti</button></form></div>`;
+  <form class="card stack" data-form="ent">${champsEnt({})}<div class="actions"><button class="btn p" type="submit">C'est parti</button>${S.demo?`<button class="btn" type="button" data-go="accueil">Revenir à l'exemple</button>`:""}</div></form></div>`;
 }
 function champsEnt(e){
   const a=e.activite||"services";
@@ -502,7 +517,8 @@ document.addEventListener("change",e=>{
 document.addEventListener("submit",e=>{
   e.preventDefault();const f=e.target,k=f.dataset.form,v=Object.fromEntries(new FormData(f));
   if(k==="ent"){
-    const nouv=!S.ent;
+    const nouv=!S.ent||S.demo;
+    if(S.demo)S={ent:null,clients:[],docs:[],compteurs:{},plus:null};
     ["taux","plafond","delai","validiteJ"].forEach(x=>{if(v[x]!==undefined)v[x]=v[x]===""?undefined:+v[x]});
     if(S.ent&&v.activite!==S.ent.activite){delete v.taux;delete v.plafond}
     S.ent={...S.ent,...v};sauver();toast(nouv?"Ta fiche est prête":"Enregistré");go("accueil");
@@ -524,6 +540,7 @@ document.addEventListener("submit",e=>{
 });
 
 /* ---------- Démarrage ---------- */
+if(!S.ent&&!S.docs.length)S=exemple();
 (()=>{const [p,a]=location.hash.slice(1).split("/");if(p&&p!=="edit")vue={p,arg:a}})();
 render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
