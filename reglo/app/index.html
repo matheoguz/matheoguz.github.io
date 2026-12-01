@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Paraphe · Devis et factures pour auto-entrepreneurs</title>
-<meta name="description" content="Paraphe : devis, factures et déclaration URSSAF pour les auto-entrepreneurs, en 2 minutes, sur téléphone. Mentions légales remplies toutes seules.">
+<title>Réglo · Devis et factures pour auto-entrepreneurs</title>
+<meta name="description" content="Réglo : devis, factures et déclaration URSSAF pour les auto-entrepreneurs, en 2 minutes, sur téléphone. Mentions légales remplies toutes seules.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='38' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='38' font-weight='800' fill='%23ffffff' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#f7f7f7;--surface:#fff;--surface2:#fafafa;--ink:#0a0a0a;--muted:#666;--line:rgba(0,0,0,.1);
@@ -41,7 +41,7 @@ aside{border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0
 .plan b{color:var(--ink)}
 .bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0}
 .bar span{display:block;height:100%;background:var(--accent);border-radius:9px}
-main{padding:28px clamp(16px,4vw,44px) 110px;max-width:1080px;width:100%}
+main{min-width:0;padding:28px clamp(16px,4vw,44px) 110px;max-width:1080px;width:100%}
 .head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;flex-wrap:wrap}
 h1{font-size:1.55rem;letter-spacing:-.02em}
 h2{font-size:1.05rem;margin-bottom:12px}
@@ -50,7 +50,7 @@ h2{font-size:1.05rem;margin-bottom:12px}
 .btn:hover{border-color:var(--muted)}
 .btn.p{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .btn.p:hover{filter:brightness(1.08)}
-.btn.d{color:var(--err)}
+.btn.d{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .btn.s{padding:6px 10px;font-size:.88rem}
 .btn svg{width:16px;height:16px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
@@ -85,7 +85,7 @@ textarea{min-height:70px;resize:vertical}
 .line{display:grid;grid-template-columns:1fr 80px 110px 100px 36px;gap:8px;align-items:center}
 .line .tot{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
 .ico{border:0;background:none;cursor:pointer;color:var(--muted);padding:6px;border-radius:8px}
-.ico:hover{color:var(--err);background:var(--err-bg)}
+.ico:hover{color:var(--ink);background:var(--line)}
 .totals{display:flex;justify-content:flex-end;margin-top:14px;font-size:1.1rem}
 .totals b{font-size:1.4rem;margin-left:12px;font-variant-numeric:tabular-nums}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -110,6 +110,15 @@ textarea{min-height:70px;resize:vertical}
 .doc .legal p+p{margin-top:4px}
 .doc .made{margin-top:18px;text-align:center;color:#9aa39c;font-size:10px}
 .mtop{margin-top:14px}
+.logo-doc{display:block;max-width:150px;max-height:70px;object-fit:contain;margin-bottom:10px}
+.qrpay{display:flex;gap:16px;align-items:center;margin-top:22px;padding:14px;border:1px solid #e3e3e3;border-radius:10px;font-size:12px;color:#444}
+.qrpay [data-qr]{width:110px;height:110px;flex:none}.qrpay svg{width:110px;height:110px;display:block}
+.livre{width:100%;border-collapse:collapse;font-size:.9rem}
+.livre th{text-align:left;font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 6px}
+.livre td:nth-child(-n+2){white-space:nowrap}
+.livre td{padding:9px 6px;border-bottom:1px solid var(--line)}.livre .r{text-align:right;font-variant-numeric:tabular-nums}
+.livre tfoot td{font-weight:800;border-bottom:0;border-top:2px solid var(--ink)}
+.scrollx{overflow-x:auto}
 label.btn{flex-direction:row;font-size:inherit;color:var(--ink);font-weight:600}
 label.btn.s{font-size:.88rem}
 .conseils{display:flex;flex-direction:column}
@@ -170,7 +179,8 @@ label.btn.s{font-size:.88rem}
 .mobtop i{width:26px;height:26px;border-radius:7px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-style:normal;font-size:.9rem}
 @media print{
   body{background:#fff}
-  aside,.mob,.head,.noprint,.alert,.mobtop{display:none!important}
+  aside,.mob,.noprint,.alert,.mobtop,.demo,.head:not(.livrehead),.livrehead .actions,.livrehead .btn.s{display:none!important}
+  .card{box-shadow:none;border:0}
   main{padding:0;max-width:none}
   .doc{box-shadow:none;padding:0;max-width:none}
   @page{margin:16mm}
@@ -180,7 +190,7 @@ label.btn.s{font-size:.88rem}
 <body>
 <div class="app">
   <aside>
-    <div class="logo"><i>P</i>Paraphe</div>
+    <div class="logo"><i>R</i>Réglo</div>
     <nav id="nav"></nav>
     <div class="plan" id="plan"></div>
   </aside>
@@ -228,7 +238,7 @@ function exemple(){
    ent:{nom:"Camille Martin",commercial:"Atelier Martin",siret:"123 456 789 00012",adresse:"12 rue des Lilas\n69003 Lyon",email:"contact@atelier-martin.fr",tel:"06 12 34 56 78",activite:"services",iban:"FR76 3000 6000 0112 3456 7890 189"},
    clients:[{id:c1,nom:"Boulangerie Dupont",contact:"Paul Dupont",tel:"04 78 12 34 56",adresse:"4 place du Marché\n69002 Lyon",email:"dupont@exemple.fr",siret:"987 654 321 00011",recontacter:true,quand:addDays(t,2),pourquoi:"Proposer la maintenance du site"},{id:c2,nom:"Sophie Bernard",adresse:"8 avenue Jean Jaurès\n69007 Lyon",email:"sophie@exemple.fr"},{id:c3,nom:"Salon Lumière",contact:"Julie Moreau",tel:"06 98 76 54 32",recontacter:true,quand:t,pourquoi:"Relancer la facture en retard et parler du devis",adresse:"21 rue Victor Hugo\n69002 Lyon",email:"salon@exemple.fr",siret:"456 789 123 00025"}],
    docs:[
-    {id:"ex1",type:"facture",num:"F-"+t.slice(0,4)+"-001",client:c1,date:addDays(t,-20),echeance:addDays(t,10),payeLe:t,lignes:[L("Site vitrine 3 pages",1,450),L("Nom de domaine (1 an)",1,15)],notes:"Merci pour votre confiance !",cree:1},
+    {id:"ex1",type:"facture",num:"F-"+t.slice(0,4)+"-001",client:c1,date:addDays(t,-20),echeance:addDays(t,10),payeLe:t,mode:"Virement",lignes:[L("Site vitrine 3 pages",1,450),L("Nom de domaine (1 an)",1,15)],notes:"Merci pour votre confiance !",cree:1},
     {id:"ex2",type:"facture",num:"F-"+t.slice(0,4)+"-002",client:c3,date:addDays(t,-40),echeance:addDays(t,-10),lignes:[L("Refonte de la page d'accueil",1,280),L("Séance photo du salon",2,60)],notes:"",cree:2},
     {id:"ex3",type:"facture",num:"F-"+t.slice(0,4)+"-003",client:c2,date:addDays(t,-3),echeance:addDays(t,27),lignes:[L("Logo et carte de visite",1,180)],notes:"",cree:3},
     {id:"ex4",type:"devis",num:"D-"+t.slice(0,4)+"-001",client:c3,date:addDays(t,-1),validite:addDays(t,29),lignes:[L("Site vitrine 5 pages",1,690),L("Maintenance mensuelle",12,15)],notes:"",cree:4}
@@ -244,6 +254,8 @@ const fdate=d=>d?new Date(d+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const total=d=>d.lignes.reduce((s,l)=>s+(+l.q||0)*(+l.pu||0),0);
 const client=id=>S.clients.find(c=>c.id===id);
+const aPayer=d=>d.type==="facture"&&!d.payeLe&&!d.annulee&&d.nature!=="avoir";
+const titreDoc=d=>d.type==="devis"?"Devis":d.nature==="avoir"?"Avoir":d.nature==="acompte"?"Facture d'acompte":"Facture";
 const plusActif=()=>S.demo||(S.plus&&S.plus.fin>=today());
 
 function statut(d){
@@ -254,15 +266,19 @@ function statut(d){
     if(d.validite&&d.validite<today())return["Expiré","mute"];
     return["En attente","info"];
   }
+  if(d.nature==="avoir")return[d.payeLe?"Remboursé":"Avoir","mute"];
+  if(d.annulee)return["Annulée","mute"];
   if(d.payeLe)return["Payée","ok"];
   if(d.echeance<today())return["En retard","err"];
   return["À payer","warn"];
 }
-function facturesDuMois(){const m=today().slice(0,7);return S.docs.filter(d=>d.type==="facture"&&d.date.slice(0,7)===m).length}
+function facturesDuMois(){const m=today().slice(0,7);return S.docs.filter(d=>d.type==="facture"&&d.nature!=="avoir"&&d.date.slice(0,7)===m).length}
 function numero(type,date){
-  const an=date.slice(0,4),k=type+an;
-  S.compteurs[k]=(S.compteurs[k]||0)+1;
-  return (type==="facture"?"F":"D")+"-"+an+"-"+String(S.compteurs[k]).padStart(3,"0");
+  const an=date.slice(0,4),k=type+an,pre=({facture:"F",avoir:"A"}[type]||"D")+"-"+an+"-";
+  // jamais deux fois le même numéro, même après une restauration ou dans l'exemple
+  const max=S.docs.reduce((m,d)=>d.num&&d.num.startsWith(pre)?Math.max(m,parseInt(d.num.slice(pre.length))||0):m,0);
+  S.compteurs[k]=Math.max(S.compteurs[k]||0,max)+1;
+  return ({facture:"F",avoir:"A"}[type]||"D")+"-"+an+"-"+String(S.compteurs[k]).padStart(3,"0");
 }
 
 /* ---------- Navigation ---------- */
@@ -272,14 +288,14 @@ function go(p,arg){vue={p,arg};location.hash=p+(arg?"/"+arg:"");render();scrollT
 window.addEventListener("hashchange",()=>{const [p,a]=location.hash.slice(1).split("/");if(p&&(p!==vue.p||a!==vue.arg)){vue={p,arg:a};render()}});
 
 function navHTML(){
-  const cur=vue.p==="doc"||vue.p==="edit"?"documents":vue.p;
+  const cur=["doc","edit","livre"].includes(vue.p)?"documents":vue.p;
   return PAGES.map(([id,n,i])=>`<button class="nav" data-go="${id}" ${cur===id?'aria-current="page"':""}>${ico(i)}${n}</button>`).join("");
 }
 function planHTML(){
   if(S.demo)return`<b>Mode exemple</b><br>Rien n'est enregistré.<br><a href="#" data-go="fiche">Commencer avec mes infos</a>`;
-  if(plusActif())return`<b>Paraphe+ actif</b><br>jusqu'au ${fdate(S.plus.fin)}`;
+  if(plusActif())return`<b>Réglo+ actif</b><br>jusqu'au ${fdate(S.plus.fin)}`;
   const n=facturesDuMois();
-  return`<b>Version gratuite</b><div class="bar"><span style="width:${Math.min(100,n/LIMITE_GRATUITE*100)}%"></span></div>${n}/${LIMITE_GRATUITE} factures ce mois<br><a href="#" data-plus>Passer à Paraphe+</a>`;
+  return`<b>Version gratuite</b><div class="bar"><span style="width:${Math.min(100,n/LIMITE_GRATUITE*100)}%"></span></div>${n}/${LIMITE_GRATUITE} factures ce mois<br><a href="#" data-plus>Passer à Réglo+</a>`;
 }
 
 /* ---------- Pages ---------- */
@@ -289,14 +305,15 @@ function render(){
   document.getElementById("plan").innerHTML=planHTML();
   const m=document.getElementById("main");
   if(!S.ent||vue.p==="fiche"){m.innerHTML=onboarding();return}
-  const p={accueil,assistant,documents,clients,reglages,doc:voirDoc,edit:editer}[vue.p]||accueil;
-  m.innerHTML=`<div class="mobtop"><i>P</i>Paraphe</div>`+(S.demo?`<div class="demo"><span><b>Tu regardes un exemple.</b> Clique partout, rien n'est enregistré pour de vrai.</span><button class="btn p s" data-go="fiche">Commencer avec mes infos</button></div>`:"")+p(vue.arg);
+  const p={accueil,assistant,documents,clients,reglages,livre,doc:voirDoc,edit:editer}[vue.p]||accueil;
+  m.innerHTML=`<div class="mobtop"><i>R</i>Réglo</div>`+(S.demo?`<div class="demo"><span><b>Tu regardes un exemple.</b> Clique partout, rien n'est enregistré pour de vrai.</span><button class="btn p s" data-go="fiche">Commencer avec mes infos</button></div>`:"")+p(vue.arg);
   if(vue.p==="edit")majTotaux();
+  if(vue.p==="doc")remplirQR(m);
 }
 
 function onboarding(){
   return`<div style="max-width:560px;margin:4vh auto 0">
-  <div class="logo" style="padding:0 0 18px"><i>P</i>Paraphe</div>
+  <div class="logo" style="padding:0 0 18px"><i>R</i>Réglo</div>
   <h1>Bienvenue. On remplit ta fiche une fois.</h1>
   <p class="sub" style="margin:6px 0 20px">Ces infos apparaissent sur tes devis et factures, avec les mentions obligatoires. Tout reste sur ton appareil, pas de compte à créer.</p>
   <form class="card stack" data-form="ent">${champsEnt({})}<div class="actions"><button class="btn p" type="submit">C'est parti</button>${S.demo?`<button class="btn" type="button" data-go="accueil">Revenir à l'exemple</button>`:""}</div></form></div>`;
@@ -310,6 +327,7 @@ function champsEnt(e){
   <div class="f2"><label>E-mail<input name="email" type="email" value="${esc(e.email)}"></label>
   <label>Téléphone<input name="tel" value="${esc(e.tel)}"></label></div>
   <label>Activité principale<select name="activite">${Object.entries(ACTIVITES).map(([k,v])=>`<option value="${k}" ${k===a?"selected":""}>${v.nom}</option>`).join("")}</select></label>
+  ${e.nom&&!S.demo?`<div class="stack" style="gap:6px"><span style="font-size:.85rem;font-weight:600;color:var(--muted)">Logo (Réglo+)</span><div class="actions" style="align-items:center">${e.logo?`<img src="${e.logo}" alt="" style="max-height:48px;max-width:140px">`:""}<label class="btn s">${e.logo?"Changer":"Ajouter mon logo"}<input type="file" accept="image/*" data-logo hidden></label>${e.logo?`<button type="button" class="btn s d" data-ia="sanslogo">Retirer</button>`:""}</div></div>`:""}
   <label>IBAN pour être payé (facultatif)<input name="iban" value="${esc(e.iban)}" placeholder="FR76 …"></label>`;
 }
 
@@ -318,7 +336,7 @@ function accueil(){
   const fac=S.docs.filter(d=>d.type==="facture");
   const encM=fac.filter(d=>d.payeLe&&d.payeLe.slice(0,7)===m).reduce((s,d)=>s+total(d),0);
   const encA=fac.filter(d=>d.payeLe&&d.payeLe.slice(0,4)===y).reduce((s,d)=>s+total(d),0);
-  const attente=fac.filter(d=>!d.payeLe);
+  const attente=fac.filter(aPayer);
   const retard=attente.filter(d=>d.echeance<today());
   const act=ACTIVITES[S.ent.activite]||ACTIVITES.services;
   const taux=S.ent.taux??act.taux, plafond=S.ent.plafond??act.plafond;
@@ -338,7 +356,7 @@ function accueil(){
     <div class="card"><h2>Derniers documents</h2>${recents.length?`<div class="list">${recents.map(rowDoc).join("")}</div>`:`<div class="empty"><b>Aucun document pour l'instant</b>Crée ton premier devis ou ta première facture.</div>`}</div>
     <div class="card"><h2>Plafond de l'année ${y}</h2>
       <div class="kpi"><div class="v">${eur(encA)}</div><div class="d">sur ${eur(plafond)} autorisés</div></div>
-      <div class="bar" style="height:10px;margin:12px 0"><span style="width:${pct}%;${pct>85?"background:var(--err)":""}"></span></div>
+      <div class="bar" style="height:10px;margin:12px 0"><span style="width:${pct}%;${pct>85?"background:var(--ink)":""}"></span></div>
       <p class="hint">${pct>85?"Attention : tu approches du plafond de la micro-entreprise.":"Tu es à "+Math.round(pct)+" % du plafond."}</p>
       <p class="hint mtop">Taux 2026 et plafond pour « ${esc(act.nom)} ». Vérifie-les sur autoentrepreneur.urssaf.fr et modifie-les dans Réglages.</p>
     </div>
@@ -358,14 +376,14 @@ function blocRecontacter(){
 }
 function rowDoc(d){
   const c=client(d.client),[s,k]=statut(d);
-  return`<div class="row" data-doc="${d.id}"><div><div class="t">${esc(c?c.nom:"Sans client")}</div><div class="m">${d.type==="devis"?"Devis":"Facture"} ${esc(d.num)} · ${fdate(d.date)}</div></div><span class="tag ${k}">${s}</span><div class="a">${eur(total(d))}</div></div>`;
+  return`<div class="row" data-doc="${d.id}"><div><div class="t">${esc(c?c.nom:"Sans client")}</div><div class="m">${titreDoc(d)} ${esc(d.num)} · ${fdate(d.date)}</div></div><span class="tag ${k}">${s}</span><div class="a">${eur(total(d))}</div></div>`;
 }
 
 let filtre="tous";
 function documents(){
-  const F={tous:["Tous",()=>true],devis:["Devis",d=>d.type==="devis"],factures:["Factures",d=>d.type==="facture"],attente:["À payer",d=>d.type==="facture"&&!d.payeLe],retard:["En retard",d=>d.type==="facture"&&!d.payeLe&&d.echeance<today()]};
+  const F={tous:["Tous",()=>true],devis:["Devis",d=>d.type==="devis"],factures:["Factures",d=>d.type==="facture"],attente:["À payer",aPayer],retard:["En retard",d=>aPayer(d)&&d.echeance<today()]};
   const docs=[...S.docs].filter(F[filtre][1]).sort((a,b)=>b.date.localeCompare(a.date)||b.cree-a.cree);
-  return`<div class="head"><h1>Documents</h1><div class="actions">${boutonScan()}<button class="btn" data-new="devis">${ico("plus")}Devis</button><button class="btn p" data-new="facture">${ico("plus")}Facture</button></div></div>
+  return`<div class="head"><h1>Documents</h1><div class="actions"><button class="btn" data-go="livre">Livre des recettes</button>${boutonScan()}<button class="btn" data-new="devis">${ico("plus")}Devis</button><button class="btn p" data-new="facture">${ico("plus")}Facture</button></div></div>
   <div class="tabs">${Object.entries(F).map(([k,[n]])=>`<button data-filtre="${k}" aria-pressed="${filtre===k}">${n}</button>`).join("")}</div>
   <div class="card">${docs.length?`<div class="list">${docs.map(rowDoc).join("")}</div>`:`<div class="empty"><b>Rien ici</b>Aucun document dans cette catégorie.</div>`}</div>`;
 }
@@ -393,7 +411,34 @@ function reglages(){
   <div class="card stack mtop"><h2>Sauvegarde</h2>
   <p class="sub">Tes données sont enregistrées uniquement sur cet appareil. Télécharge une sauvegarde de temps en temps.</p>
   <div class="actions"><button class="btn" data-act="export">Télécharger une sauvegarde</button><label class="btn" style="flex-direction:row">Restaurer<input type="file" accept=".json" data-act="import" hidden></label></div></div>
-  <p class="hint mtop"><a href="../mentions-legales/" target="_blank" rel="noopener">Mentions légales et confidentialité</a> · Paraphe, un projet de matheoguz.github.io</p>`;
+  <p class="hint mtop"><a href="../mentions-legales/" target="_blank" rel="noopener">Mentions légales et confidentialité</a> · Réglo, un projet de matheoguz.github.io</p>`;
+}
+
+/* ---------- Livre des recettes (obligatoire pour les micro-entrepreneurs) ---------- */
+function encaissements(an){
+  return S.docs.filter(d=>d.type==="facture"&&d.payeLe&&d.payeLe.slice(0,4)===String(an)).sort((a,b)=>a.payeLe.localeCompare(b.payeLe)||a.num.localeCompare(b.num));
+}
+function livre(arg){
+  const ans=[...new Set(S.docs.filter(d=>d.payeLe).map(d=>+d.payeLe.slice(0,4)).concat(+today().slice(0,4)))].sort((a,b)=>b-a);
+  const an=+arg||ans[0],L=encaissements(an),tot=L.reduce((s,d)=>s+total(d),0);
+  const parMois=MOIS.map((m,i)=>[m,L.filter(d=>+d.payeLe.slice(5,7)===i+1).reduce((s,d)=>s+total(d),0)]).filter(x=>x[1]);
+  return`<div class="head livrehead"><div><button class="btn s" data-go="documents">${ico("back")}Documents</button><h1 class="mtop">Livre des recettes ${an}</h1>
+  <p class="sub">Obligatoire en micro-entreprise : chaque somme encaissée, dans l'ordre, avec le client et le mode de règlement. Réglo le tient tout seul.</p></div>
+  <div class="actions">${ans.length>1?`<select onchange="go('livre',this.value)" aria-label="Année">${ans.map(a=>`<option ${a===an?"selected":""}>${a}</option>`).join("")}</select>`:""}
+  <button class="btn" data-ia="livreCSV:${an}">Exporter (Excel)</button><button class="btn" data-act="print">${ico("print")}Imprimer / PDF</button></div></div>
+  ${parMois.length?`<div class="tabs">${parMois.map(([m,v])=>`<span class="tag mute" style="font-size:.85rem;padding:6px 12px">${m} : ${eur(v)}</span>`).join("")}</div>`:""}
+  <div class="card scrollx">${L.length?`<table class="livre"><thead><tr><th>Encaissé le</th><th>Pièce</th><th>Client</th><th>Nature</th><th>Règlement</th><th class="r">Montant</th></tr></thead>
+  <tbody>${L.map(d=>`<tr><td>${new Date(d.payeLe+"T12:00").toLocaleDateString("fr-FR")}</td><td><a href="#" data-doc="${d.id}">${esc(d.num)}</a></td><td>${esc(client(d.client)?.nom||"")}</td><td>${esc(d.lignes.map(l=>l.d).filter(Boolean).join(", ").slice(0,60))}${d.nature==="avoir"?" (avoir)":""}</td><td>${esc(d.mode||"—")}</td><td class="r">${eur(total(d))}</td></tr>`).join("")}</tbody>
+  <tfoot><tr><td colspan="5">Total encaissé en ${an}</td><td class="r">${eur(tot)}</td></tr></tfoot></table>`
+  :`<div class="empty"><b>Rien d'encaissé en ${an}</b>Quand tu marques une facture « payée », elle s'ajoute ici toute seule.</div>`}</div>
+  <p class="hint mtop">Pense à indiquer le mode de règlement en marquant une facture payée : il doit figurer dans le livre.</p>`;
+}
+function livreCSV(an){
+  const L=encaissements(an),q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const lignes=[["Date d'encaissement","Pièce","Client","Nature","Mode de règlement","Montant"].map(q).join(";")]
+    .concat(L.map(d=>[new Date(d.payeLe+"T12:00").toLocaleDateString("fr-FR"),d.num,client(d.client)?.nom||"",d.lignes.map(l=>l.d).join(", "),d.mode||"",total(d).toFixed(2).replace(".",",")].map(q).join(";")));
+  const b=new Blob(["\ufeff"+lignes.join("\r\n")],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download=`livre-des-recettes-${an}.csv`;a.click();toast("Fichier téléchargé : il s'ouvre dans Excel");
 }
 
 /* ---------- Éditeur ---------- */
@@ -448,13 +493,14 @@ function voirDoc(id){
   const c=client(d.client)||{},e=S.ent,fac=d.type==="facture",[s,k]=statut(d);
   const pro=!!c.siret;
   return`<div class="head noprint"><div><button class="btn s" data-back>${ico("back")}Retour</button>
-  <h1 class="mtop">${fac?"Facture":"Devis"} ${esc(d.num)} <span class="tag ${k}" style="vertical-align:middle">${s}</span></h1></div>
+  <h1 class="mtop">${titreDoc(d)} ${esc(d.num)} <span class="tag ${k}" style="vertical-align:middle">${s}</span></h1></div>
   <div class="actions">
-   ${fac&&!d.payeLe?`<button class="btn p" data-act="paye">Marquer payée</button>`:""}
-   ${fac&&d.payeLe?`<button class="btn" data-act="nonpaye">Annuler le paiement</button>`:""}
+   ${aPayer(d)?`<button class="btn p" data-act="paye">Marquer payée</button>`:""}
+   ${fac&&d.payeLe&&d.nature!=="avoir"?`<button class="btn" data-act="nonpaye">Annuler le paiement</button>`:""}
    <button class="btn" data-ia="envoyer:${d.id}">Envoyer</button>
-   ${(fac&&!d.payeLe)||(!fac&&!d.converti&&d.etat!=="refuse")?`<button class="btn" data-ia="relance:${d.id}">Relancer${d.relances?.length?" ("+d.relances.length+")":""}</button>`:""}
-   ${!fac&&!d.converti?`<button class="btn p" data-act="convertir">Transformer en facture</button>`:""}
+   ${aPayer(d)||(!fac&&!d.converti&&d.etat!=="refuse")?`<button class="btn" data-ia="relance:${d.id}">Relancer${d.relances?.length?" ("+d.relances.length+")":""}</button>`:""}
+   ${!fac&&!d.converti?`<button class="btn p" data-act="convertir">Transformer en facture</button><button class="btn" data-act="acompte">Facture d'acompte</button>`:""}
+   ${fac&&d.nature!=="avoir"&&!d.annulee&&!d.avoir?`<button class="btn" data-act="avoir">Faire un avoir</button>`:""}
    ${!fac&&!d.converti&&d.etat!=="accepte"?`<button class="btn" data-act="accepte">Accepté</button>`:""}
    <button class="btn" data-act="print">${ico("print")}PDF / Imprimer</button>
    <button class="btn" data-edit="${d.id}">Modifier</button>
@@ -462,23 +508,27 @@ function voirDoc(id){
    <button class="btn d" data-act="suppr">Supprimer</button>
   </div></div>
   <article class="doc">
-   <div class="top"><div class="who"><b>${esc(e.commercial||e.nom)}</b><br>${e.commercial?esc(e.nom)+" · ":""}Entrepreneur individuel (EI)<br>${esc(e.adresse).replace(/\n/g,"<br>")}<br>SIRET ${esc(e.siret)}${e.email?"<br>"+esc(e.email):""}${e.tel?" · "+esc(e.tel):""}</div>
-   <div class="meta"><h3>${fac?"Facture":"Devis"}</h3><b>N° ${esc(d.num)}</b><br>Date : ${fdate(d.date)}<br>${fac?`Échéance : <b>${fdate(d.echeance)}</b>`:`Valable jusqu'au ${fdate(d.validite)}`}</div></div>
+   <div class="top"><div class="who">${e.logo&&plusActif()?`<img class="logo-doc" src="${e.logo}" alt="">`:""}<b>${esc(e.commercial||e.nom)}</b><br>${e.commercial?esc(e.nom)+" · ":""}Entrepreneur individuel (EI)<br>${esc(e.adresse).replace(/\n/g,"<br>")}<br>SIRET ${esc(e.siret)}${e.email?"<br>"+esc(e.email):""}${e.tel?" · "+esc(e.tel):""}</div>
+   <div class="meta"><h3>${titreDoc(d)}</h3><b>N° ${esc(d.num)}</b><br>Date : ${fdate(d.date)}<br>${fac?`Échéance : <b>${fdate(d.echeance)}</b>`:`Valable jusqu'au ${fdate(d.validite)}`}</div></div>
    <div class="cli"><b>${esc(c.nom||"Client")}</b><br>${esc(c.adresse||"").replace(/\n/g,"<br>")}${c.siret?"<br>SIRET "+esc(c.siret):""}${c.email?"<br>"+esc(c.email):""}</div>
    ${d.objet?`<p style="margin-bottom:14px"><b>Objet :</b> ${esc(d.objet)}</p>`:""}
+   ${d.nature==="avoir"&&d.origine?`<p style="margin-bottom:14px">Avoir sur la facture n° <b>${esc(d.origine)}</b>${d.payeLe?", remboursé le "+fdate(d.payeLe):""}.</p>`:""}
+   ${d.devis&&d.type==="facture"?`<p style="margin-bottom:14px">Réf. devis n° ${esc(d.devis)}</p>`:""}
    <table><thead><tr><th>Désignation</th><th class="r">Qté</th><th class="r">Prix unitaire</th><th class="r">Total</th></tr></thead>
    <tbody>${d.lignes.map(l=>`<tr><td>${esc(l.d)}</td><td class="r">${esc(l.q)}</td><td class="r">${eur(+l.pu)}</td><td class="r">${eur((+l.q||0)*(+l.pu||0))}</td></tr>`).join("")}</tbody></table>
-   <div class="sum"><div><span>Total${fac?" à payer":""}</span><span>${eur(total(d))}</span></div></div>
+   <div class="sum"><div><span>${d.nature==="avoir"?"Total de l'avoir":fac?"Total à payer":"Total"}</span><span>${eur(total(d))}</span></div></div>
    ${d.notes?`<p style="margin-top:22px">${esc(d.notes).replace(/\n/g,"<br>")}</p>`:""}
    ${!fac?`<p style="margin-top:28px">Bon pour accord, date et signature du client :</p><div style="height:60px"></div>`:""}
    <div class="legal">
     <p>TVA non applicable, art. 293 B du CGI.</p>
     ${fac?`<p>Date de la prestation ou de la vente : ${fdate(d.date)}. Paiement à réception, au plus tard le ${fdate(d.echeance)}. Pas d'escompte pour paiement anticipé.</p>
     <p>En cas de retard de paiement, des pénalités sont dues au taux de 3 fois le taux d'intérêt légal${pro?", ainsi qu'une indemnité forfaitaire de 40 € pour frais de recouvrement (art. L441-10 du Code de commerce)":""}.</p>
-    ${e.iban?`<p>Règlement par virement : IBAN ${esc(e.iban)}</p>`:""}`:`<p>Devis gratuit, valable jusqu'au ${fdate(d.validite)}.</p>`}
-    ${d.payeLe?`<p><b>Payée le ${fdate(d.payeLe)}.</b></p>`:""}
+    ${e.iban&&d.nature!=="avoir"?`<p>Règlement par virement : IBAN ${esc(e.iban)}</p>`:""}`:`<p>Devis gratuit, valable jusqu'au ${fdate(d.validite)}.</p>`}
+    ${d.payeLe&&d.nature!=="avoir"?`<p><b>Payée le ${fdate(d.payeLe)}${d.mode?" ("+esc(d.mode.toLowerCase())+")":""}.</b></p>`:""}
+    ${d.annulee?`<p><b>Facture annulée par l'avoir n° ${esc(d.annulee)}.</b></p>`:""}
    </div>
-   ${plusActif()?"":`<div class="made">Fait avec Paraphe · matheoguz.github.io/paraphe</div>`}
+   ${aPayer(d)&&e.iban&&total(d)>0?`<div class="qrpay"><div data-qr="${d.id}"></div><p><b>Payer par virement en 1 scan</b><br>Scannez ce code avec l'appli de votre banque : le bénéficiaire, l'IBAN, le montant et la référence se remplissent tout seuls.</p></div>`:""}
+   ${plusActif()?"":`<div class="made">Fait avec Réglo · matheoguz.github.io/reglo</div>`}
   </article>`;
 }
 
@@ -487,10 +537,10 @@ function modal(html){document.getElementById("modal").innerHTML=`<div class="mod
 function fermer(){document.getElementById("modal").innerHTML=""}
 function modalPlus(){
   const n=facturesDuMois(),limite=n>=LIMITE_GRATUITE&&!plusActif();
-  modal(`<h2 style="font-size:1.3rem">${limite?"Tu as fait tes 3 factures gratuites du mois":"Paraphe+"}</h2>
-  <p class="sub">Paraphe+ pour 4,99 € par mois, sans engagement.</p>
-  <ul class="pro"><li>Factures et devis illimités</li><li>Plus de mention « Fait avec Paraphe » sur tes documents</li><li>Relances de paiement prêtes à envoyer</li><li>Ton logo sur les documents (bientôt)</li></ul>
-  <p class="note">Le paiement en ligne arrive bientôt. En attendant, tu peux essayer Paraphe+ gratuitement pendant 14 jours.</p>
+  modal(`<h2 style="font-size:1.3rem">${limite?"Tu as fait tes 3 factures gratuites du mois":"Réglo+"}</h2>
+  <p class="sub">Réglo+ pour 4,99 € par mois, sans engagement.</p>
+  <ul class="pro"><li>Factures et devis illimités</li><li>Plus de mention « Fait avec Réglo » sur tes documents</li><li>Relances de paiement prêtes à envoyer</li><li>Ton logo sur tes devis et factures</li></ul>
+  <p class="note">Le paiement en ligne arrive bientôt. En attendant, tu peux essayer Réglo+ gratuitement pendant 14 jours.</p>
   <div class="actions mtop"><button class="btn p" data-act="essai">Essayer 14 jours gratuitement</button><button class="btn" data-close>Plus tard</button></div>`);
 }
 function modalClient(id){
@@ -511,7 +561,21 @@ function toast(t){const x=document.createElement("div");x.className="toast";x.te
 /* ---------- Actions ---------- */
 function actionDoc(act){
   const d=S.docs.find(x=>x.id===vue.arg);if(!d)return;
-  if(act==="paye"){d.payeLe=today();sauver();toast("Facture marquée payée");render()}
+  if(act==="paye"){modal(`<h2 style="font-size:1.2rem">Paiement reçu</h2><p class="sub">${esc(titreDoc(d))} ${esc(d.num)} · ${eur(total(d))}</p>
+    <form class="stack mtop" data-form="paiement"><div class="f2"><label>Payée le<input type="date" name="date" value="${today()}" max="${today()}" required></label>
+    <label>Mode de règlement<select name="mode">${["Virement","Carte","Espèces","Chèque","Autre"].map(m=>`<option>${m}</option>`).join("")}</select></label></div>
+    <div class="actions"><button class="btn p" type="submit">Enregistrer</button><button class="btn" type="button" data-close>Annuler</button></div></form>`);return}
+  if(act==="acompte"){modal(`<h2 style="font-size:1.2rem">Facture d'acompte</h2><p class="sub">Sur le devis ${esc(d.num)} (${eur(total(d))}). Le montant sera déduit de la facture finale.</p>
+    <form class="stack mtop" data-form="acompte"><label>Pourcentage demandé<select name="pct">${[20,30,40,50].map(x=>`<option value="${x}" ${x===30?"selected":""}>${x} % · ${eur(total(d)*x/100)}</option>`).join("")}</select></label>
+    <div class="actions"><button class="btn p" type="submit">Créer la facture d'acompte</button><button class="btn" type="button" data-close>Annuler</button></div></form>`);return}
+  if(act==="avoir"){modal(`<h2 style="font-size:1.2rem">Faire un avoir</h2><p class="sub">Une facture envoyée ne se supprime pas : l'avoir l'annule proprement, avec son propre numéro.</p>
+    <p class="mtop">${d.payeLe?`La facture ${esc(d.num)} a été payée : l'avoir correspond à un <b>remboursement</b> de ${eur(total(d))} et sera retiré de ton chiffre.`:`La facture ${esc(d.num)} (${eur(total(d))}) sera marquée <b>annulée</b> et ne sera plus réclamée.`}</p>
+    <div class="actions mtop"><button class="btn p" data-act="avoirOk">Créer l'avoir</button><button class="btn" data-close>Annuler</button></div>`);return}
+  if(act==="avoirOk"){
+    const a={id:uid(),type:"facture",nature:"avoir",client:d.client,date:today(),echeance:today(),origine:d.num,cree:Date.now(),
+      lignes:d.lignes.map(l=>({d:l.d,q:l.q,pu:String(-(+l.pu||0))})),notes:"",payeLe:d.payeLe?today():null,mode:d.payeLe?(d.mode?"Remboursement ("+d.mode.toLowerCase()+")":"Remboursement"):undefined};
+    a.num=numero("avoir",a.date);d.avoir=a.num;if(!d.payeLe)d.annulee=a.num;
+    S.docs.push(a);sauver();fermer();toast("Avoir "+a.num+" créé");go("doc",a.id);return}
   if(act==="nonpaye"){d.payeLe=null;sauver();render()}
   if(act==="accepte"){d.etat="accepte";sauver();render()}
   if(act==="print")window.print();
@@ -525,6 +589,8 @@ function actionDoc(act){
     if(!plusActif()&&facturesDuMois()>=LIMITE_GRATUITE){modalPlus();return}
     const f={...JSON.parse(JSON.stringify(d)),id:uid(),type:"facture",date:today(),echeance:addDays(today(),S.ent.delai??30),cree:Date.now(),devis:d.num};
     delete f.validite;delete f.etat;delete f.converti;
+    (d.acomptes||[]).forEach(id=>{const a=S.docs.find(x=>x.id===id);if(a&&!a.annulee)f.lignes.push({d:`Acompte déjà facturé (facture n° ${a.num})`,q:1,pu:String(-total(a))})});
+    f.nature=(d.acomptes||[]).length?"solde":undefined;
     f.num=numero("facture",f.date);d.converti=f.num;d.etat="accepte";
     S.docs.push(f);sauver();toast("Facture "+f.num+" créée");go("doc",f.id);
   }
@@ -561,16 +627,22 @@ document.addEventListener("click",e=>{
   else if(D.del){lireForm();brouillon.lignes.splice(+D.del,1);if(!brouillon.lignes.length)brouillon.lignes.push({d:"",q:1,pu:""});render()}
   else if("plus" in D)modalPlus();
   else if("close" in D)fermer();
-  else if(D.act==="essai"){S.plus={fin:addDays(today(),14),essai:true};sauver();fermer();toast("Paraphe+ activé pour 14 jours");render()}
+  else if(D.act==="essai"){S.plus={fin:addDays(today(),14),essai:true};sauver();fermer();toast("Réglo+ activé pour 14 jours");render()}
   else if(D.act==="export")exporter();
   else if(D.act&&D.act!=="import")actionDoc(D.act);
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")fermer()});
 document.addEventListener("input",e=>{if(e.target.closest(".line"))majTotaux()});
 document.addEventListener("change",e=>{
+  if(e.target.matches("[data-logo]")){
+    const f=e.target.files[0];if(!f)return;
+    if(!plusActif()){modalPlus();return}
+    const img=new Image();img.onload=()=>{const r=Math.min(1,400/img.width,200/img.height),c=document.createElement("canvas");c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext("2d").drawImage(img,0,0,c.width,c.height);S.ent.logo=c.toDataURL("image/png");sauver();toast("Logo ajouté");render()};
+    img.src=URL.createObjectURL(f);return;
+  }
   if(e.target.dataset.act==="import"){
     const f=e.target.files[0];if(!f)return;
-    f.text().then(t=>{const d=JSON.parse(t);if(!d.docs)throw 0;S=d;sauver();toast("Sauvegarde restaurée");go("accueil")}).catch(()=>toast("Ce fichier n'est pas une sauvegarde Paraphe"));
+    f.text().then(t=>{const d=JSON.parse(t);if(!d.docs)throw 0;S=d;sauver();toast("Sauvegarde restaurée");go("accueil")}).catch(()=>toast("Ce fichier n'est pas une sauvegarde Réglo"));
   }
 });
 document.addEventListener("submit",e=>{
@@ -582,6 +654,15 @@ document.addEventListener("submit",e=>{
     if(S.ent&&v.activite!==S.ent.activite){delete v.taux;delete v.plafond}
     S.ent={...S.ent,...v};sauver();toast(nouv?"Ta fiche est prête":"Enregistré");go("accueil");
   }
+  if(k==="paiement"){const d=S.docs.find(x=>x.id===vue.arg);if(d){d.payeLe=v.date||today();d.mode=v.mode;sauver();fermer();toast("Paiement enregistré");render()}return}
+  if(k==="acompte"){
+    const d=S.docs.find(x=>x.id===vue.arg);if(!d)return;
+    if(!plusActif()&&facturesDuMois()>=LIMITE_GRATUITE){fermer();modalPlus();return}
+    const pct=+v.pct,m=Math.round(total(d)*pct)/100;
+    const a={id:uid(),type:"facture",nature:"acompte",client:d.client,date:today(),echeance:addDays(today(),S.ent.delai??30),devis:d.num,cree:Date.now(),
+      lignes:[{d:`Acompte de ${pct} % sur le devis n° ${d.num}${d.objet?" ("+d.objet+")":""}`,q:1,pu:String(m)}],notes:""};
+    a.num=numero("facture",a.date);(d.acomptes=d.acomptes||[]).push(a.id);d.etat="accepte";
+    S.docs.push(a);sauver();fermer();toast("Facture d'acompte "+a.num+" créée");go("doc",a.id);return}
   if(k==="client"){
     const id=f.dataset.id;v.recontacter=!!v.recontacter;
     if(id)Object.assign(client(id),v);else{const c={id:uid(),...v};S.clients.push(c);if(brouillon&&vue.p==="edit")brouillon.client=c.id}
@@ -606,7 +687,8 @@ const LIBS={
   pdf:"https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.min.mjs",
   pdfWorker:"https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs",
   canvas:"https://cdn.jsdelivr.net/npm/html2canvas-pro@2.6.6/dist/html2canvas-pro.min.js",
-  jspdf:"https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"
+  jspdf:"https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js",
+  qr:"https://cdn.jsdelivr.net/npm/qrcode-generator@2.0.4/dist/qrcode.js"
 };
 const chargées={};
 function charge(src){return chargées[src]||(chargées[src]=new Promise((ok,ko)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=()=>{delete chargées[src];ko(new Error("Pas de connexion"))};document.head.appendChild(s)}))}
@@ -733,10 +815,10 @@ function trouverDate(q){
   if(/semaine prochaine/.test(n))return addDays(t,7);
   return null;
 }
-const lienDoc=d=>`<a href="#" data-doc="${d.id}">${d.type==="devis"?"Devis":"Facture"} ${esc(d.num)}</a>`;
+const lienDoc=d=>`<a href="#" data-doc="${d.id}">${titreDoc(d)} ${esc(d.num)}</a>`;
 function repondre(q){
   const n=norm(q),c=trouverClient(q),fac=S.docs.filter(d=>d.type==="facture"),m=today().slice(0,7),y=today().slice(0,4);
-  const nonPayees=fac.filter(d=>!d.payeLe);
+  const nonPayees=fac.filter(aPayer);
   // créer un devis ou une facture
   if(/\b(facture|facturer|devis)\b/.test(n)&&/\b(fai[st]?|cree|nouvelle?|un|une|de|pour)\b/.test(n)&&!/(payee|relance|retard|combien|qui|rappel|recontact|appeler)/.test(n)){
     const type=/devis/.test(n)?"devis":"facture";
@@ -802,7 +884,7 @@ function repondre(q){
   if(c&&/(info|qui est|numero|telephone|tel\b|appel)/.test(n))return`<b>${esc(c.nom)}</b>${c.contact?" · "+esc(c.contact):""}<br>${telLien(c.tel)}${c.email?"<br>"+esc(c.email):""}`;
   if(/^(bonjour|salut|coucou|hello|merci)/.test(n))return"Avec plaisir ! Qu'est-ce que je fais pour toi ?";
   const faq=aideQuestion(n);if(faq)return faq;
-  return`Je n'ai pas compris. Je sais faire ces choses-là :<br>${EXEMPLES.slice(0,6).map(e=>"• "+esc(e)).join("<br>")}<br><span class="hint">Une IA plus intelligente arrive bientôt dans Paraphe+.</span>`;
+  return`Je n'ai pas compris. Je sais faire ces choses-là :<br>${EXEMPLES.slice(0,6).map(e=>"• "+esc(e)).join("<br>")}<br><span class="hint">Une IA plus intelligente arrive bientôt dans Réglo+.</span>`;
 }
 function assistant(){
   return`<div class="head"><div><h1>Assistant</h1><p class="sub">Demande-lui quelque chose, il le fait.</p></div></div>
@@ -865,11 +947,11 @@ function envoyer(d){
 // Ce qu'il y a à faire aujourd'hui, avec les boutons pour le faire.
 function conseils(){
   const L=[],t=today(),fac=S.docs.filter(d=>d.type==="facture"),e=S.ent||{};
-  fac.filter(d=>!d.payeLe&&d.echeance<t).sort((a,b)=>a.echeance.localeCompare(b.echeance)).forEach(d=>{
+  fac.filter(d=>aPayer(d)&&d.echeance<t).sort((a,b)=>a.echeance.localeCompare(b.echeance)).forEach(d=>{
     const c=client(d.client),r=jours(d.echeance,t);
     L.push({k:"err",t:`<b>${esc(c?.nom||"Un client")}</b> n'a pas payé ${eur(total(d))} : ${r} jour${r>1?"s":""} de retard.`,a:btnIA("relance:"+d.id,relanceTexte(d).niveau.split(" (")[0],1)+btnTel(c)+btnIA("paye:"+d.id,"Il a payé")});
   });
-  fac.filter(d=>!d.payeLe&&d.echeance>=t&&jours(t,d.echeance)<=3).forEach(d=>{
+  fac.filter(d=>aPayer(d)&&d.echeance>=t&&jours(t,d.echeance)<=3).forEach(d=>{
     const c=client(d.client);L.push({k:"warn",t:`La facture de <b>${esc(c?.nom||"")}</b> (${eur(total(d))}) arrive à échéance ${d.echeance===t?"aujourd'hui":"le "+fdate(d.echeance)}.`,a:btnIA("paye:"+d.id,"Il a payé")+btnIA("relance:"+d.id,"Petit rappel")});
   });
   listeRecontacter().filter(c=>!c.quand||c.quand<=t).forEach(c=>L.push({k:"info",t:`Rappeler <b>${esc(c.nom)}</b>${c.pourquoi?" : "+esc(c.pourquoi):""}.`,a:btnTel(c)+`<button class="btn s" data-fait="${c.id}">Fait</button>`}));
@@ -928,10 +1010,10 @@ document.addEventListener("change",e=>{
 // Réponses aux questions courantes.
 const FAQ=[
   [/urssaf|declar|cotis/, ()=>`<b>Déclarer à l'URSSAF</b><br>Tu déclares l'argent <b>encaissé</b> (pas facturé) chaque mois ou chaque trimestre sur autoentrepreneur.urssaf.fr, même si c'est 0 €. Les cotisations sont un pourcentage de ce chiffre. Ta périodicité se règle dans Réglages, et je te le rappelle dans « À faire aujourd'hui ».`],
-  [/mention|obligatoire|legal/, ()=>`<b>Mentions obligatoires</b><br>Paraphe les met toutes seules : ton nom avec « EI », ton adresse et ton SIRET, le numéro et la date, le client, le détail des lignes, le total, « TVA non applicable, art. 293 B du CGI », l'échéance, les pénalités de retard et, si le client est une entreprise, l'indemnité de 40 €. Remplis bien ta fiche dans Réglages.`],
+  [/mention|obligatoire|legal/, ()=>`<b>Mentions obligatoires</b><br>Réglo les met toutes seules : ton nom avec « EI », ton adresse et ton SIRET, le numéro et la date, le client, le détail des lignes, le total, « TVA non applicable, art. 293 B du CGI », l'échéance, les pénalités de retard et, si le client est une entreprise, l'indemnité de 40 €. Remplis bien ta fiche dans Réglages.`],
   [/pas paye|paie pas|impaye|recouvr|injonction|mise en demeure/, ()=>`<b>Un client ne paie pas ?</b><br>1. Un petit rappel aimable (je te le prépare).<br>2. Après 15 jours, une 2e relance plus ferme.<br>3. Après 30 jours, une mise en demeure, de préférence en lettre recommandée.<br>4. Si rien ne bouge, l'injonction de payer auprès du tribunal (démarche sur service-public.fr).<br>Le bouton « Relancer » choisit tout seul le bon niveau selon le retard.`],
-  [/numero|numerot/, ()=>`<b>Numérotation</b><br>Les factures doivent se suivre sans trou (F-2026-001, 002…). Paraphe numérote tout seul. Ne supprime pas une facture envoyée : si elle est fausse, refais-en une nouvelle.`],
-  [/tva/, ()=>`<b>La TVA</b><br>En micro-entreprise, tu ne factures pas de TVA tant que ton chiffre de l'année reste sous le seuil de la franchise : 37 500 € pour les services, 85 000 € pour la vente (en 2026). C'est pour ça que la mention « TVA non applicable, art. 293 B du CGI » est sur tes documents. Paraphe te prévient quand tu t'en approches. Vérifie les seuils sur impots.gouv.fr.`],
+  [/numero|numerot/, ()=>`<b>Numérotation</b><br>Les factures doivent se suivre sans trou (F-2026-001, 002…). Réglo numérote tout seul. Ne supprime pas une facture envoyée : si elle est fausse, refais-en une nouvelle.`],
+  [/tva/, ()=>`<b>La TVA</b><br>En micro-entreprise, tu ne factures pas de TVA tant que ton chiffre de l'année reste sous le seuil de la franchise : 37 500 € pour les services, 85 000 € pour la vente (en 2026). C'est pour ça que la mention « TVA non applicable, art. 293 B du CGI » est sur tes documents. Réglo te prévient quand tu t'en approches. Vérifie les seuils sur impots.gouv.fr.`],
   [/acompte/, ()=>`<b>Demander un acompte</b><br>Pour un gros devis, tu peux demander 30 % à la signature : fais une facture « Acompte de 30 % sur le devis n° … », puis une facture du reste à la fin.`],
   [/plafond/, ()=>`<b>Le plafond</b><br>La micro-entreprise a un plafond de chiffre d'affaires par an : 83 600 € pour les services, 203 100 € pour la vente (de 2026 à 2028). Tu vois où tu en es sur l'accueil. Attention, le seuil de la TVA est beaucoup plus bas (37 500 € pour les services).`],
   [/sauvegard|perdu|changer de telephone/, ()=>`<b>Sauvegarde</b><br>Tes données sont seulement sur cet appareil. Dans Réglages, « Télécharger une sauvegarde » crée un fichier. Sur un autre téléphone, « Restaurer » le recharge.`],
@@ -976,7 +1058,7 @@ function repondrePlus(q){
   }
   if(c&&(/(historique|factures? de|devis de|combien.*(paye|donne|rapporte)|m a paye|resume|fiche)/.test(n)||n===norm(c.nom))&&!/(fai[st]|cree|nouvelle|\d)/.test(n)){
     const ds=S.docs.filter(d=>d.client===c.id).sort((a,b)=>b.date.localeCompare(a.date));
-    const paye=ds.filter(d=>d.type==="facture"&&d.payeLe).reduce((s,d)=>s+total(d),0),du=ds.filter(d=>d.type==="facture"&&!d.payeLe).reduce((s,d)=>s+total(d),0);
+    const paye=ds.filter(d=>d.type==="facture"&&d.payeLe).reduce((s,d)=>s+total(d),0),du=ds.filter(aPayer).reduce((s,d)=>s+total(d),0);
     return`<b>${esc(c.nom)}</b>${c.contact?" · "+esc(c.contact):""}<br>Payé en tout : <b>${eur(paye)}</b>${du?` · reste à payer : <b>${eur(du)}</b>`:""}<br>${ds.slice(0,5).map(d=>`• ${lienDoc(d)} : ${eur(total(d))} (${statut(d)[0].toLowerCase()})`).join("<br>")||"Aucun document."}<div class="actions mtop">${btnTel(c)}<button class="btn s" data-client="${c.id}">Voir la fiche</button></div>`;
   }
   return null;
@@ -1001,8 +1083,22 @@ document.addEventListener("click",e=>{
   if(act==="convertir"&&d){vue={p:"doc",arg:d.id};actionDoc("convertir")}
   if(act==="declare"){(S.declare=S.declare||[]).push(id);sauver();toast("Déclaration notée");render()}
   if(act==="sauvegarde")exporter();
+  if(act==="sanslogo"){delete S.ent.logo;sauver();render()}
+  if(act==="livreCSV")livreCSV(+id);
 });
-function exporter(){const bl=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="paraphe-sauvegarde-"+today()+".json";a.click();S.sauvegarde=today();sauver();render()}
+function exporter(){const bl=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="reglo-sauvegarde-"+today()+".json";a.click();S.sauvegarde=today();sauver();render()}
+
+/* ---------- QR code de paiement (norme EPC des banques européennes) ---------- */
+function epc(d){
+  const e=S.ent,nom=(e.commercial||e.nom||"").slice(0,70),iban=(e.iban||"").replace(/\s/g,"").toUpperCase();
+  return["BCD","002","1","SCT","",nom,iban,"EUR"+total(d).toFixed(2),"","",("Facture "+d.num).slice(0,140)].join("\n");
+}
+async function remplirQR(root){
+  const cibles=[...(root||document).querySelectorAll("[data-qr]")];if(!cibles.length)return;
+  try{await charge(LIBS.qr)}catch(e){cibles.forEach(c=>c.closest(".qrpay")?.remove());return}
+  qrcode.stringToBytes=qrcode.stringToBytesFuncs["UTF-8"];
+  cibles.forEach(c=>{const d=S.docs.find(x=>x.id===c.dataset.qr);if(!d)return;const q=qrcode(0,"M");q.addData(epc(d));q.make();c.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})});
+}
 
 /* ---------- PDF : créé dans le téléphone, puis partagé ---------- */
 async function fairePDF(d){
@@ -1011,7 +1107,7 @@ async function fairePDF(d){
   const box=document.createElement("div");box.style.cssText="position:fixed;left:-10000px;top:0;width:794px;background:#fff";
   const tmp=document.createElement("div");tmp.innerHTML=voirDoc(d.id);
   const art=tmp.querySelector("article.doc");art.style.cssText="box-shadow:none;border-radius:0;max-width:none;width:794px;padding:56px 60px";
-  box.appendChild(art);document.body.appendChild(box);
+  box.appendChild(art);document.body.appendChild(box);await remplirQR(box);
   try{
     const cv=await h2c(art,{scale:2,backgroundColor:"#ffffff"});
     const {jsPDF}=window.jspdf,pdf=new jsPDF({unit:"mm",format:"a4"});
