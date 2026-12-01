@@ -110,6 +110,18 @@ textarea{min-height:70px;resize:vertical}
 .doc .legal p+p{margin-top:4px}
 .doc .made{margin-top:18px;text-align:center;color:#9aa39c;font-size:10px}
 .mtop{margin-top:14px}
+label.btn{flex-direction:row;font-size:inherit;color:var(--ink);font-weight:600}
+label.btn.s{font-size:.88rem}
+.conseils{display:flex;flex-direction:column}
+.conseil{display:grid;grid-template-columns:10px 1fr auto;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line)}
+.conseil:last-child{border-bottom:0}
+.conseil .actions{justify-content:flex-end}
+.pt{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.pt.err{background:var(--err)}.pt.warn{background:var(--warn)}.pt.info{background:var(--info)}.pt.ok{background:var(--ok)}
+.bulle .conseil{grid-template-columns:10px 1fr;padding:8px 0}.bulle .conseil .actions{grid-column:2;justify-content:flex-start}
+.calme{color:var(--muted)}.calme b{color:var(--ink)}
+.home-c{margin-bottom:14px}
+@media (max-width:860px){.conseil{grid-template-columns:10px 1fr}.conseil .actions{grid-column:2;justify-content:flex-start}}
 .scan{white-space:pre-wrap;font:12px/1.45 ui-monospace,Menlo,monospace;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:10px;max-height:220px;overflow:auto;margin-top:8px}
 .chat{display:flex;flex-direction:column;gap:12px;min-height:60vh}
 .fil{flex:1;display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:55vh;padding:4px}
@@ -315,7 +327,7 @@ function accueil(){
   const prenom=(S.ent.nom||"").split(" ")[0];
   return`<div class="head"><div><h1>Bonjour ${esc(prenom)}</h1><p class="sub">${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}</p></div>
   <div class="actions">${boutonScan()}<button class="btn" data-new="devis">${ico("plus")}Devis</button><button class="btn p" data-new="facture">${ico("plus")}Facture</button></div></div>
-  ${retard.length?`<div class="alert"><span><b>${retard.length} facture${retard.length>1?"s":""} en retard</b> · ${eur(retard.reduce((s,d)=>s+total(d),0))} à relancer</span><button class="btn s" data-filtre="retard">Voir</button></div>`:""}
+  <div class="home-c">${blocConseils()}</div>
   <div class="grid kpis">
     <div class="card kpi"><div class="l">Encaissé ce mois</div><div class="v">${eur(encM)}</div><div class="d">factures payées</div></div>
     <div class="card kpi"><div class="l">À encaisser</div><div class="v">${eur(attente.reduce((s,d)=>s+total(d),0))}</div><div class="d">${attente.length} facture${attente.length>1?"s":""} en attente</div></div>
@@ -323,7 +335,7 @@ function accueil(){
     <div class="card kpi"><div class="l">Cotisations estimées</div><div class="v">${eur(encM*taux/100)}</div><div class="d">${String(taux).replace(".",",")} % du chiffre du mois</div></div>
   </div>
   <div class="grid two">
-    ${blocRecontacter()}<div class="card"><h2>Derniers documents</h2>${recents.length?`<div class="list">${recents.map(rowDoc).join("")}</div>`:`<div class="empty"><b>Aucun document pour l'instant</b>Crée ton premier devis ou ta première facture.</div>`}</div>
+    <div class="card"><h2>Derniers documents</h2>${recents.length?`<div class="list">${recents.map(rowDoc).join("")}</div>`:`<div class="empty"><b>Aucun document pour l'instant</b>Crée ton premier devis ou ta première facture.</div>`}</div>
     <div class="card"><h2>Plafond de l'année ${y}</h2>
       <div class="kpi"><div class="v">${eur(encA)}</div><div class="d">sur ${eur(plafond)} autorisés</div></div>
       <div class="bar" style="height:10px;margin:12px 0"><span style="width:${pct}%;${pct>85?"background:var(--err)":""}"></span></div>
@@ -376,6 +388,7 @@ function reglages(){
   <p class="hint">Valeurs indicatives. Les taux changent chaque année : vérifie sur autoentrepreneur.urssaf.fr.</p>
   <div class="f2"><label>Délai de paiement (jours)<input name="delai" type="number" value="${e.delai??30}"></label>
   <label>Validité des devis (jours)<input name="validiteJ" type="number" value="${e.validiteJ??30}"></label></div>
+  <label>Je déclare à l'URSSAF<select name="periodicite"><option value="mensuelle" ${(e.periodicite||"mensuelle")==="mensuelle"?"selected":""}>Chaque mois</option><option value="trimestrielle" ${e.periodicite==="trimestrielle"?"selected":""}>Chaque trimestre</option></select></label>
   <div><button class="btn p" type="submit">Enregistrer</button></div></form>
   <div class="card stack mtop"><h2>Sauvegarde</h2>
   <p class="sub">Tes données sont enregistrées uniquement sur cet appareil. Télécharge une sauvegarde de temps en temps.</p>
@@ -402,7 +415,7 @@ function editer(id){
     <div class="f2">${fac?`<label>À payer avant le<input type="date" name="echeance" value="${b.echeance}" required></label>`:`<label>Devis valable jusqu'au<input type="date" name="validite" value="${b.validite}"></label>`}
     <label>Objet (facultatif)<input name="objet" value="${esc(b.objet)}" placeholder="Création d'un site vitrine"></label></div></div>
   <div class="card"><h2>Ce que tu factures</h2><div class="lines" id="lines">${b.lignes.map(ligneHTML).join("")}</div>
-  <button type="button" class="btn s mtop" data-ligne>${ico("plus")}Ajouter une ligne</button>
+  ${datalistHTML()}<button type="button" class="btn s mtop" data-ligne>${ico("plus")}Ajouter une ligne</button>
   ${b.texteScan?`<details class="mtop"><summary class="hint" style="cursor:pointer">Voir le texte lu sur le document</summary><pre class="scan">${esc(b.texteScan)}</pre></details>`:""}
   <div class="totals">Total <b id="tot">0 €</b></div><p class="hint" style="text-align:right">TVA non applicable, art. 293 B du CGI</p></div>
   <div class="card"><label>Note pour le client (facultatif)<textarea name="notes" placeholder="Merci pour votre confiance !">${esc(b.notes)}</textarea></label></div>
@@ -410,7 +423,7 @@ function editer(id){
   </form>`;
 }
 function ligneHTML(l,i){
-  return`<div class="line" data-i="${i}"><input class="ld" name="d" placeholder="Désignation (ex. Site vitrine 3 pages)" value="${esc(l.d)}" aria-label="Désignation">
+  return`<div class="line" data-i="${i}"><input class="ld" name="d" list="catalogue" autocomplete="off" placeholder="Désignation (ex. Site vitrine 3 pages)" value="${esc(l.d)}" aria-label="Désignation">
   <input name="q" type="number" step="any" min="0" value="${l.q}" aria-label="Quantité" placeholder="Qté">
   <input name="pu" type="number" step="0.01" min="0" value="${l.pu}" aria-label="Prix unitaire" placeholder="Prix €">
   <span class="tot">${eur((+l.q||0)*(+l.pu||0))}</span>
@@ -438,7 +451,8 @@ function voirDoc(id){
   <div class="actions">
    ${fac&&!d.payeLe?`<button class="btn p" data-act="paye">Marquer payée</button>`:""}
    ${fac&&d.payeLe?`<button class="btn" data-act="nonpaye">Annuler le paiement</button>`:""}
-   ${fac&&!d.payeLe&&d.echeance<today()?`<button class="btn" data-act="relance">Copier une relance</button>`:""}
+   <button class="btn" data-ia="envoyer:${d.id}">Envoyer</button>
+   ${(fac&&!d.payeLe)||(!fac&&!d.converti&&d.etat!=="refuse")?`<button class="btn" data-ia="relance:${d.id}">Relancer${d.relances?.length?" ("+d.relances.length+")":""}</button>`:""}
    ${!fac&&!d.converti?`<button class="btn p" data-act="convertir">Transformer en facture</button>`:""}
    ${!fac&&!d.converti&&d.etat!=="accepte"?`<button class="btn" data-act="accepte">Accepté</button>`:""}
    <button class="btn" data-act="print">${ico("print")}PDF / Imprimer</button>
@@ -500,7 +514,8 @@ function actionDoc(act){
   if(act==="nonpaye"){d.payeLe=null;sauver();render()}
   if(act==="accepte"){d.etat="accepte";sauver();render()}
   if(act==="print")window.print();
-  if(act==="relance"){
+  if(act==="relance"){relancer(d);return}
+  if(act==="relanceAncienne"){
     const c=client(d.client)||{},e=S.ent;
     const txt=`Bonjour,\n\nSauf erreur de ma part, la facture n° ${d.num} du ${fdate(d.date)}, d'un montant de ${eur(total(d))}, devait être réglée le ${fdate(d.echeance)}.\n\nPourriez-vous me dire quand le paiement sera effectué ?${e.iban?"\n\nPour rappel, mon IBAN : "+e.iban:""}\n\nMerci d'avance et bonne journée,\n${e.nom}`;
     navigator.clipboard?.writeText(txt).then(()=>toast("Relance copiée, colle-la dans ton mail"),()=>modal(`<h2>Relance</h2><textarea style="min-height:220px">${esc(txt)}</textarea><div class="actions mtop"><button class="btn" data-close>Fermer</button></div>`));
@@ -546,7 +561,7 @@ document.addEventListener("click",e=>{
   else if("plus" in D)modalPlus();
   else if("close" in D)fermer();
   else if(D.act==="essai"){S.plus={fin:addDays(today(),14),essai:true};sauver();fermer();toast("Facto+ activé pour 14 jours");render()}
-  else if(D.act==="export"){const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="facto-sauvegarde-"+today()+".json";a.click()}
+  else if(D.act==="export")exporter();
   else if(D.act&&D.act!=="import")actionDoc(D.act);
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")fermer()});
@@ -690,7 +705,7 @@ const boutonScan=()=>`<label class="btn" title="Photo, image ou PDF">${ico("scan
 /* ---------- Assistant ---------- */
 // Comprend des demandes simples en français et fait l'action. Pas d'IA en ligne pour l'instant.
 let fil=[{de:"ia",t:"Bonjour ! Dis-moi ce que tu veux faire, par exemple « facture de 300 € pour Dupont pour un site vitrine » ou « qui me doit de l'argent ? »."}];
-const EXEMPLES=["Facture de 450 € pour Boulangerie Dupont pour un site vitrine","Devis de 690 € pour Salon Lumière","Qui me doit de l'argent ?","Combien j'ai encaissé ce mois ?","Combien je dois payer à l'URSSAF ?","Qui je dois rappeler ?","Rappeler Sophie Bernard demain","Marque la facture de Dupont payée","Relance Salon Lumière","Ajoute le client Garage Petit 06 11 22 33 44"];
+const EXEMPLES=["Qu'est-ce que je dois faire aujourd'hui ?","Facture de 450 € pour Boulangerie Dupont pour un site vitrine","Mon client ne paie pas, je fais comment ?","Refais la facture de Boulangerie Dupont","Devis en attente","Comment déclarer à l'URSSAF ?","Devis de 690 € pour Salon Lumière","Qui me doit de l'argent ?","Combien j'ai encaissé ce mois ?","Combien je dois payer à l'URSSAF ?","Qui je dois rappeler ?","Rappeler Sophie Bernard demain","Marque la facture de Dupont payée","Relance Salon Lumière","Ajoute le client Garage Petit 06 11 22 33 44"];
 const norm=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 function trouverClient(q){
   const n=" "+norm(q)+" ";let best=null,score=0;
@@ -761,8 +776,8 @@ function repondre(q){
   if(/relan/.test(n)){
     const cand=nonPayees.filter(d=>(!c||d.client===c.id)).sort((a,b)=>a.echeance.localeCompare(b.echeance));
     if(!cand.length)return"Aucune facture à relancer.";
-    const d=cand[0];vue={p:"doc",arg:d.id};actionDoc("relance");vue={p:"assistant"};
-    return`J'ai copié un message de relance pour ${lienDoc(d)} (${esc(client(d.client)?.nom||"")}, ${eur(total(d))}). Colle-le dans ton mail ou ton SMS.`;
+    const d=cand[0];setTimeout(()=>relancer(d),300);
+    return`Voici la relance pour ${lienDoc(d)} (${esc(client(d.client)?.nom||"")}, ${eur(total(d))}). Tu peux l'envoyer par mail ou SMS.`;
   }
   // argent
   if(/(urssaf|cotisation|declar)/.test(n)){
@@ -782,6 +797,7 @@ function repondre(q){
   }
   if(c&&/(info|qui est|numero|telephone|tel\b|appel)/.test(n))return`<b>${esc(c.nom)}</b>${c.contact?" · "+esc(c.contact):""}<br>${telLien(c.tel)}${c.email?"<br>"+esc(c.email):""}`;
   if(/^(bonjour|salut|coucou|hello|merci)/.test(n))return"Avec plaisir ! Qu'est-ce que je fais pour toi ?";
+  const faq=aideQuestion(n);if(faq)return faq;
   return`Je n'ai pas compris. Je sais faire ces choses-là :<br>${EXEMPLES.slice(0,6).map(e=>"• "+esc(e)).join("<br>")}<br><span class="hint">Une IA plus intelligente arrive bientôt dans Facto+.</span>`;
 }
 function assistant(){
@@ -793,13 +809,194 @@ function assistant(){
 function demander(q){
   q=q.trim();if(!q)return;
   fil.push({de:"moi",t:esc(q)});
-  let r;try{r=repondre(q)}catch(e){r="Oups, je n'ai pas réussi. Essaie autrement."}
+  let r;try{r=repondrePlus(q)??repondre(q)}catch(e){r="Oups, je n'ai pas réussi. Essaie autrement."}
   fil.push({de:"ia",t:r});
   if(vue.p==="assistant"){render();const f=document.getElementById("fil");if(f)f.scrollTop=f.scrollHeight;document.querySelector('[data-form="ia"] input')?.focus()}
 }
 document.addEventListener("submit",e=>{if(e.target.dataset.form==="ia"){e.preventDefault();demander(e.target.elements.q.value)}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ex]");if(b){e.preventDefault();demander(b.dataset.ex)}});
 document.addEventListener("change",e=>{if(e.target.matches("[data-scan]")){scanner(e.target.files[0]);e.target.value=""}});
+
+/* ---------- Aide : conseils du jour, relances, envoi, réponses ---------- */
+const jours=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
+const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+const finMois=(y,m)=>new Date(Date.UTC(y,m+1,0)).toISOString().slice(0,10); // m : 0-11
+const btnIA=(act,label,p)=>`<button class="btn s${p?" p":""}" data-ia="${act}">${label}</button>`;
+const btnTel=c=>c&&c.tel?`<a class="btn s" href="tel:${esc(c.tel.replace(/[^0-9+]/g,""))}">${ico("phone")}Appeler</a>`:"";
+
+// Les relances montent d'un cran avec le retard.
+function relanceTexte(d){
+  const c=client(d.client)||{},e=S.ent,r=jours(d.echeance,today()),pro=!!c.siret;
+  const bonjour=c.contact?`Bonjour ${c.contact.split(" ")[0]},`:"Bonjour,";
+  if(d.type==="devis")return{niveau:"Relance du devis",objet:`Votre devis ${d.num}`,texte:`${bonjour}\n\nJe reviens vers vous au sujet du devis n° ${d.num} du ${fdate(d.date)} (${eur(total(d))}).\n\nAvez-vous eu le temps de le regarder ? Je reste disponible si vous avez des questions ou si vous souhaitez ajuster quelque chose.\n\nBonne journée,\n${e.nom}${e.tel?"\n"+e.tel:""}`};
+  if(r<=0)return{niveau:"Petit rappel avant l'échéance",objet:`Facture ${d.num}`,texte:`${bonjour}\n\nPetit rappel : la facture n° ${d.num} (${eur(total(d))}) arrive à échéance le ${fdate(d.echeance)}.${e.iban?"\n\nVous pouvez la régler par virement : IBAN "+e.iban:""}\n\nMerci et bonne journée,\n${e.nom}`};
+  if(r<15)return{niveau:"1re relance (aimable)",objet:`Facture ${d.num} : rappel de paiement`,texte:`${bonjour}\n\nSauf erreur de ma part, la facture n° ${d.num} du ${fdate(d.date)}, d'un montant de ${eur(total(d))}, devait être réglée le ${fdate(d.echeance)}.\n\nPourriez-vous me dire quand le paiement sera effectué ?${e.iban?"\n\nPour rappel, mon IBAN : "+e.iban:""}\n\nMerci d'avance et bonne journée,\n${e.nom}`};
+  if(r<30)return{niveau:"2e relance (ferme)",objet:`Facture ${d.num} impayée : 2e relance`,texte:`${bonjour}\n\nMalgré mon précédent message, la facture n° ${d.num} du ${fdate(d.date)} (${eur(total(d))}) n'est toujours pas réglée. Elle est en retard de ${r} jours.\n\nMerci de procéder au paiement sous 8 jours.${e.iban?" IBAN : "+e.iban:""}\n\nSans retour de votre part, je serai obligé(e) d'appliquer les pénalités de retard prévues sur la facture.\n\nCordialement,\n${e.nom}`};
+  return{niveau:"Mise en demeure (lettre recommandée conseillée)",objet:`Mise en demeure de payer : facture ${d.num}`,texte:`${e.commercial||e.nom}\n${e.adresse}\nSIRET ${e.siret}\n\n${c.nom||""}\n${c.adresse||""}\n\nLe ${fdate(today())}\n\nObjet : mise en demeure de payer\n\nMadame, Monsieur,\n\nMalgré mes relances, la facture n° ${d.num} du ${fdate(d.date)}, d'un montant de ${eur(total(d))}, échue le ${fdate(d.echeance)}, reste impayée.\n\nPar la présente, je vous mets en demeure de régler cette somme sous 8 jours à compter de la réception de ce courrier, augmentée des pénalités de retard prévues sur la facture${pro?" et de l'indemnité forfaitaire de 40 € pour frais de recouvrement":""}.\n\nÀ défaut de paiement dans ce délai, je me réserve le droit d'engager une procédure de recouvrement (injonction de payer).\n\nVeuillez agréer, Madame, Monsieur, mes salutations distinguées.\n\n${e.nom}`};
+}
+function modalMessage(titre,sous,objet,texte,c,doc){
+  const mail=c&&c.email?`mailto:${encodeURIComponent(c.email)}?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(texte)}`:`mailto:?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(texte)}`;
+  const sms=c&&c.tel?`sms:${c.tel.replace(/[^0-9+]/g,"")}?&body=${encodeURIComponent(texte.length>600?texte.slice(0,600)+"…":texte)}`:"";
+  modal(`<h2 style="font-size:1.2rem">${esc(titre)}</h2>${sous?`<p class="sub">${sous}</p>`:""}
+  <textarea id="msg" style="min-height:230px;margin-top:10px">${esc(texte)}</textarea>
+  ${doc?`<p class="hint mtop">Pour joindre le document : clique sur « PDF / Imprimer », choisis « Enregistrer en PDF », puis ajoute le fichier à ton mail.</p>`:""}
+  <div class="actions mtop"><a class="btn p" href="${mail}" data-envoye>Ouvrir dans mon mail</a>${sms?`<a class="btn" href="${sms}" data-envoye>Envoyer par SMS</a>`:""}<button class="btn" data-ia="copier">Copier</button><button class="btn" data-close>Fermer</button></div>`);
+}
+function relancer(d){
+  const r=relanceTexte(d),c=client(d.client);
+  d.relances=(d.relances||[]);
+  const deja=d.relances.length?` · déjà relancé ${d.relances.length} fois, la dernière le ${fdate(d.relances[d.relances.length-1])}`:"";
+  modalMessage(r.niveau,`${esc(c?.nom||"")} · ${eur(total(d))}${deja}`,r.objet,r.texte,c,false);
+  window._relanceDoc=d.id;
+}
+function envoyer(d){
+  const c=client(d.client)||{},e=S.ent,fac=d.type==="facture";
+  const bonjour=c.contact?`Bonjour ${c.contact.split(" ")[0]},`:"Bonjour,";
+  const texte=fac?`${bonjour}\n\nVeuillez trouver ci-joint la facture n° ${d.num} d'un montant de ${eur(total(d))}, à régler avant le ${fdate(d.echeance)}.${e.iban?"\n\nRèglement par virement : IBAN "+e.iban:""}\n\nMerci pour votre confiance,\n${e.nom}${e.tel?"\n"+e.tel:""}`
+   :`${bonjour}\n\nComme convenu, voici le devis n° ${d.num} d'un montant de ${eur(total(d))}, valable jusqu'au ${fdate(d.validite)}.\n\nPour l'accepter, il suffit de me le renvoyer signé avec la mention « Bon pour accord », ou de me répondre par mail.\n\nJe reste disponible pour toute question.\n\nBonne journée,\n${e.nom}${e.tel?"\n"+e.tel:""}`;
+  modalMessage(fac?"Envoyer la facture":"Envoyer le devis",c.email?"À "+esc(c.email):"Ce client n'a pas d'adresse mail : ajoute-la dans sa fiche.",`${fac?"Facture":"Devis"} ${d.num}${e.commercial?" · "+e.commercial:""}`,texte,c,true);
+  window._envoiDoc=d.id;
+}
+
+// Ce qu'il y a à faire aujourd'hui, avec les boutons pour le faire.
+function conseils(){
+  const L=[],t=today(),fac=S.docs.filter(d=>d.type==="facture"),e=S.ent||{};
+  fac.filter(d=>!d.payeLe&&d.echeance<t).sort((a,b)=>a.echeance.localeCompare(b.echeance)).forEach(d=>{
+    const c=client(d.client),r=jours(d.echeance,t);
+    L.push({k:"err",t:`<b>${esc(c?.nom||"Un client")}</b> n'a pas payé ${eur(total(d))} : ${r} jour${r>1?"s":""} de retard.`,a:btnIA("relance:"+d.id,relanceTexte(d).niveau.split(" (")[0],1)+btnTel(c)+btnIA("paye:"+d.id,"Il a payé")});
+  });
+  fac.filter(d=>!d.payeLe&&d.echeance>=t&&jours(t,d.echeance)<=3).forEach(d=>{
+    const c=client(d.client);L.push({k:"warn",t:`La facture de <b>${esc(c?.nom||"")}</b> (${eur(total(d))}) arrive à échéance ${d.echeance===t?"aujourd'hui":"le "+fdate(d.echeance)}.`,a:btnIA("paye:"+d.id,"Il a payé")+btnIA("relance:"+d.id,"Petit rappel")});
+  });
+  listeRecontacter().filter(c=>!c.quand||c.quand<=t).forEach(c=>L.push({k:"info",t:`Rappeler <b>${esc(c.nom)}</b>${c.pourquoi?" : "+esc(c.pourquoi):""}.`,a:btnTel(c)+`<button class="btn s" data-fait="${c.id}">Fait</button>`}));
+  S.docs.filter(d=>d.type==="devis"&&!d.converti&&d.etat!=="refuse"&&d.etat!=="accepte"&&(!d.validite||d.validite>=t)&&jours(d.date,t)>=7).forEach(d=>{
+    const c=client(d.client);L.push({k:"info",t:`Le devis pour <b>${esc(c?.nom||"")}</b> (${eur(total(d))}) attend une réponse depuis ${jours(d.date,t)} jours.`,a:btnIA("relance:"+d.id,"Relancer le devis",1)+btnTel(c)+btnIA("accepte:"+d.id,"Il a accepté")});
+  });
+  S.docs.filter(d=>d.type==="devis"&&d.etat==="accepte"&&!d.converti).forEach(d=>{
+    const c=client(d.client);L.push({k:"ok",t:`Le devis de <b>${esc(c?.nom||"")}</b> est accepté : pense à faire la facture.`,a:btnIA("convertir:"+d.id,"Faire la facture",1)});
+  });
+  if(S.ent&&fac.length){
+    const now=new Date(),y=now.getFullYear(),m=now.getMonth();
+    if((e.periodicite||"mensuelle")==="mensuelle"){
+      const pm=m===0?11:m-1,py=m===0?y-1:y,cle=`${py}-${String(pm+1).padStart(2,"0")}`;
+      if(!(S.declare||[]).includes(cle)){
+        const ca=fac.filter(d=>d.payeLe&&d.payeLe.slice(0,7)===cle).reduce((s,d)=>s+total(d),0);
+        L.push({k:"warn",t:`Déclare ton chiffre de <b>${MOIS[pm]}</b> à l'URSSAF : <b>${eur(ca)}</b>${ca?"":" (déclare 0 € quand même)"}, avant le ${fdate(finMois(y,m))}.`,a:`<a class="btn s p" href="https://www.autoentrepreneur.urssaf.fr" target="_blank" rel="noopener">Site de l'URSSAF</a>`+btnIA("declare:"+cle,"C'est déclaré")});
+      }
+    }else if([0,3,6,9].includes(m)){
+      const q=m===0?4:m/3,py=m===0?y-1:y,cle=`${py}-T${q}`,mois=[0,1,2].map(i=>`${py}-${String((q-1)*3+i+1).padStart(2,"0")}`);
+      if(!(S.declare||[]).includes(cle)){
+        const ca=fac.filter(d=>d.payeLe&&mois.includes(d.payeLe.slice(0,7))).reduce((s,d)=>s+total(d),0);
+        L.push({k:"warn",t:`Déclare ton chiffre du <b>${q}${q===1?"er":"e"} trimestre</b> à l'URSSAF : <b>${eur(ca)}</b>, avant le ${fdate(finMois(y,m))}.`,a:`<a class="btn s p" href="https://www.autoentrepreneur.urssaf.fr" target="_blank" rel="noopener">Site de l'URSSAF</a>`+btnIA("declare:"+cle,"C'est déclaré")});
+      }
+    }
+    const act=ACTIVITES[e.activite]||ACTIVITES.services,pl=e.plafond??act.plafond;
+    const ca=fac.filter(d=>d.payeLe&&d.payeLe.slice(0,4)===String(y)).reduce((s,d)=>s+total(d),0);
+    if(ca>pl*.8)L.push({k:"err",t:`Tu as atteint ${Math.round(ca/pl*100)} % du plafond de la micro-entreprise cette année. Renseigne-toi avant de le dépasser.`,a:""});
+  }
+  if(S.ent&&!S.demo){
+    if(!e.iban)L.push({k:"mute",t:"Ajoute ton IBAN : il s'affichera sur tes factures et tu seras payé plus vite.",a:`<button class="btn s" data-go="reglages">Ajouter</button>`});
+    if(S.docs.length>=3&&(!S.sauvegarde||jours(S.sauvegarde,t)>30))L.push({k:"mute",t:"Tes factures sont seulement sur cet appareil. Fais une sauvegarde au cas où tu le perdrais.",a:btnIA("sauvegarde","Télécharger la sauvegarde")});
+  }
+  if(!S.docs.length)L.push({k:"info",t:"Commence par ton premier devis : tu pourras le transformer en facture en 1 clic.",a:`<button class="btn s p" data-new="devis">Faire un devis</button>`+boutonScan()});
+  return L;
+}
+function blocConseils(){
+  const L=conseils();
+  if(!L.length)return`<div class="card span2 calme"><b>Tout est à jour.</b> Rien à faire aujourd'hui, profite. ☕</div>`;
+  return`<div class="card span2"><h2>À faire aujourd'hui (${L.length})</h2><div class="conseils">${L.map(x=>`<div class="conseil"><span class="pt ${x.k}"></span><div class="ct">${x.t}</div><div class="actions">${x.a}</div></div>`).join("")}</div></div>`;
+}
+
+// Catalogue : ce que tu as déjà facturé, pour ne pas tout retaper.
+function catalogue(){
+  const m=new Map();[...S.docs].sort((a,b)=>a.cree-b.cree).forEach(d=>d.lignes.forEach(l=>{if(l.d&&l.d.trim())m.set(l.d.trim(),l.pu)}));
+  return m;
+}
+function datalistHTML(){return`<datalist id="catalogue">${[...catalogue()].map(([d,pu])=>`<option value="${esc(d)}">${pu?eur(+pu):""}</option>`).join("")}</datalist>`}
+document.addEventListener("change",e=>{
+  if(e.target.matches(".line [name=d]")){
+    const pu=catalogue().get(e.target.value.trim()),row=e.target.closest(".line"),p=row.querySelector("[name=pu]");
+    if(pu&&!p.value){p.value=pu;majTotaux();toast("Prix repris de tes anciens documents")}
+  }
+});
+
+// Réponses aux questions courantes.
+const FAQ=[
+  [/urssaf|declar|cotis/, ()=>`<b>Déclarer à l'URSSAF</b><br>Tu déclares l'argent <b>encaissé</b> (pas facturé) chaque mois ou chaque trimestre sur autoentrepreneur.urssaf.fr, même si c'est 0 €. Les cotisations sont un pourcentage de ce chiffre. Ta périodicité se règle dans Réglages, et je te le rappelle dans « À faire aujourd'hui ».`],
+  [/mention|obligatoire|legal/, ()=>`<b>Mentions obligatoires</b><br>Facto les met toutes seules : ton nom avec « EI », ton adresse et ton SIRET, le numéro et la date, le client, le détail des lignes, le total, « TVA non applicable, art. 293 B du CGI », l'échéance, les pénalités de retard et, si le client est une entreprise, l'indemnité de 40 €. Remplis bien ta fiche dans Réglages.`],
+  [/pas paye|paie pas|impaye|recouvr|injonction|mise en demeure/, ()=>`<b>Un client ne paie pas ?</b><br>1. Un petit rappel aimable (je te le prépare).<br>2. Après 15 jours, une 2e relance plus ferme.<br>3. Après 30 jours, une mise en demeure, de préférence en lettre recommandée.<br>4. Si rien ne bouge, l'injonction de payer auprès du tribunal (démarche sur service-public.fr).<br>Le bouton « Relancer » choisit tout seul le bon niveau selon le retard.`],
+  [/numero|numerot/, ()=>`<b>Numérotation</b><br>Les factures doivent se suivre sans trou (F-2026-001, 002…). Facto numérote tout seul. Ne supprime pas une facture envoyée : si elle est fausse, refais-en une nouvelle.`],
+  [/tva/, ()=>`<b>La TVA</b><br>En micro-entreprise, tu ne factures pas de TVA tant que tu restes sous les seuils de la franchise. C'est pour ça que la mention « TVA non applicable, art. 293 B du CGI » est sur tes documents. Si ton chiffre augmente beaucoup, vérifie les seuils sur impots.gouv.fr.`],
+  [/acompte/, ()=>`<b>Demander un acompte</b><br>Pour un gros devis, tu peux demander 30 % à la signature : fais une facture « Acompte de 30 % sur le devis n° … », puis une facture du reste à la fin.`],
+  [/plafond/, ()=>`<b>Le plafond</b><br>La micro-entreprise a un plafond de chiffre d'affaires par an. Tu vois où tu en es sur l'accueil. Les montants changent : vérifie-les sur autoentrepreneur.urssaf.fr.`],
+  [/sauvegard|perdu|changer de telephone/, ()=>`<b>Sauvegarde</b><br>Tes données sont seulement sur cet appareil. Dans Réglages, « Télécharger une sauvegarde » crée un fichier. Sur un autre téléphone, « Restaurer » le recharge.`],
+];
+function aideQuestion(n){for(const [re,f] of FAQ)if(re.test(n))return f();return null}
+
+// Nouvelles demandes comprises par l'assistant (testées avant les autres).
+function repondrePlus(q){
+  const n=norm(q),c=trouverClient(q),t=today();
+  if(/^(aide|help|\?|que sais tu faire|tu sais faire quoi)/.test(n))return`Je peux :<br>• faire un devis ou une facture (« facture de 300 € pour Dupont »)<br>• refaire la dernière facture d'un client (« refais la facture de Dupont »)<br>• transformer un devis en facture<br>• relancer un client qui ne paie pas<br>• te dire qui te doit de l'argent, ton chiffre du mois ou d'un mois précis<br>• te rappeler d'appeler quelqu'un<br>• répondre à tes questions : URSSAF, TVA, mentions, impayés, acompte…`;
+  if(/(a faire|quoi faire|que dois je faire|programme|conseil|aujourd)/.test(n)&&!/(rappel|facture de|devis de)/.test(n)){
+    const L=conseils();return L.length?`Voici ce que je te conseille :<div class="conseils">${L.map(x=>`<div class="conseil"><span class="pt ${x.k}"></span><div class="ct">${x.t}</div><div class="actions">${x.a}</div></div>`).join("")}</div>`:"Rien à faire aujourd'hui, tout est à jour. ☕";
+  }
+  if(/(comment|c est quoi|qu est ce|pourquoi|dois je|faut il|est ce que)/.test(n)){const r=aideQuestion(n);if(r)return r}
+  if(/(transforme|convertir|passe).*(devis).*(facture)|devis.*en facture/.test(n)){
+    const d=S.docs.filter(x=>x.type==="devis"&&!x.converti&&(!c||x.client===c.id)).sort((a,b)=>b.date.localeCompare(a.date))[0];
+    if(!d)return c?`Pas de devis en cours pour ${esc(c.nom)}.`:"Pas de devis en cours.";
+    return`${lienDoc(d)} de ${esc(client(d.client)?.nom||"")} (${eur(total(d))}) ?<div class="actions mtop">${btnIA("convertir:"+d.id,"Oui, faire la facture",1)}</div>`;
+  }
+  if(/(refai|refaire|duplique|meme facture|comme la derniere|comme le mois dernier|recommence)/.test(n)){
+    const type=/devis/.test(n)?"devis":"facture";
+    const d=S.docs.filter(x=>x.type===type&&(!c||x.client===c.id)).sort((a,b)=>b.date.localeCompare(a.date))[0];
+    if(!d)return`Je n'ai pas trouvé d'ancien${type==="facture"?"ne facture":" devis"}${c?" pour "+esc(c.nom):""}.`;
+    vue={p:"doc",arg:d.id};setTimeout(()=>actionDoc("dupliquer"),600);
+    return`Je reprends ${lienDoc(d)} (${eur(total(d))}) avec la date d'aujourd'hui. Vérifie et enregistre.`;
+  }
+  if(/devis/.test(n)&&/(attente|en cours|reponse|pas repondu|ouverts?)/.test(n)){
+    const l=S.docs.filter(d=>d.type==="devis"&&!d.converti&&d.etat!=="refuse");
+    return l.length?`Devis en cours :<br>`+l.map(d=>`• ${esc(client(d.client)?.nom||"")} : ${eur(total(d))}, ${lienDoc(d)} (${statut(d)[0].toLowerCase()}, il y a ${jours(d.date,t)} j) ${btnIA("relance:"+d.id,"Relancer")}`).join("<br>"):"Aucun devis en attente.";
+  }
+  if(/(envoie|envoyer|mail)/.test(n)&&/(facture|devis)/.test(n)){
+    const type=/devis/.test(n)?"devis":"facture";
+    const d=S.docs.filter(x=>x.type===type&&(!c||x.client===c.id)).sort((a,b)=>b.cree-a.cree)[0];
+    if(!d)return"Je n'ai pas trouvé le document.";
+    setTimeout(()=>envoyer(d),300);return`J'ouvre l'envoi de ${lienDoc(d)}${c?" à "+esc(c.nom):""}.`;
+  }
+  const mi=MOIS.findIndex(m=>n.includes(norm(m)));
+  if(mi>=0&&/(chiffre|encaisse|gagne|combien|ca\b)/.test(n)){
+    const y=+t.slice(0,4),an=+(q.match(/20\d\d/)||[0])[0]||(mi>new Date().getMonth()?y-1:y),cle=`${an}-${String(mi+1).padStart(2,"0")}`;
+    const ca=S.docs.filter(d=>d.type==="facture"&&d.payeLe&&d.payeLe.slice(0,7)===cle).reduce((s,d)=>s+total(d),0);
+    return`En ${MOIS[mi]} ${an}, tu as encaissé <b>${eur(ca)}</b>.`;
+  }
+  if(c&&(/(historique|factures? de|devis de|combien.*(paye|donne|rapporte)|m a paye|resume|fiche)/.test(n)||n===norm(c.nom))&&!/(fai[st]|cree|nouvelle|\d)/.test(n)){
+    const ds=S.docs.filter(d=>d.client===c.id).sort((a,b)=>b.date.localeCompare(a.date));
+    const paye=ds.filter(d=>d.type==="facture"&&d.payeLe).reduce((s,d)=>s+total(d),0),du=ds.filter(d=>d.type==="facture"&&!d.payeLe).reduce((s,d)=>s+total(d),0);
+    return`<b>${esc(c.nom)}</b>${c.contact?" · "+esc(c.contact):""}<br>Payé en tout : <b>${eur(paye)}</b>${du?` · reste à payer : <b>${eur(du)}</b>`:""}<br>${ds.slice(0,5).map(d=>`• ${lienDoc(d)} : ${eur(total(d))} (${statut(d)[0].toLowerCase()})`).join("<br>")||"Aucun document."}<div class="actions mtop">${btnTel(c)}<button class="btn s" data-client="${c.id}">Voir la fiche</button></div>`;
+  }
+  return null;
+}
+
+// Clics sur les boutons de l'aide.
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-ia],[data-envoye]");if(!b)return;
+  if(b.dataset.envoye!==undefined){
+    const id=window._relanceDoc;if(id){const d=S.docs.find(x=>x.id===id);if(d){(d.relances=d.relances||[]).push(today());sauver()}window._relanceDoc=null}
+    const ev=window._envoiDoc;if(ev){const d=S.docs.find(x=>x.id===ev);if(d&&!d.envoyeLe){d.envoyeLe=today();sauver()}window._envoiDoc=null}
+    setTimeout(()=>{fermer();render()},300);return;
+  }
+  e.preventDefault();
+  const [act,id]=b.dataset.ia.split(":"),d=id&&S.docs.find(x=>x.id===id);
+  if(act==="copier"){const v=document.getElementById("msg").value;navigator.clipboard?.writeText(v).then(()=>toast("Copié"),()=>{document.getElementById("msg").select();toast("Sélectionné : fais Copier")});const rd=window._relanceDoc&&S.docs.find(x=>x.id===window._relanceDoc);if(rd){(rd.relances=rd.relances||[]).push(today());sauver();window._relanceDoc=null}return}
+  if(act==="relance"&&d)relancer(d);
+  if(act==="envoyer"&&d)envoyer(d);
+  if(act==="paye"&&d){d.payeLe=today();sauver();toast("Bien noté, facture payée");render()}
+  if(act==="accepte"&&d){d.etat="accepte";sauver();toast("Devis accepté");render()}
+  if(act==="convertir"&&d){vue={p:"doc",arg:d.id};actionDoc("convertir")}
+  if(act==="declare"){(S.declare=S.declare||[]).push(id);sauver();toast("Déclaration notée");render()}
+  if(act==="sauvegarde")exporter();
+});
+function exporter(){const bl=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="facto-sauvegarde-"+today()+".json";a.click();S.sauvegarde=today();sauver();render()}
 
 /* ---------- Démarrage ---------- */
 if(!S.ent&&!S.docs.length)S=exemple();
