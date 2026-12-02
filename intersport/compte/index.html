@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mon compte et ma carte club | Intersport (maquette étudiante)</title>
+<meta name="description" content="Votre carte club, vos commandes web et magasin, vos envies et vos alertes.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1d3a">
+<link rel="canonical" href="https://matheoguz.github.io/intersport/compte/">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/data.js" defer></script>
+<script src="../assets/app.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://matheoguz.github.io/intersport/"},{"@type":"ListItem","position":2,"name":"Mon compte"}]}</script>
+</head>
+<body data-root="../" class="">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<div class="demo" role="note">Maquette réalisée pour un <b>projet étudiant (BUT TC)</b>. Site non officiel, sans lien avec Intersport. Produits, prix, stocks, magasins et avis fictifs.</div>
+<div class="topbar"><div class="wrap"><span>Retrait gratuit en magasin en 1 h</span><span>Livraison offerte dès 50 €</span><span>Retours gratuits en magasin sous 30 jours</span></div></div>
+<header class="site"><div class="wrap hd">
+  <button class="ic burger" data-open="menu" aria-label="Ouvrir le menu"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a href="../" class="logo" aria-label="Intersport, accueil"><i aria-hidden="true"></i>INTERSPORT</a>
+  <nav class="main" aria-label="Rubriques">
+    <div class="dd"><a href="../homme/" class="dd-t">Homme</a><div class="dd-p"><div><b>Par type</b><a href="../homme/chaussures/">Chaussures</a><a href="../homme/textile/">Vêtements</a><a href="../homme/materiel/">Matériel</a></div><div><b>Par sport</b><a href="../sports/running/">Running</a><a href="../sports/randonnee/">Randonnée</a><a href="../sports/velo/">Vélo</a><a href="../sports/ski/">Ski</a><a href="../sports/football/">Football</a><a href="../sports/fitness/">Fitness</a></div></div></div><div class="dd"><a href="../femme/" class="dd-t">Femme</a><div class="dd-p"><div><b>Par type</b><a href="../femme/chaussures/">Chaussures</a><a href="../femme/textile/">Vêtements</a><a href="../femme/materiel/">Matériel</a></div><div><b>Par sport</b><a href="../sports/running/">Running</a><a href="../sports/velo/">Vélo</a><a href="../sports/ski/">Ski</a><a href="../sports/fitness/">Fitness</a></div></div></div><div class="dd"><a href="../enfant/" class="dd-t">Enfant</a><div class="dd-p"><div><b>Par type</b><a href="../enfant/chaussures/">Chaussures</a><a href="../enfant/textile/">Vêtements</a><a href="../enfant/materiel/">Matériel</a></div><div><b>Par sport</b><a href="../sports/velo/">Vélo</a><a href="../sports/ski/">Ski</a><a href="../sports/football/">Football</a></div></div></div>
+    <div class="dd"><a href="../sports/" class="dd-t">Sports</a><div class="dd-p"><div><b>Tous les sports</b><a href="../sports/running/">Running</a><a href="../sports/randonnee/">Randonnée</a><a href="../sports/velo/">Vélo</a><a href="../sports/ski/">Ski</a><a href="../sports/football/">Football</a><a href="../sports/fitness/">Fitness</a></div></div></div>
+    <div class="dd"><a href="../marques/" class="dd-t">Marques</a><div class="dd-p"><div><b>Nos marques</b><a href="../marques/energetics/">Energetics</a><a href="../marques/mckinley/">McKinley</a><a href="../marques/nakamura/">Nakamura</a><a href="../marques/firefly/">Firefly</a><a href="../marques/pro-touch/">Pro Touch</a><a href="../marques/tecnopro/">Tecnopro</a></div></div></div>
+    <a href="../services/" class="dd-t">Services</a>
+    <a href="../promotions/" class="dd-t promo">Promos</a>
+  </nav>
+  <form class="search" action="../recherche/" method="get" role="search"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" placeholder="Chaussures de running, vélo, ski…" aria-label="Rechercher un produit" autocomplete="off"><div class="sugg" hidden></div></form>
+  <div class="icons">
+    <a href="../magasins/" class="ic store-btn" aria-label="Mon magasin"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="lbl"><small>Mon magasin</small><span data-mag>Choisir</span></span></a>
+    <a href="../compte/" class="ic" aria-label="Mon compte"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+    <button class="ic" data-open="drawer" aria-label="Ouvrir le panier"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" data-count>0</span></button>
+  </div>
+</div></header>
+<nav class="crumbs wrap" aria-label="Fil d'Ariane"><a href="../">Accueil</a> / <span aria-current="page">Mon compte</span></nav>
+<main id="contenu">
+
+<section class="wrap acct" data-account>
+  <div data-out><h1>Mon compte</h1><p class="lead">Une seule carte pour vos achats en ligne et en magasin. Pas de mot de passe : on vous envoie un lien de connexion par e-mail.</p>
+    <form class="box resa-box" data-login style="margin-top:24px;max-width:520px"><label class="lab">Prénom<input class="inp" name="prenom" required autocomplete="given-name"></label><label class="lab">E-mail<input class="inp" type="email" name="email" required autocomplete="email"></label><label class="chk"><input type="checkbox" name="news"> Je souhaite recevoir les offres par e-mail (facultatif)</label><button class="btn btn-red full">Recevoir mon lien de connexion</button><p class="who">Maquette : la connexion est simulée, aucune donnée ne quitte votre navigateur.</p></form></div>
+  <div data-in hidden>
+    <div class="acct-hd"><h1>Bonjour <span data-prenom></span></h1><button class="btn btn-line sm" data-logout>Se déconnecter</button></div>
+    <div class="acct-g">
+      <div class="cardvis flat"><div class="top"><span>INTERSPORT</span><span>CLUB</span></div><div class="pts"><div class="o">Vos points</div><b data-pts>0</b><div class="o" data-pts-next></div></div></div>
+      <div class="box"><b>Mon magasin</b><p data-mag-full></p><a class="link sm" href="../magasins/">Changer</a></div>
+    </div>
+    <div class="tabs" role="tablist"><button role="tab" class="on" data-tab="cmd">Commandes et tickets</button><button role="tab" data-tab="env">Mes envies</button><button role="tab" data-tab="rdv">Rendez-vous</button><button role="tab" data-tab="don">Mes données</button></div>
+    <div data-tp="cmd"></div><div data-tp="env" hidden class="grid g3"></div><div data-tp="rdv" hidden></div>
+    <div data-tp="don" hidden class="box"><p>Conformément au RGPD, vous pouvez télécharger ou supprimer vos données à tout moment.</p><div class="row" style="margin-top:14px"><button class="btn btn-line sm" data-export>Télécharger mes données</button><button class="btn btn-line sm" data-delete>Supprimer mon compte</button></div></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">
+  <div class="ft">
+    <div><a class="logo" href="../" style="color:#fff"><i aria-hidden="true"></i>INTERSPORT</a><p style="margin-top:14px;max-width:320px">Le sport près de chez vous : près de 950 magasins tenus par des commerçants indépendants, et un site qui fait le lien avec eux.</p>
+      <p class="pay" aria-label="Moyens de paiement"><span>CB</span><span>Visa</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span><span>3x 4x</span></p>
+      <p class="soc"><a href="#" aria-label="Instagram (lien d'exemple)">Instagram</a> · <a href="#" aria-label="Facebook (lien d'exemple)">Facebook</a> · <a href="#" aria-label="TikTok (lien d'exemple)">TikTok</a></p></div>
+    <div><h2 class="fh">Acheter</h2><ul><li><a href="../homme/">Homme</a></li><li><a href="../femme/">Femme</a></li><li><a href="../enfant/">Enfant</a></li><li><a href="../sports/">Sports</a></li><li><a href="../marques/">Marques</a></li><li><a href="../promotions/">Promotions</a></li></ul></div>
+    <div><h2 class="fh">Services</h2><ul><li><a href="../services/atelier-velo/">Atelier vélo</a></li><li><a href="../services/location-ski/">Location de skis</a></li><li><a href="../services/entretien-ski/">Entretien des skis</a></li><li><a href="../services/flocage/">Flocage de maillots</a></li><li><a href="../clubs/">Clubs et associations</a></li><li><a href="../compte/">Carte club</a></li></ul></div>
+    <div><h2 class="fh">Aide</h2><ul><li><a href="../magasins/">Trouver un magasin</a></li><li><a href="../aide/#suivi">Suivre ma commande</a></li><li><a href="../aide/#retours">Retours et échanges</a></li><li><a href="../aide/">Questions fréquentes</a></li><li><a href="../a-propos/">La coopérative</a></li></ul></div>
+  </div>
+  <div class="legal"><span><a href="../mentions-legales/">Mentions légales</a> · <a href="../cgv/">CGV</a> · <a href="../confidentialite/">Confidentialité et cookies</a> · <button class="lnk" data-cookies>Gérer les cookies</button></span><span>Projet étudiant non officiel. Photos provisoires (Unsplash), à remplacer par la séance photo prévue au cahier des charges.</span></div>
+</div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer left" id="menu" aria-label="Menu">
+  <div class="dr-hd"><a href="../" class="logo"><i aria-hidden="true"></i>INTERSPORT</a><button class="x" data-close aria-label="Fermer le menu">✕</button></div>
+  <div class="dr-bd mnav">
+    <form action="../recherche/" method="get" role="search"><input type="search" name="q" placeholder="Rechercher" aria-label="Rechercher" class="inp"></form>
+    <details><summary>Homme</summary><a href="../homme/">Tout homme</a><a href="../homme/chaussures/">Chaussures</a><a href="../homme/textile/">Vêtements</a><a href="../homme/materiel/">Matériel</a></details><details><summary>Femme</summary><a href="../femme/">Tout femme</a><a href="../femme/chaussures/">Chaussures</a><a href="../femme/textile/">Vêtements</a><a href="../femme/materiel/">Matériel</a></details><details><summary>Enfant</summary><a href="../enfant/">Tout enfant</a><a href="../enfant/chaussures/">Chaussures</a><a href="../enfant/textile/">Vêtements</a><a href="../enfant/materiel/">Matériel</a></details>
+    <details><summary>Sports</summary><a href="../sports/running/">Running</a><a href="../sports/randonnee/">Randonnée</a><a href="../sports/velo/">Vélo</a><a href="../sports/ski/">Ski</a><a href="../sports/football/">Football</a><a href="../sports/fitness/">Fitness</a></details>
+    <details><summary>Marques</summary><a href="../marques/energetics/">Energetics</a><a href="../marques/mckinley/">McKinley</a><a href="../marques/nakamura/">Nakamura</a><a href="../marques/firefly/">Firefly</a><a href="../marques/pro-touch/">Pro Touch</a><a href="../marques/tecnopro/">Tecnopro</a></details>
+    <a class="top" href="../services/">Services</a><a class="top" href="../promotions/" style="color:var(--red)">Promotions</a><a class="top" href="../magasins/">Magasins</a><a class="top" href="../compte/">Mon compte</a><a class="top" href="../aide/">Aide</a>
+  </div>
+</aside>
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <div class="dr-hd"><h2 class="cond">Mon panier</h2><button class="x" data-close aria-label="Fermer le panier">✕</button></div>
+  <div class="dr-bd" id="dr-bd"></div>
+  <div class="dr-ft"><div class="tot"><span>Sous-total</span><span id="tot">0 €</span></div><a class="btn btn-red full" href="../panier/">Commander</a><p class="who" style="margin-top:10px;text-align:center">Sans création de compte obligatoire</p></div>
+</aside>
+<div class="cookie" id="cookie" role="region" aria-label="Cookies" hidden>
+  <p><b>Cookies.</b> Nous utilisons des cookies de mesure d'audience (Google Analytics) seulement si vous l'acceptez. Les cookies nécessaires au panier fonctionnent sans votre accord. <a href="../confidentialite/#cookies">En savoir plus</a></p>
+  <div class="cookie-b"><button class="btn btn-line sm" data-ck="refuse">Tout refuser</button><button class="btn btn-line sm" data-ck="perso">Personnaliser</button><button class="btn btn-dark sm" data-ck="accepte">Tout accepter</button></div>
+  <div class="cookie-p" hidden><label><input type="checkbox" checked disabled> Nécessaires (panier, magasin choisi)</label><label><input type="checkbox" id="ck-audience"> Mesure d'audience</label><label><input type="checkbox" id="ck-pub"> Publicité personnalisée</label><button class="btn btn-dark sm" data-ck="save">Enregistrer mes choix</button></div>
+</div>
+<div class="chat">
+  <div class="chat-p" id="chat" hidden role="dialog" aria-label="Aide en ligne">
+    <div class="chat-h"><b>Aide en ligne</b><button class="x sm" data-chat aria-label="Fermer l'aide">✕</button></div>
+    <div class="chat-m" id="chat-m" aria-live="polite"></div>
+    <div class="chat-q" id="chat-q"></div>
+    <form class="chat-f" id="chat-f"><input class="inp" placeholder="Posez votre question" aria-label="Votre question"><button class="btn btn-red sm">Envoyer</button></form>
+  </div>
+  <button class="chat-b" data-chat aria-label="Ouvrir l'aide en ligne"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg></button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
