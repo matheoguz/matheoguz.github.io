@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intersport, maquette de refonte du site (projet étudiant)</title>
+<meta name="description" content="Maquette du futur site Intersport réalisée dans le cadre d'un projet étudiant BUT TC, à partir du cahier des charges.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1d3a">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+
+<div class="demo">Maquette réalisée pour un <b>projet étudiant (BUT TC)</b>. Site non officiel, sans lien avec Intersport. Produits, prix et stocks fictifs.</div>
+
+<div class="topbar"><div class="wrap">
+  <span>Retrait gratuit en magasin en 1 h</span>
+  <span>Livraison offerte dès 50 €</span>
+  <span>Retours gratuits en magasin sous 30 jours</span>
+</div></div>
+
+<header class="site"><div class="wrap hd">
+  <a href="index.html" class="logo" aria-label="Accueil"><i></i>INTERSPORT</a>
+  <nav class="main" aria-label="Rubriques">
+    <a href="#univers">Homme</a><a href="#univers">Femme</a><a href="#univers">Enfant</a><a href="#produits">Sports</a><a href="#services">Services</a><a href="#produits" style="color:var(--red)">Promos</a>
+  </nav>
+  <label class="search"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" placeholder="Chaussures de running, vélo, ski…" aria-label="Rechercher"></label>
+  <div class="icons">
+    <a href="#magasins" class="ic store-btn" aria-label="Mon magasin"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="lbl"><small>Mon magasin</small><span data-mag></span></span></a>
+    <a href="#club" class="ic" aria-label="Mon compte"><svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+    <button class="ic" data-open="drawer" aria-label="Panier"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg><span class="badge" data-count>0</span></button>
+  </div>
+</div></header>
+
+<main>
+<section class="hero" style="padding:0">
+  <img src="https://images.unsplash.com/photo-1758506971986-b0d0edebd8d5?auto=format&fit=crop&w=2000&q=80" alt="Coureur traversant une rue en ville" fetchpriority="high">
+  <div class="wrap">
+    <h1>Commandez à midi,<br>courez <em>ce soir.</em></h1>
+    <p>Plus de 40 000 articles de sport, le stock de votre magasin en direct et votre commande prête en une heure, à deux pas de chez vous.</p>
+    <div class="ctas">
+      <a href="#produits" class="btn btn-red">Voir les nouveautés</a>
+      <a href="#magasins" class="btn btn-line">Trouver mon magasin</a>
+    </div>
+    <div class="hero-store"><span class="dot"></span><span>Votre magasin : <b data-mag></b>, ouvert aujourd'hui <span data-mag-h></span></span></div>
+  </div>
+</section>
+
+<div class="promises"><div class="wrap">
+  <div class="pr"><svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Prêt en 1 h</b><span>en magasin, gratuitement</span></div></div>
+  <div class="pr"><svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><div><b>Livraison 48 h</b><span>offerte dès 50 € d'achat</span></div></div>
+  <div class="pr"><svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><div><b>Retours gratuits</b><span>dans n'importe quel magasin</span></div></div>
+  <div class="pr"><svg width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg><div><b>Payez en 3 ou 4 fois</b><span>sans frais dès 100 €</span></div></div>
+</div></div>
+
+<section id="univers"><div class="wrap">
+  <div class="sec-hd"><div><h2>Trouvez votre sport</h2><p class="lead">Du premier footing à la saison de ski, nos vendeurs pratiquent ce qu'ils vous conseillent.</p></div><a href="#produits" class="link">Tous les sports</a></div>
+  <div class="univ">
+    <a href="#produits" data-filter="running" class="tile big"><img src="https://images.unsplash.com/photo-1718248028293-934f04a578db?auto=format&fit=crop&w=1000&q=80" alt="Coureur en plein saut sur un sentier" loading="lazy"><div><h3>Running et trail</h3><span>Chaussures, textile, montres</span></div></a>
+    <a href="#produits" data-filter="ski" class="tile"><img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=800&q=80" alt="Skieur sur une piste enneigée" loading="lazy"><div><h3>Ski</h3><span>Achat et location</span></div></a>
+    <a href="#produits" data-filter="velo" class="tile"><img src="https://images.unsplash.com/photo-1744706908540-c7450689a30a?auto=format&fit=crop&w=800&q=80" alt="Cycliste lancé à pleine vitesse" loading="lazy"><div><h3>Vélo</h3><span>Vélos, casques, atelier</span></div></a>
+    <a href="#produits" data-filter="foot" class="tile wide"><img src="https://images.unsplash.com/photo-1598880513655-d1c6d4b2dfbf?auto=format&fit=crop&w=1200&q=80" alt="Enfants qui jouent au football sur un terrain" loading="lazy"><div><h3>Football et sports collectifs</h3><span>Équipez tout le club, maillots floqués en magasin</span></div></a>
+  </div>
+</div></section>
+
+<section id="produits" style="background:var(--bg-2)"><div class="wrap">
+  <div class="sec-hd">
+    <div><h2>Les incontournables du moment</h2><p class="lead">Stock mis à jour en direct pour <b data-mag></b>.</p></div>
+    <div class="filters" id="filtres">
+      <button class="chip on" data-f="tout">Tout</button><button class="chip" data-f="running">Running</button><button class="chip" data-f="velo">Vélo</button><button class="chip" data-f="ski">Ski</button><button class="chip" data-f="foot">Football</button>
+      <button class="toggle" id="dispo"><span class="sw"></span>Dispo dans mon magasin</button>
+    </div>
+  </div>
+  <div class="grid" id="grille"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="collect">
+    <div class="txt">
+      <h2>Le retrait en magasin <em>en 1 h</em></h2>
+      <p>Vous choisissez en ligne, votre magasin prépare la commande et vous prévient par SMS. Vous pouvez essayer sur place, et si la taille ne va pas, on l'échange tout de suite.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><div><b>Choisissez votre magasin</b><span>Le site affiche le stock réel de chaque article.</span></div></div>
+        <div class="step"><span class="n">2</span><div><b>Commandez et payez en ligne</b><span>Carte, PayPal, Apple Pay ou en plusieurs fois.</span></div></div>
+        <div class="step"><span class="n">3</span><div><b>Récupérez sous une heure</b><span>Un SMS vous prévient dès que c'est prêt.</span></div></div>
+      </div>
+      <a href="#produits" class="btn btn-red">Je commande</a>
+    </div>
+    <div class="vis">
+      <img src="https://images.unsplash.com/photo-1571008887538-b36bb32f4571?auto=format&fit=crop&w=1100&q=80" alt="Paire de chaussures de running bleues et blanches" loading="lazy">
+      <div class="phone"><div class="t"><span>SMS</span><span>il y a 2 min</span></div><b>Votre commande est prête</b><div>Rendez-vous au comptoir retrait de <span data-mag></span>.</div><div class="bar"><i></i></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="services" style="padding-top:0"><div class="wrap">
+  <div class="sec-hd"><div><h2>Bien plus qu'un magasin</h2><p class="lead">Nos ateliers entretiennent, réparent et préparent votre matériel. Réservez votre créneau en ligne.</p></div></div>
+  <div class="services">
+    <div class="svc-main">
+      <img src="https://images.unsplash.com/photo-1744706908540-c7450689a30a?auto=format&fit=crop&w=1200&q=80" alt="Cycliste en mouvement" loading="lazy">
+      <h3>Atelier vélo</h3>
+      <p>Révision complète, réglage des freins et des vitesses, changement de pneus. Déposez votre vélo le matin, récupérez-le le soir.</p>
+      <div><button class="btn btn-light" data-open="resa">Réserver un créneau</button></div>
+    </div>
+    <div class="svc-list">
+      <button class="svc" data-open="resa"><span class="ico"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 20 21 4M7 20l14-12"/></svg></span><span style="text-align:left"><b>Location de skis</b><span>Skis et chaussures réglés à votre niveau</span></span><span class="go">Réserver</span></button>
+      <button class="svc" data-open="resa"><span class="ico"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14 4 6 12l6 6 8-8V4z"/><circle cx="16" cy="8" r="1.4"/></svg></span><span style="text-align:left"><b>Entretien des skis</b><span>Affûtage des carres et fartage</span></span><span class="go">Réserver</span></button>
+      <button class="svc" data-open="resa"><span class="ico"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M8 3 4 6v4h3v11h10V10h3V6l-4-3c-1 1.5-2.4 2-4 2S9 4.5 8 3z"/></svg></span><span style="text-align:left"><b>Flocage de maillots</b><span>Nom et numéro, prêts en 48 h</span></span><span class="go">Réserver</span></button>
+      <a class="svc" href="#contact"><span class="ico"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.8-3.5 3.2-5 6-5s5.2 1.5 6 5M15 15.5c2.6-.4 5 1 6 4.5"/></svg></span><span><b>Clubs et associations</b><span>Équipement en quantité, devis sous 48 h</span></span><span class="go">Demander un devis</span></a>
+    </div>
+  </div>
+</div></section>
+
+<section id="club" style="background:var(--bg-2)"><div class="wrap club">
+  <div style="display:grid;place-items:center;padding:20px"><div class="cardvis"><div class="top"><span>INTERSPORT</span><span>CLUB</span></div><div class="pts"><div style="opacity:.75;font-size:13px">Vos points</div><b>1 240</b><div style="opacity:.75;font-size:13px">Prochain bon d'achat à 1 500 points</div></div></div></div>
+  <div>
+    <h2>La carte qui fait gagner du temps et des euros</h2>
+    <p class="lead" style="margin-top:14px">Une seule carte pour vos achats en ligne et en magasin. Vos points s'additionnent partout, vos avantages aussi.</p>
+    <div class="perks">
+      <div class="perk"><b>1 € dépensé = 1 point</b><span>10 € offerts tous les 1 500 points</span></div>
+      <div class="perk"><b>Ventes privées</b><span>Accès 48 h avant tout le monde</span></div>
+      <div class="perk"><b>Atelier à prix membre</b><span>-20 % sur les révisions vélo et ski</span></div>
+      <div class="perk"><b>Historique réuni</b><span>Tickets de caisse et commandes au même endroit</span></div>
+    </div>
+    <button class="btn btn-red" onclick="toast('Inscription de démonstration : bienvenue au club')">Rejoindre le club gratuitement</button>
+  </div>
+</div></section>
+
+<section id="magasins"><div class="wrap">
+  <div class="sec-hd"><div><h2>Votre magasin, à côté de chez vous</h2><p class="lead">Près de 950 magasins en France. Choisissez le vôtre pour voir le stock et les horaires.</p></div></div>
+  <div class="stores">
+    <div class="st-side">
+      <input id="st-q" type="search" placeholder="Ville ou code postal" aria-label="Rechercher un magasin">
+      <div class="st-list" id="st-list"></div>
+    </div>
+    <div class="map" aria-label="Carte des magasins">
+      <svg viewBox="0 0 560 480" preserveAspectRatio="xMidYMid meet" id="carte">
+        <path d="M300 30 340 52 395 70 452 112 470 168 440 215 455 262 430 300 470 340 455 392 395 420 340 412 300 440 240 430 175 445 140 410 160 345 150 285 118 250 70 222 40 190 95 170 150 175 175 140 210 125 230 85 262 62Z" fill="var(--card)" stroke="var(--line)" stroke-width="2"/>
+        <g id="pins"></g>
+      </svg>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sec-hd"><h2>Ce que nos clients en disent</h2></div>
+  <div class="reviews">
+    <div class="rv"><div class="score">4,5<span style="font-size:28px">/5</span></div><p class="who" style="margin-top:8px">Note moyenne des avis vérifiés (exemple)</p></div>
+    <div class="rv hl"><b style="color:#f5a524;letter-spacing:2px">★★★★★</b><q>Commandé à midi, essayé et récupéré à 13 h en sortant du bureau. Le vendeur m'a même conseillé une demi-pointure en plus.</q><div class="who">Avis d'exemple, client running</div></div>
+    <div class="rv"><b style="color:#f5a524;letter-spacing:2px">★★★★★</b><q>Réservation de l'atelier en deux minutes, vélo révisé le jour même.</q><div class="who">Avis d'exemple, client atelier vélo</div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0" id="contact"><div class="wrap">
+  <div class="news">
+    <div><h2>10 € offerts sur votre première commande</h2><p style="margin-top:8px;opacity:.9">Inscrivez-vous à la newsletter : nouveautés, conseils et ventes privées. Désinscription en un clic.</p></div>
+    <form onsubmit="event.preventDefault();this.reset();toast('Inscription de démonstration enregistrée')"><input type="email" required placeholder="Votre adresse e-mail" aria-label="Adresse e-mail"><button class="btn">Je m'inscris</button></form>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="ft">
+    <div><a class="logo" style="color:#fff"><i></i>INTERSPORT</a><p style="margin-top:14px;max-width:300px">Maquette de refonte réalisée à partir d'un cahier des charges, dans le cadre d'un projet étudiant de BUT Techniques de commercialisation.</p></div>
+    <div><h4>Acheter</h4><ul><li><a href="#produits">Nouveautés</a></li><li><a href="#produits">Promotions</a></li><li><a href="#univers">Sports</a></li><li><a href="#club">Carte club</a></li></ul></div>
+    <div><h4>Services</h4><ul><li><a href="#services">Atelier vélo</a></li><li><a href="#services">Location de skis</a></li><li><a href="#services">Flocage</a></li><li><a href="#contact">Clubs et associations</a></li></ul></div>
+    <div><h4>Aide</h4><ul><li><a href="#magasins">Trouver un magasin</a></li><li><a href="#">Suivre ma commande</a></li><li><a href="#">Retours et échanges</a></li><li><a href="#">Guide des tailles</a></li></ul></div>
+  </div>
+  <div class="legal"><span>Projet étudiant non officiel. Intersport est une marque d'Intersport France ; ce site n'est ni édité ni validé par l'enseigne.</span><span>Photos : Unsplash. Produits, prix, stocks, magasins et avis : fictifs.</span></div>
+</div></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <div class="dr-hd"><h3>Mon panier</h3><button class="x" data-close aria-label="Fermer">✕</button></div>
+  <div class="dr-bd" id="dr-bd"></div>
+  <div class="dr-ft">
+    <div class="mode"><button class="on" data-mode="retrait"><b>Retrait en 1 h</b>Gratuit, <span data-mag></span></button><button data-mode="livraison"><b>Livraison</b>48 h, offerte dès 50 €</button></div>
+    <div class="tot"><span>Total</span><span id="tot">0 €</span></div>
+    <button class="btn btn-red" id="commander" style="width:100%;justify-content:center">Commander</button>
+  </div>
+</aside>
+<div class="modal" id="resa" role="dialog" aria-label="Réserver un créneau">
+  <div style="display:flex;justify-content:space-between;align-items:start"><div><h3>Réserver l'atelier</h3><p class="who">À <span data-mag></span></p></div><button class="x" data-close aria-label="Fermer">✕</button></div>
+  <select id="svc-type" style="width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);padding:0 12px;margin-top:16px;font:inherit">
+    <option>Révision vélo</option><option>Location de skis</option><option>Entretien des skis</option><option>Flocage de maillot</option>
+  </select>
+  <div class="days" id="days"></div>
+  <div class="slots" id="slots"></div>
+  <button class="btn btn-red" id="resa-ok" style="width:100%;justify-content:center">Confirmer le rendez-vous</button>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  let filtre = 'tout', dispo = false;
+  const grille = $('#grille');
+  const etoiles = n => '★★★★★'.slice(0, Math.round(n));
+  function rend() {
+    const liste = PRODUITS.filter(p => (filtre === 'tout' || p.sport === filtre) && (!dispo || p.stock[magasin] > 0));
+    grille.innerHTML = liste.length ? liste.map(p => `
+      <a class="card" href="produit.html?id=${p.id}">
+        <div class="ph"><img src="${U(p.img, 600)}" alt="${p.nom}" loading="lazy">${p.avant ? `<span class="tag">-${Math.round((1 - p.prix / p.avant) * 100)} %</span>` : ''}<button class="fav ${favoris.includes(p.id) ? 'on' : ''}" data-fav="${p.id}" aria-label="Ajouter à mes envies"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button></div>
+        <div class="bd"><span class="brand">${p.marque}</span><h3>${p.nom}</h3><span class="stars"><b>${etoiles(p.note)}</b> ${p.note.toString().replace('.', ',')} (${p.avis})</span>
+        <div class="price"><b>${eur(p.prix)}</b>${p.avant ? `<s>${eur(p.avant)}</s>` : ''}</div>${stockLabel(p)}
+        <button class="add" data-add="${p.id}">Ajouter au panier</button></div>
+      </a>`).join('') : '<p class="lead">Aucun article de cette sélection en stock dans votre magasin. Désactivez le filtre pour voir la livraison.</p>';
+  }
+  $('#filtres').addEventListener('click', e => {
+    const c = e.target.closest('[data-f]');
+    if (c) { filtre = c.dataset.f; $$('[data-f]').forEach(x => x.classList.toggle('on', x === c)); rend(); }
+    if (e.target.closest('#dispo')) { dispo = !dispo; $('#dispo').classList.toggle('on', dispo); rend(); }
+  });
+  $$('[data-filter]').forEach(t => t.addEventListener('click', () => { const c = $(`[data-f="${t.dataset.filter}"]`); c && c.click(); }));
+  document.addEventListener('magasin', () => { rend(); rendMag(); });
+
+  const list = $('#st-list'), pins = $('#pins'), q = $('#st-q');
+  function rendMag() {
+    const t = q.value.trim().toLowerCase();
+    list.innerHTML = MAGASINS.map((m, i) => ({ m, i })).filter(({ m }) => !t || (m.nom + m.adr).toLowerCase().includes(t)).map(({ m, i }) =>
+      `<div class="st ${i === magasin ? 'on' : ''}" data-st="${i}"><b>${m.nom}</b><span>${m.adr}<br>Aujourd'hui ${m.h}</span>${i === magasin ? '<div style="color:var(--red);font-weight:700;margin-top:6px">Mon magasin</div>' : ''}</div>`).join('') || '<p class="who">Aucun magasin de démonstration pour cette recherche.</p>';
+    pins.innerHTML = MAGASINS.map((m, i) => `<g class="pin" data-st="${i}" transform="translate(${m.x},${m.y})"><circle r="${i === magasin ? 13 : 9}" fill="${i === magasin ? 'var(--red)' : 'var(--navy)'}" stroke="#fff" stroke-width="3"/><text y="-18" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">${m.ville}</text></g>`).join('');
+  }
+  q.addEventListener('input', rendMag);
+  document.addEventListener('click', e => { const s = e.target.closest('[data-st]'); if (s) choisirMagasin(+s.dataset.st); });
+  rend(); rendMag();
+});
+</script>
+</body>
+</html>
