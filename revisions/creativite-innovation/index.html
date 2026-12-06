@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fiche de révision : Créativité et Innovation</title>
+<style>
+  :root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5d6670;--line:#e4e0d8;--acc:#3b5bdb;--ok:#2b8a3e;--ko:#c92a2a;--hl:#fff3bf;--g:#d3f9d8;--r:#ffe3e3;--b:#d0ebff}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--ink);color:#fff;padding:28px 20px}
+  header h1{margin:0;font-size:1.6rem}
+  header p{margin:6px 0 0;opacity:.8}
+  nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:8px 12px}
+  nav a{display:inline-block;margin-right:6px;padding:6px 10px;border-radius:999px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:.88rem}
+  nav a.quiz-link{background:var(--acc);color:#fff}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+  h2{margin:0 0 12px;font-size:1.25rem;color:var(--acc)}
+  h3{margin:18px 0 6px;font-size:1.05rem}
+  ul{margin:6px 0;padding-left:22px}
+  li{margin:3px 0}
+  .def{background:var(--hl);border-left:4px solid #f08c00;padding:10px 14px;border-radius:8px;margin:10px 0}
+  .warn{background:var(--r);border-left:4px solid var(--ko);padding:10px 14px;border-radius:8px;margin:10px 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .box{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .box h4{margin:0 0 6px}
+  .steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .steps span{background:var(--b);padding:6px 10px;border-radius:8px;font-size:.92rem}
+  table{width:100%;border-collapse:collapse;margin:8px 0}
+  td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--bg)}
+  .hat{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #999;vertical-align:-2px;margin-right:6px}
+  .tag{font-size:.8rem;color:var(--muted)}
+  /* Quiz */
+  #quiz .bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin:8px 0 16px}
+  #quiz .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+  .q{font-weight:600;font-size:1.08rem;margin:6px 0 12px}
+  .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;font:inherit;cursor:pointer}
+  .opt:hover:not(:disabled){border-color:var(--acc)}
+  .opt.good{border-color:var(--ok);background:var(--g)}
+  .opt.bad{border-color:var(--ko);background:var(--r)}
+  .opt:disabled{cursor:default}
+  .expl{margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--bg);font-size:.95rem}
+  .btn{display:inline-block;margin-top:14px;padding:11px 18px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .btn.ghost{background:var(--bg);color:var(--ink)}
+  .score{font-size:2.4rem;font-weight:700;margin:6px 0}
+  .recap li{margin:8px 0}
+  .muted{color:var(--muted);font-size:.9rem}
+  @media(max-width:620px){.two{grid-template-columns:1fr}section{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Créativité et Innovation</h1>
+  <p>Fiche de révision (SAE Créativité et Innovation) + quiz de 15 questions</p>
+</header>
+<nav>
+  <a href="#defs">1. Définitions</a>
+  <a href="#individu">2. L'individu créatif</a>
+  <a href="#idees">3. D'où viennent les idées</a>
+  <a href="#marketing">4. Marketing en amont</a>
+  <a href="#design">5. Design thinking</a>
+  <a href="#outils">6. Outils créatifs</a>
+  <a href="#quiz" class="quiz-link">Quiz</a>
+</nav>
+<main>
+
+<section id="defs">
+  <h2>1. Créativité et innovation : les définitions</h2>
+  <div class="two">
+    <div class="box">
+      <h4>Créativité</h4>
+      <p>Capacité de réflexion, à <b>avoir des idées</b>. C'est un <b>état d'esprit</b> et une <b>aptitude cognitive</b> à produire des idées <b>nouvelles et pertinentes</b>.</p>
+    </div>
+    <div class="box">
+      <h4>Innovation</h4>
+      <p>Capacité à <b>mettre en œuvre ses idées</b>. C'est un <b>passage à l'action</b>.</p>
+    </div>
+  </div>
+  <ul>
+    <li>Avoir eu des milliers d'idées rend créatif, mais <b>ne pas les avoir concrétisées</b> ne fait pas de quelqu'un un innovateur.</li>
+    <li>La créativité est un <b>passage obligé</b> de l'innovation, mais l'innovation est un <b>processus</b>.</li>
+  </ul>
+  <div class="def"><b>Point commun :</b> les deux s'appuient sur une même <b>matière première</b> : la capacité à voir autrement un problème ou un besoin.</div>
+  <div class="def"><b>Différence clé :</b> la créativité peut rester une idée <b>sur le papier</b>. L'innovation implique un <b>résultat concret adopté par des utilisateurs</b>.</div>
+  <h3>Le passage de l'une à l'autre</h3>
+  <p>Créativité → Innovation : les idées produites doivent être <b>mises en application</b> pour aboutir à des <b>solutions concrètes</b>.</p>
+  <div class="warn"><b>⚠ En marketing, ce passage est stratégique :</b> une entreprise créative <b>sans capacité d'innovation perd de la valeur</b> ; une entreprise innovante <b>sans créativité s'essouffle</b>.</div>
+</section>
+
+<section id="individu">
+  <h2>2. Un individu créatif ?</h2>
+  <ul>
+    <li>Il parvient à faire fonctionner ses <b>capacités « associatives »</b> : relier des idées, des images ou des concepts <b>a priori éloignés</b>.</li>
+    <li>Une <b>interaction permanente</b> : l'individu modifie son environnement et l'environnement modifie l'individu.</li>
+    <li>C'est une capacité qui <b>s'entraîne</b>, se <b>stimule</b> et se <b>travaille en groupe</b>.</li>
+  </ul>
+  <h3>Pensée divergente et pensée convergente</h3>
+  <table>
+    <tr><th>Pensée divergente</th><th>Pensée convergente</th></tr>
+    <tr>
+      <td><b>Phase de production</b><br>Générer le plus grand nombre d'idées possible, <b>sans jugement ni filtre</b>.<br><i>Étape de l'exploration.</i></td>
+      <td><b>Phase de sélection</b><br>Analyser, trier et retenir les idées les plus <b>pertinentes et réalistes</b>.<br><i>Étape de production.</i></td>
+    </tr>
+  </table>
+  <div class="two">
+    <div class="box">
+      <h4>Ce qui favorise la créativité</h4>
+      <ul>
+        <li>La <b>diversité des profils</b> réunis</li>
+        <li>Un <b>cadre bienveillant</b>, sans jugement</li>
+        <li>Du <b>temps dédié</b> (temps essentiel pour nos idées)</li>
+        <li>L'<b>ouverture sur l'extérieur</b></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>Freins</h4>
+      <ul>
+        <li>Une <b>contrainte</b> : budget, délais, matière</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="idees">
+  <h2>3. D'où viennent les idées d'innovation ?</h2>
+  <ul>
+    <li>Elles proviennent de la <b>créativité des acteurs de l'innovation</b> au sein de l'entreprise elle-même.</li>
+    <li>Le <b>retour d'expérience</b> et les <b>connaissances</b> de ces acteurs sont essentiels pour transformer une idée en <b>projet viable</b>.</li>
+    <li>On adapte les principes et outils du marketing aux <b>contraintes liées à l'incertitude</b>, mais aussi aux <b>opportunités</b> que présente l'innovation.</li>
+  </ul>
+  <div class="def">On parle alors de <b>marketing en amont</b>, ou <b>marketing par l'innovation</b> : un marketing qui intervient <b>très en amont du lancement produit</b>.</div>
+  <h3>Qui produit les idées en entreprise ?</h3>
+  <ul>
+    <li><b>Innovation participative</b> → l'ensemble des <b>salariés</b>.</li>
+    <li><b>Innovation collaborative</b> → les <b>utilisateurs (consommateurs)</b> intégrés au processus.</li>
+    <li><b>Design au service de l'innovation</b> : on passe du « design produit » à « l'<b>innovation par le design</b> ».</li>
+    <li><b>Le Design Thinking</b> : centré sur l'<b>humain</b>, il structure la démarche créative <b>de bout en bout</b>.</li>
+  </ul>
+</section>
+
+<section id="marketing">
+  <h2>4. Le marketing en amont</h2>
+  <p>Son rôle :</p>
+  <ul>
+    <li><b>Contribuer à la construction d'une offre nouvelle</b> de produit ou de service.</li>
+    <li><b>Donner des orientations concrètes</b> pour la mise en œuvre de solutions techniques adaptées aux <b>besoins émergents</b>.</li>
+    <li><b>Se mettre à l'écoute</b> des évolutions de l'environnement de l'entreprise.</li>
+  </ul>
+  <div class="two">
+    <div class="box">
+      <h4>Stratégie Push</h4>
+      <p><b>Besoin déjà déterminé</b>, donc une innovation <b>cohérente avec le besoin du client</b>.</p>
+    </div>
+    <div class="box">
+      <h4>Stratégie Pull</h4>
+      <p><b>Besoin émergent</b> : on répond à des besoins <b>pas encore présents sur le marché</b> (on crée la présence du besoin), en observant le <b>comportement</b>, l'<b>insatisfaction</b>…</p>
+    </div>
+  </div>
+</section>
+
+<section id="design">
+  <h2>5. Le design thinking</h2>
+  <ul>
+    <li>Une <b>démarche itérative centrée sur l'utilisateur</b>.</li>
+    <li>Elle repose sur l'<b>empathie</b> : comprendre en profondeur <b>avant</b> de chercher à résoudre le problème.</li>
+    <li><b>Processus itératif</b> : ce qui est proposé sur le marché ne répond pas forcément au besoin, donc le <b>test peut redéfinir le problème</b> et relancer la démarche.</li>
+  </ul>
+  <h3>Les 5 étapes</h3>
+  <div class="steps">
+    <span>1. Compréhension <span class="tag">(empathie)</span></span>
+    <span>2. Analyse <span class="tag">(définition)</span></span>
+    <span>3. Idéation <span class="tag">(génération)</span></span>
+    <span>4. Prototypage</span>
+    <span>5. Test</span>
+  </div>
+  <h3>De l'empathie à l'idéation</h3>
+  <ol>
+    <li><b>Compréhension</b> : identifier les besoins des utilisateurs par <b>échange et observation</b>.</li>
+    <li><b>Analyse</b> : les infos collectées sont <b>synthétisées</b> et on <b>définit le problème</b> en se centrant sur l'humain.</li>
+    <li><b>Idéation</b> : génération d'idées et identification de nouvelles solutions (à l'aide d'<b>outils créatifs</b>).</li>
+  </ol>
+  <h3>Du prototype au test</h3>
+  <ol start="4">
+    <li><b>Prototype</b> : produire des <b>versions d'essai à petite échelle et peu coûteuses</b> pour étudier les solutions envisagées.</li>
+    <li><b>Test</b> : test du produit et <b>amélioration</b>.</li>
+  </ol>
+</section>
+
+<section id="outils">
+  <h2>6. Les outils créatifs</h2>
+  <h3>① Mind mapping</h3>
+  <p>Un <b>sujet central</b> inscrit au centre ; on rajoute des mots autour (ce qu'il évoque) et on les regroupe avec des <b>branches</b>. <b>⚠ Pas plus de 8 mots</b> autour du mot central.</p>
+  <h3>② Brainstorming direct</h3>
+  <p>Un mind mapping <b>à l'oral</b>, en <b>rebondissant sur les idées des autres</b>.</p>
+  <h3>③ Brainstorming indirect (post-it)</h3>
+  <p>Plus <b>intime</b> : chacun écrit ses idées sur des <b>post-it</b>, puis on regarde ce qui est intéressant.</p>
+  <h3>④ Méthode 635</h3>
+  <p>Générer un <b>très grand nombre d'idées</b> en s'appuyant sur les idées des autres. Chaque participant écrit <b>3 idées</b>, puis passe sa fiche à son <b>voisin</b> qui rajoute <b>3 autres idées</b>.</p>
+  <h3>⑤ Méthode Analogie</h3>
+  <p>Partir du problème et le <b>transposer dans un domaine opposé</b> (ex : la livraison et l'hôpital).</p>
+  <h3>⑥ Méthode Inverse</h3>
+  <p>Partir du <b>sujet inversé</b> par rapport au sujet de départ : on trouve des idées sur le sujet inverse, on les analyse, puis on <b>inverse les idées trouvées</b> pour les appliquer au sujet de base.</p>
+  <h3>⑦ SCAMPER</h3>
+  <p>Faire <b>évoluer un produit déjà existant</b> :</p>
+  <div class="steps">
+    <span><b>S</b>ubstituer</span><span><b>C</b>ombiner</span><span><b>A</b>dapter</span><span><b>M</b>odifier</span><span><b>P</b>roposer</span><span><b>E</b>liminer</span><span><b>R</b>éorganiser</span>
+  </div>
+  <h3>⑧ Les six chapeaux de Bono</h3>
+  <p><b>Structurer notre réflexion collective</b> avec d'autres visions.</p>
+  <table>
+    <tr><th>Chapeau</th><th>Rôle</th></tr>
+    <tr><td><span class="hat" style="background:#fff"></span>Blanc</td><td>Rationnel, idées <b>factuelles</b>, aborde les <b>faits</b> (ex : sur l'étude de marché)</td></tr>
+    <tr><td><span class="hat" style="background:#e03131"></span>Rouge</td><td>Donne son <b>ressenti</b>, ses <b>intuitions</b>, réaction <b>à chaud</b></td></tr>
+    <tr><td><span class="hat" style="background:#111"></span>Noir</td><td>Donne son avis sur les <b>risques</b></td></tr>
+    <tr><td><span class="hat" style="background:#fcc419"></span>Jaune</td><td>Les <b>bénéfices</b>, pense <b>optimiste</b> sur l'idée</td></tr>
+    <tr><td><span class="hat" style="background:#40c057"></span>Vert</td><td><b>Idées nouvelles</b> sur l'idée donnée</td></tr>
+    <tr><td><span class="hat" style="background:#1c7ed6"></span>Bleu</td><td>L'<b>encadrant</b></td></tr>
+  </table>
+  <h3>⑨ QQOQCCP</h3>
+  <p><b>Qui ? Quoi ? Où ? Quand ? Comment ? Combien ? Pourquoi ?</b> Permet de <b>résumer</b>. Le « pourquoi » renvoie à la <b>raison d'être</b>.</p>
+  <h3>⑩ Créativité augmentée par l'IA</h3>
+  <p>Permet de <b>multiplier les idées</b>. On peut lui demander, par exemple, ce qui peut être <b>faisable, réalisable</b>…</p>
+</section>
+
+<section id="quiz">
+  <h2>Quiz : 15 questions</h2>
+  <p class="muted"><span id="nbq"></span> questions au total. À chaque partie, 15 sont tirées au sort, en priorité celles que tu n'as pas encore eues. Les réponses sont mélangées à chaque fois.</p>
+  <div id="qz"></div>
+</section>
+
+</main>
+
+<script>
+const Q = [
+ // Définitions
+ {q:"Quelle est la définition de la créativité ?", a:"Un état d'esprit et une aptitude cognitive à produire des idées nouvelles et pertinentes", w:["La capacité à mettre en œuvre ses idées","Un résultat concret adopté par des utilisateurs","Une phase de sélection des idées"], e:"Créativité = avoir des idées (état d'esprit + aptitude cognitive)."},
+ {q:"Quelle est la définition de l'innovation ?", a:"La capacité à mettre en œuvre ses idées : un passage à l'action", w:["La capacité à avoir des milliers d'idées","Une aptitude cognitive à produire des idées","Une réflexion sans jugement ni filtre"], e:"Innovation = passage à l'action."},
+ {q:"Quelqu'un a eu des milliers d'idées mais n'en a concrétisé aucune. Il est…", a:"Créatif, mais pas innovateur", w:["Innovateur, mais pas créatif","Créatif et innovateur","Ni créatif ni innovateur"], e:"Avoir des idées rend créatif ; ne pas les concrétiser ne fait pas de quelqu'un un innovateur."},
+ {q:"Quel est le lien entre créativité et innovation ?", a:"La créativité est un passage obligé de l'innovation, mais l'innovation est un processus", w:["L'innovation est un passage obligé de la créativité","Ce sont deux synonymes","Elles n'ont aucun lien"], e:"Pas d'innovation sans créativité, mais l'innovation va plus loin : c'est un processus."},
+ {q:"Quel est le point commun entre créativité et innovation ?", a:"La capacité à voir autrement un problème ou un besoin", w:["Le budget disponible","Le passage à l'action","L'adoption par des utilisateurs"], e:"C'est leur « matière première » commune."},
+ {q:"Quelle est la différence clé entre créativité et innovation ?", a:"La créativité peut rester sur le papier ; l'innovation implique un résultat concret adopté par des utilisateurs", w:["La créativité coûte plus cher que l'innovation","L'innovation ne concerne que la technologie","La créativité se fait seul, l'innovation en groupe"], e:"Innovation = résultat concret + adopté par des utilisateurs."},
+ {q:"En marketing, que devient une entreprise créative SANS capacité d'innovation ?", a:"Elle perd de la valeur", w:["Elle s'essouffle","Elle devient leader","Elle ne change pas"], e:"Créative sans innovation → perd de la valeur."},
+ {q:"En marketing, que devient une entreprise innovante SANS créativité ?", a:"Elle s'essouffle", w:["Elle perd de la valeur immédiatement","Elle gagne des parts de marché","Elle devient plus créative"], e:"Innovante sans créativité → s'essouffle."},
+ {q:"Pour passer de la créativité à l'innovation, les idées doivent…", a:"Être mises en application pour aboutir à des solutions concrètes", w:["Être notées sur des post-it","Être jugées par le chapeau noir","Rester confidentielles"], e:"Le passage = mise en application → solutions concrètes."},
+ // Individu créatif
+ {q:"Un individu créatif fait fonctionner ses capacités…", a:"Associatives : relier des idées, images ou concepts a priori éloignés", w:["Mémorielles : retenir un maximum d'informations","Analytiques : trier les idées","Techniques : fabriquer des prototypes"], e:"Capacités associatives = relier des choses éloignées."},
+ {q:"Que veut dire « interaction permanente » pour l'individu créatif ?", a:"L'individu modifie son environnement et l'environnement modifie l'individu", w:["Il doit toujours travailler en équipe","Il doit être connecté en permanence","Il change d'idée tout le temps"], e:"C'est un échange dans les deux sens entre l'individu et son environnement."},
+ {q:"La créativité est une capacité qui…", a:"S'entraîne, se stimule et se travaille en groupe", w:["Est innée et ne se travaille pas","Ne se développe qu'en solitaire","Disparaît avec l'âge"], e:"Elle s'entraîne, se stimule, se travaille en groupe."},
+ {q:"La pensée divergente correspond à…", a:"La phase de production : générer le plus d'idées possible sans jugement ni filtre", w:["La phase de sélection des idées les plus réalistes","La phase de test du produit","La phase d'encadrement du groupe"], e:"Divergente = production / exploration."},
+ {q:"La pensée convergente correspond à…", a:"La phase de sélection : analyser, trier et retenir les idées les plus pertinentes et réalistes", w:["Générer un maximum d'idées sans filtre","Transposer le problème dans un autre domaine","Donner son ressenti à chaud"], e:"Convergente = sélection."},
+ {q:"La pensée divergente est l'étape…", a:"De l'exploration", w:["De la sélection","Du test","Du prototype"], e:"Divergente = exploration."},
+ {q:"Lequel de ces éléments FAVORISE la créativité ?", a:"La diversité des profils réunis", w:["Un délai très court","Un budget très serré","Un cadre où l'on juge chaque idée"], e:"Favorisent : diversité des profils, cadre bienveillant, temps dédié, ouverture sur l'extérieur."},
+ {q:"Lequel de ces éléments est un FREIN à la créativité ?", a:"Une contrainte (budget, délais, matière)", w:["Un cadre bienveillant","Du temps dédié","L'ouverture sur l'extérieur"], e:"Les contraintes de budget, délais ou matière freinent la créativité."},
+ {q:"Pourquoi un cadre bienveillant favorise-t-il la créativité ?", a:"Parce qu'il est sans jugement", w:["Parce qu'il impose des délais","Parce qu'il limite le nombre d'idées","Parce qu'il réduit le budget"], e:"Cadre bienveillant = sans jugement."},
+ // Idées d'innovation
+ {q:"D'où proviennent les idées d'innovation ?", a:"De la créativité des acteurs de l'innovation au sein de l'entreprise elle-même", w:["Uniquement des concurrents","Uniquement d'agences extérieures","Du hasard"], e:"Des acteurs de l'innovation dans l'entreprise."},
+ {q:"Qu'est-ce qui est essentiel pour transformer une idée en projet viable ?", a:"Le retour d'expérience et les connaissances des acteurs", w:["Le nombre de post-it utilisés","Le chapeau rouge","Un très gros budget publicitaire"], e:"Retour d'expérience + connaissances des acteurs."},
+ {q:"Comment appelle-t-on le marketing qui intervient très en amont du lancement produit ?", a:"Le marketing en amont (ou marketing par l'innovation)", w:["Le marketing opérationnel","Le marketing direct","Le marketing d'influence"], e:"Marketing en amont = marketing par l'innovation."},
+ {q:"Le marketing adapté à l'innovation doit tenir compte…", a:"Des contraintes liées à l'incertitude, mais aussi des opportunités de l'innovation", w:["Uniquement du prix des concurrents","Uniquement de la publicité","Seulement des ventes passées"], e:"Incertitude (contraintes) + opportunités."},
+ {q:"L'innovation participative fait appel à…", a:"L'ensemble des salariés", w:["Les utilisateurs (consommateurs)","Uniquement les dirigeants","Une agence de design"], e:"Participative = tous les salariés."},
+ {q:"L'innovation collaborative fait appel à…", a:"Les utilisateurs (consommateurs) intégrés au processus", w:["L'ensemble des salariés","Uniquement le service R&D","Les actionnaires"], e:"Collaborative = les utilisateurs intégrés au processus."},
+ {q:"« Design au service de l'innovation » : on passe…", a:"Du « design produit » à « l'innovation par le design »", w:["De l'innovation au simple dessin","Du marketing au design graphique","Du prototype au test"], e:"Design produit → innovation par le design."},
+ // Marketing en amont
+ {q:"Lequel est un rôle du marketing en amont ?", a:"Contribuer à la construction d'une offre nouvelle de produit ou service", w:["Fixer le prix de vente final","Gérer le SAV","Organiser les soldes"], e:"Il construit une offre nouvelle."},
+ {q:"Le marketing en amont donne des orientations concrètes pour…", a:"La mise en œuvre de solutions techniques adaptées aux besoins émergents", w:["La décoration des magasins","Le recrutement des vendeurs","La comptabilité de l'entreprise"], e:"Solutions techniques adaptées aux besoins émergents."},
+ {q:"Le marketing en amont doit aussi…", a:"Se mettre à l'écoute des évolutions de l'environnement de l'entreprise", w:["Ignorer les concurrents","Se concentrer uniquement sur les ventes","Éviter les clients"], e:"Écoute des évolutions de l'environnement."},
+ {q:"Dans la stratégie Push (selon le cours), le besoin est…", a:"Déjà déterminé, donc l'innovation est cohérente avec le besoin du client", w:["Émergent, pas encore présent sur le marché","Inexistant","Créé par la publicité"], e:"Push = besoin déjà déterminé."},
+ {q:"Dans la stratégie Pull (selon le cours), le besoin est…", a:"Émergent : on répond à un besoin pas encore présent sur le marché", w:["Déjà déterminé","Fixé par le client à l'avance","Toujours le même"], e:"Pull = besoin émergent, on crée la présence du besoin."},
+ {q:"En stratégie Pull, comment repère-t-on le besoin ?", a:"En observant le comportement, l'insatisfaction…", w:["En copiant les concurrents","En baissant les prix","En lançant directement le produit"], e:"Observation du comportement et de l'insatisfaction."},
+ // Design thinking
+ {q:"Le design thinking est une démarche…", a:"Itérative et centrée sur l'utilisateur", w:["Linéaire et centrée sur le produit","Centrée sur le prix","Réservée aux designers"], e:"Itérative + centrée sur l'utilisateur."},
+ {q:"Sur quoi repose le design thinking ?", a:"Sur l'empathie : comprendre en profondeur avant de chercher à résoudre", w:["Sur la vitesse de production","Sur le prix le plus bas","Sur la publicité"], e:"Empathie d'abord, résolution ensuite."},
+ {q:"Pourquoi dit-on que le design thinking est itératif ?", a:"Parce que le test peut redéfinir le problème et relancer la démarche", w:["Parce qu'on ne fait qu'une seule étape","Parce qu'on ne teste jamais","Parce qu'on répète le même produit"], e:"Le test peut redéfinir le problème → on relance."},
+ {q:"Quel est l'ordre des 5 étapes du design thinking ?", a:"Compréhension → Analyse → Idéation → Prototypage → Test", w:["Idéation → Compréhension → Test → Analyse → Prototypage","Analyse → Idéation → Compréhension → Test → Prototypage","Prototypage → Test → Compréhension → Analyse → Idéation"], e:"Compréhension, Analyse, Idéation, Prototypage, Test."},
+ {q:"L'étape « Compréhension » du design thinking correspond à…", a:"L'empathie : identifier les besoins des utilisateurs par échange et observation", w:["Générer des idées","Fabriquer une version d'essai","Tester et améliorer le produit"], e:"Compréhension = empathie."},
+ {q:"L'étape « Analyse » du design thinking correspond à…", a:"La définition : synthétiser les infos collectées et définir le problème", w:["La génération d'idées","Le prototypage","L'observation des utilisateurs"], e:"Analyse = définition du problème, centré sur l'humain."},
+ {q:"L'étape « Idéation » du design thinking correspond à…", a:"La génération d'idées et de nouvelles solutions, à l'aide d'outils créatifs", w:["La définition du problème","Le test du produit","L'observation des utilisateurs"], e:"Idéation = génération."},
+ {q:"Qu'est-ce qu'un prototype dans le design thinking ?", a:"Une version d'essai à petite échelle et peu coûteuse pour étudier les solutions", w:["Le produit final vendu en magasin","Une étude de marché","Une campagne de publicité"], e:"Petite échelle, peu coûteux."},
+ {q:"Quelle est la dernière étape du design thinking ?", a:"Le test : tester le produit et l'améliorer", w:["L'idéation","La compréhension","Le lancement publicitaire"], e:"5e étape = Test (et amélioration)."},
+ {q:"Le design thinking est une approche centrée sur…", a:"L'humain, qui structure la démarche créative de bout en bout", w:["La technologie uniquement","Les actionnaires","Le prix"], e:"Centré sur l'humain, de bout en bout."},
+ // Outils
+ {q:"Dans un mind mapping, combien de mots maximum autour du mot central ?", a:"8", w:["3","12","Aucune limite"], e:"Pas plus de 8 mots autour du mot central."},
+ {q:"Qu'est-ce que le brainstorming direct ?", a:"Un mind mapping à l'oral, en rebondissant sur les idées des autres", w:["Écrire ses idées seul sur des post-it","Passer sa fiche à son voisin","Inverser le sujet de départ"], e:"Direct = à l'oral, on rebondit."},
+ {q:"Quelle méthode utilise des post-it pour une réflexion plus intime ?", a:"Le brainstorming indirect", w:["Le brainstorming direct","La méthode 635","SCAMPER"], e:"Indirect = post-it, plus intime."},
+ {q:"Dans la méthode 635, combien d'idées chaque participant écrit-il avant de passer sa fiche ?", a:"3", w:["6","5","1"], e:"3 idées, puis on passe la fiche au voisin qui en ajoute 3."},
+ {q:"Dans la méthode 635, que fait-on après avoir écrit ses idées ?", a:"On passe sa fiche à son voisin qui rajoute 3 autres idées", w:["On vote pour la meilleure idée","On jette la fiche","On inverse le sujet"], e:"On s'appuie sur les idées des autres."},
+ {q:"La méthode Analogie consiste à…", a:"Transposer le problème dans un domaine opposé (ex : livraison et hôpital)", w:["Partir du sujet inversé","Faire évoluer un produit existant","Écrire 3 idées puis passer la fiche"], e:"Analogie = transposer dans un autre domaine."},
+ {q:"La méthode Inverse consiste à…", a:"Trouver des idées sur le sujet inversé, puis les inverser pour le sujet de base", w:["Transposer le problème dans un domaine opposé","Mettre 6 chapeaux","Poser les questions QQOQCCP"], e:"On part de l'inverse, puis on ré-inverse les idées."},
+ {q:"À quoi sert la méthode SCAMPER ?", a:"À faire évoluer un produit déjà existant", w:["À créer un produit à partir de rien","À résumer une situation","À répartir les rôles d'un groupe"], e:"SCAMPER = améliorer un produit existant."},
+ {q:"Que signifie le « C » de SCAMPER ?", a:"Combiner", w:["Créer","Comparer","Concevoir"], e:"Substituer, Combiner, Adapter, Modifier, Proposer, Éliminer, Réorganiser."},
+ {q:"Que signifie le « E » de SCAMPER ?", a:"Éliminer", w:["Évaluer","Expérimenter","Écouter"], e:"E = Éliminer."},
+ {q:"À quoi servent les six chapeaux de Bono ?", a:"À structurer la réflexion collective avec d'autres visions", w:["À faire évoluer un produit existant","À générer 108 idées en 30 minutes","À résumer avec 7 questions"], e:"Structurer la réflexion collective."},
+ {q:"Quel chapeau de Bono est rationnel et apporte les faits (ex : étude de marché) ?", a:"Le blanc", w:["Le bleu","Le jaune","Le vert"], e:"Blanc = faits, rationnel."},
+ {q:"Quel chapeau de Bono donne son ressenti, ses intuitions, réagit à chaud ?", a:"Le rouge", w:["Le noir","Le blanc","Le bleu"], e:"Rouge = émotions, intuitions."},
+ {q:"Quel chapeau de Bono parle des risques ?", a:"Le noir", w:["Le rouge","Le jaune","Le vert"], e:"Noir = risques."},
+ {q:"Quel chapeau de Bono parle des bénéfices et pense optimiste ?", a:"Le jaune", w:["Le vert","Le blanc","Le bleu"], e:"Jaune = optimisme, bénéfices."},
+ {q:"Quel chapeau de Bono apporte des idées nouvelles ?", a:"Le vert", w:["Le jaune","Le rouge","Le noir"], e:"Vert = idées nouvelles."},
+ {q:"Quel chapeau de Bono est l'encadrant ?", a:"Le bleu", w:["Le blanc","Le noir","Le vert"], e:"Bleu = encadrant, il organise."},
+ {q:"À quoi sert le QQOQCCP ?", a:"À résumer (Qui, Quoi, Où, Quand, Comment, Combien, Pourquoi)", w:["À faire évoluer un produit existant","À transposer un problème","À trier les idées par couleur"], e:"QQOQCCP = résumer une situation."},
+ {q:"Quel est l'apport de la créativité augmentée par l'IA ?", a:"Multiplier les idées (et demander ce qui est faisable, réalisable…)", w:["Remplacer complètement le groupe","Supprimer l'étape de test","Fixer le prix du produit"], e:"L'IA permet de multiplier les idées."}
+];
+
+document.getElementById("nbq").textContent = Q.length;
+const KEY = "revision-crea-inno-vues";
+const N = 15;
+let tirage = [], i = 0, score = 0, erreurs = [];
+const box = document.getElementById("qz");
+const melange = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const vues = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+
+function nouvellePartie() {
+  let deja = vues();
+  let neuves = melange(Q.map((_, k) => k).filter(k => !deja.includes(k)));
+  if (neuves.length < N) { // on a tout vu : on recommence un cycle
+    const reste = neuves;
+    deja = [];
+    neuves = reste.concat(melange(Q.map((_, k) => k).filter(k => !reste.includes(k))));
+  }
+  tirage = neuves.slice(0, N);
+  localStorage.setItem(KEY, JSON.stringify(deja.concat(tirage)));
+  i = 0; score = 0; erreurs = [];
+  question();
+}
+
+function question() {
+  const item = Q[tirage[i]];
+  const opts = melange([item.a, ...item.w]);
+  box.innerHTML = `
+    <div class="muted">Question ${i + 1} / ${N} · Score : ${score}</div>
+    <div class="bar"><i style="width:${(i / N) * 100}%"></i></div>
+    <div class="q">${item.q}</div>
+    ${opts.map(o => `<button class="opt">${o}</button>`).join("")}
+    <div id="suite"></div>`;
+  box.querySelectorAll(".opt").forEach(b => b.onclick = () => repondre(b, item));
+}
+
+function repondre(b, item) {
+  const ok = b.textContent === item.a;
+  box.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.textContent === item.a) x.classList.add("good"); });
+  if (ok) score++; else { b.classList.add("bad"); erreurs.push(item); }
+  document.getElementById("suite").innerHTML = `
+    <div class="expl">${ok ? "✅ Bonne réponse." : "❌ Raté."} ${item.e}</div>
+    <button class="btn" id="next">${i + 1 < N ? "Question suivante" : "Voir mon score"}</button>`;
+  document.getElementById("next").onclick = () => { i++; i < N ? question() : fin(); };
+}
+
+function fin() {
+  const msg = score >= 13 ? "Excellent, c'est maîtrisé !" : score >= 10 ? "Bien, encore un petit effort." : score >= 7 ? "Moyen : relis la fiche puis refais un quiz." : "Relis bien la fiche avant de recommencer.";
+  box.innerHTML = `
+    <div class="score">${score} / ${N}</div>
+    <p>${msg}</p>
+    ${erreurs.length ? `<h3>À revoir</h3><ul class="recap">${erreurs.map(e => `<li><b>${e.q}</b><br>→ ${e.a}</li>`).join("")}</ul>` : ""}
+    <button class="btn" id="rejouer">Nouveau quiz (15 autres questions)</button>
+    <button class="btn ghost" id="reset">Remettre le compteur à zéro</button>`;
+  document.getElementById("rejouer").onclick = () => { nouvellePartie(); document.getElementById("quiz").scrollIntoView(); };
+  document.getElementById("reset").onclick = () => { localStorage.removeItem(KEY); nouvellePartie(); };
+}
+
+box.innerHTML = `<p>Prêt ? Tu as déjà vu <b>${Math.min(vues().length, Q.length)}</b> questions sur ${Q.length}.</p><button class="btn" id="go">Commencer le quiz</button>`;
+document.getElementById("go").onclick = nouvellePartie;
+</script>
+</body>
+</html>
