@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Interro écrite : Créativité et Innovation</title>
+<style>
+  :root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5d6670;--line:#e4e0d8;--acc:#3b5bdb;--ok:#2b8a3e;--mid:#e67700;--ko:#c92a2a;--g:#d3f9d8;--o:#fff4e6;--r:#ffe3e3}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--ink);color:#fff;padding:24px 20px}
+  header h1{margin:0;font-size:1.5rem}
+  header p{margin:6px 0 0;opacity:.8}
+  header a{color:#a5d8ff}
+  main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+  .bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin:8px 0 16px}
+  .bar i{display:block;height:100%;background:var(--acc)}
+  .q{font-weight:600;font-size:1.1rem;margin:6px 0 4px}
+  .bareme{color:var(--muted);font-size:.9rem;margin-bottom:10px}
+  textarea{width:100%;min-height:120px;padding:12px;border:2px solid var(--line);border-radius:10px;font:inherit;resize:vertical}
+  textarea:focus{outline:none;border-color:var(--acc)}
+  .btn{display:inline-block;margin-top:12px;padding:11px 18px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .btn.ghost{background:var(--bg);color:var(--ink)}
+  .note{font-size:1.4rem;font-weight:700}
+  .crit{margin:6px 0;padding:8px 12px;border-radius:8px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+  .crit.ok{background:var(--g)} .crit.mid{background:var(--o)} .crit.ko{background:var(--r)}
+  .crit small{display:block;color:var(--muted)}
+  .crit button{flex:none;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 8px;font:inherit;font-size:.8rem;cursor:pointer}
+  .corrige{margin-top:12px;padding:10px 14px;border-left:4px solid var(--acc);background:var(--bg);border-radius:8px}
+  .comment{font-style:italic;margin-top:8px}
+  .muted{color:var(--muted);font-size:.9rem}
+  .big{font-size:3rem;font-weight:800;margin:4px 0}
+  .recap li{margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>Interro écrite : Créativité et Innovation</h1>
+  <p>10 questions à rédiger, notées sur 20 comme par un prof. <a href="./">← Retour à la fiche</a></p>
+</header>
+<main>
+<section>
+  <div id="app"></div>
+</section>
+<section class="muted">
+  <b>Comment c'est noté ?</b> Pas besoin de réciter mot pour mot : on cherche les <b>idées</b> du cours, même dites avec tes mots.
+  Chaque idée vaut des points. S'il manque un morceau d'une idée, tu perds <b>un demi-point</b> ; si l'idée n'y est pas du tout, tu n'as pas ses points.
+  La correction est faite par la page, pas par un humain : si tu as dit la bonne chose autrement et qu'elle ne l'a pas vu, appuie sur « J'ai dit ça autrement » pour récupérer le point (sois honnête 😉).
+</section>
+</main>
+
+<script>
+/* Chaque question : q, corrigé (c), et idées notées (i).
+   Une idée = p (points) + k (liste de groupes ; dans chaque groupe, un seul mot suffit).
+   Il manque un groupe → −0,5. Aucun groupe → 0. "ordre" : les idées doivent être dans l'ordre (sinon −0,5). */
+const Q = [
+ {q:"Donne la définition de la créativité.", c:"Capacité de réflexion, à avoir des idées : un état d'esprit et une aptitude cognitive à produire des idées nouvelles et pertinentes.",
+  i:[{t:"Avoir / produire des idées",p:1,k:[["idee"]]},{t:"État d'esprit / aptitude cognitive",p:0.5,k:[["etat d'esprit","aptitude","capacite","cognitiv","reflexion"]]},{t:"Idées nouvelles et pertinentes",p:1,k:[["nouvel","nouveau","original","inedit","innovant"],["pertinen","utile","adapte","interessant"]]}]},
+ {q:"Donne la définition de l'innovation.", c:"Capacité à mettre en œuvre ses idées : c'est un passage à l'action.",
+  i:[{t:"Mettre en œuvre ses idées",p:1,k:[["mettre en oeuvre","mise en oeuvre","concretis","appliqu","realis","mettre en pratique","mise en pratique","mettre en place","mise en place"]]},{t:"Passage à l'action",p:1,k:[["action","agir","concret","passage"]]}]},
+ {q:"Quelle est la différence clé entre la créativité et l'innovation ?", c:"La créativité peut rester une idée sur le papier. L'innovation implique un résultat concret adopté par des utilisateurs.",
+  i:[{t:"La créativité peut rester sur le papier (une idée)",p:1,k:[["papier","reste une idee","rester une idee","rester des idees","reste des idees","theori","juste une idee","que des idees","seulement des idees","pas concret","pas forcement concret","pas realise"]]},{t:"L'innovation = résultat concret",p:0.5,k:[["concret","realis","resultat"]]},{t:"…adopté par des utilisateurs",p:0.5,k:[["utilisateur","client","consommateur","adopt","usager"]]}]},
+ {q:"Quel est le point commun entre la créativité et l'innovation ?", c:"Elles s'appuient sur une même matière première : la capacité à voir autrement un problème ou un besoin.",
+  i:[{t:"Voir autrement",p:1,k:[["autrement","differemment","autre facon","autre maniere","autre angle","nouvel angle","nouveau regard","autre regard","voir differ"]]},{t:"Un problème",p:0.5,k:[["probleme"]]},{t:"Un besoin",p:0.5,k:[["besoin"]]}]},
+ {q:"Pourquoi le passage de la créativité à l'innovation est-il stratégique en marketing ?", c:"Une entreprise créative sans capacité d'innovation perd de la valeur ; une entreprise innovante sans créativité s'essouffle.",
+  i:[{t:"Créative sans innovation → perd de la valeur",p:1,k:[["perd","perte","baisse"],["valeur"]]},{t:"Innovante sans créativité → s'essouffle",p:1,k:[["essouffl","s'epuise","epuis","stagne","ralenti","s'arrete"]]}]},
+ {q:"Qu'est-ce qui caractérise un individu créatif (ses capacités) ?", c:"Il fait fonctionner ses capacités « associatives » : relier des idées, des images ou des concepts a priori éloignés.",
+  i:[{t:"Capacités associatives / relier",p:1,k:[["associ","relier","relie","lier","lien","connect"]]},{t:"Des idées, images ou concepts a priori éloignés",p:1,k:[["eloign","loin","different","rien a voir","sans rapport","distant"]]}]},
+ {q:"Explique l'« interaction permanente » entre l'individu créatif et son environnement.", c:"L'individu modifie son environnement et l'environnement modifie l'individu.",
+  i:[{t:"L'individu modifie son environnement",p:1,k:[["modifi","change","transform","influenc","agit"],["environnement"]]},{t:"…et l'environnement modifie l'individu (dans les deux sens)",p:1,k:[["reciproque","mutuel","l'un l'autre","deux sens","et inversement","vice versa","environnement modifi","environnement change","environnement transform","environnement influenc","environnement agit","environnement le modifi","environnement le change","environnement l'influenc"]]}]},
+ {q:"La créativité est-elle un don ? Comment se développe-t-elle ?", c:"C'est une capacité qui s'entraîne, se stimule et se travaille en groupe.",
+  i:[{t:"Elle s'entraîne / se travaille",p:0.5,k:[["entrain","exerc","apprend","travaill","developp"]]},{t:"Elle se stimule",p:0.5,k:[["stimul"]]},{t:"En groupe",p:1,k:[["groupe","equipe","collecti","ensemble","a plusieurs","avec les autres"]]}]},
+ {q:"Qu'est-ce que la pensée divergente ?", c:"La phase de production : générer le plus grand nombre d'idées possible, sans jugement ni filtre. C'est l'étape de l'exploration.",
+  i:[{t:"Phase de production / générer des idées",p:0.5,k:[["production","produire","generer","genere","trouver","creer"]]},{t:"Le plus grand nombre possible",p:0.5,k:[["maximum","plus grand nombre","beaucoup","max","le plus d","un maximum","plein","quantite"]]},{t:"Sans jugement ni filtre",p:0.5,k:[["jugement","juger","filtre","critique","censure"]]},{t:"Étape de l'exploration",p:0.5,k:[["explor"]]}]},
+ {q:"Qu'est-ce que la pensée convergente ?", c:"La phase de sélection : analyser, trier et retenir les idées les plus pertinentes et réalistes.",
+  i:[{t:"Phase de sélection",p:0.5,k:[["select","choisi","choix","choisir"]]},{t:"Analyser / trier",p:0.5,k:[["analys","tri","evalu","classe"]]},{t:"Retenir des idées",p:0.5,k:[["retenir","garder","conserver","garde","retien","retenu"]]},{t:"Les plus pertinentes et réalistes",p:0.5,k:[["pertinen","realist","realisable","faisable","meilleur"]]}]},
+ {q:"Cite 4 éléments qui favorisent la créativité.", c:"La diversité des profils réunis, un cadre bienveillant sans jugement, du temps dédié, l'ouverture sur l'extérieur.",
+  i:[{t:"Diversité des profils",p:0.5,k:[["diversit","profil","divers","different"]]},{t:"Cadre bienveillant, sans jugement",p:0.5,k:[["bienveill","jugement","juger","confiance"]]},{t:"Temps dédié",p:0.5,k:[["temps"]]},{t:"Ouverture sur l'extérieur",p:0.5,k:[["exterieur","ouvert","ouverture"]]}]},
+ {q:"Quel est le frein à la créativité vu en cours ? Donne des exemples.", c:"Une contrainte : budget, délais, matière.",
+  i:[{t:"Une contrainte",p:0.5,k:[["contrainte","limit"]]},{t:"Budget",p:0.5,k:[["budget","argent","cout","financ","moyen"]]},{t:"Délais",p:0.5,k:[["delai","temps"]]},{t:"Matière",p:0.5,k:[["matiere","materiel","ressource"]]}]},
+ {q:"D'où proviennent les idées d'innovation, et qu'est-ce qui permet d'en faire un projet viable ?", c:"De la créativité des acteurs de l'innovation au sein de l'entreprise elle-même. Leur retour d'expérience et leurs connaissances sont essentiels pour transformer une idée en projet viable.",
+  i:[{t:"Des acteurs de l'innovation dans l'entreprise",p:1,k:[["acteur","salarie","employe","interne","personnel","equipe"]]},{t:"Le retour d'expérience",p:0.5,k:[["experience"]]},{t:"Les connaissances",p:0.5,k:[["connaissance","savoir","competence"]]}]},
+ {q:"À quoi le marketing doit-il s'adapter quand il s'agit d'innovation ?", c:"Aux contraintes liées à l'incertitude, mais aussi aux opportunités que présente l'innovation.",
+  i:[{t:"Contraintes liées à l'incertitude",p:1,k:[["incertitude","incertain","risque","inconnu"]]},{t:"Opportunités de l'innovation",p:1,k:[["opportunit","chance","avantage","possibilit"]]}]},
+ {q:"Qu'est-ce que le marketing en amont ?", c:"Aussi appelé marketing par l'innovation : un marketing qui intervient très en amont du lancement produit.",
+  i:[{t:"Intervient très tôt / avant",p:1,k:[["avant","amont","tot","debut","en premier"]]},{t:"…le lancement du produit",p:0.5,k:[["lancement","lancer","sortie","mise sur le marche","commercialis"]]},{t:"= marketing par l'innovation",p:0.5,k:[["innovation","innover"]]}]},
+ {q:"Cite les 3 rôles du marketing en amont.", c:"Contribuer à la construction d'une offre nouvelle de produit ou service ; donner des orientations concrètes pour mettre en œuvre des solutions techniques adaptées aux besoins émergents ; se mettre à l'écoute des évolutions de l'environnement de l'entreprise.",
+  i:[{t:"Construire une offre nouvelle",p:1,k:[["offre","produit","service"],["nouvel","nouveau","construi","creer","cree","construction","contribu"]]},{t:"Orientations concrètes / solutions techniques pour les besoins émergents",p:1,k:[["orientation","solution","technique","oriente"],["besoin"]]},{t:"Écoute des évolutions de l'environnement",p:1,k:[["ecoute","observ","veille","surveill","attenti"],["evolution","environnement","changement","evolu"]]}]},
+ {q:"Explique la stratégie Push (comme dans ton cours).", c:"Le besoin est déjà déterminé, donc l'innovation est cohérente avec le besoin du client.",
+  i:[{t:"Besoin déjà déterminé",p:1,k:[["besoin"],["deja","determin","connu","existant","identifi","present","existe"]]},{t:"Innovation cohérente avec le besoin du client",p:1,k:[["coheren","correspond","repond","adapt"],["client","consommateur","utilisateur"]]}]},
+ {q:"Explique la stratégie Pull (comme dans ton cours).", c:"Besoin émergent : on répond à des besoins pas encore présents sur le marché (on crée la présence du besoin), en observant le comportement, l'insatisfaction…",
+  i:[{t:"Besoin émergent / pas encore présent sur le marché",p:1,k:[["emerg","nouveau besoin","nouveaux besoins","pas encore","pas deja","n'existe pas","inexistant","creer le besoin","cree le besoin","creer un besoin","cree un besoin","pas present","n'existait pas"]]},{t:"En observant le comportement, l'insatisfaction",p:1,k:[["observ","comportement","insatisf","analys"]]}]},
+ {q:"Quelle est la différence entre l'innovation participative et l'innovation collaborative ?", c:"Participative : l'ensemble des salariés. Collaborative : les utilisateurs (consommateurs) intégrés au processus.",
+  i:[{t:"Participative → l'ensemble des salariés",p:1,k:[["salarie","employe","personnel","collaborateur","travailleur","interne"]]},{t:"Collaborative → les utilisateurs / consommateurs",p:1,k:[["utilisateur","consommateur","client","usager"]]}]},
+ {q:"Que signifie « le design au service de l'innovation » ?", c:"On passe du « design produit » à « l'innovation par le design ».",
+  i:[{t:"Avant : le design produit",p:1,k:[["design produit","design du produit","design de produit","design des produits"]]},{t:"Maintenant : l'innovation par le design",p:1,k:[["innovation par le design","innover par le design","innovation grace au design","innover grace au design","innovation via le design"]]}]},
+ {q:"Définis le design thinking.", c:"Une démarche itérative centrée sur l'utilisateur (sur l'humain), qui repose sur l'empathie : comprendre en profondeur avant de chercher à résoudre le problème. Elle structure la démarche créative de bout en bout.",
+  i:[{t:"Démarche itérative",p:0.5,k:[["iterati","repet","boucle","recommenc","cycle"]]},{t:"Centrée sur l'utilisateur / l'humain",p:0.5,k:[["utilisateur","humain","client","usager","personne"]]},{t:"Repose sur l'empathie",p:0.5,k:[["empathi"]]},{t:"Comprendre avant de résoudre",p:0.5,k:[["comprendre","comprehension"]]}]},
+ {q:"Pourquoi dit-on que le design thinking est un processus itératif ?", c:"Ce qui est proposé sur le marché ne répond pas forcément au besoin, donc le test peut redéfinir le problème et relancer la démarche.",
+  i:[{t:"Le test…",p:0.5,k:[["test"]]},{t:"…peut redéfinir le problème et relancer la démarche",p:1,k:[["redefini","recommenc","relanc","revenir","retour","refaire","reprendre","repart","retourn","boucle"]]},{t:"Ce qui est proposé ne répond pas forcément au besoin",p:0.5,k:[["besoin","repond pas","ne correspond pas","pas adapte"]]}]},
+ {q:"Cite les 5 étapes du design thinking, dans l'ordre.", c:"Compréhension (empathie) → Analyse (définition) → Idéation (génération) → Prototypage → Test.", ordre:true,
+  i:[{t:"Compréhension (empathie)",p:0.5,k:[["comprehension","comprendre","empathi"]]},{t:"Analyse (définition)",p:0.5,k:[["analys","definition","definir"]]},{t:"Idéation (génération)",p:0.5,k:[["ideation","generation","idee"]]},{t:"Prototypage",p:0.5,k:[["prototyp"]]},{t:"Test",p:0.5,k:[["test"]]}]},
+ {q:"Que se passe-t-il à l'étape « Compréhension » du design thinking ?", c:"On identifie les besoins des utilisateurs par échange et observation (c'est l'empathie).",
+  i:[{t:"Identifier les besoins des utilisateurs",p:1,k:[["besoin"]]},{t:"Par l'échange",p:0.5,k:[["echange","discut","interview","entretien","parl","question","dialogu","communiqu"]]},{t:"Par l'observation",p:0.5,k:[["observ","regard"]]}]},
+ {q:"Que se passe-t-il à l'étape « Analyse » du design thinking ?", c:"On synthétise les informations collectées et on définit le problème en se centrant sur l'humain.",
+  i:[{t:"Synthétiser les infos collectées",p:1,k:[["synthe","resum","trier","organis","regroup","rassembl"]]},{t:"Définir le problème",p:0.5,k:[["probleme","problematique"]]},{t:"En se centrant sur l'humain",p:0.5,k:[["humain","utilisateur","personne","usager"]]}]},
+ {q:"Que se passe-t-il à l'étape « Idéation » du design thinking ?", c:"Génération d'idées et identification de nouvelles solutions, à l'aide d'outils créatifs.",
+  i:[{t:"Générer des idées",p:1,k:[["idee","generer","generation"]]},{t:"Trouver de nouvelles solutions",p:0.5,k:[["solution"]]},{t:"À l'aide d'outils créatifs",p:0.5,k:[["outil","methode","technique","brainstorm","creati"]]}]},
+ {q:"Qu'est-ce qu'un prototype dans le design thinking ?", c:"Une version d'essai à petite échelle et peu coûteuse, pour étudier les solutions envisagées.",
+  i:[{t:"Une version d'essai",p:0.5,k:[["essai","version","maquette","modele","brouillon"]]},{t:"À petite échelle",p:0.5,k:[["petite echelle","petit","reduit","miniature"]]},{t:"Peu coûteuse",p:0.5,k:[["peu couteu","pas cher","faible cout","peu cher","moins cher","economique","pas couteu","bas cout","peu d'argent"]]},{t:"Pour étudier les solutions envisagées",p:0.5,k:[["etudi","tester","evalu","verifi","solution"]]}]},
+ {q:"Explique la méthode du mind mapping.", c:"Un sujet central est inscrit au centre ; on rajoute autour des mots (ce qu'il évoque) et on les regroupe avec des branches. Pas plus de 8 mots autour du mot central.",
+  i:[{t:"Un sujet central au centre",p:1,k:[["central","centre","milieu"]]},{t:"Des mots autour, regroupés par des branches",p:0.5,k:[["branche","autour","relie","evoque"]]},{t:"Pas plus de 8 mots",p:0.5,k:[["8","huit"]]}]},
+ {q:"Quelle est la différence entre le brainstorming direct et le brainstorming indirect ?", c:"Direct : un mind mapping à l'oral, en rebondissant sur les idées des autres. Indirect : plus intime, chacun écrit ses idées sur des post-it, puis on regarde ce qui est intéressant.",
+  i:[{t:"Direct : à l'oral",p:0.5,k:[["oral","parle","voix","dire","dit","haute voix"]]},{t:"Direct : on rebondit sur les idées des autres",p:0.5,k:[["rebond","idee des autres","idees des autres","s'appuie","s'appuyer"]]},{t:"Indirect : sur des post-it",p:0.5,k:[["post-it","post it","postit","papier"]]},{t:"Indirect : plus intime, on écrit",p:0.5,k:[["intime","seul","individu","personnel","ecri","perso"]]}]},
+ {q:"Explique la méthode 635.", c:"Générer un très grand nombre d'idées en s'appuyant sur les idées des autres : chaque participant écrit 3 idées, puis passe sa fiche à son voisin, qui rajoute 3 autres idées.",
+  i:[{t:"Chaque participant écrit 3 idées",p:1,k:[["3","trois"],["idee"]]},{t:"On passe la fiche au voisin, qui en rajoute",p:1,k:[["voisin","passe","fait tourner","donne","suivant","tourn"]]},{t:"Un très grand nombre d'idées, en s'appuyant sur celles des autres",p:0.5,k:[["grand nombre","beaucoup","maximum","plein","des autres","rebond","s'appuy"]]}]},
+ {q:"Explique la méthode Analogie (avec l'exemple du cours).", c:"Partir du problème et le transposer dans un domaine opposé (ex : la livraison et l'hôpital).",
+  i:[{t:"Transposer le problème",p:1,k:[["transpos","applique","transfer","compar","inspir","deplac"]]},{t:"Dans un domaine opposé / différent",p:0.5,k:[["domaine","secteur","univers","milieu","contexte"]]},{t:"Exemple : livraison et hôpital",p:0.5,k:[["hopital","livraison"]]}]},
+ {q:"Explique la méthode Inverse.", c:"On part du sujet inversé par rapport au sujet de départ, on trouve des idées sur ce sujet inverse, on les analyse, puis on inverse les idées trouvées pour le sujet de base.",
+  i:[{t:"Partir du sujet inversé",p:1,k:[["invers","contraire","oppose"]]},{t:"Trouver des idées et les analyser",p:0.5,k:[["analys","idee"]]},{t:"Inverser les idées pour revenir au sujet de base",p:0.5,k:[["sujet de base","sujet de depart","sujet initial","probleme de depart","probleme initial","de base","de depart","original"]]}]},
+ {q:"À quoi sert la méthode SCAMPER, et que veut dire chaque lettre ?", c:"Faire évoluer un produit déjà existant. Substituer, Combiner, Adapter, Modifier, Proposer, Éliminer, Réorganiser.",
+  i:[{t:"Faire évoluer un produit existant",p:1,k:[["existant","deja","amelior","evolu"]]},{t:"Substituer",p:0.5,k:[["substitu","remplac"]]},{t:"Combiner",p:0.5,k:[["combin"]]},{t:"Adapter",p:0.5,k:[["adapt"]]},{t:"Modifier",p:0.5,k:[["modifi"]]},{t:"Proposer",p:0.5,k:[["propos"]]},{t:"Éliminer",p:0.5,k:[["elimin","supprim","enlev"]]},{t:"Réorganiser",p:0.5,k:[["reorganis","organis","rearrang"]]}]},
+ {q:"À quoi servent les six chapeaux de Bono ?", c:"À structurer notre réflexion collective avec d'autres visions (chaque chapeau = un point de vue).",
+  i:[{t:"Structurer la réflexion",p:1,k:[["structur","organis","cadr"]]},{t:"Réflexion collective / en groupe",p:0.5,k:[["collecti","groupe","ensemble","equipe","plusieurs"]]},{t:"Avec d'autres visions / points de vue",p:0.5,k:[["vision","point de vue","points de vue","angle","perspective","role","facon de penser"]]}]},
+ {q:"Donne le rôle de chacun des six chapeaux de Bono.", c:"Blanc : rationnel, les faits. Rouge : ressenti, intuitions, réaction à chaud. Noir : les risques. Jaune : les bénéfices, l'optimisme. Vert : des idées nouvelles. Bleu : l'encadrant.",
+  i:[{t:"Blanc : les faits, rationnel",p:0.5,k:[["blanc"],["fait","rationnel","factuel","objecti","chiffre","neutre","info"]]},{t:"Rouge : ressenti, intuitions, à chaud",p:0.5,k:[["rouge"],["ressenti","intuition","emotion","chaud","sentiment","ressent"]]},{t:"Noir : les risques",p:0.5,k:[["noir"],["risque","danger","negati","critique","prudence","probleme"]]},{t:"Jaune : bénéfices, optimiste",p:0.5,k:[["jaune"],["benef","optimis","positi","avantage"]]},{t:"Vert : idées nouvelles",p:0.5,k:[["vert"],["nouvel","nouveau","creati","idee"]]},{t:"Bleu : l'encadrant",p:0.5,k:[["bleu"],["encadr","organis","anim","chef","gere","dirig","cadre"]]}]},
+ {q:"Que veut dire QQOQCCP, et à quoi ça sert ?", c:"Qui ? Quoi ? Où ? Quand ? Comment ? Combien ? Pourquoi ? Ça permet de résumer.",
+  i:[{t:"Les 7 questions (qui, quoi, où, quand, comment, combien, pourquoi)",p:2,k:[["qui"],["quoi"],["ou"],["quand"],["comment"],["combien"],["pourquoi"]]},{t:"Sert à résumer",p:1,k:[["resum","synthe","cerner","faire le tour","faire le point","comprendre"]]}]},
+ {q:"Qu'apporte la créativité augmentée par l'IA ?", c:"Elle permet de multiplier les idées. On peut lui demander, par exemple, ce qui peut être faisable, réalisable…",
+  i:[{t:"Multiplier les idées",p:1,k:[["multipli","plus d'idee","beaucoup d'idee","davantage","plein d'idee","generer","plus d'idees","beaucoup plus"]]},{t:"Lui demander ce qui est faisable / réalisable",p:1,k:[["faisable","realisable","possible","realist","realis"]]}]}
+];
+
+const N = 10, KEY = "redaction-crea-inno-vues";
+const app = document.getElementById("app");
+let tirage = [], i = 0, copies = [];
+
+const norm = s => " " + s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  .replace(/œ/g, "oe").replace(/[’`]/g, "'").replace(/[^a-z0-9'\- ]+/g, " ").replace(/\s+/g, " ") + " ";
+function lev(a, b) { const d = Array.from({length: a.length + 1}, (_, x) => [x]); for (let y = 1; y <= b.length; y++) d[0][y] = y;
+  for (let x = 1; x <= a.length; x++) for (let y = 1; y <= b.length; y++) d[x][y] = Math.min(d[x-1][y] + 1, d[x][y-1] + 1, d[x-1][y-1] + (a[x-1] === b[y-1] ? 0 : 1)); return d[a.length][b.length]; }
+// renvoie la position du mot trouvé dans le texte, ou -1
+function trouve(txt, mots, kw) {
+  kw = norm(kw).trim();
+  if (kw.length <= 3) { const m = txt.match(new RegExp("[ '\\-]" + kw.replace(/[-]/g, "\\-") + "[ '\\-]")); return m ? m.index : -1; }
+  const p = txt.indexOf(kw); if (p >= 0) return p;
+  if (!kw.includes(" ") && kw.length >= 5) { // tolère une faute de frappe
+    for (const w of mots) if (w.length >= kw.length - 1 && lev(w.slice(0, kw.length), kw) <= 1) return txt.indexOf(w); }
+  return -1;
+}
+function corriger(item, rep) {
+  const txt = norm(rep), mots = txt.trim().split(/[ '\-]+/);
+  const res = item.i.map(id => {
+    let pos = Infinity, manque = 0;
+    id.k.forEach(g => { const ps = g.map(m => trouve(txt, mots, m)).filter(x => x >= 0); if (ps.length) pos = Math.min(pos, ...ps); else manque++; });
+    const pts = manque === id.k.length ? 0 : Math.max(0, id.p - 0.5 * manque);
+    return {id, pts, pos, etat: pts === id.p ? "ok" : pts > 0 ? "mid" : "ko"};
+  });
+  let malus = 0;
+  if (item.ordre) { const vus = res.filter(r => r.pts > 0).map(r => r.pos); if (vus.some((v, k) => k && v < vus[k-1])) malus = 0.5; }
+  return {res, malus};
+}
+const bareme = item => item.i.reduce((s, x) => s + x.p, 0);
+const total = c => Math.max(0, c.res.reduce((s, r) => s + r.pts, 0) - c.malus);
+const fmt = n => String(Math.round(n * 100) / 100).replace(".", ",");
+const melange = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const vues = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+function nouvelle() {
+  let deja = vues(), neuves = melange(Q.map((_, k) => k).filter(k => !deja.includes(k)));
+  if (neuves.length < N) { const reste = neuves; deja = []; neuves = reste.concat(melange(Q.map((_, k) => k).filter(k => !reste.includes(k)))); }
+  tirage = neuves.slice(0, N); localStorage.setItem(KEY, JSON.stringify(deja.concat(tirage)));
+  i = 0; copies = []; question();
+}
+function question() {
+  const item = Q[tirage[i]];
+  app.innerHTML = `<div class="muted">Question ${i + 1} / ${N}</div><div class="bar"><i style="width:${i / N * 100}%"></i></div>
+    <div class="q">${item.q}</div><div class="bareme">Sur ${fmt(bareme(item))} point${bareme(item) > 1 ? "s" : ""}</div>
+    <textarea id="rep" placeholder="Écris ta réponse avec tes mots…"></textarea>
+    <button class="btn" id="val">Rendre ma copie</button> <button class="btn ghost" id="passe">Je ne sais pas</button>`;
+  document.getElementById("rep").focus();
+  document.getElementById("val").onclick = () => noter(item, document.getElementById("rep").value);
+  document.getElementById("passe").onclick = () => noter(item, "");
+}
+function commentaire(n, b) { const r = n / b;
+  return r === 1 ? "Parfait, rien à redire." : r >= 0.75 ? "Très bien, il manque juste un détail." : r >= 0.5 ? "C'est l'idée, mais c'est incomplet." : r > 0 ? "Quelques éléments, mais l'essentiel manque." : "Hors sujet ou pas de réponse : relis la fiche."; }
+function noter(item, rep) {
+  const c = corriger(item, rep); c.item = item; c.rep = rep; copies[i] = c; afficher();
+}
+function afficher() {
+  const c = copies[i], item = c.item, n = total(c), b = bareme(item);
+  app.innerHTML = `<div class="muted">Question ${i + 1} / ${N}</div><div class="bar"><i style="width:${(i + 1) / N * 100}%"></i></div>
+    <div class="q">${item.q}</div>
+    <div class="corrige" style="border-color:#adb5bd"><b>Ta réponse :</b><br>${c.rep.trim() ? esc(c.rep).replace(/\n/g, "<br>") : "<i>(pas de réponse)</i>"}</div>
+    <p class="note">${fmt(n)} / ${fmt(b)}</p>
+    ${c.res.map((r, k) => `<div class="crit ${r.etat}"><div>${r.etat === "ok" ? "✅" : r.etat === "mid" ? "🟠" : "❌"} ${r.id.t}
+      <small>${r.etat === "ok" ? "+" + fmt(r.pts) : r.etat === "mid" ? fmt(r.pts) + " / " + fmt(r.id.p) + " : incomplet, −0,5" : "0 / " + fmt(r.id.p) + " : absent"}</small></div>
+      ${r.etat !== "ok" && c.rep.trim() ? `<button data-k="${k}">J'ai dit ça autrement</button>` : ""}</div>`).join("")}
+    ${c.malus ? `<div class="crit mid"><div>🟠 Les étapes ne sont pas dans le bon ordre<small>−0,5</small></div><button data-ordre="1">Elles sont dans l'ordre</button></div>` : ""}
+    <div class="comment">${commentaire(n, b)}</div>
+    <div class="corrige"><b>Corrigé :</b> ${item.c}</div>
+    <button class="btn" id="next">${i + 1 < N ? "Question suivante" : "Voir ma note"}</button>`;
+  app.querySelectorAll("button[data-k]").forEach(btn => btn.onclick = () => { const r = c.res[+btn.dataset.k]; r.pts = r.id.p; r.etat = "ok"; afficher(); });
+  app.querySelectorAll("button[data-ordre]").forEach(btn => btn.onclick = () => { c.malus = 0; afficher(); });
+  document.getElementById("next").onclick = () => { i++; i < N ? question() : fin(); };
+}
+function fin() {
+  const pts = copies.reduce((s, c) => s + total(c), 0), sur = copies.reduce((s, c) => s + bareme(c.item), 0);
+  const note = Math.round(pts / sur * 20 * 2) / 2;
+  const appr = note >= 16 ? "Excellent travail, le cours est maîtrisé." : note >= 13 ? "Bon travail, encore quelques oublis." : note >= 10 ? "Correct, mais il faut être plus précis." : note >= 7 ? "Insuffisant : relis la fiche et recommence." : "Le cours n'est pas encore su : reprends la fiche tranquillement.";
+  const faibles = copies.filter(c => total(c) < bareme(c.item));
+  app.innerHTML = `<div class="muted">Résultat</div><div class="big">${fmt(note)} / 20</div>
+    <p><b>Appréciation :</b> ${appr}</p><p class="muted">${fmt(pts)} points sur ${fmt(sur)}, ramenés sur 20 (arrondi au demi-point).</p>
+    ${faibles.length ? `<h3>À revoir</h3><ul class="recap">${faibles.map(c => `<li><b>${c.item.q}</b> (${fmt(total(c))}/${fmt(bareme(c.item))})<br>→ ${c.item.c}</li>`).join("")}</ul>` : ""}
+    <button class="btn" id="rejouer">Nouvelle interro (10 autres questions)</button>
+    <button class="btn ghost" id="reset">Remettre le compteur à zéro</button>`;
+  document.getElementById("rejouer").onclick = nouvelle;
+  document.getElementById("reset").onclick = () => { localStorage.removeItem(KEY); nouvelle(); };
+  window.scrollTo(0, 0);
+}
+app.innerHTML = `<p><b>${Q.length} questions</b> en tout, 10 tirées au sort à chaque interro (d'abord celles que tu n'as pas encore eues). Tu as déjà vu <b>${Math.min(vues().length, Q.length)}</b> questions.</p>
+  <p>Réponds avec tes mots, en phrases ou en liste. Pas besoin du mot pour mot.</p>
+  <button class="btn" id="go">Commencer l'interro</button>`;
+document.getElementById("go").onclick = nouvelle;
+</script>
+</body>
+</html>
