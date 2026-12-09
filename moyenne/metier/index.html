@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Quel métier pour moi ? · Moyenne</title>
+<meta name="description" content="Ta formation (fac, BUT, BTS), tes notes et ce que tu aimes : Moyenne te propose des métiers qui te correspondent. Gratuit, sans compte.">
+<link rel="canonical" href="https://matheoguz.github.io/moyenne/metier/">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="../app/icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fff;--bg2:#f5f5f4;--ink:#0a0a0a;--muted:#6b6b6b;--line:rgba(0,0,0,.1);--soft:rgba(0,0,0,.05);--ok:#0f7a3d;--okbg:rgba(15,122,61,.1);
+--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0b0b;--bg2:#151515;--ink:#f3f3f3;--muted:#9a9a9a;--line:rgba(255,255,255,.12);--soft:rgba(255,255,255,.07);--ok:#4ade80;--okbg:rgba(74,222,128,.12)}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg2);color:var(--ink);font:16px/1.5 var(--font);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;font-size:1.1rem;color:var(--ink);text-decoration:none}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:.95rem}
+main{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:clamp(1.7rem,6vw,2.3rem);letter-spacing:-.03em;line-height:1.1;margin:8px 0 8px}
+h2{font-size:1.15rem;letter-spacing:-.01em;margin-bottom:4px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.muted{color:var(--muted)}.small{font-size:.86rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;font-weight:600;font-size:.92rem;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-size:.85rem;font-weight:600;margin:10px 0 4px}
+select{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:var(--bg);border:1px solid var(--ink);font-weight:700;padding:13px 18px;border-radius:12px;text-decoration:none;cursor:pointer}
+.btn.o{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.w{width:100%}.btn.s{padding:7px 12px;font-size:.88rem;border-radius:10px}
+.res{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);margin-bottom:10px}
+.res .h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.res h3{font-size:1.1rem;letter-spacing:-.01em}
+.pill{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--soft);color:var(--muted)}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.why{margin:10px 0 0;padding-left:18px;font-size:.9rem;color:var(--muted)}
+.res a{color:var(--ink);font-weight:600;font-size:.9rem}
+.notes{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.notes span{font-size:.8rem;background:var(--soft);border-radius:8px;padding:3px 8px}
+.match{height:5px;border-radius:9px;background:var(--soft);margin-top:10px;overflow:hidden}.match b{display:block;height:100%;background:var(--ink)}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="../app/"><i>M</i>Moyenne</a><a class="btn s o" href="../app/">← Mes notes</a></div>
+<main>
+  <h1>Quel métier pour toi ?</h1>
+  <p class="muted">Ta formation, tes notes et ce que tu aimes : on te propose des métiers qui te ressemblent, avec le chemin pour y aller.</p>
+
+  <div class="card" style="margin-top:16px"><h2>1. Ta formation</h2>
+    <p class="small muted" id="fInfo"></p>
+    <div class="g"><label>Niveau</label><select id="niv"><option value="bts">BTS</option><option value="but">BUT</option><option value="licence">Licence (fac)</option><option value="autre">Autre (prépa, école…)</option></select>
+    <label>Domaine</label><select id="dom"></select></div>
+    <div class="notes" id="notes"></div>
+  </div>
+
+  <div class="card"><h2>2. Ce que tu aimes</h2><p class="small muted">Choisis tout ce qui te parle.</p><div class="chips" id="ints"></div></div>
+
+  <div class="card"><h2>3. Ta façon de travailler</h2>
+    <div class="chips" id="style1"></div><div class="chips" id="style2"></div></div>
+
+  <button class="btn w" onclick="calculer()">Voir mes métiers</button>
+  <div id="out" style="margin-top:18px"></div>
+  <p class="small muted" style="margin-top:24px">Des pistes pour réfléchir, pas un verdict. Pour chaque métier, la fiche ONISEP (site public de l'orientation) donne les études, le quotidien et les débouchés. Parles-en aussi au service d'orientation de ton école. <a href="../mentions-legales/" style="color:inherit">Mentions légales</a></p>
+</main>
+<script>
+const DOM = { commerce: "Commerce, vente, marketing", gestion: "Gestion, compta, finance", info: "Informatique, numérique", com: "Communication, design, médias", droit: "Droit, administration", social: "Social, santé, psycho", industrie: "Industrie, technique, BTP", tourisme: "Tourisme, hôtellerie, événementiel", langues: "Langues, international", sciences: "Sciences", sport: "Sport", education: "Éducation, enseignement", logistique: "Transport, logistique", environnement: "Agriculture, environnement" };
+const INT = { convaincre: "Convaincre, négocier", contact: "Voir du monde", aider: "Aider les gens", creer: "Créer, imaginer", chiffres: "Les chiffres", tech: "La tech, l'info", organiser: "Organiser", diriger: "Diriger une équipe", ecrire: "Écrire, raconter", international: "L'international", analyser: "Enquêter, analyser", nature: "La nature", manuel: "Fabriquer, réparer", bouger: "Bouger, le terrain" };
+const ST1 = { bureau: "Plutôt au bureau", terrain: "Plutôt sur le terrain" }, ST2 = { seul: "Plutôt seul", equipe: "Plutôt en équipe" };
+// n: nom · d: domaines · i: centres d'intérêt · v: niveau d'études habituel (2 = bac+2, 3 = bac+3, 5 = bac+5) · t: terrain · e: équipe · x: description
+const M = [
+ ["Commercial(e) terrain", ["commerce"], ["convaincre", "contact", "bouger"], 2, 1, 0, "Prospecte des clients, présente les produits et négocie les ventes, souvent en déplacement."],
+ ["Chargé(e) de clientèle", ["commerce", "gestion"], ["contact", "aider", "convaincre"], 2, 0, 1, "Suit un portefeuille de clients (banque, assurance, entreprise), répond à leurs besoins et propose des solutions."],
+ ["Manager de rayon", ["commerce"], ["diriger", "organiser", "chiffres"], 2, 1, 1, "Gère un rayon de magasin : équipe, stocks, mise en rayon, chiffre d'affaires."],
+ ["Responsable de magasin", ["commerce"], ["diriger", "organiser", "convaincre"], 3, 1, 1, "Dirige un point de vente : équipe, résultats, animation commerciale."],
+ ["Business developer", ["commerce", "info"], ["convaincre", "analyser", "international"], 3, 0, 1, "Trouve de nouveaux clients et partenaires pour faire grandir une entreprise, souvent une start-up."],
+ ["Chef(fe) de produit marketing", ["commerce", "com"], ["creer", "analyser", "organiser"], 5, 0, 1, "Pilote un produit de A à Z : étude du marché, prix, lancement, publicité."],
+ ["Chargé(e) d'études marketing", ["commerce", "sciences"], ["analyser", "chiffres"], 3, 0, 0, "Mène des enquêtes et analyse les données pour comprendre les clients et le marché."],
+ ["Acheteur / acheteuse", ["commerce", "logistique"], ["convaincre", "chiffres", "international"], 3, 0, 0, "Choisit les fournisseurs et négocie les prix et conditions d'achat."],
+ ["Community manager", ["com", "commerce"], ["creer", "ecrire", "tech"], 3, 0, 0, "Anime les réseaux sociaux d'une marque : publications, réponses, campagnes."],
+ ["Chargé(e) de communication", ["com"], ["ecrire", "creer", "organiser"], 3, 0, 1, "Conçoit les messages et supports d'une organisation : site, presse, événements, réseaux."],
+ ["Graphiste / designer", ["com"], ["creer", "tech"], 3, 0, 0, "Crée logos, affiches, sites et identités visuelles."],
+ ["Journaliste", ["com", "langues"], ["ecrire", "analyser", "bouger"], 5, 1, 0, "Enquête, recueille l'information et la raconte (écrit, radio, vidéo, web)."],
+ ["Développeur / développeuse web", ["info"], ["tech", "creer", "analyser"], 3, 0, 1, "Conçoit et programme des sites et des applications."],
+ ["Technicien(ne) support informatique", ["info"], ["tech", "aider"], 2, 1, 0, "Installe et dépanne le matériel et les logiciels des utilisateurs."],
+ ["Administrateur / administratrice réseaux", ["info"], ["tech", "organiser", "analyser"], 3, 0, 0, "Fait fonctionner et sécurise les réseaux et serveurs d'une entreprise."],
+ ["Data analyst", ["info", "sciences", "gestion"], ["chiffres", "analyser", "tech"], 5, 0, 0, "Fait parler les données pour aider l'entreprise à décider."],
+ ["Expert(e) en cybersécurité", ["info"], ["tech", "analyser"], 5, 0, 1, "Protège les systèmes d'information contre les attaques."],
+ ["UX / UI designer", ["info", "com"], ["creer", "tech", "analyser"], 3, 0, 1, "Imagine des applis et sites simples et agréables à utiliser."],
+ ["Comptable", ["gestion"], ["chiffres", "organiser"], 2, 0, 0, "Tient les comptes, prépare bilans et déclarations d'une entreprise."],
+ ["Gestionnaire de paie", ["gestion", "droit"], ["chiffres", "organiser", "aider"], 2, 0, 0, "Établit les bulletins de salaire et suit les règles sociales."],
+ ["Contrôleur / contrôleuse de gestion", ["gestion"], ["chiffres", "analyser"], 5, 0, 1, "Suit les coûts et les résultats et alerte la direction."],
+ ["Expert-comptable", ["gestion", "droit"], ["chiffres", "aider", "diriger"], 5, 0, 1, "Conseille les entreprises et certifie leurs comptes (diplôme d'expertise comptable)."],
+ ["Conseiller / conseillère bancaire", ["gestion", "commerce"], ["contact", "chiffres", "convaincre"], 2, 0, 1, "Accueille et conseille les clients d'une banque sur leurs comptes, crédits et placements."],
+ ["Assistant(e) RH", ["gestion", "droit"], ["organiser", "aider", "contact"], 2, 0, 1, "Gère le recrutement, les contrats et le suivi des salariés."],
+ ["Chargé(e) de recrutement", ["gestion", "social"], ["contact", "analyser", "convaincre"], 3, 0, 1, "Trouve les bons candidats pour les postes à pourvoir."],
+ ["Juriste", ["droit"], ["analyser", "ecrire"], 5, 0, 0, "Conseille sur le droit, rédige contrats et documents juridiques."],
+ ["Avocat(e)", ["droit"], ["convaincre", "ecrire", "analyser"], 5, 1, 0, "Conseille et défend ses clients devant la justice (examen d'avocat après le master)."],
+ ["Notaire / clerc de notaire", ["droit"], ["organiser", "analyser", "aider"], 3, 0, 0, "Rédige et authentifie actes de vente, successions, contrats."],
+ ["Agent immobilier", ["commerce", "droit"], ["convaincre", "contact", "bouger"], 2, 1, 0, "Fait visiter, estime et vend ou loue des biens."],
+ ["Éducateur / éducatrice spécialisé(e)", ["social"], ["aider", "contact", "bouger"], 3, 1, 1, "Accompagne des enfants ou adultes en difficulté vers l'autonomie."],
+ ["Assistant(e) de service social", ["social", "droit"], ["aider", "contact", "organiser"], 3, 1, 0, "Aide les personnes dans leurs démarches : logement, droits, budget, famille."],
+ ["Psychologue", ["social", "sciences"], ["aider", "analyser"], 5, 0, 0, "Écoute, évalue et accompagne les personnes en souffrance psychique."],
+ ["Infirmier / infirmière", ["social", "sciences"], ["aider", "bouger", "contact"], 3, 1, 1, "Soigne et accompagne les patients à l'hôpital, en clinique ou à domicile."],
+ ["Professeur(e) des écoles", ["education"], ["aider", "creer", "contact"], 5, 1, 0, "Enseigne toutes les matières aux enfants de maternelle et d'élémentaire."],
+ ["Professeur(e) de collège / lycée", ["education", "langues", "sciences"], ["aider", "ecrire", "analyser"], 5, 1, 0, "Enseigne sa matière aux ados (concours après un master)."],
+ ["Formateur / formatrice", ["education", "commerce"], ["aider", "contact", "convaincre"], 3, 1, 0, "Forme des adultes ou des salariés à un métier ou un outil."],
+ ["Conseiller / conseillère d'orientation", ["education", "social"], ["aider", "contact", "analyser"], 5, 0, 0, "Aide les jeunes et adultes à choisir leurs études et leur métier."],
+ ["Chargé(e) de projet événementiel", ["tourisme", "com"], ["organiser", "creer", "contact"], 3, 1, 1, "Organise salons, concerts, séminaires : budget, prestataires, jour J."],
+ ["Agent de voyages / conseiller voyages", ["tourisme", "commerce"], ["contact", "international", "convaincre"], 2, 0, 0, "Conseille et vend des voyages sur mesure."],
+ ["Réceptionniste / responsable d'hébergement", ["tourisme"], ["contact", "organiser", "international"], 2, 1, 1, "Accueille les clients d'un hôtel et organise les séjours."],
+ ["Chargé(e) d'export / commerce international", ["langues", "commerce"], ["international", "convaincre", "organiser"], 3, 0, 1, "Développe les ventes à l'étranger : clients, transport, douane."],
+ ["Traducteur / traductrice", ["langues"], ["ecrire", "international"], 5, 0, 0, "Traduit des documents (techniques, juridiques, livres, jeux)."],
+ ["Responsable logistique", ["logistique"], ["organiser", "diriger", "chiffres"], 3, 1, 1, "Organise les stocks, les entrepôts et les livraisons."],
+ ["Affréteur / déclarant en douane", ["logistique", "langues"], ["organiser", "international"], 2, 0, 0, "Organise le transport des marchandises et les formalités."],
+ ["Technicien(ne) de maintenance", ["industrie"], ["manuel", "tech", "bouger"], 2, 1, 1, "Entretient et répare les machines et équipements."],
+ ["Technicien(ne) qualité", ["industrie", "sciences"], ["analyser", "organiser"], 2, 1, 0, "Contrôle que les produits respectent les normes."],
+ ["Conducteur / conductrice de travaux", ["industrie"], ["diriger", "organiser", "bouger"], 3, 1, 1, "Dirige un chantier : équipes, planning, budget."],
+ ["Ingénieur(e)", ["industrie", "sciences", "info"], ["analyser", "tech", "creer"], 5, 0, 1, "Conçoit et améliore des produits, machines ou systèmes."],
+ ["Technicien(ne) de laboratoire", ["sciences"], ["analyser", "manuel"], 2, 0, 1, "Réalise analyses et expériences en labo (santé, agro, chimie)."],
+ ["Chargé(e) de mission environnement", ["environnement", "sciences"], ["nature", "analyser", "organiser"], 5, 1, 1, "Aide une entreprise ou une collectivité à réduire son impact sur l'environnement."],
+ ["Technicien(ne) agricole / conseiller agricole", ["environnement"], ["nature", "aider", "bouger"], 2, 1, 0, "Conseille les agriculteurs sur leurs cultures et élevages."],
+ ["Paysagiste", ["environnement"], ["nature", "manuel", "creer"], 2, 1, 1, "Conçoit et entretient parcs et jardins."],
+ ["Éducateur / éducatrice sportif(ve)", ["sport", "education"], ["bouger", "aider", "contact"], 2, 1, 0, "Encadre et entraîne des sportifs de tout âge."],
+ ["Préparateur / préparatrice physique", ["sport", "sciences"], ["bouger", "analyser", "aider"], 5, 1, 0, "Prépare des athlètes pour améliorer leurs performances."],
+ ["Gestionnaire administratif(ve) (fonction publique)", ["droit", "gestion"], ["organiser", "aider"], 2, 0, 1, "Traite les dossiers d'une mairie, d'une préfecture ou d'un ministère (sur concours)."],
+ ["Entrepreneur / créateur d'entreprise", ["commerce", "gestion"], ["diriger", "creer", "convaincre"], 2, 1, 1, "Monte son propre projet et le fait vivre : produit, clients, argent. Accessible avec n'importe quel diplôme."]
+];
+// mots des matières → domaines et centres d'intérêt
+const MOTS = [
+ [/market|vente|négo|commerc|client|prospect|distribution/i, ["commerce"], ["convaincre"]],
+ [/compta|financ|gestion|coût|prix|budget|fiscal|paie/i, ["gestion"], ["chiffres"]],
+ [/éco/i, ["gestion"], ["analyser"]],
+ [/math|stat|proba|algèbre|analyse/i, ["sciences"], ["chiffres", "analyser"]],
+ [/info|program|numérique|réseau|web|algo|donnée|data|système|code/i, ["info"], ["tech"]],
+ [/droit|juridique|contrat|législ/i, ["droit"], ["analyser"]],
+ [/communication|expression|culture g|français|lettres|média|rédaction/i, ["com"], ["ecrire"]],
+ [/anglais|langue|lv|espagnol|allemand|italien|chinois/i, ["langues"], ["international"]],
+ [/psycho|social|sociolog|santé|soin/i, ["social"], ["aider"]],
+ [/manag|équipe|ressources humaines|rh\b/i, ["gestion"], ["diriger"]],
+ [/logist|transport|supply|achat/i, ["logistique"], ["organiser"]],
+ [/sport|staps|eps/i, ["sport"], ["bouger"]],
+ [/design|graph|art|création|vidéo|photo/i, ["com"], ["creer"]],
+ [/physique|chimie|méca|électr|industri|matériau|bio/i, ["industrie", "sciences"], ["analyser"]],
+ [/environ|agri|écolog|développement durable/i, ["environnement"], ["nature"]]
+];
+const NIV = { bts: 2, but: 3, licence: 3, autre: 3 };
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = v => v.toFixed(1).replace(".", ",");
+let sel = { ints: new Set(), st1: null, st2: null }, matieres = [];
+
+/* --- lire les notes de l'appli Moyenne (même appareil) --- */
+function lireMoyenne() {
+  try {
+    const S = JSON.parse(localStorage.getItem("moyenne-v2")); if (!S || !S.forms.length) return null;
+    const f = S.forms.find(x => x.id === S.cur) || S.forms[0], par = {};
+    f.sems.forEach(s => s.modules.forEach(m => { const ns = s.notes.filter(n => n.mod === m.id); if (!ns.length) return;
+      const c = ns.reduce((a, n) => a + n.coef, 0); if (!c) return; const v = ns.reduce((a, n) => a + n.note / n.sur * 20 * n.coef, 0) / c;
+      const k = m.nom; (par[k] = par[k] || []).push(v); }));
+    return { f, mats: Object.entries(par).map(([nom, vs]) => ({ nom, v: vs.reduce((a, b) => a + b, 0) / vs.length })) };
+  } catch (e) { return null; }
+}
+function devinerDomaine(t) {
+  if (/tc|mco|ndrc|commerc|market|vente|gaco|mukc/i.test(t)) return "commerce";
+  if (/gea|cg\b|compta|gestion|banque|assurance|éco/i.test(t)) return "gestion";
+  if (/info|sio|réseau|r&t|rt\b|miage/i.test(t)) return "info";
+  if (/mmi|com|design|info-com|graph/i.test(t)) return "com";
+  if (/droit|aes|carrières jur/i.test(t)) return "droit";
+  if (/psycho|social|sanit|santé|essms|sp3s/i.test(t)) return "social";
+  if (/staps|sport/i.test(t)) return "sport";
+  if (/lea|llcer|langue/i.test(t)) return "langues";
+  if (/tourisme|hôtel/i.test(t)) return "tourisme";
+  if (/geii|gmp|gim|mt2e|industri|bâtiment|gc|électr/i.test(t)) return "industrie";
+  if (/qlio|logist|transport/i.test(t)) return "logistique";
+  if (/bio|chimie|physique|math|svt/i.test(t)) return "sciences";
+  return "commerce";
+}
+function init() {
+  document.getElementById("dom").innerHTML = Object.entries(DOM).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  const chips = (id, obj, key, multi) => { document.getElementById(id).innerHTML = Object.entries(obj).map(([k, v]) => `<button class="chip" data-k="${k}" onclick="tog('${id}','${key}','${k}',${multi})">${v}</button>`).join(""); };
+  chips("ints", INT, "ints", true); chips("style1", ST1, "st1", false); chips("style2", ST2, "st2", false);
+  const m = lireMoyenne();
+  if (m) {
+    document.getElementById("niv").value = m.f.type; document.getElementById("dom").value = devinerDomaine(m.f.nom);
+    matieres = m.mats;
+    document.getElementById("fInfo").innerHTML = `Repris de ton année <b>${esc(m.f.nom)}</b> dans Moyenne${matieres.length ? ", avec tes moyennes :" : ". Ajoute des notes pour qu'on s'en serve."}`;
+    document.getElementById("notes").innerHTML = matieres.sort((a, b) => b.v - a.v).slice(0, 12).map(x => `<span>${esc(x.nom.length > 32 ? x.nom.slice(0, 30) + "…" : x.nom)} · <b>${fmt(x.v)}</b></span>`).join("");
+  } else document.getElementById("fInfo").innerHTML = `Tu as déjà mis tes notes dans <a href="../app/" style="color:inherit;font-weight:600">Moyenne</a> ? On s'en sert pour mieux te conseiller. Sinon, choisis juste ton niveau et ton domaine.`;
+}
+function tog(id, key, k, multi) {
+  if (multi) sel[key].has(k) ? sel[key].delete(k) : sel[key].add(k); else sel[key] = sel[key] === k ? null : k;
+  document.querySelectorAll("#" + id + " .chip").forEach(b => b.classList.toggle("on", multi ? sel[key].has(b.dataset.k) : sel[key] === b.dataset.k));
+}
+function calculer() {
+  const dom = document.getElementById("dom").value, niv = document.getElementById("niv").value, sortie = NIV[niv];
+  // forces et faiblesses tirées des notes
+  const fort = { d: {}, i: {} }, faible = { d: {}, i: {} };
+  matieres.forEach(m => MOTS.forEach(([re, ds, is]) => { if (!re.test(m.nom)) return; const t = m.v >= 12 ? fort : m.v < 9 ? faible : null; if (!t) return;
+    ds.forEach(d => (t.d[d] = t.d[d] || []).push(m)); is.forEach(i => (t.i[i] = t.i[i] || []).push(m)); }));
+  const res = M.map(([n, d, i, v, t, e, x]) => {
+    let sc = 0; const why = [];
+    if (d.includes(dom)) { sc += 4; why.push("Dans ton domaine : " + DOM[dom].toLowerCase()); }
+    const ints = i.filter(k => sel.ints.has(k)); sc += ints.length * 2.5; if (ints.length) why.push("Tu aimes : " + ints.map(k => INT[k].toLowerCase()).join(", "));
+    const bons = [...new Set([...d.flatMap(k => fort.d[k] || []), ...i.flatMap(k => fort.i[k] || [])])];
+    if (bons.length) { sc += Math.min(3, bons.length * 1.2); why.push("Tes bonnes notes : " + bons.slice(0, 2).map(m => m.nom.split(/[:(]/)[0].trim() + " (" + fmt(m.v) + ")").join(", ")); }
+    const mauvais = [...new Set(d.flatMap(k => faible.d[k] || []))]; if (mauvais.length) sc -= 1;
+    if (sel.st1) { if ((sel.st1 === "terrain") === !!t) sc += 1; else sc -= .5; }
+    if (sel.st2) { if ((sel.st2 === "equipe") === !!e) sc += 1; else sc -= .5; }
+    return { n, x, v, sc, why, acc: v <= sortie };
+  }).sort((a, b) => b.sc - a.sc).slice(0, 6);
+  const max = Math.max(...res.map(r => r.sc), 1);
+  const lvl = v => v === 2 ? "bac+2" : v === 3 ? "bac+3" : "bac+5";
+  document.getElementById("out").innerHTML = `<h1 style="font-size:1.6rem">Tes 6 pistes</h1><p class="muted small" style="margin-bottom:12px">${sel.ints.size ? "" : "Astuce : choisis ce que tu aimes (étape 2) pour des pistes plus justes. "}Les plus proches de toi en premier.</p>` +
+    res.map(r => `<div class="res"><div class="h"><h3>${esc(r.n)}</h3><span class="pill ${r.acc ? "ok" : ""}">${r.acc ? "accessible après ton diplôme" : "avec une poursuite d'études (" + lvl(r.v) + ")"}</span></div>
+    <p class="small muted" style="margin-top:4px">${esc(r.x)}</p>
+    ${r.why.length ? `<ul class="why">${r.why.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
+    <div class="match"><b style="width:${Math.max(8, r.sc / max * 100)}%"></b></div>
+    <p style="margin-top:10px"><a href="https://www.google.com/search?q=${encodeURIComponent("onisep fiche métier " + r.n.replace(/\(.*?\)|\/.*$/g, ""))}" target="_blank" rel="noopener">Fiche ONISEP : études et débouchés →</a></p></div>`).join("") +
+    `<button class="btn o w" onclick="partagerRes()">Partager mes résultats</button>`;
+  document.getElementById("out").scrollIntoView({ behavior: "smooth" });
+  window._res = res;
+}
+function partagerRes() {
+  const t = "Mes pistes de métiers avec Moyenne : " + window._res.slice(0, 3).map(r => r.n).join(", ") + ". Et toi ?", url = location.href.split("#")[0];
+  if (navigator.share) navigator.share({ title: "Quel métier pour moi ?", text: t, url }).catch(() => {}); else navigator.clipboard.writeText(t + " " + url);
+}
+init();
+</script>
+</body>
+</html>

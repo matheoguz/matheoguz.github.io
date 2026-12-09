@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Moyenne · tes notes et ta moyenne par UE</title>
-<meta name="description" content="Entre tes notes, vois ta moyenne par UE et ce qu'il te faut au prochain DS pour valider. Gratuit, sans compte.">
+<title>Moyenne · combien il te faut pour valider ton année</title>
+<meta name="description" content="Fac, BUT ou BTS : entre tes notes, vois ta moyenne et la note qu'il te faut pour valider ton année. Gratuit, sans compte.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -22,17 +22,21 @@ main a{color:var(--ink);font-weight:600}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .logo{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;font-size:1.1rem}
 .logo i{width:28px;height:28px;border-radius:8px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-style:normal;font-size:.95rem}
-.sem{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;font-size:.9rem;max-width:58vw}
+.sel{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;font-size:.9rem;max-width:62vw}
 main{max-width:720px;margin:0 auto;padding:16px}
 h2{font-size:1.35rem;letter-spacing:-.02em;margin:6px 0 12px}
 h3{font-size:1rem;margin-bottom:4px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.hero{background:var(--ink);color:var(--bg);border:0}
+.hero .muted{color:inherit;opacity:.7}
 .muted{color:var(--muted)}
 .small{font-size:.86rem}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .big{font-size:2.6rem;font-weight:800;letter-spacing:-.04em;line-height:1}
 .pill{display:inline-block;font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
 .ok{color:var(--ok);background:var(--okbg)}.ko{color:var(--ko);background:var(--kobg)}.mid{color:var(--mid);background:var(--midbg)}.nd{color:var(--muted);background:var(--soft)}
+.hero .pill{background:rgba(255,255,255,.16);color:inherit}
+@media (prefers-color-scheme:dark){.hero .pill{background:rgba(0,0,0,.12)}}
 .ues{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .ue{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
 .ue .n{font-size:.85rem;color:var(--muted);min-height:2.4em}
@@ -57,10 +61,13 @@ input,select{width:100%;border:1px solid var(--line);background:var(--bg);border
 input:focus,select:focus{border-color:var(--ink)}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:10px;font-weight:650;font-size:.9rem;color:var(--muted)}
+.seg button.on{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs button{background:none;border:0;padding:9px 0 8px;font-size:.72rem;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
-nav.tabs button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav.tabs button.on{color:var(--ink)}
+nav.tabs button,nav.tabs a{background:none;border:0;padding:9px 0 8px;font-size:.72rem;font-weight:600;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none}
+nav.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs .on{color:var(--ink)}
 .sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
 .sheet.on{display:flex}
 .sheet .in{background:var(--bg);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:90vh;overflow:auto}
@@ -74,18 +81,21 @@ table.mx th,table.mx td{border-bottom:1px solid var(--line);padding:6px 4px;text
 table.mx input{padding:6px;text-align:center;min-width:46px}
 .scroll{overflow-x:auto}
 .warn{background:var(--midbg);color:var(--mid);border-radius:12px;padding:10px 12px;font-size:.86rem;margin-bottom:12px}
+.warn a{color:inherit}
 .need{font-size:2.1rem;font-weight:800;letter-spacing:-.03em}
 .hide{display:none!important}
-.onb .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px;margin-bottom:10px}
-.onb .opt b{display:block}
-/* impression = bulletin */
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:14px;margin-bottom:10px}
+.opt b{display:block}
+.opt:hover{border-color:var(--ink)}
+.step{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 #bulletin{display:none}
 @media print{
  body{background:#fff;color:#000;padding:0}
  .top,main,nav.tabs,.sheet,.toast{display:none!important}
  #bulletin{display:block;padding:24px;font-size:12px}
  #bulletin h1{font-size:20px;margin-bottom:4px}
- #bulletin table{width:100%;border-collapse:collapse;margin:10px 0 18px}
+ #bulletin h2{font-size:15px;margin:14px 0 4px}
+ #bulletin table{width:100%;border-collapse:collapse;margin:6px 0 12px}
  #bulletin th,#bulletin td{border:1px solid #ccc;padding:5px 7px;text-align:left}
 }
 </style>
@@ -93,16 +103,16 @@ table.mx input{padding:6px;text-align:center;min-width:46px}
 <body>
 <div class="top">
   <div class="logo"><i>M</i>Moyenne</div>
-  <select class="sem" id="semSel" aria-label="Semestre"></select>
+  <select class="sel" id="formSel" aria-label="Mon année"></select>
 </div>
 
 <main id="app"></main>
 
 <nav class="tabs" id="tabs">
-  <button data-v="accueil" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
+  <button data-v="accueil"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Mon année</button>
   <button data-v="notes"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg>Notes</button>
-  <button data-v="simu"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Il me faut</button>
   <button data-v="ds"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>DS</button>
+  <a href="../metier/" id="tabMetier"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Métier</a>
   <button data-v="reglages"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Formation</button>
 </nav>
 
@@ -111,67 +121,92 @@ table.mx input{padding:6px;text-align:center;min-width:46px}
 <div id="bulletin"></div>
 
 <script>
-/* ---------- Modèles de formation ---------- */
-// Coefficients d'exemple : ils changent d'un IUT à l'autre, l'étudiant les corrige dans Formation.
-const MODELES = {
-  "but-tc-s1": {
-    nom: "BUT TC · Semestre 1",
-    ues: ["UE 1.1 Marketing (conduire les actions marketing)", "UE 1.2 Vente (vendre une offre commerciale)", "UE 1.3 Communication (communiquer l'offre commerciale)"],
-    modules: [
-      ["R1.01", "Fondamentaux du marketing et comportement du consommateur", [10, 3, 3]],
-      ["R1.02", "Études marketing 1", [8, 0, 0]],
-      ["R1.03", "Fondamentaux de la vente", [2, 10, 0]],
-      ["R1.04", "Ressources et culture numériques 1", [3, 3, 4]],
-      ["R1.05", "Fondamentaux de la communication commerciale", [2, 0, 10]],
-      ["R1.06", "Environnement économique de l'entreprise", [5, 2, 0]],
-      ["R1.07", "Environnement juridique de l'entreprise", [0, 4, 2]],
-      ["R1.08", "Éléments de finance", [3, 4, 0]],
-      ["R1.09", "Psychologie sociale", [0, 3, 3]],
-      ["R1.10", "Expression, communication et culture 1", [3, 3, 6]],
-      ["R1.11", "Anglais (LV A)", [3, 3, 3]],
-      ["R1.12", "LV B", [2, 2, 2]],
-      ["R1.13", "Projet personnel et professionnel (PPP)", [2, 2, 2]],
-      ["SAÉ 1.01", "Marketing : positionnement d'une entreprise sur son marché", [20, 0, 0]],
-      ["SAÉ 1.02", "Vente : initiation au jeu de rôle de la négociation", [0, 20, 0]],
-      ["SAÉ 1.03", "Communication : création d'un support print", [0, 0, 20]]
-    ]
-  },
-  "simple": {
-    nom: "Ma formation · Semestre 1",
-    ues: ["Moyenne générale"],
-    modules: [["", "Matière 1", [1]], ["", "Matière 2", [1]], ["", "Matière 3", [1]]]
-  }
+/* =========================================================
+   Modèles. Les coefficients sont des EXEMPLES : chaque
+   établissement fixe les siens, l'étudiant les corrige.
+   ========================================================= */
+const TC = {
+  s1: { ues: ["UE 1.1 Marketing", "UE 1.2 Vente", "UE 1.3 Communication commerciale"], modules: [
+    ["R1.01", "Fondamentaux du marketing et comportement du consommateur", [10, 3, 3]], ["R1.02", "Études marketing 1", [8, 0, 0]],
+    ["R1.03", "Fondamentaux de la vente", [2, 10, 0]], ["R1.04", "Ressources et culture numériques 1", [3, 3, 4]],
+    ["R1.05", "Fondamentaux de la communication commerciale", [2, 0, 10]], ["R1.06", "Environnement économique de l'entreprise", [5, 2, 0]],
+    ["R1.07", "Environnement juridique de l'entreprise", [0, 4, 2]], ["R1.08", "Éléments de finance", [3, 4, 0]],
+    ["R1.09", "Psychologie sociale", [0, 3, 3]], ["R1.10", "Expression, communication et culture 1", [3, 3, 6]],
+    ["R1.11", "Anglais", [3, 3, 3]], ["R1.12", "LV B", [2, 2, 2]], ["R1.13", "Projet personnel et professionnel", [2, 2, 2]],
+    ["SAÉ 1.01", "Marketing : positionnement d'une entreprise", [20, 0, 0]], ["SAÉ 1.02", "Vente : jeu de rôle de négociation", [0, 20, 0]],
+    ["SAÉ 1.03", "Communication : création d'un support print", [0, 0, 20]]] },
+  s2: { ues: ["UE 2.1 Marketing", "UE 2.2 Vente", "UE 2.3 Communication commerciale"], modules: [
+    ["R2.01", "Marketing mix 1", [10, 2, 3]], ["R2.02", "Études marketing 2", [8, 0, 0]], ["R2.03", "Négociation : prospection et préparation", [2, 10, 0]],
+    ["R2.04", "Ressources et culture numériques 2", [3, 3, 4]], ["R2.05", "Moyens de la communication commerciale", [2, 0, 10]],
+    ["R2.06", "Relations contractuelles commerciales", [0, 4, 2]], ["R2.07", "Coûts et prix", [4, 3, 0]],
+    ["R2.08", "Expression, communication et culture 2", [3, 3, 6]], ["R2.09", "Anglais", [3, 3, 3]], ["R2.10", "LV B", [2, 2, 2]],
+    ["R2.11", "Projet personnel et professionnel", [2, 2, 2]],
+    ["SAÉ 2.01", "Marketing : marketing mix", [20, 0, 0]], ["SAÉ 2.02", "Vente : démarche de prospection", [0, 20, 0]],
+    ["SAÉ 2.03", "Communication : plan de communication", [0, 0, 20]]] }
+};
+const MCO = [["E1", "Culture générale et expression", 3], ["E2", "Langue vivante (anglais)", 3], ["E3", "Culture économique, juridique et managériale", 3],
+  ["E41", "Relation client et vente conseil", 3], ["E42", "Animation et dynamisation de l'offre", 3], ["E5", "Gestion opérationnelle", 3], ["E6", "Management de l'équipe commerciale", 3]];
+const TYPES = {
+  licence: { lib: "Fac (licence)", sortie: 3, regle: "Année validée si la moyenne des 2 semestres atteint 10 (les semestres et les UE se compensent)." },
+  but: { lib: "BUT", sortie: 3, regle: "Chaque compétence est validée si la moyenne de ses 2 UE (S1 + S2) atteint 10. Passage possible si au moins la moitié sont validées et aucune sous 8." },
+  bts: { lib: "BTS", sortie: 2, regle: "Passage et diplôme : il faut 10 de moyenne générale (matières pondérées par leurs coefficients)." },
+  autre: { lib: "Autre (prépa, école, lycée…)", sortie: 0, regle: "Année validée si la moyenne générale atteint 10." }
 };
 
 /* ---------- État ---------- */
-const KEY = "moyenne-v1";
+const KEY = "moyenne-v2";
 const uid = () => Math.random().toString(36).slice(2, 9);
-let S = load();
-let vue = "accueil";
-
-function load() {
-  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.sems) return s; } catch (e) {}
-  return { sems: [], cur: null, cible: 10 };
-}
+let S = load(), vue = "accueil", semI = 0;
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.forms) return s; } catch (e) {} return { forms: [], cur: null, cible: 10 }; }
 function save() { localStorage.setItem(KEY, JSON.stringify(S)); }
-const sem = () => S.sems.find(s => s.id === S.cur);
+const F = () => S.forms.find(f => f.id === S.cur);
+const sem = () => F().sems[Math.min(semI, F().sems.length - 1)];
 
-function semDepuisModele(m) {
-  const ues = m.ues.map(n => ({ id: uid(), nom: n }));
-  return {
-    id: uid(), nom: m.nom, ues,
-    modules: m.modules.map(([code, nom, cs]) => ({ id: uid(), code, nom, coefs: Object.fromEntries(ues.map((u, i) => [u.id, +cs[i] || 0])) })),
-    notes: [], ds: []
-  };
+function mkSem(nom, ues, modules) {
+  const U = ues.map(u => typeof u === "string" ? { id: uid(), nom: u, poids: 1 } : { id: uid(), poids: 1, ...u });
+  return { id: uid(), nom, ues: U, notes: [], ds: [],
+    modules: modules.map(([code, nom, cs]) => ({ id: uid(), code, nom, coefs: Object.fromEntries(U.map((u, i) => [u.id, +cs[i] || 0])) })) };
+}
+// une matière « Notes de l'UE » par UE : on peut entrer directement ses notes ou la moyenne de l'UE
+const unParUE = n => Array.from({ length: n }, (_, i) => ["", "Notes de l'UE " + (i + 1), Array.from({ length: n }, (_, k) => k === i ? 1 : 0)]);
+
+function creerFormation(o) {
+  const an = o.annee || "1re année", f = { id: uid(), type: o.type, nom: "", exemple: false, sems: [] };
+  if (o.type === "but") {
+    if (o.tc && an === "1re année") {
+      f.nom = "BUT TC · 1re année"; f.exemple = true;
+      f.sems = [mkSem("Semestre 1", TC.s1.ues, TC.s1.modules), mkSem("Semestre 2", TC.s2.ues, TC.s2.modules)];
+    } else {
+      const n = o.nb || 3, a = an === "1re année" ? 1 : an === "2e année" ? 3 : 5;
+      f.nom = "BUT " + (o.spe || "") + " · " + an;
+      f.sems = [a, a + 1].map(k => mkSem("Semestre " + k, Array.from({ length: n }, (_, i) => "UE " + k + "." + (i + 1) + " · Compétence " + (i + 1)), unParUE(n)));
+    }
+  } else if (o.type === "licence") {
+    const n = o.nb || 5, a = an === "1re année" ? 1 : an === "2e année" ? 3 : 5;
+    f.nom = "Licence " + (o.spe || "") + " · " + (an === "1re année" ? "L1" : an === "2e année" ? "L2" : "L3");
+    f.sems = [a, a + 1].map(k => mkSem("Semestre " + k, Array.from({ length: n }, (_, i) => ({ nom: "UE " + (i + 1), poids: Math.round(30 / n) })), unParUE(n)));
+  } else if (o.type === "bts") {
+    const m = o.mco ? MCO : [["", "Culture générale et expression", 1], ["", "Langue vivante", 1], ["", "Matière professionnelle 1", 1], ["", "Matière professionnelle 2", 1], ["", "Matière professionnelle 3", 1]];
+    f.nom = (o.mco ? "BTS MCO" : "BTS " + (o.spe || "")) + " · " + an; f.exemple = !!o.mco;
+    f.sems = ["Semestre 1", "Semestre 2"].map(k => mkSem(k, ["Moyenne générale"], m.map(([c, n, x]) => [c, n, [x]])));
+  } else {
+    f.nom = (o.spe || "Ma formation") + " · " + an;
+    f.sems = ["Semestre 1", "Semestre 2"].map(k => mkSem(k, ["Moyenne générale"], [["", "Matière 1", [1]], ["", "Matière 2", [1]], ["", "Matière 3", [1]]]));
+  }
+  f.nom = f.nom.replace(/\s+/g, " ");
+  S.forms.push(f); S.cur = f.id; semI = 0; save();
+  vue = (o.type === "bts" && !o.mco) || o.type === "autre" ? "reglages" : "accueil";
+  fermer(); render();
+  toast(f.exemple ? "C'est prêt. Vérifie les coefficients avec ton école." : "C'est prêt. Renomme tes matières si tu veux.");
 }
 
 /* ---------- Calculs ---------- */
 const n20 = x => x.note / x.sur * 20;
-// moyenne d'un module ; x = note supposée pour les DS à venir (null = on les ignore)
+// x = note supposée pour tout ce qui reste (DS à venir + matières sans note). null = notes actuelles seulement.
 function moyModule(s, m, x = null) {
   let num = 0, den = 0;
   s.notes.filter(n => n.mod === m.id).forEach(n => { num += n20(n) * n.coef; den += n.coef; });
-  if (x !== null) s.ds.filter(d => d.mod === m.id && !d.fait).forEach(d => { num += x * d.coef; den += d.coef; });
+  if (x !== null) { s.ds.filter(d => d.mod === m.id && !d.fait).forEach(d => { num += x * d.coef; den += d.coef; }); if (!den) return x; }
   return den ? num / den : null;
 }
 function moyUE(s, u, x = null) {
@@ -179,20 +214,42 @@ function moyUE(s, u, x = null) {
   s.modules.forEach(m => { const c = +m.coefs[u.id] || 0; if (!c) return; const v = moyModule(s, m, x); if (v === null) return; num += v * c; den += c; });
   return den ? num / den : null;
 }
-function moyGen(s) {
-  const v = s.ues.map(u => moyUE(s, u)).filter(v => v !== null);
-  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+function moySem(s, x = null) {
+  let num = 0, den = 0;
+  s.ues.forEach(u => { const v = moyUE(s, u, x); if (v === null) return; num += v * (u.poids || 1); den += u.poids || 1; });
+  return den ? num / den : null;
 }
-// note à avoir (la même) sur tous les DS à venir de l'UE pour atteindre la cible
-function besoinUE(s, u, cible) {
-  const aVenir = s.ds.filter(d => !d.fait && (+(s.modules.find(m => m.id === d.mod) || {coefs:{}}).coefs[u.id] || 0) > 0);
-  if (!aVenir.length) return { etat: "aucun" };
-  const f0 = moyUE(s, u, 0), f20 = moyUE(s, u, 20);
-  if (f0 === null || f20 === null || f20 === f0) return { etat: "aucun" };
+function moyAn(f, x = null) { const v = f.sems.map(s => moySem(s, x)).filter(v => v !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
+// BUT : compétence k = moyenne de l'UE k des deux semestres
+function rcue(f, k, x = null) { const v = f.sems.map(s => s.ues[k] ? moyUE(s, s.ues[k], x) : null).filter(v => v !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
+const nbComp = f => Math.max(...f.sems.map(s => s.ues.length));
+const nomComp = (f, k) => (f.sems[0].ues[k] || f.sems[1].ues[k]).nom.replace(/^UE\s*\d+\.\d+\s*(·\s*)?/, "") || "Compétence " + (k + 1);
+function resoudre(fn, cible) {
+  const f0 = fn(0), f20 = fn(20);
+  if (f0 === null || f20 === null) return { etat: "vide" };
+  if (Math.abs(f20 - f0) < 1e-9) return f0 >= cible ? { etat: "acquis", v: f0 } : { etat: "impossible", max: f0 };
   const x = 20 * (cible - f0) / (f20 - f0);
-  if (x <= 0) return { etat: "acquis", x };
-  if (x > 20) return { etat: "impossible", x, max: f20 };
-  return { etat: "ok", x, nb: aVenir.length };
+  if (x <= 0) return { etat: "acquis", x }; if (x > 20) return { etat: "impossible", x, max: f20 };
+  return { etat: "ok", x };
+}
+// bilan de l'année selon le type de formation
+function bilan(f) {
+  const c = S.cible;
+  if (f.type === "but") {
+    const comps = Array.from({ length: nbComp(f) }, (_, k) => ({ nom: nomComp(f, k), v: rcue(f, k), b: resoudre(x => rcue(f, k, x), c) }));
+    const conn = comps.filter(x => x.v !== null);
+    const xs = comps.map(x => x.b);
+    let besoin;
+    if (xs.some(b => b.etat === "vide")) besoin = { etat: "vide" };
+    else if (xs.some(b => b.etat === "impossible")) besoin = { etat: "impossible" };
+    else if (xs.every(b => b.etat === "acquis")) besoin = { etat: "acquis" };
+    else besoin = { etat: "ok", x: Math.max(...xs.filter(b => b.etat === "ok").map(b => b.x)) };
+    const ok = conn.filter(x => x.v >= 10).length;
+    let statut = !conn.length ? ["nd", "pas encore de note"] : besoin.etat === "acquis" ? ["ok", "année validée"] : ok === comps.length ? ["ok", "en bonne voie"] : ok * 2 >= comps.length && conn.every(x => x.v >= 8) ? ["mid", "passage possible"] : ["ko", "pas encore validée"];
+    return { v: conn.length ? conn.reduce((a, b) => a + b.v, 0) / conn.length : null, comps, besoin, statut };
+  }
+  const v = moyAn(f), besoin = resoudre(x => moyAn(f, x), c);
+  return { v, besoin, statut: v === null ? ["nd", "pas encore de note"] : besoin.etat === "acquis" ? ["ok", "année validée"] : v >= 10 ? ["ok", "en bonne voie"] : v >= 8 ? ["mid", "à rattraper"] : ["ko", "en danger"] };
 }
 const fmt = v => v === null || v === undefined || isNaN(v) ? "–" : v.toFixed(2).replace(".", ",");
 const etat = v => v === null ? ["nd", "pas de note"] : v >= 10 ? ["ok", "validée"] : v >= 8 ? ["mid", "à rattraper"] : ["ko", "en danger"];
@@ -200,72 +257,97 @@ const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const dfr = d => d ? new Date(d + "T12:00").toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }) : "";
 const jours = d => Math.round((new Date(d + "T12:00") - new Date(new Date().toDateString() + " 12:00")) / 864e5);
 const modNom = (s, id) => { const m = s.modules.find(m => m.id === id); return m ? (m.code ? m.code + " · " : "") + m.nom : "?"; };
+const reste = f => f.sems.reduce((a, s) => a + s.ds.filter(d => !d.fait).length + s.modules.filter(m => !s.notes.some(n => n.mod === m.id) && !s.ds.some(d => d.mod === m.id && !d.fait) && Object.values(m.coefs).some(c => +c)).length, 0);
 
 /* ---------- Rendu ---------- */
 const $ = id => document.getElementById(id);
 function render() {
-  const sel = $("semSel");
-  sel.innerHTML = S.sems.map(s => `<option value="${s.id}" ${s.id === S.cur ? "selected" : ""}>${esc(s.nom)}</option>`).join("") + `<option value="__new">+ Ajouter un semestre</option>`;
-  sel.classList.toggle("hide", !S.sems.length);
-  $("tabs").classList.toggle("hide", !S.sems.length);
+  const sel = $("formSel"), has = S.forms.length > 0;
+  sel.innerHTML = S.forms.map(f => `<option value="${f.id}" ${f.id === S.cur ? "selected" : ""}>${esc(f.nom)}</option>`).join("") + `<option value="__new">+ Ajouter une année</option>`;
+  sel.classList.toggle("hide", !has); $("tabs").classList.toggle("hide", !has);
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === vue));
-  $("app").innerHTML = !S.sems.length ? vOnboarding() : ({ accueil: vAccueil, notes: vNotes, simu: vSimu, ds: vDS, reglages: vReglages }[vue])();
-  if (vue === "simu" && S.sems.length) etsi();
+  $("app").innerHTML = !has || vue === "nouveau" ? vChoix() : ({ accueil: vAccueil, notes: vNotes, ds: vDS, reglages: vReglages }[vue])();
+  if (vue === "accueil" && has) etsi();
   window.scrollTo(0, 0);
 }
+const segSem = () => `<div class="seg">${F().sems.map((s, i) => `<button class="${i === semI ? "on" : ""}" onclick="semI=${i};render()">${esc(s.nom)}</button>`).join("")}</div>`;
 
-function vOnboarding(titre = "Bienvenue sur Moyenne") {
-  return `<div class="onb"><h2>${titre}</h2>
-  <p class="muted" style="margin-bottom:16px">Choisis ta formation : les matières et les coefficients sont déjà remplis. Tu pourras tout corriger ensuite.</p>
-  <button class="opt" onclick="creer('but-tc-s1')"><b>BUT Techniques de commercialisation · S1</b><span class="muted small">16 ressources et SAÉ, 3 UE (marketing, vente, communication)</span></button>
-  <button class="opt" onclick="creer('simple')"><b>Autre formation (licence, BTS, prépa…)</b><span class="muted small">Tu ajoutes tes matières et leurs coefficients en 1 minute</span></button>
-  <p class="muted small" style="margin-top:14px">Un camarade t'a envoyé le lien de ta promo ? Ouvre-le : tout se remplit tout seul.</p>
-  <p class="muted small" style="margin-top:8px">Tes notes restent sur ton téléphone. Pas de compte, pas de pub.</p></div>`;
+/* --- choix de la formation --- */
+let choix = {};
+function vChoix() {
+  const t = choix.type;
+  if (!t) return `<span class="step">Étape 1 sur 2</span><h2>Tu es en quoi ?</h2>
+    <p class="muted" style="margin-bottom:14px">Moyenne te dit combien il te faut pour valider ton année, avec les règles de ta formation.</p>
+    ${Object.entries(TYPES).map(([k, v]) => `<button class="opt" onclick="choix={type:'${k}'};render()"><b>${v.lib}</b><span class="muted small">${v.regle}</span></button>`).join("")}
+    <p class="muted small" style="margin-top:10px">Un camarade t'a envoyé le lien de ta promo ? Ouvre-le : tout se remplit tout seul.</p>
+    ${S.forms.length ? `<button class="btn o w" style="margin-top:10px" onclick="vue='accueil';render()">Annuler</button>` : ""}`;
+  const annee = `<label>Année</label><select id="cAn"><option>1re année</option><option>2e année</option><option>3e année</option></select>`;
+  const spe = (ph) => `<label>Spécialité</label><input id="cSpe" placeholder="${ph}">`;
+  const go = extra => `<button class="btn w" style="margin-top:16px" onclick="creerFormation({type:'${t}',annee:$('cAn').value,spe:($('cSpe')||{}).value||'',nb:+(($('cNb')||{}).value||0)${extra || ""}})">C'est parti</button>
+    <button class="btn o w" style="margin-top:8px" onclick="choix={};render()">Retour</button>`;
+  const nb = (lib, def, max) => `<label>${lib}</label><select id="cNb">${Array.from({ length: max - 1 }, (_, i) => i + 2).map(n => `<option ${n === def ? "selected" : ""}>${n}</option>`).join("")}</select>`;
+  let h = `<span class="step">Étape 2 sur 2</span><h2>${TYPES[t].lib}</h2>`;
+  if (t === "but") h += `<button class="opt" onclick="creerFormation({type:'but',tc:true,annee:'1re année'})"><b>BUT Techniques de commercialisation · 1re année</b><span class="muted small">Déjà rempli : S1 et S2, ressources, SAÉ et coefficients d'exemple</span></button>
+    <div class="card"><h3>Une autre spécialité</h3>${spe("GEA, Info, MMI, GEII, Carrières sociales…")}${annee}${nb("Nombre de compétences (UE par semestre)", 3, 6)}<p class="muted small" style="margin-top:6px">Tu pourras entrer tes notes par UE, ou détailler les ressources ensuite.</p>${go()}</div>`;
+  else if (t === "licence") h += `<div class="card">${spe("Droit, Psycho, LEA, Éco-gestion, STAPS…")}${annee}${nb("Nombre d'UE par semestre", 5, 8)}<p class="muted small" style="margin-top:6px">Les UE valent 30 crédits par semestre, répartis à parts égales. Tu changes les crédits (ECTS) ensuite si besoin.</p>${go()}</div>`;
+  else if (t === "bts") h += `<button class="opt" onclick="creerFormation({type:'bts',mco:true,annee:$('cAn2').value})"><b>BTS MCO (Management commercial opérationnel)</b><span class="muted small">Matières et coefficients d'exemple déjà remplis</span></button>
+    <label>Année (MCO)</label><select id="cAn2"><option>1re année</option><option>2e année</option></select>
+    <div class="card" style="margin-top:12px"><h3>Un autre BTS</h3>${spe("NDRC, CG, SIO, GPME, Tourisme…")}${annee}<p class="muted small" style="margin-top:6px">Tu ajoutes tes matières et leurs coefficients juste après.</p>${go()}</div>`;
+  else h += `<div class="card">${spe("Prépa ECG, école de commerce, Terminale…")}${annee}${go()}</div>`;
+  return h;
 }
 
+/* --- accueil : l'année --- */
 function vAccueil() {
-  const s = sem(), g = moyGen(s), [cl, lb] = etat(g);
-  const prochains = s.ds.filter(d => !d.fait && d.date && jours(d.date) >= 0).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 4);
-  const oublies = s.ds.filter(d => !d.fait && d.date && jours(d.date) < 0);
-  const dern = [...s.notes].sort((a, b) => (b.date || "").localeCompare(a.date || "")).slice(0, 4);
-  const coefDefaut = s.modules.length && S.modele_avert !== false && s.modeleAvert;
+  const f = F(), b = bilan(f), [cl, lb] = b.statut, nr = reste(f), be = b.besoin;
+  const s = sem();
+  const phrase = be.etat === "ok" ? `Il te faut <b style="font-size:1.5rem">${fmt(be.x)}/20</b> de moyenne sur ce qui reste pour valider ton année.`
+    : be.etat === "acquis" ? `C'est bon : même avec 0 sur ce qui reste, ton année est validée.`
+    : be.etat === "impossible" ? `Même avec 20 partout, ce n'est pas suffisant. Regarde le rattrapage (2e session) ou parle à ton responsable d'année.`
+    : `Ajoute tes notes pour savoir ce qu'il te faut.`;
+  const prochains = f.sems.flatMap(s => s.ds.filter(d => !d.fait && d.date && jours(d.date) >= 0).map(d => ({ ...d, s }))).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3);
+  const oublies = f.sems.flatMap(s => s.ds.filter(d => !d.fait && d.date && jours(d.date) < 0).map(d => ({ ...d, s })));
   return `
-  ${coefDefaut ? `<div class="warn">Les coefficients sont des exemples : vérifie-les avec le tableau de ton IUT (Formation → Coefficients). <a href="#" onclick="S.sems.find(x=>x.id===S.cur).modeleAvert=false;save();render();return false" style="color:inherit;font-weight:700">C'est fait</a></div>` : ""}
-  <div class="card"><div class="row"><div><div class="muted small">Moyenne générale (indicative)</div><div class="big">${fmt(g)}</div></div><span class="pill ${cl}">${lb}</span></div>
-  <p class="muted small" style="margin-top:8px">${s.notes.length} note${s.notes.length > 1 ? "s" : ""} · cible ${S.cible}/20</p></div>
-  <h2>Tes UE</h2>
-  <div class="ues">${s.ues.map(u => { const v = moyUE(s, u), [c, l] = etat(v), b = besoinUE(s, u, S.cible);
-    return `<div class="ue"><div class="n">${esc(u.nom)}</div><div class="row"><div class="v">${fmt(v)}</div><span class="pill ${c}">${l}</span></div>
-    <div class="bar"><b style="width:${v === null ? 0 : Math.min(100, v / 20 * 100)}%"></b></div>
-    <div class="small muted" style="margin-top:8px">${b.etat === "ok" ? `Il te faut <b style="color:var(--ink)">${fmt(b.x)}</b> aux DS à venir` : b.etat === "acquis" ? "Validée même avec 0 aux DS à venir" : b.etat === "impossible" ? "Pas rattrapable avec les DS prévus" : "Ajoute tes DS pour le simulateur"}</div></div>`; }).join("")}</div>
-  ${annee()}
-  ${oublies.length ? `<div class="card" style="margin-top:12px"><h3>Tu as eu ces DS : ta note ?</h3><div class="list">${oublies.map(d => `<div><div><div class="t" style="font-weight:600">${esc(d.titre || "DS")}</div><div class="small muted">${esc(modNom(s, d.mod))} · ${dfr(d.date)}</div></div><button class="btn s" onclick="formNote('${d.mod}',null,'${d.id}')">Ma note</button></div>`).join("")}</div></div>` : ""}
-  <div class="card" style="margin-top:12px"><div class="row"><h3>Prochains DS</h3><button class="btn s o" onclick="go('ds')">Tout voir</button></div>
-  ${prochains.length ? `<div class="list">${prochains.map(d => `<div><div><div style="font-weight:600">${esc(d.titre || "DS")}</div><div class="small muted">${esc(modNom(s, d.mod))} · coef ${d.coef}</div></div><span class="pill ${jours(d.date) <= 2 ? "ko" : jours(d.date) <= 7 ? "mid" : "nd"}">${jours(d.date) === 0 ? "aujourd'hui" : jours(d.date) === 1 ? "demain" : "dans " + jours(d.date) + " j"}</span></div>`).join("")}</div>` : `<p class="muted small">Aucun DS prévu. Ajoute-les pour savoir ce qu'il te faut.</p>`}</div>
-  <div class="card"><div class="row"><h3>Dernières notes</h3><button class="btn s" onclick="formNote()">+ Note</button></div>
-  ${dern.length ? `<div class="list">${dern.map(n => `<div><div><div style="font-weight:600">${esc(n.nom || "Note")}</div><div class="small muted">${esc(modNom(s, n.mod))}</div></div><span class="note">${fmt(n.note).replace(",00", "")}/${n.sur}</span></div>`).join("")}</div>` : `<p class="muted small">Pas encore de note. Ajoute la première !</p>`}</div>`;
+  ${f.exemple ? `<div class="warn">Les coefficients sont des exemples : vérifie-les avec ceux de ton école (onglet Formation). <a href="#" onclick="F().exemple=false;save();render();return false"><b>C'est fait</b></a></div>` : ""}
+  <div class="card hero"><div class="row"><div><div class="muted small">${f.type === "but" ? "Moyenne des compétences" : "Moyenne de l'année"}</div><div class="big">${fmt(b.v)}</div></div><span class="pill">${lb}</span></div>
+  <p style="margin-top:14px">${phrase}</p>
+  <p class="muted small" style="margin-top:6px">${nr} évaluation${nr > 1 ? "s" : ""} encore à venir (DS prévus + matières sans note) · objectif ${S.cible}/20 · <a href="#" style="color:inherit" onclick="changerCible();return false">changer</a></p></div>
+  ${f.type === "but" ? `<h2>Tes compétences sur l'année</h2><div class="card" style="padding:4px 16px"><div class="list">${b.comps.map(c => { const [cc, ll] = etat(c.v);
+    return `<div><div><div style="font-weight:600">${esc(c.nom)}</div><div class="small muted">${c.b.etat === "ok" ? "il te faut " + fmt(c.b.x) + " sur ce qui reste" : c.b.etat === "acquis" ? "acquise quoi qu'il arrive" : c.b.etat === "impossible" ? "pas rattrapable cette année" : "pas encore de note"}</div></div><div class="row" style="gap:8px"><span class="note">${fmt(c.v)}</span><span class="pill ${cc}">${ll}</span></div></div>`; }).join("")}</div></div>
+  <p class="small muted" style="margin:-4px 0 12px">${TYPES.but.regle} Vérifie le règlement de ton IUT.</p>` : `<p class="small muted" style="margin:-4px 0 12px">${TYPES[f.type].regle} Vérifie le règlement de ton école.</p>`}
+  <h2>Par semestre</h2>${segSem()}
+  <div class="card"><div class="row"><div><div class="muted small">Moyenne ${esc(s.nom)}</div><div style="font-size:1.8rem;font-weight:800">${fmt(moySem(s))}</div></div><button class="btn s" onclick="formNote()">+ Note</button></div></div>
+  ${s.ues.length > 1 ? `<div class="ues">${s.ues.map(u => { const v = moyUE(s, u), [c, l] = etat(v);
+    return `<div class="ue"><div class="n">${esc(u.nom)}${f.type === "licence" ? ` · ${u.poids} ECTS` : ""}</div><div class="row"><div class="v">${fmt(v)}</div><span class="pill ${c}">${l}</span></div><div class="bar"><b style="width:${v === null ? 0 : Math.min(100, v / 20 * 100)}%"></b></div></div>`; }).join("")}</div>` : ""}
+  <div class="card" style="margin-top:12px"><h3>Et si j'avais… ?</h3><p class="small muted">Teste une note sans l'enregistrer.</p>
+  <label>Matière (${esc(s.nom)})</label><select id="eMod" onchange="etsi()">${s.modules.map(m => `<option value="${m.id}">${esc((m.code ? m.code + " · " : "") + m.nom)}</option>`).join("")}</select>
+  <div class="g2"><div><label>Note /20</label><input id="eNote" type="number" step="0.5" value="12" oninput="etsi()"></div><div><label>Coef</label><input id="eCoef" type="number" step="0.5" value="1" oninput="etsi()"></div></div>
+  <div id="eRes" style="margin-top:12px"></div></div>
+  ${oublies.length ? `<div class="card"><h3>Tu as eu ces DS : ta note ?</h3><div class="list">${oublies.map(d => `<div><div><div style="font-weight:600">${esc(d.titre || "DS")}</div><div class="small muted">${esc(modNom(d.s, d.mod))} · ${dfr(d.date)}</div></div><button class="btn s" onclick="semI=${f.sems.indexOf(d.s)};formNote('${d.mod}',null,'${d.id}')">Ma note</button></div>`).join("")}</div></div>` : ""}
+  <div class="card"><div class="row"><h3>Prochains DS</h3><button class="btn s o" onclick="go('ds')">Tout voir</button></div>
+  ${prochains.length ? `<div class="list">${prochains.map(d => `<div><div><div style="font-weight:600">${esc(d.titre || "DS")}</div><div class="small muted">${esc(modNom(d.s, d.mod))}</div></div><span class="pill ${jours(d.date) <= 2 ? "ko" : jours(d.date) <= 7 ? "mid" : "nd"}">${jours(d.date) === 0 ? "aujourd'hui" : jours(d.date) === 1 ? "demain" : "dans " + jours(d.date) + " j"}</span></div>`).join("")}</div>` : `<p class="muted small">Aucun DS prévu. Ajoute-les : le calcul sera plus précis.</p>`}</div>
+  <a class="card" href="../metier/" style="display:block;text-decoration:none;color:inherit"><div class="row"><div><h3>Quel métier pour toi ?</h3><p class="small muted">Tes notes + ta formation + ce que tu aimes = des idées de métiers.</p></div><span style="font-size:1.4rem">→</span></div></a>`;
+}
+function etsi() {
+  const m = $("eMod"); if (!m || !m.value) return;
+  const f = F(), avant = bilan(f), copie = JSON.parse(JSON.stringify(f)), sc = copie.sems[semI];
+  sc.notes.push({ id: "x", mod: m.value, note: parseFloat($("eNote").value) || 0, sur: 20, coef: parseFloat($("eCoef").value) || 0 });
+  const apres = bilan(copie);
+  $("eRes").innerHTML = `<div class="list"><div><span>${f.type === "but" ? "Moyenne des compétences" : "Moyenne de l'année"}</span><span class="note">${fmt(avant.v)} → <span style="color:${apres.v >= 10 ? "var(--ok)" : "var(--ko)"}">${fmt(apres.v)}</span></span></div>
+  <div><span>${esc(sem().nom)}</span><span class="note">${fmt(moySem(sem()))} → ${fmt(moySem(sc))}</span></div></div>`;
+}
+function changerCible() {
+  sheet(`<h2>Ton objectif</h2><p class="muted small">10 = valider. Mets 12 ou 14 si tu vises une mention ou un bon dossier pour la suite.</p>
+  <input id="cib" type="number" step="0.5" min="0" max="20" value="${S.cible}"><button class="btn w" style="margin-top:12px" onclick="S.cible=parseFloat($('cib').value)||10;save();fermer();render()">Enregistrer</button>`);
 }
 
-// BUT : une compétence est validée sur l'année si la moyenne de ses 2 UE (S impair + S pair) atteint 10
-function annee() {
-  const s = sem(), i = S.sems.indexOf(s);
-  if (S.sems.length < 2) return "";
-  const autre = S.sems[i % 2 === 0 ? i + 1 : i - 1];
-  if (!autre) return "";
-  const [a, b] = i % 2 === 0 ? [s, autre] : [autre, s];
-  const lignes = a.ues.map((u, k) => { const u2 = b.ues[k]; if (!u2) return ""; const v1 = moyUE(a, u), v2 = moyUE(b, u2);
-    const v = v1 !== null && v2 !== null ? (v1 + v2) / 2 : null, [c, l] = etat(v);
-    return `<div><div><div style="font-weight:600">${esc(u.nom.replace(/^UE\s*\d\.\d\s*/, ""))}</div><div class="small muted">${fmt(v1)} + ${fmt(v2)}</div></div><div class="row" style="gap:8px"><span class="note">${fmt(v)}</span><span class="pill ${c}">${v !== null && v >= 10 ? "compétence validée" : l}</span></div></div>`; }).join("");
-  return `<div class="card" style="margin-top:12px"><h3>Sur l'année <span class="plus">+</span></h3><p class="small muted">${esc(a.nom)} et ${esc(b.nom)} : en BUT, une UE sous 10 peut être compensée par l'UE de la même compétence de l'autre semestre (selon le règlement de ton IUT).</p><div class="list">${lignes}</div></div>`;
-}
-
+/* --- notes --- */
 function vNotes() {
   const s = sem();
-  return `<div class="row"><h2>Notes par matière</h2><button class="btn s" onclick="formNote()">+ Note</button></div>
+  return `<div class="row"><h2>Notes</h2><button class="btn s" onclick="formNote()">+ Note</button></div>${segSem()}
   <div class="card" style="padding:4px 16px"><div class="list">${s.modules.map(m => { const v = moyModule(s, m), nb = s.notes.filter(n => n.mod === m.id).length;
-    return `<div class="mod" onclick="detailModule('${m.id}')"><div><div class="t">${m.code ? `<span class="muted">${esc(m.code)}</span> ` : ""}${esc(m.nom)}</div><div class="c">${nb} note${nb > 1 ? "s" : ""} · ${s.ues.filter(u => +m.coefs[u.id]).map(u => "coef " + m.coefs[u.id] + " en " + esc(u.nom.split(" ").slice(0, 2).join(" "))).join(", ") || "aucun coefficient"}</div></div><span class="note" style="color:${v === null ? "var(--muted)" : v >= 10 ? "var(--ok)" : "var(--ko)"}">${fmt(v)}</span></div>`; }).join("") || `<div class="empty">Aucune matière. Ajoute-les dans Formation.</div>`}</div></div>`;
+    const ou = s.ues.filter(u => +m.coefs[u.id]); return `<div class="mod" onclick="detailModule('${m.id}')"><div><div class="t">${m.code ? `<span class="muted">${esc(m.code)}</span> ` : ""}${esc(m.nom)}</div><div class="c">${nb} note${nb > 1 ? "s" : ""}${s.ues.length > 1 ? " · " + (ou.map(u => esc(u.nom.split(" ").slice(0, 2).join(" ")) + " ×" + m.coefs[u.id]).join(", ") || "aucun coefficient") : " · coef " + (m.coefs[s.ues[0].id] || 0)}</div></div><span class="note" style="color:${v === null ? "var(--muted)" : v >= 10 ? "var(--ok)" : "var(--ko)"}">${fmt(v)}</span></div>`; }).join("") || `<div class="empty">Aucune matière. Ajoute-les dans Formation.</div>`}</div></div>`;
 }
-
 function detailModule(id) {
   const s = sem(), m = s.modules.find(m => m.id === id), notes = s.notes.filter(n => n.mod === id);
   sheet(`<div class="row"><h2 style="margin:0">${esc(m.nom)}</h2><button class="btn s o" onclick="fermer()">Fermer</button></div>
@@ -273,13 +355,12 @@ function detailModule(id) {
   <div class="list">${notes.map(n => `<div><div><div style="font-weight:600">${esc(n.nom || "Note")}</div><div class="small muted">${n.date ? dfr(n.date) + " · " : ""}coef ${n.coef}</div></div><div class="row" style="gap:8px"><span class="note">${fmt(n.note).replace(",00", "")}/${n.sur}</span><button class="btn s o" onclick="formNote('${id}','${n.id}')">Modifier</button></div></div>`).join("") || `<div class="empty">Pas encore de note dans cette matière.</div>`}</div>
   <button class="btn w" style="margin-top:12px" onclick="formNote('${id}')">+ Ajouter une note</button>`);
 }
-
 function formNote(modId, noteId, dsId) {
   const s = sem(), n = noteId ? s.notes.find(x => x.id === noteId) : null, d = dsId ? s.ds.find(x => x.id === dsId) : null;
-  sheet(`<h2>${n ? "Modifier la note" : "Nouvelle note"}</h2>
+  sheet(`<h2>${n ? "Modifier la note" : "Nouvelle note"} <span class="muted small">${esc(s.nom)}</span></h2>
   <label>Matière</label><select id="fMod">${s.modules.map(m => `<option value="${m.id}" ${m.id === (n ? n.mod : modId) ? "selected" : ""}>${esc((m.code ? m.code + " · " : "") + m.nom)}</option>`).join("")}</select>
-  <label>Intitulé</label><input id="fNom" placeholder="DS 1, oral, dossier…" value="${esc(n ? n.nom : d ? d.titre : "")}">
-  <div class="g3"><div><label>Note</label><input id="fNote" type="number" inputmode="decimal" step="0.25" min="0" value="${n ? n.note : ""}" autofocus></div>
+  <label>Intitulé</label><input id="fNom" placeholder="DS 1, oral, partiel…" value="${esc(n ? n.nom : d ? d.titre : "")}">
+  <div class="g3"><div><label>Note</label><input id="fNote" type="number" inputmode="decimal" step="0.25" min="0" value="${n ? n.note : ""}"></div>
   <div><label>Sur</label><input id="fSur" type="number" inputmode="decimal" min="1" value="${n ? n.sur : 20}"></div>
   <div><label>Coef</label><input id="fCoef" type="number" inputmode="decimal" step="0.5" min="0" value="${n ? n.coef : d ? d.coef : 1}"></div></div>
   <label>Date</label><input id="fDate" type="date" value="${n ? n.date || "" : d ? d.date : new Date().toISOString().slice(0, 10)}">
@@ -296,41 +377,18 @@ function enrNote(noteId, dsId) {
 }
 function supNote(id) { const s = sem(); s.notes = s.notes.filter(n => n.id !== id); save(); fermer(); render(); toast("Note supprimée"); }
 
-function vSimu() {
-  const s = sem();
-  return `<h2>Il me faut combien ?</h2>
-  <div class="card"><label style="margin-top:0">Ma cible</label><div class="row"><input id="cible" type="number" step="0.5" min="0" max="20" value="${S.cible}" style="max-width:110px" onchange="S.cible=parseFloat(this.value)||10;save();render()"><span class="muted small">10 = valider l'UE. Mets 12 ou 14 pour viser une mention ou un dossier de poursuite d'études.</span></div></div>
-  <p class="muted small" style="margin:0 0 10px">Calcul : la même note sur tous les DS encore à venir de l'UE (onglet DS), avec leurs coefficients.</p>
-  ${s.ues.map(u => { const b = besoinUE(s, u, S.cible), v = moyUE(s, u);
-    return `<div class="card"><div class="row"><h3>${esc(u.nom)}</h3><span class="muted small">actuelle ${fmt(v)}</span></div>
-    ${b.etat === "ok" ? `<div class="need">${fmt(b.x)}<span class="muted" style="font-size:1rem">/20</span></div><p class="small muted">en moyenne sur ${b.nb} DS à venir pour atteindre ${S.cible}</p>`
-    : b.etat === "acquis" ? `<div class="need" style="color:var(--ok)">C'est bon</div><p class="small muted">Même avec 0 aux DS à venir, tu restes à ${S.cible} ou plus.</p>`
-    : b.etat === "impossible" ? `<div class="need" style="color:var(--ko)">Plus de 20</div><p class="small muted">Avec 20 partout, tu montes à ${fmt(b.max)}. Regarde la compensation sur l'année ou le rattrapage.</p>`
-    : `<p class="small muted" style="margin-top:6px">Aucun DS à venir dans cette UE. <a href="#" onclick="go('ds');return false">Ajoute-les</a> pour savoir ce qu'il te faut.</p>`}</div>`; }).join("")}
-  <div class="card"><h3>Et si j'avais… ?</h3><p class="small muted">Teste une note sans l'enregistrer.</p>
-  <label>Matière</label><select id="eMod" onchange="etsi()">${s.modules.map(m => `<option value="${m.id}">${esc((m.code ? m.code + " · " : "") + m.nom)}</option>`).join("")}</select>
-  <div class="g2"><div><label>Note /20</label><input id="eNote" type="number" step="0.5" value="12" oninput="etsi()"></div><div><label>Coef</label><input id="eCoef" type="number" step="0.5" value="1" oninput="etsi()"></div></div>
-  <div id="eRes" style="margin-top:12px"></div></div>`;
-}
-function etsi() {
-  const s = sem(), m = $("eMod"); if (!m) return;
-  const essai = JSON.parse(JSON.stringify(s)); essai.notes.push({ id: "x", mod: m.value, note: parseFloat($("eNote").value) || 0, sur: 20, coef: parseFloat($("eCoef").value) || 0 });
-  $("eRes").innerHTML = `<div class="list">${s.ues.filter(u => +(s.modules.find(x => x.id === m.value).coefs[u.id])).map(u => { const a = moyUE(s, u), b = moyUE(essai, u);
-    return `<div><span>${esc(u.nom)}</span><span class="note">${fmt(a)} → <span style="color:${b >= 10 ? "var(--ok)" : "var(--ko)"}">${fmt(b)}</span></span></div>`; }).join("") || `<div class="muted small">Cette matière ne compte dans aucune UE.</div>`}</div>`;
-}
-
+/* --- DS --- */
 function vDS() {
-  const s = sem(), l = [...s.ds].sort((a, b) => (a.date || "9").localeCompare(b.date || "9"));
-  const avenir = l.filter(d => !d.fait), faits = l.filter(d => d.fait);
+  const s = sem(), l = [...s.ds].sort((a, b) => (a.date || "9").localeCompare(b.date || "9")), avenir = l.filter(d => !d.fait), faits = l.filter(d => d.fait);
   const ligne = d => `<div><div><div style="font-weight:600">${esc(d.titre || "DS")}</div><div class="small muted">${esc(modNom(s, d.mod))} · coef ${d.coef}${d.date ? " · " + dfr(d.date) : ""}</div></div><div class="row" style="gap:6px">${!d.fait ? `<button class="btn s" onclick="formNote('${d.mod}',null,'${d.id}')">Note</button>` : ""}<button class="btn s o" onclick="formDS('${d.id}')">…</button></div></div>`;
-  return `<div class="row"><h2>Calendrier des DS</h2><button class="btn s" onclick="formDS()">+ DS</button></div>
-  <div class="card" style="padding:4px 16px"><div class="list">${avenir.map(ligne).join("") || `<div class="empty">Ajoute tes DS à venir : le simulateur calcule ce qu'il te faut à chacun.</div>`}</div></div>
+  return `<div class="row"><h2>Calendrier des DS</h2><button class="btn s" onclick="formDS()">+ DS</button></div>${segSem()}
+  <div class="card" style="padding:4px 16px"><div class="list">${avenir.map(ligne).join("") || `<div class="empty">Ajoute tes DS à venir : le calcul « il me faut combien » devient plus précis.</div>`}</div></div>
   ${avenir.some(d => d.date) ? `<button class="btn o w" onclick="ics()">Ajouter les DS à mon agenda (rappel la veille) <span class="plus">+</span></button>` : ""}
   ${faits.length ? `<h2 style="margin-top:18px">Passés</h2><div class="card" style="padding:4px 16px"><div class="list">${faits.map(ligne).join("")}</div></div>` : ""}`;
 }
 function formDS(id) {
   const s = sem(), d = id ? s.ds.find(x => x.id === id) : null;
-  sheet(`<h2>${d ? "Modifier le DS" : "Nouveau DS"}</h2>
+  sheet(`<h2>${d ? "Modifier le DS" : "Nouveau DS"} <span class="muted small">${esc(s.nom)}</span></h2>
   <label>Matière</label><select id="dMod">${s.modules.map(m => `<option value="${m.id}" ${d && m.id === d.mod ? "selected" : ""}>${esc((m.code ? m.code + " · " : "") + m.nom)}</option>`).join("")}</select>
   <label>Intitulé</label><input id="dTitre" placeholder="DS 2, partiel, oral…" value="${esc(d ? d.titre : "")}">
   <div class="g2"><div><label>Date</label><input id="dDate" type="date" value="${d ? d.date || "" : ""}"></div><div><label>Coef dans la matière</label><input id="dCoef" type="number" step="0.5" min="0" value="${d ? d.coef : 1}"></div></div>
@@ -343,84 +401,86 @@ function enrDS(id) {
 }
 function supDS(id) { const s = sem(); s.ds = s.ds.filter(d => d.id !== id); save(); fermer(); render(); }
 function ics() {
-  const s = sem(), z = d => d.replace(/-/g, "");
-  const ev = s.ds.filter(d => !d.fait && d.date).map(d => { const fin = new Date(d.date + "T12:00"); fin.setDate(fin.getDate() + 1);
+  const z = d => d.replace(/-/g, ""), ev = F().sems.flatMap(s => s.ds.filter(d => !d.fait && d.date).map(d => { const fin = new Date(d.date + "T12:00"); fin.setDate(fin.getDate() + 1);
     return ["BEGIN:VEVENT", "UID:" + d.id + "@moyenne", "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", "DTSTART;VALUE=DATE:" + z(d.date), "DTEND;VALUE=DATE:" + z(fin.toISOString().slice(0, 10)),
-      "SUMMARY:" + (d.titre || "DS") + " · " + modNom(s, d.mod).replace(/[,;]/g, " "), "BEGIN:VALARM", "TRIGGER:-PT12H", "ACTION:DISPLAY", "DESCRIPTION:DS demain", "END:VALARM", "END:VEVENT"].join("\r\n"); });
+      "SUMMARY:" + (d.titre || "DS") + " · " + modNom(s, d.mod).replace(/[,;]/g, " "), "BEGIN:VALARM", "TRIGGER:-PT12H", "ACTION:DISPLAY", "DESCRIPTION:DS demain", "END:VALARM", "END:VEVENT"].join("\r\n"); }));
   telecharger("ds-moyenne.ics", ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Moyenne//FR", ...ev, "END:VCALENDAR"].join("\r\n"), "text/calendar");
 }
 
+/* --- formation (réglages) --- */
 function vReglages() {
-  const s = sem();
+  const f = F(), s = sem(), lic = f.type === "licence";
   return `<h2>Formation</h2>
-  <div class="card"><label style="margin-top:0">Nom du semestre</label><input value="${esc(s.nom)}" onchange="sem().nom=this.value;save();render()"></div>
-  <div class="card"><div class="row"><h3>Coefficients</h3><button class="btn s o" onclick="ajMod()">+ Matière</button></div>
-  <p class="small muted" style="margin-bottom:8px">Coefficient de chaque matière dans chaque UE. Recopie-les depuis le tableau de ton IUT.</p>
-  <div class="scroll"><table class="mx"><tr><th>Matière</th>${s.ues.map((u, i) => `<th title="${esc(u.nom)}">UE ${i + 1}</th>`).join("")}<th></th></tr>
+  <div class="card"><label style="margin-top:0">Nom de l'année</label><input value="${esc(f.nom)}" onchange="F().nom=this.value;save();render()">
+  <p class="small muted" style="margin-top:8px">${TYPES[f.type].lib} · ${TYPES[f.type].regle}</p></div>
+  ${segSem()}
+  <div class="card"><div class="row"><h3>Matières et coefficients · ${esc(s.nom)}</h3><button class="btn s o" onclick="ajMod()">+ Matière</button></div>
+  <p class="small muted" style="margin-bottom:8px">${s.ues.length > 1 ? "Coefficient de chaque matière dans chaque UE." : "Coefficient de chaque matière."} Recopie-les depuis le document de ton école.</p>
+  <div class="scroll"><table class="mx"><tr><th>Matière</th>${s.ues.map((u, i) => `<th title="${esc(u.nom)}">${s.ues.length > 1 ? "UE " + (i + 1) : "Coef"}</th>`).join("")}<th></th></tr>
   ${s.modules.map(m => `<tr><td><input style="text-align:left;min-width:150px" value="${esc((m.code ? m.code + " " : "") + m.nom)}" onchange="renMod('${m.id}',this.value)"></td>${s.ues.map(u => `<td><input type="number" step="0.5" min="0" value="${+m.coefs[u.id] || 0}" onchange="coef('${m.id}','${u.id}',this.value)"></td>`).join("")}<td><button class="btn s d" onclick="supMod('${m.id}')" aria-label="Supprimer">×</button></td></tr>`).join("")}</table></div>
-  <h3 style="margin-top:14px">UE</h3><div class="list">${s.ues.map((u, i) => `<div><input value="${esc(u.nom)}" onchange="sem().ues[${i}].nom=this.value;save()">${s.ues.length > 1 ? `<button class="btn s d" onclick="supUE('${u.id}')">×</button>` : ""}</div>`).join("")}</div>
-  <button class="btn s o" style="margin-top:8px" onclick="ajUE()">+ UE</button></div>
-  <div class="card"><h3>Partager avec ta promo</h3><p class="small muted">Envoie le lien dans le groupe de classe : tes camarades récupèrent les matières, coefficients et DS en un clic (pas tes notes).</p>
+  ${f.type !== "bts" && f.type !== "autre" ? `<h3 style="margin-top:14px">UE</h3><div class="list">${s.ues.map((u, i) => `<div><input value="${esc(u.nom)}" onchange="sem().ues[${i}].nom=this.value;save()">${lic ? `<input type="number" style="max-width:80px" value="${u.poids}" title="ECTS" onchange="sem().ues[${i}].poids=parseFloat(this.value)||1;save()"><span class="small muted">ECTS</span>` : ""}${s.ues.length > 1 ? `<button class="btn s d" onclick="supUE('${u.id}')">×</button>` : ""}</div>`).join("")}</div>
+  <button class="btn s o" style="margin-top:8px" onclick="ajUE()">+ UE</button>` : ""}</div>
+  <div class="card"><h3>Partager avec ta promo</h3><p class="small muted">Envoie le lien dans le groupe de classe : tes camarades récupèrent les matières, coefficients et DS en un clic (jamais tes notes).</p>
   <button class="btn w" style="margin-top:10px" onclick="partager()">Partager le lien de la promo</button></div>
-  <div class="card"><h3>Bulletin PDF <span class="plus">+</span></h3><p class="small muted">Toutes tes notes et moyennes sur une page, à garder ou à envoyer.</p><button class="btn o w" style="margin-top:10px" onclick="bulletin()">Créer le bulletin</button></div>
+  <div class="card"><h3>Bulletin PDF <span class="plus">+</span></h3><p class="small muted">Toute l'année sur une page.</p><button class="btn o w" style="margin-top:10px" onclick="bulletin()">Créer le bulletin</button></div>
   <div class="card"><h3>Sauvegarde</h3><p class="small muted">Tes notes sont uniquement sur cet appareil. Télécharge une sauvegarde avant de changer de téléphone.</p>
   <div class="btns" style="margin-top:10px"><button class="btn o" onclick="telecharger('moyenne-sauvegarde.json',JSON.stringify(S),'application/json')">Télécharger</button><button class="btn o" onclick="$('imp').click()">Restaurer</button><input type="file" id="imp" accept=".json" class="hide" onchange="restaurer(this)"></div></div>
-  <div class="card"><h3>Moyenne+ <span class="plus">+</span></h3><p class="small muted">Année entière, rappels de DS dans l'agenda, bulletin PDF : ce sera Moyenne+ (prévu à 9,99 €/an). Pendant le lancement, c'est gratuit pour tout le monde.</p></div>
-  <button class="btn d w" onclick="supSem()">Supprimer ce semestre</button>
-  <p class="small muted" style="text-align:center;margin:16px 0"><a href="../" style="color:inherit">À propos</a> · <a href="../mentions-legales/" style="color:inherit">Mentions légales</a></p>`;
+  <div class="card"><h3>Moyenne+ <span class="plus">+</span></h3><p class="small muted">Rappels de DS dans l'agenda, bulletin PDF : ce sera Moyenne+ (prévu à 9,99 €/an). Pendant le lancement, c'est gratuit pour tout le monde.</p></div>
+  <button class="btn d w" onclick="supForm()">Supprimer cette année</button>
+  <p class="small muted" style="text-align:center;margin:16px 0"><a href="../" style="color:inherit;font-weight:400">À propos</a> · <a href="../mentions-legales/" style="color:inherit;font-weight:400">Mentions légales</a></p>`;
 }
 const coef = (m, u, v) => { sem().modules.find(x => x.id === m).coefs[u] = parseFloat(v) || 0; save(); };
-function renMod(id, v) { const m = sem().modules.find(x => x.id === id), k = v.trim().match(/^((?:R|SAÉ|SAE|P)\s?\d+\.\d+)\s+(.*)$/i); if (k) { m.code = k[1]; m.nom = k[2]; } else { m.code = ""; m.nom = v.trim(); } save(); }
+function renMod(id, v) { const m = sem().modules.find(x => x.id === id), k = v.trim().match(/^((?:R|SAÉ|SAE|E)\s?\d+(?:\.\d+)?)\s+(.*)$/i); if (k) { m.code = k[1]; m.nom = k[2]; } else { m.code = ""; m.nom = v.trim(); } save(); }
 function ajMod() { const s = sem(); s.modules.push({ id: uid(), code: "", nom: "Nouvelle matière", coefs: Object.fromEntries(s.ues.map(u => [u.id, s.ues.length === 1 ? 1 : 0])) }); save(); render(); }
 function supMod(id) { const s = sem(); if (s.notes.some(n => n.mod === id) && !confirm("Cette matière a des notes. Tout supprimer ?")) return; s.modules = s.modules.filter(m => m.id !== id); s.notes = s.notes.filter(n => n.mod !== id); s.ds = s.ds.filter(d => d.mod !== id); save(); render(); }
-function ajUE() { const s = sem(), u = { id: uid(), nom: "UE " + (s.ues.length + 1) }; s.ues.push(u); s.modules.forEach(m => m.coefs[u.id] = 0); save(); render(); }
+function ajUE() { const s = sem(), u = { id: uid(), nom: "UE " + (s.ues.length + 1), poids: F().type === "licence" ? 6 : 1 }; s.ues.push(u); s.modules.forEach(m => m.coefs[u.id] = 0); save(); render(); }
 function supUE(id) { const s = sem(); s.ues = s.ues.filter(u => u.id !== id); save(); render(); }
-function supSem() { if (!confirm("Supprimer ce semestre et toutes ses notes ?")) return; S.sems = S.sems.filter(s => s.id !== S.cur); S.cur = S.sems[0] ? S.sems[0].id : null; save(); vue = "accueil"; render(); }
+function supForm() { if (!confirm("Supprimer cette année et toutes ses notes ?")) return; S.forms = S.forms.filter(f => f.id !== S.cur); S.cur = S.forms[0] ? S.forms[0].id : null; save(); vue = "accueil"; choix = {}; render(); }
 
-/* ---------- Partage de promo (lien) ---------- */
+/* --- partage de promo --- */
 function b64(o) { return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
 function deb64(t) { t = t.replace(/-/g, "+").replace(/_/g, "/"); return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t), c => c.charCodeAt(0)))); }
 function partager() {
-  const s = sem(), idx = Object.fromEntries(s.modules.map((m, i) => [m.id, i]));
-  const o = { n: s.nom, u: s.ues.map(u => u.nom), m: s.modules.map(m => [m.code, m.nom, s.ues.map(u => +m.coefs[u.id] || 0)]), d: s.ds.filter(d => !d.fait).map(d => [idx[d.mod], d.titre, d.date, d.coef]) };
-  const url = location.origin + location.pathname + "#promo=" + b64(o), txt = "Toutes les matières et coefficients de " + s.nom + " sont dans Moyenne. Ajoute tes notes et vois ce qu'il te faut pour valider :";
-  if (navigator.share) navigator.share({ title: "Moyenne · " + s.nom, text: txt, url }).catch(() => {});
+  const f = F(), o = { v: 2, t: f.type, n: f.nom, s: f.sems.map(s => { const ix = Object.fromEntries(s.modules.map((m, i) => [m.id, i]));
+    return { n: s.nom, u: s.ues.map(u => [u.nom, u.poids || 1]), m: s.modules.map(m => [m.code, m.nom, s.ues.map(u => +m.coefs[u.id] || 0)]), d: s.ds.filter(d => !d.fait).map(d => [ix[d.mod], d.titre, d.date, d.coef]) }; }) };
+  const url = location.origin + location.pathname + "#promo=" + b64(o), txt = "Toutes les matières et coefficients de " + f.nom + " sont dans Moyenne. Mets tes notes et vois combien il te faut pour valider l'année :";
+  if (navigator.share) navigator.share({ title: "Moyenne · " + f.nom, text: txt, url }).catch(() => {});
   else navigator.clipboard.writeText(txt + " " + url).then(() => toast("Lien copié : colle-le dans le groupe"));
 }
 function importPromo() {
   const h = location.hash.match(/promo=([\w-]+)/); if (!h) return;
+  history.replaceState(null, "", location.pathname);
   try {
-    const o = deb64(h[1]), s = semDepuisModele({ nom: o.n, ues: o.u, modules: o.m });
-    s.ds = (o.d || []).map(([i, t, d, c]) => ({ id: uid(), mod: s.modules[i] ? s.modules[i].id : s.modules[0].id, titre: t, date: d, coef: c, fait: false }));
-    history.replaceState(null, "", location.pathname);
-    if (S.sems.some(x => x.nom === s.nom) && !confirm("Tu as déjà « " + s.nom + " ». Ajouter quand même la version de ta promo ?")) return;
-    S.sems.push(s); S.cur = s.id; save(); toast("Promo « " + s.nom + " » ajoutée");
+    const o = deb64(h[1]);
+    const f = { id: uid(), type: o.t, nom: o.n, exemple: false, sems: o.s.map(x => { const s = mkSem(x.n, x.u.map(([nom, poids]) => ({ nom, poids })), x.m);
+      s.ds = (x.d || []).map(([i, t, d, c]) => ({ id: uid(), mod: (s.modules[i] || s.modules[0]).id, titre: t, date: d, coef: c, fait: false })); return s; }) };
+    if (S.forms.some(x => x.nom === f.nom) && !confirm("Tu as déjà « " + f.nom + " ». Ajouter quand même la version de ta promo ?")) return;
+    S.forms.push(f); S.cur = f.id; semI = 0; save(); toast("« " + f.nom + " » ajoutée : mets tes notes !");
   } catch (e) { toast("Lien de promo illisible"); }
 }
 
-/* ---------- Divers ---------- */
-function creer(k) { const s = semDepuisModele(MODELES[k]); if (k === "but-tc-s1") s.modeleAvert = true; S.sems.push(s); S.cur = s.id; save(); vue = k === "simple" ? "reglages" : "accueil"; fermer(); render(); }
+/* --- divers --- */
 function go(v) { vue = v; render(); }
 function sheet(html) { $("sheetIn").innerHTML = html; $("sheet").classList.add("on"); }
 function fermer() { $("sheet").classList.remove("on"); }
 $("sheet").addEventListener("click", e => { if (e.target.id === "sheet") fermer(); });
-let tt; function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2200); }
+let tt; function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("on"), 2400); }
 function telecharger(nom, txt, type) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type })); a.download = nom; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); }
-function restaurer(inp) { const f = inp.files[0]; if (!f) return; f.text().then(t => { const o = JSON.parse(t); if (!o.sems) throw 0; S = o; save(); render(); toast("Sauvegarde restaurée"); }).catch(() => toast("Fichier non reconnu")); }
+function restaurer(inp) { const f = inp.files[0]; if (!f) return; f.text().then(t => { const o = JSON.parse(t); if (!o.forms) throw 0; S = o; save(); render(); toast("Sauvegarde restaurée"); }).catch(() => toast("Fichier non reconnu")); }
 function bulletin() {
-  const s = sem();
-  $("bulletin").innerHTML = `<h1>${esc(s.nom)}</h1><p>Bulletin indicatif créé avec Moyenne le ${new Date().toLocaleDateString("fr-FR")} · moyenne générale ${fmt(moyGen(s))}</p>
-  <table><tr><th>UE</th><th>Moyenne</th><th>État</th></tr>${s.ues.map(u => { const v = moyUE(s, u); return `<tr><td>${esc(u.nom)}</td><td>${fmt(v)}</td><td>${etat(v)[1]}</td></tr>`; }).join("")}</table>
-  <table><tr><th>Matière</th><th>Notes</th><th>Moyenne</th></tr>${s.modules.map(m => `<tr><td>${esc((m.code ? m.code + " " : "") + m.nom)}</td><td>${s.notes.filter(n => n.mod === m.id).map(n => `${fmt(n.note).replace(",00", "")}/${n.sur} (coef ${n.coef})`).join(", ") || "–"}</td><td>${fmt(moyModule(s, m))}</td></tr>`).join("")}</table>
+  const f = F(), b = bilan(f);
+  $("bulletin").innerHTML = `<h1>${esc(f.nom)}</h1><p>Bulletin indicatif créé avec Moyenne le ${new Date().toLocaleDateString("fr-FR")} · ${f.type === "but" ? "moyenne des compétences" : "moyenne de l'année"} ${fmt(b.v)} · ${b.statut[1]}</p>
+  ${f.type === "but" ? `<table><tr><th>Compétence</th><th>Moyenne année</th></tr>${b.comps.map(c => `<tr><td>${esc(c.nom)}</td><td>${fmt(c.v)}</td></tr>`).join("")}</table>` : ""}
+  ${f.sems.map(s => `<h2>${esc(s.nom)} · ${fmt(moySem(s))}</h2><table><tr><th>Matière</th><th>Notes</th><th>Moyenne</th></tr>${s.modules.map(m => `<tr><td>${esc((m.code ? m.code + " " : "") + m.nom)}</td><td>${s.notes.filter(n => n.mod === m.id).map(n => `${fmt(n.note).replace(",00", "")}/${n.sur} (coef ${n.coef})`).join(", ") || "–"}</td><td>${fmt(moyModule(s, m))}</td></tr>`).join("")}</table>`).join("")}
   <p style="color:#666">Calcul indicatif : seul le relevé officiel de l'établissement fait foi.</p>`;
   window.print();
 }
 
-$("semSel").addEventListener("change", e => { if (e.target.value === "__new") { $("app").innerHTML = vOnboarding("Ajouter un semestre"); e.target.value = S.cur; return; } S.cur = e.target.value; save(); render(); });
+$("formSel").addEventListener("change", e => { if (e.target.value === "__new") { vue = "nouveau"; choix = {}; render(); return; } S.cur = e.target.value; semI = 0; save(); vue = "accueil"; render(); });
 document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click", () => go(b.dataset.v)));
 window.addEventListener("hashchange", () => { importPromo(); render(); });
 importPromo();
-if (S.sems.length && !sem()) S.cur = S.sems[0].id;
+if (S.forms.length && !F()) S.cur = S.forms[0].id;
 render();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>
