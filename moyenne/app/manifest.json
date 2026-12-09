@@ -1,0 +1,2 @@
+{"name":"Moyenne","short_name":"Moyenne","description":"Tes notes, ta moyenne par UE et ce qu'il te faut pour valider","start_url":"./","display":"standalone","background_color":"#ffffff","theme_color":"#0a0a0a","lang":"fr",
+"icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}

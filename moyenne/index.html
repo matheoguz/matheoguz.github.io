@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moyenne · calcule ta moyenne par UE et ce qu'il te faut pour valider</title>
+<meta name="description" content="Appli gratuite pour étudiants (BUT, licence, BTS) : moyenne par UE, simulateur « il me faut combien au prochain DS », calendrier des DS. Sans compte, tes notes restent sur ton téléphone.">
+<link rel="canonical" href="https://matheoguz.github.io/moyenne/">
+<meta property="og:title" content="Moyenne · ta moyenne par UE et ce qu'il te faut pour valider">
+<meta property="og:description" content="Entre tes notes, vois ce qu'il te faut au prochain DS. Gratuit, sans compte.">
+<meta property="og:url" content="https://matheoguz.github.io/moyenne/">
+<link rel="icon" href="app/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../reglo/style.css">
+<style>
+.demo{justify-self:center;width:min(340px,100%);border:1px solid var(--line);border-radius:26px;padding:18px;background:var(--bg);box-shadow:0 30px 80px rgba(0,0,0,.14)}
+.demo .u{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.demo .u small{color:var(--muted);display:block;font-size:.8rem}
+.demo .u b{font-size:1.5rem;letter-spacing:-.03em}
+.demo .p{float:right;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px;margin-top:6px}
+.vok{color:#0f7a3d;background:rgba(15,122,61,.1)}.vko{color:#b42318;background:rgba(180,35,24,.09)}
+.demo .need{margin-top:12px;background:var(--bg2);border-radius:14px;padding:12px 14px;font-size:.92rem}
+.demo .need b{font-size:1.4rem}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.prix{grid-template-columns:1fr}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Moyenne","url":"https://matheoguz.github.io/moyenne/app/","applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+</head>
+<body>
+<div class="w">
+<header><a class="logo" href="./"><i>M</i>Moyenne</a><nav><a href="#comment">Comment ça marche</a><a href="#faq">Questions</a></nav></header>
+
+<div class="hero">
+  <div>
+    <span class="tag">Gratuit · sans compte</span>
+    <h1 style="margin-top:12px">Sache ce qu'il te faut au prochain DS.</h1>
+    <p class="lead">Entre tes notes : Moyenne calcule ta moyenne par UE avec les coefficients et te dit quelle note viser pour valider. Les matières du BUT TC sont déjà remplies.</p>
+    <div class="cta"><a class="btn" href="app/">Ouvrir Moyenne</a><a class="btn o" href="#comment">Comment ça marche</a></div>
+    <small>Tes notes restent sur ton téléphone. Pas de pub, pas d'inscription.</small>
+  </div>
+  <div class="demo" aria-hidden="true">
+    <div style="font-weight:800">BUT TC · Semestre 1</div>
+    <div class="u"><span class="p vok">validée</span><small>UE 1.1 Marketing</small><b>12,40</b></div>
+    <div class="u"><span class="p vko">en danger</span><small>UE 1.2 Vente</small><b>8,75</b></div>
+    <div class="need">Pour valider la vente, il te faut <b>11,50</b> aux 2 DS à venir.</div>
+  </div>
+</div>
+</div>
+
+<section class="alt" id="comment"><div class="w">
+  <h2>Trois choses, bien faites</h2>
+  <p class="sub">Pas besoin d'Excel ni de recalculer à la main après chaque DS.</p>
+  <div class="grid">
+    <div class="f"><div class="n">1</div><h3>Ta moyenne par UE</h3><p>Chaque note compte dans les bonnes UE avec ses coefficients, comme sur le relevé. Tu vois tout de suite ce qui est validé et ce qui est en danger.</p></div>
+    <div class="f"><div class="n">2</div><h3>« Il me faut combien ? »</h3><p>Ajoute tes DS à venir : Moyenne calcule la note à avoir pour atteindre 10, ou 12 si tu vises un bon dossier. Et tu peux tester « et si j'avais 14 ».</p></div>
+    <div class="f"><div class="n">3</div><h3>Le calendrier des DS</h3><p>Tous tes DS au même endroit, avec le compte à rebours, et un rappel la veille dans l'agenda de ton téléphone.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>Remplie une fois pour toute la promo</h2>
+  <p class="sub">Une personne recopie les coefficients de l'IUT et les dates de DS, puis partage le lien dans le groupe de classe. Les autres ouvrent le lien : tout est prêt, il ne reste qu'à mettre leurs notes. Les notes, elles, ne sont jamais partagées.</p>
+  <a class="btn" href="app/">Commencer</a>
+</div></section>
+
+<section class="alt"><div class="w">
+  <h2>Gratuit, et Moyenne+ bientôt</h2>
+  <div class="prix">
+    <div class="f"><h3>Moyenne</h3><div class="p">0 €</div><ul><li>Moyenne par UE et générale</li><li>Simulateur « il me faut combien »</li><li>Calendrier des DS</li><li>Lien de promo</li></ul><a class="btn o" href="app/">Ouvrir</a></div>
+    <div class="f top"><h3>Moyenne+</h3><div class="p">9,99 €<span style="font-size:1rem;color:var(--muted)">/an</span></div><ul><li>Année entière et compensation entre semestres</li><li>Rappels de DS dans l'agenda</li><li>Bulletin PDF</li></ul><span class="tag">Gratuit pendant le lancement</span></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="w faq">
+  <h2>Questions</h2>
+  <details><summary>Comment est calculée la moyenne d'une UE en BUT ?</summary><p>Chaque ressource et chaque SAÉ a un coefficient dans une ou plusieurs UE. La moyenne de l'UE est la moyenne des matières pondérée par ces coefficients. Une UE est validée à 10/20 ; en BUT, une UE sous 10 peut être compensée par l'UE de la même compétence de l'autre semestre de l'année, selon le règlement de ton IUT.</p></details>
+  <details><summary>Les coefficients sont-ils les bons ?</summary><p>Ceux du BUT TC sont un point de départ : chaque IUT fixe les siens. Vérifie-les avec le tableau de ton IUT (onglet Formation) puis partage le lien à ta promo pour que personne n'ait à le refaire.</p></details>
+  <details><summary>Je ne suis pas en BUT TC.</summary><p>Choisis « Autre formation » : tu ajoutes tes matières, tes UE et leurs coefficients en une minute. Ça marche pour une licence, un BTS, une prépa ou le lycée.</p></details>
+  <details><summary>Où sont mes notes ?</summary><p>Uniquement sur ton téléphone, dans le navigateur. Pas de compte, rien n'est envoyé. Pense à télécharger une sauvegarde avant de changer de téléphone.</p></details>
+  <details><summary>Le calcul est-il officiel ?</summary><p>Non, il est indicatif : seul le relevé de ton établissement fait foi.</p></details>
+</div></section>
+
+<div class="band"><h2>Prêt pour le prochain DS ?</h2><p>Une minute pour entrer tes notes.</p><a class="btn" href="app/">Ouvrir Moyenne</a></div>
+<footer><div class="w"><span>Moyenne · fait par un étudiant de BUT TC</span><span><a href="mentions-legales/">Mentions légales</a></span></div></footer>
+</body>
+</html>
