@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carte mentale – Création Web (TC2) · Entraînement niveau 2</title>
+<meta name="robots" content="noindex">
+<style>
+  :root{--bg:#f7f5f2;--ink:#1d1d1f;--muted:#6b6b70;--card:#fff;--line:#e4e0da;
+    --c1:#a50f35;--c2:#2563eb;--c3:#0f8a5f;--c4:#b45309;--c5:#7c3aed;--c6:#0e7490}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+  header{text-align:center;padding:28px 16px 8px}
+  h1{margin:0;font-size:1.6rem}
+  header p{margin:6px 0 0;color:var(--muted)}
+  .center{display:flex;justify-content:center;margin:18px 0 8px}
+  .core{background:var(--c1);color:#fff;border-radius:999px;padding:16px 28px;font-weight:700;font-size:1.15rem;box-shadow:0 6px 20px rgba(165,15,53,.25);text-align:center}
+  .map{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;max-width:1200px;margin:0 auto;padding:16px}
+  .branch{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:16px 18px}
+  .branch h2{margin:0 0 10px;font-size:1.1rem;color:var(--c);display:flex;gap:8px;align-items:center}
+  .q{border-left:3px solid var(--line);padding:6px 0 6px 12px;margin:10px 0}
+  .q .n{font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .q .t{font-size:.95rem}
+  .a{margin-top:4px;font-weight:650;color:var(--c)}
+  .a::before{content:"→ "}
+  ul.pairs{margin:4px 0 0;padding-left:18px}
+  ul.pairs li{font-size:.92rem}
+  ul.pairs b{color:var(--c)}
+  .tip{font-size:.82rem;color:var(--muted);margin-top:3px}
+  .reca{max-width:1200px;margin:8px auto 40px;padding:0 16px}
+  .reca table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .reca td,.reca th{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:.9rem}
+  .reca th{background:#f0ece6}
+  @media print{body{background:#fff}.branch{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Carte mentale · Création Web (TC2)</h1>
+  <p>Les 20 questions de l'entraînement « Connaissance niveau 2 », rangées par thème, avec la réponse.</p>
+</header>
+
+<div class="center"><div class="core">Créer un site web</div></div>
+
+<div class="map">
+
+  <section class="branch" style="--c:var(--c1)">
+    <h2>🗂️ 1. Gestion de projet</h2>
+    <div class="q"><div class="n">Q18</div><div class="t">Première étape d'un projet web ?</div><div class="a">Analyse des besoins</div>
+      <div class="tip">Ordre : analyse des besoins → conception → développement → recette (tests) → mise en ligne → maintenance.</div></div>
+    <div class="q"><div class="n">Q3 · Documents</div>
+      <ul class="pairs">
+        <li><b>Cahier des charges</b> : décrit les besoins et objectifs du projet</li>
+        <li><b>Planning</b> : organise les tâches dans le temps</li>
+        <li><b>Compte rendu</b> : résumé d'une réunion de projet</li>
+      </ul></div>
+    <div class="q"><div class="n">Q5 · Rôles</div>
+      <ul class="pairs">
+        <li><b>Client</b> : exprime les besoins et valide le projet</li>
+        <li><b>Chef de projet</b> : coordonne l'équipe et le planning</li>
+        <li><b>Développeur web</b> : réalise les fonctionnalités du site</li>
+      </ul></div>
+    <div class="q"><div class="n">Q11 · Vrai / Faux</div><div class="t">Un planning n'est pas nécessaire pour les petits projets.</div><div class="a">Faux (toujours un planning)</div></div>
+    <div class="q"><div class="n">Q6 · Vrai / Faux</div><div class="t">L'Agile favorise les échanges réguliers avec le client.</div><div class="a">Vrai</div>
+      <div class="tip">Agile = petites étapes (sprints), le client valide souvent.</div></div>
+    <div class="q"><div class="n">Q19</div><div class="t">Risque courant dans un projet web ?</div><div class="a">Changements fréquents des besoins</div></div>
+  </section>
+
+  <section class="branch" style="--c:var(--c2)">
+    <h2>🛠️ 2. Outils de suivi</h2>
+    <div class="q"><div class="n">Q4</div><div class="t">Outil pour suivre l'avancement des tâches ?</div><div class="a">Tableau Kanban</div>
+      <div class="tip">Colonnes « À faire / En cours / Fait ».</div></div>
+    <div class="q"><div class="n">Q15</div><div class="t">Outil spécifique à la gestion de projet ?</div><div class="a">Trello</div>
+      <div class="tip">Pièges : Photoshop (image), Firefox (navigateur), Word (texte).</div></div>
+  </section>
+
+  <section class="branch" style="--c:var(--c3)">
+    <h2>📐 3. Conception : du zoning à la maquette</h2>
+    <div class="q"><div class="n">Q13 · Niveau de détail</div>
+      <ul class="pairs">
+        <li><b>Zoning</b> : niveau très simplifié (des blocs)</li>
+        <li><b>Wireframe</b> : niveau fonctionnel</li>
+        <li><b>Maquette graphique</b> : niveau visuel détaillé</li>
+      </ul></div>
+    <div class="q"><div class="n">Q7</div><div class="t">Le wireframe sert à…</div><div class="a">Définir la structure et l'ergonomie des pages</div></div>
+    <div class="q"><div class="n">Q12 · Texte à trous</div><div class="t">Le ___ est une représentation simplifiée de la structure d'une page.</div><div class="a">wireframe</div></div>
+    <div class="q"><div class="n">Q1</div><div class="t">À quoi sert une maquette graphique ?</div><div class="a">Montrer l'aspect visuel final du site</div></div>
+    <div class="q"><div class="n">Q10 · Vrai / Faux</div><div class="t">L'arborescence donne le nombre et le type de pages.</div><div class="a">Vrai</div>
+      <div class="tip">Arborescence = le plan du site (pages et sous-pages).</div></div>
+  </section>
+
+  <section class="branch" style="--c:var(--c5)">
+    <h2>🎨 4. UX / UI</h2>
+    <div class="q"><div class="n">Q9</div>
+      <ul class="pairs">
+        <li><b>UX</b> (User eXperience) : l'expérience vécue, facilité et confort de navigation</li>
+        <li><b>UI</b> (User Interface) : l'interface visuelle (couleurs, boutons, typo)</li>
+      </ul></div>
+    <div class="q"><div class="n">Q8</div><div class="t">Élément qui relève de l'UI ?</div><div class="a">Boutons et icônes</div>
+      <div class="tip">Tests utilisateurs, parcours, personas = UX.</div></div>
+    <div class="q"><div class="n">Q20 · Texte à trous</div><div class="t">L'UX vise à améliorer la ___ de l'utilisateur lors de la navigation.</div><div class="a">expérience</div>
+      <div class="tip">Si refusé, essayer « satisfaction ».</div></div>
+  </section>
+
+  <section class="branch" style="--c:var(--c6)">
+    <h2>🌐 5. Notions de base du Web</h2>
+    <div class="q"><div class="n">Q16</div><div class="t">Internet est…</div><div class="a">Un réseau international d'ordinateurs reliés entre eux</div>
+      <div class="tip">Le Web n'est qu'un service d'Internet (comme le mail).</div></div>
+    <div class="q"><div class="n">Q14 · Plusieurs réponses</div><div class="t">Que contient un site web ?</div><div class="a">Des pages web + des vidéos</div>
+      <div class="tip">Pas un système d'exploitation, pas Teams.</div></div>
+    <div class="q"><div class="n">Q17</div><div class="t">Un mot souligné dans un texte web ?</div><div class="a">C'est un lien hypertexte</div></div>
+    <div class="q"><div class="n">Q2</div><div class="t">Qu'est-ce qu'un cookie ?</div><div class="a">Un petit fichier enregistré sur l'ordinateur par le site visité</div>
+      <div class="tip">Lien avec le RGPD : le site doit demander ton accord.</div></div>
+  </section>
+
+</div>
+
+<div class="reca">
+  <h2 style="font-size:1.1rem">Récap rapide (ordre du test)</h2>
+  <table>
+    <tr><th>Q</th><th>Réponse</th><th>Q</th><th>Réponse</th></tr>
+    <tr><td>1</td><td>c · aspect visuel final</td><td>11</td><td>Faux</td></tr>
+    <tr><td>2</td><td>c · petit fichier sur l'ordinateur</td><td>12</td><td>wireframe</td></tr>
+    <tr><td>3</td><td>Planning = temps · CdC = besoins · CR = réunion</td><td>13</td><td>Zoning = simplifié · Wireframe = fonctionnel · Maquette = visuel</td></tr>
+    <tr><td>4</td><td>d · Tableau Kanban</td><td>14</td><td>a + c · pages web, vidéos</td></tr>
+    <tr><td>5</td><td>Client = besoins/valide · Chef = coordonne · Dev = réalise</td><td>15</td><td>d · Trello</td></tr>
+    <tr><td>6</td><td>Vrai</td><td>16</td><td>d · réseau international</td></tr>
+    <tr><td>7</td><td>a · structure et ergonomie</td><td>17</td><td>c · lien hypertexte</td></tr>
+    <tr><td>8</td><td>b · boutons et icônes</td><td>18</td><td>d · analyse des besoins</td></tr>
+    <tr><td>9</td><td>UX = expérience · UI = interface</td><td>19</td><td>b · changements de besoins</td></tr>
+    <tr><td>10</td><td>Vrai</td><td>20</td><td>expérience</td></tr>
+  </table>
+</div>
+</body>
+</html>
