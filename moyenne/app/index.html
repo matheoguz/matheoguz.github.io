@@ -316,6 +316,7 @@ function vAccueil() {
     return `<div><div><div style="font-weight:600">${esc(c.nom)}</div><div class="small muted">${c.b.etat === "ok" ? "il te faut " + fmt(c.b.x) + " sur ce qui reste" : c.b.etat === "acquis" ? "acquise quoi qu'il arrive" : c.b.etat === "impossible" ? "pas rattrapable cette année" : "pas encore de note"}</div></div><div class="row" style="gap:8px"><span class="note">${fmt(c.v)}</span><span class="pill ${cc}">${ll}</span></div></div>`; }).join("")}</div></div>
   <p class="small muted" style="margin:-4px 0 12px">${TYPES.but.regle} Vérifie le règlement de ton IUT.</p>` : `<p class="small muted" style="margin:-4px 0 12px">${TYPES[f.type].regle} Vérifie le règlement de ton école.</p>`}
   <h2>Par semestre</h2>${segSem()}
+  ${boutonImport()}
   <div class="card"><div class="row"><div><div class="muted small">Moyenne ${esc(s.nom)}</div><div style="font-size:1.8rem;font-weight:800">${fmt(moySem(s))}</div></div><button class="btn s" onclick="formNote()">+ Note</button></div></div>
   ${s.ues.length > 1 ? `<div class="ues">${s.ues.map(u => { const v = moyUE(s, u), [c, l] = etat(v);
     return `<div class="ue"><div class="n">${esc(u.nom)}${f.type === "licence" ? ` · ${u.poids} ECTS` : ""}</div><div class="row"><div class="v">${fmt(v)}</div><span class="pill ${c}">${l}</span></div><div class="bar"><b style="width:${v === null ? 0 : Math.min(100, v / 20 * 100)}%"></b></div></div>`; }).join("")}</div>` : ""}
@@ -345,6 +346,7 @@ function changerCible() {
 function vNotes() {
   const s = sem();
   return `<div class="row"><h2>Notes</h2><button class="btn s" onclick="formNote()">+ Note</button></div>${segSem()}
+  ${boutonImport()}
   <div class="card" style="padding:4px 16px"><div class="list">${s.modules.map(m => { const v = moyModule(s, m), nb = s.notes.filter(n => n.mod === m.id).length;
     const ou = s.ues.filter(u => +m.coefs[u.id]); return `<div class="mod" onclick="detailModule('${m.id}')"><div><div class="t">${m.code ? `<span class="muted">${esc(m.code)}</span> ` : ""}${esc(m.nom)}</div><div class="c">${nb} note${nb > 1 ? "s" : ""}${s.ues.length > 1 ? " · " + (ou.map(u => esc(u.nom.split(" ").slice(0, 2).join(" ")) + " ×" + m.coefs[u.id]).join(", ") || "aucun coefficient") : " · coef " + (m.coefs[s.ues[0].id] || 0)}</div></div><span class="note" style="color:${v === null ? "var(--muted)" : v >= 10 ? "var(--ok)" : "var(--ko)"}">${fmt(v)}</span></div>`; }).join("") || `<div class="empty">Aucune matière. Ajoute-les dans Formation.</div>`}</div></div>`;
 }
@@ -425,7 +427,7 @@ function vReglages() {
   <div class="card"><h3>Bulletin PDF <span class="plus">+</span></h3><p class="small muted">Toute l'année sur une page.</p><button class="btn o w" style="margin-top:10px" onclick="bulletin()">Créer le bulletin</button></div>
   <div class="card"><h3>Sauvegarde</h3><p class="small muted">Tes notes sont uniquement sur cet appareil. Télécharge une sauvegarde avant de changer de téléphone.</p>
   <div class="btns" style="margin-top:10px"><button class="btn o" onclick="telecharger('moyenne-sauvegarde.json',JSON.stringify(S),'application/json')">Télécharger</button><button class="btn o" onclick="$('imp').click()">Restaurer</button><input type="file" id="imp" accept=".json" class="hide" onchange="restaurer(this)"></div></div>
-  <div class="card"><h3>Moyenne+ <span class="plus">+</span></h3><p class="small muted">Rappels de DS dans l'agenda, bulletin PDF : ce sera Moyenne+ (prévu à 9,99 €/an). Pendant le lancement, c'est gratuit pour tout le monde.</p></div>
+  <div class="card"><h3>Moyenne+ <span class="plus">+</span></h3><p class="small muted">Import automatique des notes depuis une capture ou un PDF, rappels de DS dans l'agenda, bulletin PDF : ce sera Moyenne+ (prévu à 9,99 €/an). Pendant le lancement, c'est gratuit pour tout le monde.</p></div>
   <button class="btn d w" onclick="supForm()">Supprimer cette année</button>
   <p class="small muted" style="text-align:center;margin:16px 0"><a href="../" style="color:inherit;font-weight:400">À propos</a> · <a href="../mentions-legales/" style="color:inherit;font-weight:400">Mentions légales</a></p>`;
 }
@@ -458,6 +460,136 @@ function importPromo() {
     S.forms.push(f); S.cur = f.id; semI = 0; save(); toast("« " + f.nom + " » ajoutée : mets tes notes !");
   } catch (e) { toast("Lien de promo illisible"); }
 }
+
+
+/* ---------- Import d'une capture ou d'un PDF de notes (Moyenne+) ----------
+   Tout se passe dans le navigateur : l'image n'est envoyée nulle part. */
+const LIBS = { tesseract: "https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js",
+  pdf: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.min.mjs", pdfWorker: "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.min.mjs" };
+const charges = {};
+function charge(src) { return charges[src] || (charges[src] = new Promise((ok, ko) => { const sc = document.createElement("script"); sc.src = src; sc.onload = ok; sc.onerror = () => { delete charges[src]; ko(new Error("connexion")); }; document.head.appendChild(sc); })); }
+function attente(t, pct) { sheet(`<h2>Je lis tes notes…</h2><p class="muted small">${esc(t)}</p><div class="bar" style="height:8px;margin-top:14px"><b style="width:${pct || 5}%"></b></div><p class="muted small" style="margin-top:12px">L'image reste sur ton téléphone.</p>`); }
+// prépare l'image : agrandit les petites captures, inverse les captures en mode sombre
+async function prepImage(src) {
+  const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; });
+  const k = img.width < 1200 ? 2 : 1, c = document.createElement("canvas"); c.width = img.width * k; c.height = img.height * k;
+  const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; x.drawImage(img, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height), p = d.data; let lum = 0;
+  for (let i = 0; i < p.length; i += 40) lum += p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11;
+  if (lum / (p.length / 40) < 110) { for (let i = 0; i < p.length; i += 4) { p[i] = 255 - p[i]; p[i + 1] = 255 - p[i + 1]; p[i + 2] = 255 - p[i + 2]; } x.putImageData(d, 0, 0); }
+  return c;
+}
+async function ocr(src) {
+  await charge(LIBS.tesseract);
+  const w = await Tesseract.createWorker("fra", 1, { logger: m => { if (m.status === "recognizing text") attente("Lecture de l'image", Math.round(m.progress * 100)); else if (/load/.test(m.status)) attente("Préparation (la 1re fois, quelques secondes)", 3); } });
+  await w.setParameters({ tessedit_pageseg_mode: "4" }); // mode « colonnes » : bien meilleur sur les tableaux de notes
+  const r = await w.recognize(await prepImage(src)); await w.terminate();
+  return r.data.text;
+}
+async function lirePDF(file) {
+  const lib = await import(LIBS.pdf); lib.GlobalWorkerOptions.workerSrc = LIBS.pdfWorker;
+  const pdf = await lib.getDocument({ data: await file.arrayBuffer() }).promise; let texte = "";
+  for (let i = 1; i <= Math.min(pdf.numPages, 6); i++) {
+    const c = await (await pdf.getPage(i)).getTextContent(), L = {}, ys = [];
+    c.items.filter(it => it.str.trim()).forEach(it => { const y0 = it.transform[5], h = Math.abs(it.transform[3]) || 10; let y = ys.find(v => Math.abs(v - y0) < h * .5); if (y === undefined) { y = y0; ys.push(y); } (L[y] = L[y] || []).push(it); });
+    texte += Object.keys(L).sort((a, b) => b - a).map(y => L[y].sort((a, b) => a.transform[4] - b.transform[4]).map(it => it.str).join("   ")).join("\n") + "\n";
+  }
+  if (texte.replace(/\s/g, "").length > 30) return texte;
+  const page = await pdf.getPage(1), vp = page.getViewport({ scale: 2 }), cv = document.createElement("canvas");
+  cv.width = vp.width; cv.height = vp.height; await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+  return ocr(cv.toDataURL("image/png"));
+}
+const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9. ]/g, " ");
+const MOTS_VIDES = new Set("des les une pour avec dans sur par aux and the de la le du en et un 1 2 3".split(" "));
+// trouve la matière la plus proche d'une ligne
+function trouverModule(s, ligne) {
+  const n = norm(ligne), code = n.match(/\b(r|sae|e)\s?(\d+(?:\.\d+)?)\b/);
+  let best = null, bs = 0;
+  s.modules.forEach(m => {
+    let sc = 0;
+    if (code && m.code && norm(m.code).replace(/\s/g, "") === (code[1] + code[2])) sc += 10;
+    const mots = norm(m.nom).split(/\s+/).filter(w => w.length > 3 && !MOTS_VIDES.has(w));
+    const hits = mots.filter(w => n.includes(w.slice(0, Math.max(4, w.length - 2)))).length;
+    if (mots.length) sc += 6 * hits / mots.length + hits * .5;
+    if (sc > bs) { bs = sc; best = m; }
+  });
+  return bs >= 2.5 ? best : null;
+}
+// transforme le texte lu en lignes « matière + note »
+const RE_CODE = /\b(?:R|SA[EÉ]|E)\s?\d+(?:[.,]\d+)?\b|\bsemestre\s*\d\b|\bS\d\b|\bUE\s*\d+(?:[.,]\d+)?\b/gi;
+const RE_NUM = /(?<![\p{L}\d.,])(\d{1,3}(?:[.,]\d{1,2})?)(?:\s*\/\s*(\d{1,3})(?![\d.,]))?(?![\p{L}\d]|[.,]\d|\s*%)/gu;
+const STAT = /moy(enne)?\.?\s*(de\s*)?(la\s*)?(classe|promo|groupe)|\brang\b|\bmin(imum)?\b|\bmax(imum)?\b|g[eé]n[eé]rale|\btotal\b|absence|\bects\b|cr[eé]dits?/i;
+function analyserReleve(texte, s) {
+  const out = []; let cols = null, attente = "";
+  const lignes = texte.split(/\n/).map(l => l.replace(/[|_[\]{}]/g, " ").replace(/\s+/g, " ").trim()).filter(l => l.length > 1);
+  lignes.forEach(l => {
+    const sansCode = l.replace(RE_CODE, " ");
+    const nums = [...sansCode.matchAll(RE_NUM)].map(x => ({ v: parseFloat(x[1].replace(",", ".")), sur: x[2] ? parseFloat(x[2]) : null, i: x.index, len: x[0].length }));
+    const lettres = sansCode.replace(/[^\p{L}]/gu, "");
+    // en-tête du tableau : repère l'ordre des colonnes chiffrées
+    if (!nums.length && /note|coef|classe|moy/i.test(l) && l.split(" ").length <= 12) {
+      const k = [["note", /\bnotes?\b|[ée]l[èe]ve|\bmoy(enne)?\b(?!\.?\s*(de\s*)?(la\s*)?classe)/i], ["coef", /coef/i], ["classe", /classe|promo|groupe/i], ["min", /\bmin/i], ["max", /\bmax/i], ["rang", /\brang/i]]
+        .map(([n, re]) => { const m = l.match(re); return m ? [n, m.index] : null; }).filter(Boolean).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+      if (k.includes("note") || k.includes("coef")) { cols = k; attente = ""; return; }
+    }
+    if (!nums.length) {
+      // pas de note : soit début de nom (avant la ligne chiffrée), soit fin de nom (après)
+      const prec = out[out.length - 1];
+      if (prec && prec.justeAvant && l.split(" ").length <= 4 && !/^[A-ZÉ]{1,4}\s?\d/.test(l)) { prec.label += " " + l; prec.brut += " " + l; prec.justeAvant = false; }
+      else attente = (attente + " " + l).trim().slice(-80);
+      return;
+    }
+    let note = null, sur = 20, coef = 1;
+    const cm = l.match(/co[eé]f+(?:icient)?\.?\s*:?\s*(\d+(?:[.,]\d+)?)/i);
+    const frac = nums.find(n => n.sur);
+    if (frac) { note = frac.v; sur = frac.sur; }
+    else if (cols && nums.length >= 2) {
+      const ni = cols.indexOf("note"), ci = cols.indexOf("coef");
+      note = nums[ni >= 0 && ni < nums.length ? ni : 0].v;
+      if (ci >= 0 && ci < nums.length && nums[ci].v > 0 && nums[ci].v <= 60) coef = nums[ci].v;
+    } else note = nums[0].v;
+    if (cm) coef = parseFloat(cm[1].replace(",", "."));
+    let label = sansCode.replace(RE_NUM, " ").replace(/co[eé]f+\w*\.?/ig, " ").replace(/[^\p{L}'’ -]/gu, " ").replace(/\s+/g, " ").trim();
+    if (label.replace(/[^\p{L}]/gu, "").length < 4 && attente) label = (attente + " " + label).trim();
+    attente = "";
+    if (label.replace(/[^\p{L}]/gu, "").length < 3 || note === null || note > sur || !(sur > 0)) return;
+    out.push({ label: label.slice(0, 70), brut: l + " " + label, note, sur, coef, justeAvant: true, stat: STAT.test(l) });
+  });
+  return out.map(x => {
+    const m = trouverModule(s, x.brut), deja = m && s.notes.some(n => n.mod === m.id && Math.abs(n20(n) - x.note / x.sur * 20) < .01);
+    return { label: x.label, note: x.note, sur: x.sur, coef: x.coef, mod: m && !x.stat ? m.id : "", ok: !!m && !x.stat && !deja, deja };
+  });
+}
+let lignesImport = [];
+async function importer(inp) {
+  const file = inp.files[0]; inp.value = ""; if (!file) return;
+  try {
+    attente("Ouverture du fichier", 3);
+    const texte = /pdf/i.test(file.type) || /\.pdf$/i.test(file.name) ? await lirePDF(file) : await ocr(URL.createObjectURL(file));
+    lignesImport = analyserReleve(texte, sem());
+    revueImport();
+  } catch (e) { fermer(); toast(e.message === "connexion" ? "Il faut internet pour lire l'image la première fois" : "Je n'ai pas réussi à lire ce fichier"); }
+}
+function revueImport() {
+  const s = sem(), L = lignesImport;
+  if (!L.length) return sheet(`<h2>Aucune note trouvée</h2><p class="muted small">Essaie une capture plus nette, bien cadrée sur le tableau des notes, ou un PDF du relevé.</p><button class="btn w" style="margin-top:14px" onclick="fermer()">OK</button>`);
+  const opts = sel => `<option value="">Ne pas ajouter</option>` + s.modules.map(m => `<option value="${m.id}" ${m.id === sel ? "selected" : ""}>${esc((m.code ? m.code + " · " : "") + m.nom)}</option>`).join("");
+  sheet(`<h2>${L.filter(x => x.ok).length} note${L.filter(x => x.ok).length > 1 ? "s" : ""} trouvée${L.filter(x => x.ok).length > 1 ? "s" : ""}</h2>
+  <p class="muted small">Vérifie avant d'ajouter dans ${esc(s.nom)}. Corrige la matière ou la note si besoin. Les moyennes de classe et les notes déjà là sont décochées.</p>
+  <div class="list" style="margin-top:8px">${L.map((x, i) => `<div style="display:block">
+    <label style="display:flex;gap:8px;align-items:center;margin:0;font-weight:600"><input type="checkbox" style="width:auto" ${x.ok ? "checked" : ""} onchange="lignesImport[${i}].ok=this.checked"> <span>${esc(x.label)}${x.deja ? ` <span class="pill nd">déjà ajoutée</span>` : ""}</span></label>
+    <div class="g3" style="grid-template-columns:2fr 1fr 1fr;margin-top:6px"><select onchange="lignesImport[${i}].mod=this.value;lignesImport[${i}].ok=!!this.value;revueImport()">${opts(x.mod)}</select>
+    <input type="number" step="0.25" value="${x.note}" aria-label="Note" onchange="lignesImport[${i}].note=parseFloat(this.value)">
+    <input type="number" step="0.5" value="${x.coef}" aria-label="Coef" title="Coef" onchange="lignesImport[${i}].coef=parseFloat(this.value)||1"></div>
+    <div class="small muted">sur ${x.sur} · coef</div></div>`).join("")}</div>
+  <div class="btns" style="margin-top:14px"><button class="btn" onclick="validerImport()">Ajouter les notes cochées</button><button class="btn o" onclick="fermer()">Annuler</button></div>`);
+}
+function validerImport() {
+  const s = sem(), d = new Date().toISOString().slice(0, 10); let n = 0;
+  lignesImport.filter(x => x.ok && x.mod && !isNaN(x.note) && x.note <= x.sur).forEach(x => { s.notes.push({ id: uid(), mod: x.mod, nom: x.label.slice(0, 40), note: x.note, sur: x.sur, coef: x.coef, date: d }); n++; });
+  save(); fermer(); render(); toast(n + " note" + (n > 1 ? "s" : "") + " ajoutée" + (n > 1 ? "s" : ""));
+}
+const boutonImport = () => `<label class="btn o w" style="margin:0 0 12px;cursor:pointer;font-size:1rem">Importer une capture ou un PDF de mes notes <span class="plus">+</span><input type="file" accept="image/*,application/pdf" class="hide" onchange="importer(this)"></label>`;
 
 /* --- divers --- */
 function go(v) { vue = v; render(); }
