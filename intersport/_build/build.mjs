@@ -85,7 +85,7 @@ ${corps}
 </main>
 <footer><div class="wrap">
   <div class="ft">
-    <div><a class="logo" href="${R}" style="color:#fff"><i aria-hidden="true"></i>INTERSPORT</a><span class="devise">Ici · Maintenant · Toujours</span><p style="margin-top:14px;max-width:320px">Le sport près de chez vous : près de 950 magasins tenus par des commerçants indépendants, et un site qui fait le lien avec eux.</p>
+    <div><a class="logo" href="${R}" style="color:#fff"><i aria-hidden="true"></i>INTERSPORT</a><p class="ft-slogan">Équipez-vous près de chez vous, et partez à la découverte de votre prochain terrain de jeu !</p>
       <p class="pay" aria-label="Moyens de paiement"><span>CB</span><span>Visa</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span><span>3x 4x</span></p>
       <p class="soc"><a href="#" aria-label="Instagram (lien d'exemple)">Instagram</a> · <a href="#" aria-label="Facebook (lien d'exemple)">Facebook</a> · <a href="#" aria-label="TikTok (lien d'exemple)">TikTok</a></p></div>
     <div><h2 class="fh">Acheter</h2><ul><li><a href="${lien('homme/')}">Homme</a></li><li><a href="${lien('femme/')}">Femme</a></li><li><a href="${lien('enfant/')}">Enfant</a></li><li><a href="${lien('sports/')}">Sports</a></li><li><a href="${lien('marques/')}">Marques</a></li><li><a href="${lien('promotions/')}">Promotions</a></li></ul></div>
@@ -143,7 +143,7 @@ const FAUX_QR = () => { let s = ''; let x = 7; for (let r = 0; r < 21; r++) for 
 
 /* ---------- Morceaux réutilisés ---------- */
 const listing = (attrs, titre, intro, photo) => `
-<section class="lhero${photo ? '' : ' plain'}">${photo ? `<img src="${img(photo, 1800)}" alt="">` : ''}${LANES('lh')}<div class="wrap"><span class="devise">Ici · Maintenant · Toujours</span><h1>${esc(titre)}</h1><p>${esc(intro)}</p></div></section>
+<section class="lhero${photo ? '' : ' plain'}">${photo ? `<img src="${img(photo, 1800)}" alt="">` : ''}<div class="wrap"><span class="tagline">Intersport</span><h1>${esc(titre)}</h1><p>${esc(intro)}</p></div></section>
 <section class="wrap plp" ${Object.entries(attrs).map(([k, v]) => `data-${k}="${esc(v)}"`).join(' ')}>
   <aside class="filt" id="filt" aria-label="Filtres"></aside>
   <div><div class="plp-hd"><button class="btn btn-line sm show-f" data-togglef>Filtrer</button><span id="nb" aria-live="polite"></span><label class="sort">Trier par <select id="tri"><option value="pert">Pertinence</option><option value="prix-asc">Prix croissant</option><option value="prix-desc">Prix décroissant</option><option value="note">Mieux notés</option></select></label></div>
@@ -178,97 +178,47 @@ page({
   chemin: '', titre: 'Magasin de sport près de chez vous, retrait en 1 h', desc: 'Chaussures de running, vélos, ski, football : commandez en ligne et retirez gratuitement dans votre magasin en 1 h. Maquette étudiante.',
   jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Intersport (maquette)', url: SITE, potentialAction: { '@type': 'SearchAction', target: SITE + 'recherche/?q={q}', 'query-input': 'required name=q' } }],
   corps: `
-<section class="hero2">
-  <div class="h2-bg"><img src="${img('ville', 2000)}" alt="" fetchpriority="high"></div>
-  <svg class="h2-wave" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V40C1180 60 1060 210 900 420C760 610 610 760 0 760Z" fill="var(--bg)"/></svg>
-  ${LANES('h2-lanes')}
-  <div class="wrap h2-in">
-    ${BADGE('RETRAIT EN 1 H · INTERSPORT · 1968 ·', 'h2-badge')}
-    <div class="h2-card">
-      <div class="h2-photo"><img src="${img('femme', 1100)}" alt="Coureuse à l'entraînement"><span class="ghost" aria-hidden="true">ICI<br>MAINTENANT<br>TOUJOURS</span></div>
-      <div class="h2-red">
-        <h1>Commandez à midi, courez ce soir.</h1>
-        <p>Plus de 40 000 articles de sport et le stock de votre magasin en direct : votre commande est prête en une heure, à deux pas de chez vous.</p>
-        <div class="ctas"><a href="sports/" class="btn btn-light">Voir les sports</a><button class="btn btn-line" data-geo>${I.geo} Trouver mon magasin</button></div>
-        <div class="hero-store"><span class="dot"></span><span data-hero-store>Choisissez votre magasin pour voir le stock près de chez vous.</span></div>
-        <span class="mark">INTERSPORT</span>
-      </div>
-    </div>
+<section class="mn-hero" id="debut">
+  <img class="mn-hero-img" src="${img('trail', 2200)}" alt="Coureur en plein saut sur un sentier de montagne" fetchpriority="high">
+  <div class="mn-social" aria-label="Suivez-nous"><span>Suivez-nous</span><a href="#" aria-label="Instagram (lien d'exemple)"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="#" aria-label="Facebook (lien d'exemple)"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a></div>
+  <nav class="mn-slider" aria-label="Sections de la page"><a href="#debut" class="on">Début</a><a href="#s01">01</a><a href="#s02">02</a><a href="#s03">03</a><a href="#s04">04</a><a href="#s05">05</a><i aria-hidden="true"></i></nav>
+  <div class="wrap mn-hero-in">
+    <span class="tagline">Le guide du sport près de chez vous</span>
+    <h1>Commandez à midi,<br>courez ce soir !</h1>
+    <p class="mn-lead">Plus de 40 000 articles de sport et le stock de votre magasin en direct : votre commande est prête en une heure, à deux pas de chez vous.</p>
+    <div class="ctas"><a href="sports/" class="btn btn-red">Voir les sports</a><button class="btn btn-line" data-geo>${I.geo} Trouver mon magasin</button></div>
+    <div class="hero-store"><span class="dot"></span><span data-hero-store>Choisissez votre magasin pour voir le stock près de chez vous.</span></div>
+    <a class="mn-down" href="#s01">Découvrir <svg width="16" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 16 24"><path d="M8 2v19M2 15l6 6 6-6"/></svg></a>
   </div>
 </section>
-<div class="promises"><div class="wrap">
-  <div class="pr">${I.clock}<div><b>Prêt en 1 h</b><span>en magasin, gratuitement</span></div></div>
-  <div class="pr">${I.truck}<div><b>Livraison 48 h</b><span>offerte dès 50 € d'achat</span></div></div>
-  <div class="pr">${I.back}<div><b>Retours gratuits</b><span>dans n'importe quel magasin</span></div></div>
-  <div class="pr">${I.card}<div><b>Payez en 3 ou 4 fois</b><span>sans frais dès 100 €</span></div></div>
-</div></div>
-<section class="hello"><div class="hello-red" aria-hidden="true"><svg viewBox="0 0 700 520" preserveAspectRatio="none"><path d="M0 70C120 70 330 30 470 120C560 180 560 300 470 380C380 460 220 520 0 520Z" fill="var(--red)"/></svg></div>
-  <div class="wrap hello-in"><div class="hello-big">BONJOUR !</div>
-    <div class="hello-txt"><h2>Là où la passion rencontre la performance</h2>
-      <p>Bienvenue chez Intersport, une communauté où l'envie de bouger rencontre l'exigence de bien faire. Que vous prépariez votre premier footing ou votre prochain marathon, nous sommes là pour vous équiper et vous conseiller.</p>
-      <h3>Plus qu'un magasin, un partenaire</h3>
-      <p>Chaque magasin est tenu par un commerçant indépendant qui connaît sa ville et ses clients. Nos vendeurs pratiquent ce qu'ils vous conseillent, nos ateliers entretiennent votre matériel, et le site vous relie à eux en un clic.</p>
-      <p class="sign"><b>L'équipe Intersport</b><span class="mark red">INTERSPORT</span></p></div>
-  </div></section>
-<section class="banner-blue"><div class="wrap bb-in">
-  <div class="bb-txt"><span class="bb-pill"></span><h2>Toute la famille s'équipe au même endroit</h2><span class="devise">Ici · Maintenant · Toujours</span></div>
-  <div class="bb-photo"><img src="${img('footEnfant', 900)}" alt="Enfants qui jouent au football" loading="lazy"></div>
-  ${BADGE('POUR QUI ? · HOMME · FEMME · ENFANT ·', 'bb-badge')}
+<section class="mn-sec" id="s01"><div class="wrap mn-row">
+  <div class="mn-txt"><span class="mn-num" aria-hidden="true">01</span><span class="tagline">Commencer</span><h2>Prêt en une heure dans votre magasin</h2><p>Choisissez votre magasin, commandez et payez en ligne : si l'article est en stock, il est prêt en une heure et un SMS vous prévient. Vous l'essayez sur place, et si la taille ne va pas, on l'échange tout de suite.</p><ul class="mn-list"><li>Retrait gratuit, sans créer de compte</li><li>Livraison en 48 h offerte dès 50 €</li><li>Retours gratuits dans n'importe quel magasin</li><li>Paiement en 3 ou 4 fois dès 100 €</li></ul><a class="mn-more" href="aide/#retrait">Comment ça marche <svg width="24" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 16"><path d="M1 8h21M15 1l7 7-7 7"/></svg></a></div>
+  <div class="mn-img"><img src="${img('chaussures', 900)}" alt="Chaussures de running" loading="lazy"></div>
 </div></section>
-<section style="padding-top:40px"><div class="wrap">
-  <div class="genres">${[['homme', 'ville', 'Homme'], ['femme', 'femme', 'Femme'], ['enfant', 'footEnfant', 'Enfant']].map(([g, p, n]) => `<a class="tile" href="${g}/"><img src="${img(p, 900)}" alt="" loading="lazy"><div><h3>${n}</h3><span>Chaussures, vêtements, matériel</span></div></a>`).join('')}</div>
-</div></section>
-<section style="padding-top:0"><div class="wrap">
-  <div class="sec-hd"><div><h2>Trouvez votre sport</h2><p class="lead">Du premier footing à la saison de ski, nos vendeurs pratiquent ce qu'ils vous conseillent.</p></div><a href="sports/" class="link">Tous les sports</a></div>
-  <div class="univ">
-    <a href="sports/running/" class="tile big"><img src="${img('trail', 1000)}" alt="" loading="lazy"><div><h3>Running et trail</h3><span>Chaussures, textile, montres</span></div></a>
-    <a href="sports/ski/" class="tile"><img src="${img('ski', 800)}" alt="" loading="lazy"><div><h3>Ski</h3><span>Achat et location</span></div></a>
-    <a href="sports/velo/" class="tile"><img src="${img('velo', 800)}" alt="" loading="lazy"><div><h3>Vélo</h3><span>Vélos, casques, atelier</span></div></a>
-    <a href="sports/football/" class="tile wide"><img src="${img('foot', 1200)}" alt="" loading="lazy"><div><h3>Football</h3><span>Équipez tout le club, maillots floqués en magasin</span></div></a>
-  </div>
-</div></section>
-<section class="products"><div class="wrap">
-  <div class="sec-hd"><div><h2>Nos produits</h2><p class="lead">Les meilleures ventes, avec le stock en direct de <b data-mag>votre magasin</b>.</p></div><a href="promotions/" class="link">Voir les promotions</a></div>
+<section class="mn-sec inv" id="s02"><div class="wrap mn-row">
+  <div class="mn-txt"><span class="mn-num" aria-hidden="true">02</span><span class="tagline">Bien s'équiper</span><h2>Trouvez le sport qui vous ressemble</h2><p>Du premier footing à la saison de ski, nos vendeurs pratiquent ce qu'ils vous conseillent. Homme, femme, enfant : toute la famille s'équipe au même endroit, avec les grandes marques et nos marques maison.</p><a class="mn-more" href="sports/">Tous les sports <svg width="24" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 16"><path d="M1 8h21M15 1l7 7-7 7"/></svg></a></div>
+  <div class="mn-img"><img src="${img('rando', 900)}" alt="Chaussures de randonnée sur un sentier" loading="lazy"></div>
+</div><div class="wrap mn-grid"><div class="genres">${[['homme', 'ville', 'Homme'], ['femme', 'femme', 'Femme'], ['enfant', 'footEnfant', 'Enfant']].map(([g, p, n]) => `<a class="tile" href="${g}/"><img src="${img(p, 900)}" alt="" loading="lazy"><div><h3>${n}</h3><span>Chaussures, vêtements, matériel</span></div></a>`).join('')}</div>
+  <div class="mn-sports">${Object.entries(SPORTS).map(([s, v]) => `<a href="sports/${s}/">${v.nom}</a>`).join('')}</div></div></section>
+<section class="mn-prod"><div class="wrap">
+  <div class="mn-head"><span class="tagline">Nos produits</span><h2>Les meilleures ventes du moment</h2><p class="lead">Stock mis à jour en direct pour <b data-mag>votre magasin</b>.</p></div>
   <div class="grid" data-best></div>
-  <span class="devise dark">Ici · Maintenant · Toujours</span>
+  <div style="margin-top:34px"><a class="mn-more" href="promotions/">Voir les promotions <svg width="24" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 16"><path d="M1 8h21M15 1l7 7-7 7"/></svg></a></div>
 </div></section>
-<section class="pill-sec"><div class="wrap"><div class="pill blue">
-  <div class="pill-photo"><img src="${img('chaussures', 800)}" alt="Chaussures de running" loading="lazy"></div>
-  <div class="pill-txt"><span class="kicker">1 H</span><h2>Retrait en magasin en une heure</h2>
-    <ol class="pill-steps"><li><b>Choisissez votre magasin</b> : le stock réel s'affiche sur chaque article.</li><li><b>Commandez et payez en ligne</b> : carte, PayPal, Apple Pay ou en plusieurs fois.</li><li><b>Récupérez sous une heure</b> : un SMS vous prévient dès que c'est prêt.</li></ol>
-    <a href="aide/#retrait" class="btn btn-light sm">Comment ça marche</a></div>
-  <div class="pill-ring">${BADGE('PRÊT EN 1 H · GRATUIT · SANS COMPTE ·', 'ring1')}</div>
-  <span class="devise">Ici<br>Maintenant<br>Toujours</span>
-</div></div></section>
-<section style="padding-top:0"><div class="wrap">
-  <div class="sec-hd"><div><h2>Bien plus qu'un magasin</h2><p class="lead">Nos ateliers entretiennent, réparent et préparent votre matériel. Réservez votre créneau en ligne.</p></div><a class="link" href="services/">Tous les services</a></div>
-  <div class="services">
-    <div class="svc-main"><img src="${img('velo', 1200)}" alt="" loading="lazy"><h3>Atelier vélo</h3><p>${SERVICES['atelier-velo'].texte}</p><div><a class="btn btn-light" href="services/atelier-velo/">Réserver un créneau</a></div></div>
-    <div class="svc-list">${['location-ski', 'entretien-ski', 'flocage'].map(s => `<a class="svc" href="services/${s}/"><span class="ico">${I.clock}</span><span><b>${SERVICES[s].nom}</b><span>${SERVICES[s].prix}</span></span><span class="go">Réserver</span></a>`).join('')}
-      <a class="svc" href="clubs/"><span class="ico">${I.user}</span><span><b>Clubs et associations</b><span>Équipement en quantité, devis sous 48 h</span></span><span class="go">Demander un devis</span></a></div>
-  </div>
+<section class="mn-sec" id="s03"><div class="wrap mn-row">
+  <div class="mn-txt"><span class="mn-num" aria-hidden="true">03</span><span class="tagline">Nos ateliers</span><h2>Bien plus qu'un magasin</h2><p>Révision de vélo, location et entretien de skis, flocage de maillots : nos ateliers préparent votre matériel, et vous réservez votre créneau en ligne. Pour les clubs, le magasin le plus proche prépare un devis sous 48 h.</p><ul class="mn-list">${Object.entries(SERVICES).map(([s, v]) => `<li><a href="services/${s}/">${v.nom}</a>, ${v.prix.toLowerCase()}</li>`).join('')}<li><a href="clubs/">Clubs et associations</a>, devis sous 48 h</li></ul><a class="mn-more" href="services/">Réserver un créneau <svg width="24" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 16"><path d="M1 8h21M15 1l7 7-7 7"/></svg></a></div>
+  <div class="mn-img"><img src="${img('velo', 900)}" alt="Cycliste lancé à pleine vitesse" loading="lazy"></div>
 </div></section>
-<section class="pill-sec" style="padding-top:0"><div class="wrap"><div class="pill red">
-  <div class="pill-photo"><img src="${img('femme', 800)}" alt="Coureuse" loading="lazy"></div>
-  <div class="pill-txt"><span class="kicker">CLUB</span><h2>Scannez votre carte, cumulez partout</h2>
-    <p>Une seule carte pour vos achats en ligne et en magasin : 1 € dépensé = 1 point, 10 € offerts tous les 1 500 points, ventes privées et -20 % à l'atelier.</p>
-    <p class="who-l">Vos points : <b data-pts>1 240</b></p>
-    <a class="btn btn-light sm" href="compte/">Rejoindre le club gratuitement</a></div>
-  <div class="pill-qr">${FAUX_QR()}<span>QR code d'exemple</span></div>
-  <span class="devise">Ici<br>Maintenant<br>Toujours</span>
-</div></div></section>
-<section class="why"><div class="wrap why-in">
-  <div class="why-txt"><h2>Pourquoi nous ?</h2>
-    <hr><p>Intersport propose un large choix d'équipements, de vêtements et d'accessoires pour tous les sports : football, basket, running, randonnée, ski. Nos vendeurs pratiquent et vous aident à trouver le produit adapté à votre niveau.</p>
-    <hr><p>Nous choisissons des produits solides et sûrs, auprès de grandes marques et avec nos marques maison. Et avec près de 950 magasins reliés au site, vous êtes toujours à deux pas d'un conseil, d'un échange ou d'une réparation.</p>
-    <span class="devise dark">Ici · Maintenant · Toujours</span></div>
-  <div class="why-vis"><svg class="why-red" viewBox="0 0 600 600" preserveAspectRatio="none" aria-hidden="true"><path d="M90 40C40 40 20 80 20 130V260C20 300 60 320 120 330C260 350 330 420 380 600H600V40Z" fill="var(--red)"/></svg><img src="${img('trail', 900)}" alt="Coureur en plein effort sur un sentier" loading="lazy"><span class="mark">INTERSPORT</span></div>
+<section class="mn-sec inv" id="s04"><div class="wrap mn-row">
+  <div class="mn-txt"><span class="mn-num" aria-hidden="true">04</span><span class="tagline">La carte club</span><h2>Une carte, tous vos avantages</h2><p>Une seule carte pour vos achats en ligne et en magasin : 1 € dépensé = 1 point, 10 € offerts tous les 1 500 points, ventes privées 48 h avant tout le monde et -20 % sur les révisions à l'atelier.</p><p class="mn-pts">Vos points : <b data-pts>1 240</b></p><a class="mn-more" href="compte/">Rejoindre le club gratuitement <svg width="24" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 16"><path d="M1 8h21M15 1l7 7-7 7"/></svg></a></div>
+  <div class="mn-img"><img src="${img('femme', 900)}" alt="Coureuse à l'entraînement" loading="lazy"></div>
 </div></section>
-<section><div class="wrap">
-  <div class="sec-hd"><div><h2>Votre magasin, à côté de chez vous</h2><p class="lead">Près de 950 magasins en France. Choisissez le vôtre pour voir le stock et les horaires.</p></div><a class="link" href="magasins/">Tous les magasins</a></div>
+<section class="mn-sec" id="s05"><div class="wrap">
+  <div class="mn-head"><span class="mn-num" aria-hidden="true">05</span><span class="tagline">Nos magasins</span><h2>Votre magasin, à côté de chez vous</h2><p class="lead">Près de 950 magasins en France. Choisissez le vôtre pour voir le stock et les horaires.</p></div>
   <div class="stores" data-storefinder><div class="st-side"><div class="row"><input class="inp" data-st-q type="search" placeholder="Ville ou code postal" aria-label="Rechercher un magasin"><button class="btn btn-dark sm" data-geo>${I.geo}<span class="sr">Me localiser</span></button></div><div class="st-list" data-st-list></div></div><div class="map">${carteFrance()}</div></div>
+  <div style="margin-top:30px"><a class="mn-more" href="magasins/">Tous les magasins <svg width="24" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 16"><path d="M1 8h21M15 1l7 7-7 7"/></svg></a></div>
 </div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sec-hd"><h2>Ce que nos clients en disent</h2></div>${avisExemples}</div></section>
+<section class="mn-avis"><div class="wrap"><div class="mn-head"><span class="tagline">Ils nous font confiance</span><h2>Ce que nos clients en disent</h2></div>${avisExemples}</div></section>
 ${newsletter}`,
 });
 

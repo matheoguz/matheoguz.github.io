@@ -328,7 +328,14 @@ function initChat() {
 }
 
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.pin')) { e.preventDefault(); choisirMagasin(+e.target.dataset.st); } });
+function initSlider() {
+  const nav = document.querySelector('.mn-slider'); if (!nav || !('IntersectionObserver' in window)) return;
+  const liens = [...nav.querySelectorAll('a')], cibles = liens.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) liens.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+  cibles.forEach(c => io.observe(c));
+}
 document.addEventListener('DOMContentLoaded', () => {
+  initSlider();
   majMagasin(); rendPanier();
   initListe(); initFiche(); initAccueil(); initMagasins(); initResa(); initFormulaires(); initCommande(); initCompte(); initCookies(); initChat();
   const u = get('is-user', null); if (u) $$('[data-pts]').forEach(x => (x.textContent = (u.pts || 0).toLocaleString('fr-FR')));
