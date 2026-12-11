@@ -179,7 +179,7 @@ page({
   jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Intersport (maquette)', url: SITE, potentialAction: { '@type': 'SearchAction', target: SITE + 'recherche/?q={q}', 'query-input': 'required name=q' } }],
   corps: `
 <section class="mn-hero" id="debut">
-  <img class="mn-hero-img" src="${img('trail', 2200)}" alt="Coureur en plein saut sur un sentier de montagne" fetchpriority="high">
+  <img class="mn-hero-img" src="${img('hero', 2200)}" alt="Randonneur sur un sentier de montagne" fetchpriority="high">
   <div class="mn-social" aria-label="Suivez-nous"><span>Suivez-nous</span><a href="#" aria-label="Instagram (lien d'exemple)"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="#" aria-label="Facebook (lien d'exemple)"><svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.2V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg></a></div>
   <nav class="mn-slider" aria-label="Sections de la page"><a href="#debut" class="on">Début</a><a href="#s01">01</a><a href="#s02">02</a><a href="#s03">03</a><a href="#s04">04</a><a href="#s05">05</a><i aria-hidden="true"></i></nav>
   <div class="wrap mn-hero-in">
@@ -193,12 +193,12 @@ page({
 </section>
 <section class="mn-sec" id="s01"><div class="wrap mn-row">
   <div class="mn-txt"><span class="mn-num" aria-hidden="true">01</span><span class="tagline">Commencer</span><h2>Prêt en une heure dans votre magasin</h2><p>Choisissez votre magasin, commandez et payez en ligne : si l'article est en stock, il est prêt en une heure et un SMS vous prévient. Vous l'essayez sur place, et si la taille ne va pas, on l'échange tout de suite.</p><ul class="mn-list"><li>Retrait gratuit, sans créer de compte</li><li>Livraison en 48 h offerte dès 50 €</li><li>Retours gratuits dans n'importe quel magasin</li><li>Paiement en 3 ou 4 fois dès 100 €</li></ul><a class="mn-more" href="aide/#retrait">Comment ça marche <svg width="24" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 16"><path d="M1 8h21M15 1l7 7-7 7"/></svg></a></div>
-  <div class="mn-img"><img src="${img('chaussures', 900)}" alt="Chaussures de running" loading="lazy"></div>
+  <div class="mn-img"><img src="${img('retrait', 900)}" alt="Une vendeuse remet un sac à un client" loading="lazy"></div>
 </div></section>
 <section class="mn-sec inv" id="s02"><div class="wrap mn-row">
   <div class="mn-txt"><span class="mn-num" aria-hidden="true">02</span><span class="tagline">Bien s'équiper</span><h2>Trouvez le sport qui vous ressemble</h2><p>Du premier footing à la saison de ski, nos vendeurs pratiquent ce qu'ils vous conseillent. Homme, femme, enfant : toute la famille s'équipe au même endroit, avec les grandes marques et nos marques maison.</p><a class="mn-more" href="sports/">Tous les sports <svg width="24" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 16"><path d="M1 8h21M15 1l7 7-7 7"/></svg></a></div>
-  <div class="mn-img"><img src="${img('rando', 900)}" alt="Chaussures de randonnée sur un sentier" loading="lazy"></div>
-</div><div class="wrap mn-grid"><div class="genres">${[['homme', 'ville', 'Homme'], ['femme', 'femme', 'Femme'], ['enfant', 'footEnfant', 'Enfant']].map(([g, p, n]) => `<a class="tile" href="${g}/"><img src="${img(p, 900)}" alt="" loading="lazy"><div><h3>${n}</h3><span>Chaussures, vêtements, matériel</span></div></a>`).join('')}</div>
+  <div class="mn-img"><img src="${img('randonnee', 900)}" alt="Randonneurs sur un sentier de montagne" loading="lazy"></div>
+</div><div class="wrap mn-grid"><div class="genres">${[['homme', 'homme', 'Homme'], ['femme', 'femme', 'Femme'], ['enfant', 'enfant', 'Enfant']].map(([g, p, n]) => `<a class="tile" href="${g}/"><img src="${img(p, 900)}" alt="" loading="lazy"><div><h3>${n}</h3><span>Chaussures, vêtements, matériel</span></div></a>`).join('')}</div>
   <div class="mn-sports">${Object.entries(SPORTS).map(([s, v]) => `<a href="sports/${s}/">${v.nom}</a>`).join('')}</div></div></section>
 <section class="mn-prod"><div class="wrap">
   <div class="mn-head"><span class="tagline">Nos produits</span><h2>Les meilleures ventes du moment</h2><p class="lead">Stock mis à jour en direct pour <b data-mag>votre magasin</b>.</p></div>
@@ -207,11 +207,11 @@ page({
 </div></section>
 <section class="mn-sec" id="s03"><div class="wrap mn-row">
   <div class="mn-txt"><span class="mn-num" aria-hidden="true">03</span><span class="tagline">Nos ateliers</span><h2>Bien plus qu'un magasin</h2><p>Révision de vélo, location et entretien de skis, flocage de maillots : nos ateliers préparent votre matériel, et vous réservez votre créneau en ligne. Pour les clubs, le magasin le plus proche prépare un devis sous 48 h.</p><ul class="mn-list">${Object.entries(SERVICES).map(([s, v]) => `<li><a href="services/${s}/">${v.nom}</a>, ${v.prix.toLowerCase()}</li>`).join('')}<li><a href="clubs/">Clubs et associations</a>, devis sous 48 h</li></ul><a class="mn-more" href="services/">Réserver un créneau <svg width="24" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 16"><path d="M1 8h21M15 1l7 7-7 7"/></svg></a></div>
-  <div class="mn-img"><img src="${img('velo', 900)}" alt="Cycliste lancé à pleine vitesse" loading="lazy"></div>
+  <div class="mn-img"><img src="${img('atelier', 900)}" alt="Réparation d'un vélo en atelier" loading="lazy"></div>
 </div></section>
 <section class="mn-sec inv" id="s04"><div class="wrap mn-row">
   <div class="mn-txt"><span class="mn-num" aria-hidden="true">04</span><span class="tagline">La carte club</span><h2>Une carte, tous vos avantages</h2><p>Une seule carte pour vos achats en ligne et en magasin : 1 € dépensé = 1 point, 10 € offerts tous les 1 500 points, ventes privées 48 h avant tout le monde et -20 % sur les révisions à l'atelier.</p><p class="mn-pts">Vos points : <b data-pts>1 240</b></p><a class="mn-more" href="compte/">Rejoindre le club gratuitement <svg width="24" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 16"><path d="M1 8h21M15 1l7 7-7 7"/></svg></a></div>
-  <div class="mn-img"><img src="${img('femme', 900)}" alt="Coureuse à l'entraînement" loading="lazy"></div>
+  <div class="mn-img"><img src="${img('carte', 900)}" alt="Paiement sans contact avec un téléphone" loading="lazy"></div>
 </div></section>
 <section class="mn-sec" id="s05"><div class="wrap">
   <div class="mn-head"><span class="mn-num" aria-hidden="true">05</span><span class="tagline">Nos magasins</span><h2>Votre magasin, à côté de chez vous</h2><p class="lead">Près de 950 magasins en France. Choisissez le vôtre pour voir le stock et les horaires.</p></div>
@@ -224,7 +224,7 @@ ${newsletter}`,
 
 /* ---------- Listes de produits ---------- */
 for (const [g, n] of Object.entries(GENRES)) {
-  const ph = { homme: 'ville', femme: 'femme', enfant: 'footEnfant' }[g];
+  const ph = g;
   page({ chemin: `${g}/`, titre: `Articles de sport ${n.toLowerCase()}`, desc: `Chaussures, vêtements et matériel de sport ${n.toLowerCase()}, disponibles dans votre magasin.`, fil: [[n, null]], corps: listing({ genre: g }, `Sport ${n.toLowerCase()}`, `Chaussures, vêtements et matériel ${n === 'Enfant' ? 'pour les enfants' : n.toLowerCase()}, avec le stock de votre magasin.`, ph) });
   for (const [c, cn] of Object.entries(CATS)) {
     page({ chemin: `${g}/${c}/`, titre: `${cn} de sport ${n.toLowerCase()}`, desc: `${cn} de sport ${n.toLowerCase()} : running, randonnée, ski, football…`, fil: [[n, `${g}/`], [cn, null]], corps: listing({ genre: g, cat: c }, `${cn} ${n.toLowerCase()}`, `Toutes nos ${cn.toLowerCase()} ${n.toLowerCase()}, à filtrer par sport, taille, marque et prix.`, null) });
@@ -312,15 +312,15 @@ for (const [i, m] of MAGASINS.entries()) {
     <h2 style="margin:40px 0 20px;font-size:34px">Les avis sur ce magasin</h2>
     <div class="box"><b class="st5">★★★★★</b> « Équipe très à l'écoute, j'ai trouvé mes chaussures en dix minutes. » <span class="who">Avis d'exemple</span></div>
   </div>
-  <div><img class="shop-img" src="${img('magasin', 1000)}" alt="Intérieur d'un magasin de sport (photo provisoire)" loading="lazy"><div class="map small">${carteFrance('carte-' + i)}</div></div>
+  <div><img class="shop-img" src="${img('magasin' + (i % 3 + 1), 1000)}" alt="Intérieur d'un magasin de sport" loading="lazy"><div class="map small">${carteFrance('carte-' + i)}</div></div>
 </section>`,
   });
 }
 
 /* ---------- Services ---------- */
 page({ chemin: 'services/', titre: 'Services en magasin : atelier vélo, location de ski, flocage', desc: 'Réservez en ligne l\'atelier vélo, la location et l\'entretien de vos skis ou le flocage de vos maillots.', fil: [['Services', null]], corps: `
-<section class="lhero"><img src="${img('velo', 1800)}" alt=""><div class="wrap"><h1>Nos services</h1><p>Entretien, location, personnalisation : réservez votre créneau en ligne, nous nous occupons du reste.</p></div></section>
-<section><div class="wrap genres">${Object.entries(SERVICES).map(([s, v]) => `<a class="tile" href="${s}/"><img src="${img(v.photo, 900)}" alt="" loading="lazy"><div><h3>${v.nom}</h3><span>${v.prix}</span></div></a>`).join('')}<a class="tile" href="../clubs/"><img src="${img('foot', 900)}" alt="" loading="lazy"><div><h3>Clubs</h3><span>Devis sous 48 h</span></div></a></div></section>` });
+<section class="lhero"><img src="${img('atelier', 1800)}" alt=""><div class="wrap"><h1>Nos services</h1><p>Entretien, location, personnalisation : réservez votre créneau en ligne, nous nous occupons du reste.</p></div></section>
+<section><div class="wrap genres">${Object.entries(SERVICES).map(([s, v]) => `<a class="tile" href="${s}/"><img src="${img(v.photo, 900)}" alt="" loading="lazy"><div><h3>${v.nom}</h3><span>${v.prix}</span></div></a>`).join('')}<a class="tile" href="../clubs/"><img src="${img('clubs', 900)}" alt="" loading="lazy"><div><h3>Clubs</h3><span>Devis sous 48 h</span></div></a></div></section>` });
 for (const [s, v] of Object.entries(SERVICES)) page({
   chemin: `services/${s}/`, titre: `${v.nom} : réservation en ligne`, desc: `${v.nom} dans votre magasin. ${v.prix}. Réservez votre créneau en ligne.`, fil: [['Services', 'services/'], [v.nom, null]], corps: `
 <section class="wrap svc-page"><div><img src="${img(v.photo, 1100)}" alt="" class="shop-img"><h1>${v.nom}</h1><p class="lead">${v.texte}</p><div class="cols2" style="margin-top:24px"><div class="box"><b>Tarif</b><p>${v.prix}</p></div><div class="box"><b>Délai</b><p>${v.duree}</p></div></div><p class="who" style="margin-top:14px">Membres de la carte club : -20 % sur les révisions vélo et ski.</p></div>
@@ -329,7 +329,7 @@ for (const [s, v] of Object.entries(SERVICES)) page({
 
 /* ---------- Clubs (devis) ---------- */
 page({ chemin: 'clubs/', titre: 'Équipement pour clubs et associations : demande de devis', desc: 'Maillots floqués, ballons, chaussures en quantité : demandez un devis à votre magasin, réponse sous 48 h.', fil: [['Clubs et associations', null]], corps: `
-<section class="wrap svc-page"><div><img src="${img('foot', 1100)}" alt="" class="shop-img"><h1>Clubs et associations</h1><p class="lead">Équipez toute l'équipe en une fois : maillots floqués, ballons, sacs, chaussures. Le magasin le plus proche de votre club prépare un devis et vous répond sous 48 h.</p>
+<section class="wrap svc-page"><div><img src="${img('clubs', 1100)}" alt="Équipe de football réunie sur le terrain" class="shop-img"><h1>Clubs et associations</h1><p class="lead">Équipez toute l'équipe en une fois : maillots floqués, ballons, sacs, chaussures. Le magasin le plus proche de votre club prépare un devis et vous répond sous 48 h.</p>
 <ul class="ul" style="margin-top:18px"><li>Tarifs dégressifs selon la quantité</li><li>Flocage des noms, numéros et du logo du club</li><li>Livraison au club ou retrait en magasin</li></ul></div>
 <form class="box resa-box" data-devis novalidate><h2 class="cond" style="font-size:34px">Demande de devis</h2>
   <label class="lab">Nom du club ou de l'association<input class="inp" name="club" required></label>
@@ -408,7 +408,7 @@ page({ chemin: 'aide/', titre: 'Aide et questions fréquentes', desc: 'Retrait e
 
 /* ---------- À propos ---------- */
 page({ chemin: 'a-propos/', titre: 'La coopérative Intersport', desc: 'Intersport est une coopérative de commerçants indépendants présente en France depuis 1968.', fil: [['La coopérative', null]], corps: `
-<section class="lhero"><img src="${img('magasin', 1800)}" alt=""><div class="wrap"><h1>Une coopérative de commerçants</h1><p>Chaque magasin appartient à un commerçant indépendant qui connaît sa ville et ses clients.</p></div></section>
+<section class="lhero"><img src="${img('magasin2', 1800)}" alt=""><div class="wrap"><h1>Une coopérative de commerçants</h1><p>Chaque magasin appartient à un commerçant indépendant qui connaît sa ville et ses clients.</p></div></section>
 <section><div class="wrap about">
   <div><h2>Depuis 1968</h2><p class="lead" style="margin-top:14px">Intersport est présent en France depuis 1968. Nos associés tiennent leur magasin, choisissent leur équipe et décident ensemble des grandes orientations de l'enseigne.</p><p class="lead" style="margin-top:14px">Nous proposons les grandes marques du sport et nos marques maison (Energetics, McKinley, Nakamura, Firefly, Pro Touch, Tecnopro), avec un vrai service : conseil, atelier, location.</p></div>
   <div class="kpis"><div><b>environ 950</b><span>magasins en France</span></div><div><b>1968</b><span>arrivée en France</span></div><div><b>environ 15 000</b><span>personnes dans le réseau</span></div><div><b>6</b><span>marques maison</span></div></div>
