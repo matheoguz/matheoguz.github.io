@@ -20,15 +20,15 @@ function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add
 
 /* ---------- Magasin choisi ---------- */
 function stockLabel(p) {
-  if (magasin === null) return `<span class="stock no"><i></i><a href="${R}magasins/">Choisissez un magasin</a> pour voir le stock</span>`;
+  if (magasin === null) return `<span class="stock no"><i></i><span><a href="${R}magasins/">Choisissez un magasin</a> pour voir le stock</span></span>`;
   const n = p.stock[magasin], v = MAGASINS[magasin].nom;
-  if (n === 0) return `<span class="stock no"><i></i>Indisponible à ${esc(v)}, livraison en 48 h</span>`;
-  if (n <= 2) return `<span class="stock low"><i></i>Plus que ${n} à ${esc(v)}, prêt en 1 h</span>`;
-  return `<span class="stock ok"><i></i>En stock à ${esc(v)}, prêt en 1 h</span>`;
+  if (n === 0) return `<span class="stock no"><i></i><span>Indisponible à ${esc(v)}, livraison en 48 h</span></span>`;
+  if (n <= 2) return `<span class="stock low"><i></i><span>Plus que ${n} à ${esc(v)}, prêt en 1 h</span></span>`;
+  return `<span class="stock ok"><i></i><span>En stock à ${esc(v)}, prêt en 1 h</span></span>`;
 }
 function majMagasin() {
   const m = magasin === null ? null : MAGASINS[magasin];
-  $$('[data-mag]').forEach(e => (e.textContent = m ? m.nom : 'Choisir'));
+  $$('[data-mag]').forEach(e => { if (e.dataset.def === undefined) e.dataset.def = e.textContent; e.textContent = m ? m.nom : e.dataset.def; });
   $$('[data-mag-full]').forEach(e => (e.textContent = m ? `${m.nom}, ${m.cp} ${m.ville}` : 'Aucun magasin choisi'));
   $$('[data-hero-store]').forEach(e => (e.innerHTML = m ? `Votre magasin : <b>${esc(m.nom)}</b>, ouvert aujourd'hui ${m.h[0].replace(':', ' h ')} - ${m.h[1].replace(':', ' h ')}` : 'Choisissez votre magasin pour voir le stock près de chez vous.'));
   $$('[data-select-mag]').forEach(s => { if (m) s.value = magasin; });
