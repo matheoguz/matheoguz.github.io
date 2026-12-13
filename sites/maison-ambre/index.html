@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Ambre · Bistronomie à la flamme (site de démonstration)</title>
+<meta name="description" content="Site de démonstration réalisé par Matheo Guzzi : un restaurant imaginaire, pour montrer un site vitrine au style cinéma.">
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format('woff2');font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-300-normal.woff2) format('woff2');font-weight:300;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-400-normal.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-500-normal.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--nuit:#0d0907;--braise:#1a120d;--ambre:#d9a35b;--creme:#f3e8d8;--gris:#b5a796}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--nuit)}
+body{background:var(--nuit);color:var(--creme);font-family:Inter,system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.serif{font-family:Cormorant,Georgia,serif}
+.demo{position:fixed;inset:0 0 auto;z-index:60;background:rgba(13,9,7,.92);font-size:12px;text-align:center;padding:7px 12px;color:var(--gris);letter-spacing:.02em}
+.demo a{color:var(--ambre);text-decoration:underline}
+nav{position:fixed;top:31px;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 5vw;transition:background .5s,padding .5s}
+nav.plein{background:rgba(13,9,7,.82);backdrop-filter:blur(10px);padding:14px 5vw}
+.logo{font-family:Cormorant,serif;font-size:26px;font-weight:500;letter-spacing:.06em}
+.logo em{color:var(--ambre)}
+.liens{display:flex;gap:34px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.liens a{opacity:.8;transition:opacity .3s}.liens a:hover{opacity:1}
+.btn{display:inline-block;border:1px solid var(--ambre);color:var(--ambre);padding:12px 26px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:background .4s,color .4s}
+.btn:hover{background:var(--ambre);color:var(--nuit)}
+.btn.plein{background:var(--ambre);color:var(--nuit)}
+
+/* Images au grain de cinéma */
+.photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.78) contrast(1.12) saturate(1.08) sepia(.12)}
+.voile{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(0,0,0,.72) 100%),linear-gradient(180deg,rgba(13,9,7,.45) 0%,rgba(13,9,7,0) 30%,rgba(13,9,7,0) 60%,rgba(13,9,7,.9) 100%)}
+
+/* Arrivée */
+.arrivee{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.arrivee .photo{animation:lent 18s ease-out forwards;transform-origin:60% 40%}
+@keyframes lent{from{transform:scale(1.18)}to{transform:scale(1.02)}}
+.arrivee .texte{position:absolute;left:0;right:0;bottom:16vh;text-align:center;padding:0 6vw}
+.sur{font-size:13px;letter-spacing:.42em;text-transform:uppercase;color:var(--ambre)}
+.arrivee h1{font-family:Cormorant,serif;font-weight:400;font-size:clamp(64px,11vw,168px);line-height:.95;letter-spacing:.01em;margin:22px 0 26px}
+.arrivee h1 .mot{display:inline-block;white-space:nowrap}
+.arrivee h1 .mot span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(12px);animation:lettre 1.3s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes lettre{to{opacity:1;transform:none;filter:blur(0)}}
+.arrivee p.sous{font-size:18px;color:#e6d8c4;opacity:0;animation:apparait 1.4s 1.6s forwards}
+.sur.a{opacity:0;animation:apparait 1.4s .2s forwards}
+@keyframes apparait{to{opacity:1}}
+.defile{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);opacity:0;animation:apparait 1s 2.4s forwards}
+.defile::after{content:"";display:block;width:1px;height:42px;background:linear-gradient(var(--ambre),transparent);margin:12px auto 0}
+
+/* Chapitres plein écran, pilotés par le défilement */
+.chapitre{position:relative;height:230vh}
+.scene{position:sticky;top:0;height:100vh;overflow:hidden}
+.scene .photo{will-change:transform}
+.scene .texte{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;will-change:transform,opacity}
+.scene .texte.droite{align-items:flex-end;text-align:right}
+.scene .texte.centre{align-items:center;text-align:center}
+.scene h2{font-family:Cormorant,serif;font-weight:400;font-size:clamp(52px,8vw,128px);line-height:.98;max-width:12ch}
+.scene h2 em{color:var(--ambre)}
+.scene p{font-size:18px;line-height:1.7;max-width:440px;color:#e6d8c4;margin-top:26px}
+.voile.g{background:linear-gradient(90deg,rgba(13,9,7,.88) 0%,rgba(13,9,7,.55) 38%,rgba(13,9,7,0) 65%),radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(0,0,0,.7) 100%)}
+.voile.d{background:linear-gradient(270deg,rgba(13,9,7,.88) 0%,rgba(13,9,7,.55) 38%,rgba(13,9,7,0) 65%),radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(0,0,0,.7) 100%)}
+.voile.c{background:radial-gradient(ellipse at center,rgba(13,9,7,.78) 0%,rgba(13,9,7,.55) 45%,rgba(0,0,0,.8) 100%)}
+.scene h2,.scene p{text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.num{font-size:12px;letter-spacing:.4em;color:var(--ambre);margin-bottom:22px;text-transform:uppercase}
+
+/* Carte */
+.carte{position:relative;background:var(--braise);padding:150px 6vw 160px}
+.carte .tete{text-align:center;margin-bottom:90px}
+.carte h2{font-family:Cormorant,serif;font-weight:400;font-size:clamp(54px,7vw,104px);margin-top:14px}
+.carte .colonnes{display:grid;grid-template-columns:repeat(3,1fr);gap:70px;max-width:1240px;margin:0 auto}
+.carte h3{font-family:Cormorant,serif;font-style:italic;font-weight:500;font-size:30px;color:var(--ambre);margin-bottom:30px;padding-bottom:14px;border-bottom:1px solid rgba(217,163,91,.3)}
+.plat{margin-bottom:30px}
+.plat .l{display:flex;justify-content:space-between;gap:16px;font-family:Cormorant,serif;font-size:24px;font-weight:500}
+.plat .l b{font-weight:500;color:var(--ambre)}
+.plat small{display:block;font-size:14px;color:var(--gris);margin-top:6px;line-height:1.5}
+.menu-soir{text-align:center;margin-top:70px;font-family:Cormorant,serif;font-style:italic;font-size:26px;color:#e6d8c4}
+.menu-soir b{color:var(--ambre);font-weight:500}
+
+/* Galerie qui glisse */
+.galerie{position:relative;height:260vh;background:var(--nuit)}
+.galerie .scene{display:flex;align-items:center}
+.rail{display:flex;gap:4vw;padding:0 8vw;will-change:transform}
+.rail .titre{flex:0 0 34vw;display:flex;flex-direction:column;justify-content:center}
+.rail .titre h2{font-size:clamp(48px,6vw,96px)}
+.vignette{flex:0 0 38vw;height:64vh;position:relative;overflow:hidden}
+.vignette .photo{transform:scale(1.15)}
+.vignette span{position:absolute;left:24px;bottom:22px;font-family:Cormorant,serif;font-style:italic;font-size:26px}
+
+/* Réserver */
+.reserver{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:140px 6vw}
+.reserver .photo{filter:brightness(.42) contrast(1.1) saturate(1.05) sepia(.18) blur(2px);transform:scale(1.08)}
+.reserver .contenu{position:relative;max-width:760px}
+.reserver h2{font-family:Cormorant,serif;font-weight:400;font-size:clamp(56px,8vw,120px);line-height:1;margin:18px 0 28px}
+.reserver p{font-size:18px;color:#e6d8c4;line-height:1.7}
+.reserver .actions{margin:44px 0 60px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.infos{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;border-top:1px solid rgba(217,163,91,.3);padding-top:40px;text-align:left}
+.infos h4{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--ambre);margin-bottom:12px;font-weight:500}
+.infos p{font-size:15px;line-height:1.7}
+footer{background:var(--nuit);text-align:center;padding:36px 6vw;font-size:13px;color:var(--gris)}
+footer a{color:var(--ambre)}
+
+.monte{opacity:0;transform:translateY(40px);filter:blur(8px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+.monte.vu{opacity:1;transform:none;filter:blur(0)}
+
+@media (max-width:860px){
+  .liens{display:none}
+  .carte .colonnes{grid-template-columns:1fr;gap:40px}
+  .infos{grid-template-columns:1fr;gap:24px;text-align:center}
+  .rail .titre{flex-basis:70vw}.vignette{flex-basis:75vw;height:56vh}
+  .scene .texte.droite{align-items:flex-start;text-align:left}
+  .voile.g,.voile.d{background:linear-gradient(180deg,rgba(13,9,7,.55),rgba(13,9,7,.8))}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .arrivee h1 .mot span,.arrivee p.sous,.sur.a,.defile,.monte{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+<div class="demo">Site de démonstration réalisé par Matheo Guzzi : restaurant imaginaire. <a href="../">Voir les autres réalisations</a></div>
+
+<nav id="nav">
+  <a class="logo" href="#">Maison <em>Ambre</em></a>
+  <div class="liens"><a href="#maison">La maison</a><a href="#carte">La carte</a><a href="#bar">Le bar</a></div>
+  <a class="btn" href="#reserver">Réserver</a>
+</nav>
+
+<!-- 1. On arrive -->
+<header class="arrivee">
+  <div class="photo" style="background-image:url(img/diner.jpg)"></div>
+  <div class="voile"></div>
+  <div class="texte">
+    <div class="sur a">Bistronomie · Cuisine à la flamme</div>
+    <h1 id="titre">Maison Ambre</h1>
+    <p class="sous">Une table, une flamme, une soirée qui prend son temps.</p>
+  </div>
+  <div class="defile">Entrez</div>
+</header>
+
+<!-- 2. En cuisine -->
+<section class="chapitre" id="maison" data-chapitre>
+  <div class="scene">
+    <div class="photo" style="background-image:url(img/chef.jpg);background-position:70% 30%"></div>
+    <div class="voile g"></div>
+    <div class="texte">
+      <div class="num">I · En cuisine</div>
+      <h2>Ici, tout est fait <em>maison.</em></h2>
+      <p>Chaque matin, le chef choisit ses produits chez les maraîchers et les éleveurs de la région. La carte suit les saisons, rien n'arrive tout prêt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Le geste -->
+<section class="chapitre" data-chapitre>
+  <div class="scene">
+    <div class="photo" style="background-image:url(img/dressage.jpg)"></div>
+    <div class="voile d"></div>
+    <div class="texte droite">
+      <div class="num">II · Le geste</div>
+      <h2>L'art du <em>dernier</em> détail.</h2>
+      <p>Une sauce versée à table, une assiette dressée à la pince. Ce qu'on voit compte autant que ce qu'on goûte.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. La carte -->
+<section class="carte" id="carte">
+  <div class="tete monte">
+    <div class="sur">III · La carte</div>
+    <h2>Ce soir, à table.</h2>
+  </div>
+  <div class="colonnes">
+    <div class="monte">
+      <h3>Pour commencer</h3>
+      <div class="plat"><div class="l">Velouté de potimarron <b>12</b></div><small>Noisettes torréfiées, crème fumée</small></div>
+      <div class="plat"><div class="l">Œuf parfait <b>14</b></div><small>Champignons des bois, jus de volaille</small></div>
+      <div class="plat"><div class="l">Truite des Alpes <b>16</b></div><small>Marinée aux agrumes, radis croquants</small></div>
+    </div>
+    <div class="monte">
+      <h3>À la flamme</h3>
+      <div class="plat"><div class="l">Pièce de bœuf maturée <b>34</b></div><small>Cuite au feu de bois, pommes fondantes</small></div>
+      <div class="plat"><div class="l">Saumon laqué <b>28</b></div><small>Légumes du marché, beurre blanc</small></div>
+      <div class="plat"><div class="l">Risotto de saison <b>24</b></div><small>Parmesan affiné 24 mois, truffe noire</small></div>
+    </div>
+    <div class="monte">
+      <h3>Pour finir</h3>
+      <div class="plat"><div class="l">Moelleux au chocolat <b>11</b></div><small>Cœur coulant, glace vanille de Madagascar</small></div>
+      <div class="plat"><div class="l">Tarte aux pommes <b>10</b></div><small>Pâte feuilletée maison, caramel au beurre salé</small></div>
+      <div class="plat"><div class="l">Fromages affinés <b>13</b></div><small>Sélection du fromager, confiture de figues</small></div>
+    </div>
+  </div>
+  <p class="menu-soir monte">Menu du soir en trois temps : <b>48 €</b></p>
+</section>
+
+<!-- 5. Le bar -->
+<section class="chapitre" id="bar" data-chapitre>
+  <div class="scene">
+    <div class="photo" style="background-image:url(img/bar.jpg)"></div>
+    <div class="voile c"></div>
+    <div class="texte centre">
+      <div class="num">IV · Le bar</div>
+      <h2>Le soir, le bar <em>s'allume.</em></h2>
+      <p>Cocktails de saison, vins nature et spiritueux choisis. Pour commencer la soirée, ou pour ne pas la finir trop tôt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. En images -->
+<section class="galerie" data-rail>
+  <div class="scene">
+    <div class="rail" id="rail">
+      <div class="titre"><div class="num">V · En images</div><h2 class="serif" style="font-weight:400;line-height:1">Une soirée chez <em style="color:var(--ambre)">nous.</em></h2></div>
+      <div class="vignette"><div class="photo" style="background-image:url(img/poisson.jpg)"></div><span>Le saumon laqué</span></div>
+      <div class="vignette"><div class="photo" style="background-image:url(img/cocktail.jpg)"></div><span>Le cocktail du moment</span></div>
+      <div class="vignette"><div class="photo" style="background-image:url(img/vin.jpg)"></div><span>Entre amis</span></div>
+      <div class="vignette"><div class="photo" style="background-image:url(img/salle.jpg)"></div><span>La salle</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Réserver -->
+<section class="reserver" id="reserver">
+  <div class="photo" style="background-image:url(img/diner.jpg)"></div>
+  <div class="contenu">
+    <div class="sur monte">VI · Votre table</div>
+    <h2 class="monte">On vous garde une place.</h2>
+    <p class="monte">Du mardi au samedi, le midi et le soir. Réservez en un appel, on s'occupe du reste.</p>
+    <div class="actions monte">
+      <a class="btn plein" href="#reserver">Réserver une table</a>
+      <a class="btn" href="#carte">Voir la carte</a>
+    </div>
+    <div class="infos monte">
+      <div><h4>Horaires</h4><p>Mar. – Sam.<br>12h – 14h · 19h – 22h30</p></div>
+      <div><h4>Adresse</h4><p>Restaurant imaginaire<br>pour la démonstration</p></div>
+      <div><h4>Téléphone</h4><p>00 00 00 00 00<br>(démonstration)</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>Maison Ambre est un restaurant imaginaire. Site de démonstration réalisé par Matheo Guzzi · <a href="../">Voir les autres réalisations</a> · Photos : Unsplash</footer>
+
+<script>
+// Le titre apparaît lettre par lettre
+(function(){
+  var h=document.getElementById('titre'),t=h.textContent;h.textContent='';
+  var i=0,mots=t.split(' ');mots.forEach(function(mot,m){
+    var w=document.createElement('span');w.className='mot';
+    [...mot].forEach(function(c){var s=document.createElement('span');s.textContent=c;s.style.animationDelay=(0.5+(i++)*0.07)+'s';w.appendChild(s)});
+    h.appendChild(w);if(m<mots.length-1){h.appendChild(document.createTextNode(' '));i++}
+  });
+})();
+
+var calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var nav=document.getElementById('nav');
+var chapitres=[...document.querySelectorAll('[data-chapitre]')];
+var galerie=document.querySelector('[data-rail]'),rail=document.getElementById('rail');
+
+function borne(x){return Math.max(0,Math.min(1,x))}
+function adoucir(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+
+function tour(){
+  var vh=innerHeight;
+  nav.classList.toggle('plein',scrollY>vh*.6);
+  if(!calme){
+    chapitres.forEach(function(c){
+      var r=c.getBoundingClientRect(),p=borne(-r.top/(r.height-vh));
+      var photo=c.querySelector('.photo'),txt=c.querySelector('.texte');
+      // la photo recule doucement, comme une caméra
+      photo.style.transform='scale('+(1.22-0.2*p)+') translateY('+(p*-3)+'%)';
+      // le texte entre, reste, puis repart vers le haut
+      var entree=adoucir(borne(p/0.3)),sortie=adoucir(borne((p-0.72)/0.28));
+      txt.style.opacity=(entree*(1-sortie)).toFixed(3);
+      txt.style.transform='translateY('+((1-entree)*60-sortie*60)+'px)';
+      txt.style.filter='blur('+((1-entree)*10+sortie*8).toFixed(1)+'px)';
+    });
+    var r=galerie.getBoundingClientRect(),p=borne(-r.top/(r.height-vh));
+    var max=rail.scrollWidth-innerWidth;
+    rail.style.transform='translateX('+(-max*adoucir(p))+'px)';
+    rail.querySelectorAll('.vignette .photo').forEach(function(ph,i){ph.style.transform='scale(1.15) translateX('+((p-0.5)*-8)+'%)'});
+  }
+  requestAnimationFrame(tour);
+}
+requestAnimationFrame(tour);
+
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');obs.unobserve(e.target)}})},{threshold:.18});
+document.querySelectorAll('.monte').forEach(function(el,i){el.style.transitionDelay=(el.parentElement.classList.contains('colonnes')?[...el.parentElement.children].indexOf(el)*0.18:0)+'s';obs.observe(el)});
+</script>
+</body>
+</html>
