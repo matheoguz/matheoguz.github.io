@@ -1,5 +1,7 @@
 # Ton annonce Fiverr / ComeUp — à copier-coller
 
+**Annonce ComeUp en ligne (13 déc. 2026) :** https://comeup.com/fr/service/572856/creer-le-site-vitrine-cle-en-main-de-votre-restaurant-salon-ou-atelier
+
 Lien de ton portfolio à mettre partout :
 **https://matheoguz.github.io/sites/**
 
