@@ -80,18 +80,28 @@ nav.plein{background:rgba(13,9,7,.82);backdrop-filter:blur(10px);padding:14px 5v
 .scene h2,.scene p,.film h2,.film .texte p{text-shadow:0 2px 30px rgba(0,0,0,.6)}
 .num{font-size:12px;letter-spacing:.4em;color:var(--ambre);margin-bottom:22px;text-transform:uppercase}
 
-/* Carte */
-.carte{position:relative;background:var(--braise);padding:150px 6vw 160px}
-.carte .tete{text-align:center;margin-bottom:90px}
-.carte h2{font-family:Cormorant,serif;font-weight:400;font-size:clamp(54px,7vw,104px);margin-top:14px}
-.carte .colonnes{display:grid;grid-template-columns:repeat(3,1fr);gap:70px;max-width:1240px;margin:0 auto}
-.carte h3{font-family:Cormorant,serif;font-style:italic;font-weight:500;font-size:30px;color:var(--ambre);margin-bottom:30px;padding-bottom:14px;border-bottom:1px solid rgba(217,163,91,.3)}
-.plat{margin-bottom:30px}
-.plat .l{display:flex;justify-content:space-between;gap:16px;font-family:Cormorant,serif;font-size:24px;font-weight:500}
-.plat .l b{font-weight:500;color:var(--ambre)}
-.plat small{display:block;font-size:14px;color:var(--gris);margin-top:6px;line-height:1.5}
-.menu-soir{text-align:center;margin-top:70px;font-family:Cormorant,serif;font-style:italic;font-size:26px;color:#e6d8c4}
-.menu-soir b{color:var(--ambre);font-weight:500}
+/* Carte : une vraie carte imprimée, posée dans la pénombre */
+.carte{position:relative;background:var(--braise);padding:120px 5vw 140px;perspective:1600px}
+.papier{position:relative;max-width:1000px;margin:0 auto;background:#f8f3ea;color:#3a2f27;padding:90px 80px 70px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.65),0 0 0 1px rgba(217,163,91,.15);transform-origin:50% 0;will-change:transform,opacity}
+.papier::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.6),rgba(255,255,255,0) 60%),radial-gradient(ellipse at 50% 120%,rgba(201,160,110,.18),rgba(0,0,0,0) 60%);pointer-events:none}
+.papier .feuilles{position:absolute;width:300px;height:auto;pointer-events:none;color:#ecd9bd}
+.papier .feuilles.h{left:-40px;top:-20px}
+.papier .feuilles.b{right:-50px;bottom:-30px;transform:rotate(180deg)}
+.papier>*{position:relative}
+.papier h2{font-family:Cormorant,serif;font-weight:600;text-align:center;font-size:clamp(40px,4.6vw,58px);letter-spacing:.16em;color:#2e241d;margin-bottom:70px}
+.papier .grille{display:grid;grid-template-columns:1fr 1fr;gap:56px 70px}
+.papier h3{font-family:Cormorant,serif;font-weight:500;font-size:21px;letter-spacing:.14em;text-transform:uppercase;color:#b9874a;margin-bottom:26px}
+.papier .plat{margin-bottom:20px}
+.papier .plat .l{display:flex;justify-content:space-between;gap:16px;font-family:Cormorant,serif;font-size:19px;font-weight:500;color:#2e241d}
+.papier .plat .l b{font-weight:500;color:#2e241d;font-variant-numeric:tabular-nums}
+.papier .plat small{display:block;font-family:Cormorant,serif;font-size:15px;color:#6e5f52;margin-top:3px;line-height:1.35;max-width:32ch}
+.papier .simple .plat{margin-bottom:12px}
+.papier .menu-soir{text-align:center;margin-top:44px;font-family:Cormorant,serif;font-style:italic;font-size:22px;color:#5a4a3e}
+.papier .menu-soir b{color:#b9874a;font-weight:500}
+.papier .signe{text-align:center;margin-top:46px;font-family:Cormorant,serif;color:#2e241d}
+.papier .signe small{display:block;font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:#6e5f52}
+.papier .signe span{font-size:26px;letter-spacing:.12em;text-transform:uppercase}
+.carte .sur{text-align:center;margin-bottom:34px}
 
 /* Galerie qui glisse */
 .galerie{position:relative;height:260vh;background:var(--nuit)}
@@ -123,7 +133,7 @@ footer a{color:var(--ambre)}
 
 @media (max-width:860px){
   .liens{display:none}
-  .carte .colonnes{grid-template-columns:1fr;gap:40px}
+  .papier{padding:64px 26px 50px}.papier .grille{grid-template-columns:1fr;gap:40px}.papier .feuilles{width:190px}.papier h2{margin-bottom:46px}
   .infos{grid-template-columns:1fr;gap:24px;text-align:center}
   .rail .titre{flex-basis:70vw}.vignette{flex-basis:75vw;height:56vh}
   .scene .texte.droite{align-items:flex-start;text-align:left}
@@ -183,31 +193,19 @@ footer a{color:var(--ambre)}
 
 <!-- 4. La carte -->
 <section class="carte" id="carte">
-  <div class="tete monte">
-    <div class="sur">IV · La carte</div>
-    <h2>Ce soir, à table.</h2>
+  <div class="sur monte">IV · La carte</div>
+  <div class="papier" id="papier">
+    <svg class="feuilles h" viewBox="0 0 300 300" aria-hidden="true"><g fill="currentColor"><path d="M20 280 C90 200 150 140 280 20" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="70" cy="222" rx="34" ry="12" transform="rotate(-70 70 222)"/><ellipse cx="96" cy="236" rx="34" ry="12" transform="rotate(-10 96 236)"/><ellipse cx="112" cy="168" rx="36" ry="13" transform="rotate(-75 112 168)"/><ellipse cx="142" cy="186" rx="36" ry="13" transform="rotate(-8 142 186)"/><ellipse cx="158" cy="118" rx="38" ry="14" transform="rotate(-80 158 118)"/><ellipse cx="190" cy="134" rx="38" ry="14" transform="rotate(-5 190 134)"/><ellipse cx="206" cy="72" rx="36" ry="13" transform="rotate(-82 206 72)"/><ellipse cx="236" cy="86" rx="36" ry="13" transform="rotate(0 236 86)"/><ellipse cx="270" cy="34" rx="30" ry="11" transform="rotate(-40 270 34)"/></g></svg><svg class="feuilles b" viewBox="0 0 300 300" aria-hidden="true"><g fill="currentColor"><path d="M20 280 C90 200 150 140 280 20" fill="none" stroke="currentColor" stroke-width="3"/><ellipse cx="70" cy="222" rx="34" ry="12" transform="rotate(-70 70 222)"/><ellipse cx="96" cy="236" rx="34" ry="12" transform="rotate(-10 96 236)"/><ellipse cx="112" cy="168" rx="36" ry="13" transform="rotate(-75 112 168)"/><ellipse cx="142" cy="186" rx="36" ry="13" transform="rotate(-8 142 186)"/><ellipse cx="158" cy="118" rx="38" ry="14" transform="rotate(-80 158 118)"/><ellipse cx="190" cy="134" rx="38" ry="14" transform="rotate(-5 190 134)"/><ellipse cx="206" cy="72" rx="36" ry="13" transform="rotate(-82 206 72)"/><ellipse cx="236" cy="86" rx="36" ry="13" transform="rotate(0 236 86)"/><ellipse cx="270" cy="34" rx="30" ry="11" transform="rotate(-40 270 34)"/></g></svg>
+    <h2>LA CARTE</h2>
+    <div class="grille">
+      <div><h3>Les entrées</h3><div class="plat"><div class="l">Velouté de potimarron <b>12,00</b></div><small>Noisettes torréfiées, crème fumée, huile de courge</small></div><div class="plat"><div class="l">Œuf parfait <b>14,00</b></div><small>Champignons des bois, jus de volaille, pain grillé</small></div><div class="plat"><div class="l">Truite des Alpes <b>16,00</b></div><small>Marinée aux agrumes, radis croquants, aneth</small></div><div class="plat"><div class="l">Poireaux brûlés <b>13,00</b></div><small>Vinaigrette noisette, œuf mimosa, cerfeuil</small></div><div class="plat"><div class="l">Burrata fumée <b>15,00</b></div><small>Tomates anciennes rôties, basilic, huile d’olive</small></div></div>
+      <div><h3>Les plats à la flamme</h3><div class="plat"><div class="l">Pièce de bœuf maturée <b>34,00</b></div><small>Cuite au feu de bois, pommes fondantes, jus corsé</small></div><div class="plat"><div class="l">Saumon laqué <b>28,00</b></div><small>Légumes du marché, beurre blanc</small></div><div class="plat"><div class="l">Volaille fermière <b>26,00</b></div><small>Rôtie à la braise, purée de céleri, jus au thym</small></div><div class="plat"><div class="l">Risotto de saison <b>24,00</b></div><small>Parmesan affiné 24 mois, truffe noire</small></div><div class="plat"><div class="l">Chou-fleur rôti au feu <b>21,00</b></div><small>Tahini, grenade, amandes grillées</small></div></div>
+      <div class="simple"><h3>Les fromages</h3><div class="plat"><div class="l">Comté 18 mois <b>7,00</b></div></div><div class="plat"><div class="l">Saint-Nectaire fermier <b>7,00</b></div></div><div class="plat"><div class="l">Chèvre cendré <b>7,00</b></div></div><div class="plat"><div class="l">Bleu d’Auvergne <b>6,50</b></div></div><div class="plat"><div class="l">Assiette de trois fromages <b>13,00</b></div></div></div>
+      <div class="simple"><h3>Les desserts</h3><div class="plat"><div class="l">Moelleux au chocolat <b>11,00</b></div></div><div class="plat"><div class="l">Tarte aux pommes, caramel salé <b>10,00</b></div></div><div class="plat"><div class="l">Poire rôtie à la braise <b>10,00</b></div></div><div class="plat"><div class="l">Crème brûlée à la fève tonka <b>9,00</b></div></div><div class="plat"><div class="l">Café gourmand <b>11,00</b></div></div></div>
+    </div>
+    <p class="menu-soir">Menu du soir en trois temps : <b>48 €</b></p>
+    <div class="signe"><small>Maison</small><span>Ambre</span></div>
   </div>
-  <div class="colonnes">
-    <div class="monte">
-      <h3>Pour commencer</h3>
-      <div class="plat"><div class="l">Velouté de potimarron <b>12</b></div><small>Noisettes torréfiées, crème fumée</small></div>
-      <div class="plat"><div class="l">Œuf parfait <b>14</b></div><small>Champignons des bois, jus de volaille</small></div>
-      <div class="plat"><div class="l">Truite des Alpes <b>16</b></div><small>Marinée aux agrumes, radis croquants</small></div>
-    </div>
-    <div class="monte">
-      <h3>À la flamme</h3>
-      <div class="plat"><div class="l">Pièce de bœuf maturée <b>34</b></div><small>Cuite au feu de bois, pommes fondantes</small></div>
-      <div class="plat"><div class="l">Saumon laqué <b>28</b></div><small>Légumes du marché, beurre blanc</small></div>
-      <div class="plat"><div class="l">Risotto de saison <b>24</b></div><small>Parmesan affiné 24 mois, truffe noire</small></div>
-    </div>
-    <div class="monte">
-      <h3>Pour finir</h3>
-      <div class="plat"><div class="l">Moelleux au chocolat <b>11</b></div><small>Cœur coulant, glace vanille de Madagascar</small></div>
-      <div class="plat"><div class="l">Tarte aux pommes <b>10</b></div><small>Pâte feuilletée maison, caramel au beurre salé</small></div>
-      <div class="plat"><div class="l">Fromages affinés <b>13</b></div><small>Sélection du fromager, confiture de figues</small></div>
-    </div>
-  </div>
-  <p class="menu-soir monte">Menu du soir en trois temps : <b>48 €</b></p>
 </section>
 
 <!-- 5. Le bar -->
@@ -277,6 +275,7 @@ film.querySelectorAll('[data-c]').forEach(function(e){C[e.dataset.c]=e});
 film.querySelectorAll('[data-t]').forEach(function(e){T[e.dataset.t]=e});
 var lueur=film.querySelector('.lueur'),fondu=film.querySelector('.fondu');
 var chapitres=[...document.querySelectorAll('[data-chapitre]')];
+var papier=document.getElementById('papier');
 var galerie=document.querySelector('[data-rail]'),rail=document.getElementById('rail');
 
 function borne(x){return Math.max(0,Math.min(1,x))}
@@ -328,6 +327,11 @@ function tour(){
     if(!calme)photo.style.transform='scale('+(1.22-0.2*p)+')';
     texte(txt,fen(p,0.12,0.32,0.66,0.84),60);
   });
+  if(!calme){
+    var rp=papier.getBoundingClientRect(),q=adoucir(borne((vh-rp.top)/(vh*0.9)));
+    papier.style.transform='translateY('+((1-q)*120)+'px) rotateX('+((1-q)*18)+'deg) scale('+(0.92+0.08*q)+')';
+    papier.style.opacity=(0.25+0.75*q).toFixed(3);
+  }
   if(!calme){
     var r=galerie.getBoundingClientRect(),p=borne(-r.top/(r.height-vh));
     var max=rail.scrollWidth-innerWidth;
