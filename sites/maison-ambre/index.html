@@ -37,36 +37,47 @@ nav.plein{background:rgba(13,9,7,.82);backdrop-filter:blur(10px);padding:14px 5v
 .photo{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.78) contrast(1.12) saturate(1.08) sepia(.12)}
 .voile{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(0,0,0,.72) 100%),linear-gradient(180deg,rgba(13,9,7,.45) 0%,rgba(13,9,7,0) 30%,rgba(13,9,7,0) 60%,rgba(13,9,7,.9) 100%)}
 
-/* Arrivée */
-.arrivee{position:relative;height:100vh;min-height:620px;overflow:hidden}
-.arrivee .photo{animation:lent 18s ease-out forwards;transform-origin:60% 40%}
-@keyframes lent{from{transform:scale(1.18)}to{transform:scale(1.02)}}
-.arrivee .texte{position:absolute;left:0;right:0;bottom:16vh;text-align:center;padding:0 6vw}
+/* Le film d'ouverture : un seul plan-séquence piloté par le défilement */
+.film{position:relative;height:820vh}
+.film .scene{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--nuit)}
+.couche{position:absolute;inset:0;will-change:opacity}
+.couche .photo{will-change:transform}
+.couche.facade .photo{filter:brightness(.9) contrast(1.08) saturate(1.05);transform-origin:49% 44%;background-position:50% 45%}
+.lueur{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(255,196,120,.95) 0%,rgba(217,163,91,.55) 35%,rgba(13,9,7,0) 75%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.fondu{position:absolute;inset:0;background:var(--braise);opacity:0;pointer-events:none}
+.film .texte{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;opacity:0;will-change:transform,opacity}
+.film .texte.droite{align-items:flex-end;text-align:right}
+.film .texte.centre{align-items:center;text-align:center}
+.film .accueil{justify-content:flex-end;align-items:center;text-align:center;padding-bottom:14vh;opacity:1}
+.film [data-t=porte]{justify-content:flex-end;padding-bottom:16vh}
+.film .texte p.porte{margin:0;max-width:none;font-family:Cormorant,serif;font-style:italic;font-size:clamp(30px,3.4vw,48px);color:var(--creme);text-shadow:0 2px 30px rgba(0,0,0,.8)}
 .sur{font-size:13px;letter-spacing:.42em;text-transform:uppercase;color:var(--ambre)}
-.arrivee h1{font-family:Cormorant,serif;font-weight:400;font-size:clamp(64px,11vw,168px);line-height:.95;letter-spacing:.01em;margin:22px 0 26px}
-.arrivee h1 .mot{display:inline-block;white-space:nowrap}
-.arrivee h1 .mot span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(12px);animation:lettre 1.3s cubic-bezier(.2,.7,.2,1) forwards}
+.film h1{font-family:Cormorant,serif;font-weight:400;font-size:clamp(64px,11vw,168px);line-height:.95;letter-spacing:.01em;margin:22px 0 26px;text-shadow:0 4px 40px rgba(0,0,0,.7)}
+.film h1 .mot{display:inline-block;white-space:nowrap}
+.film h1 .mot span{display:inline-block;opacity:0;transform:translateY(40px);filter:blur(12px);animation:lettre 1.3s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes lettre{to{opacity:1;transform:none;filter:blur(0)}}
-.arrivee p.sous{font-size:18px;color:#e6d8c4;opacity:0;animation:apparait 1.4s 1.6s forwards}
+.film p.sous{font-size:18px;color:#e6d8c4;opacity:0;animation:apparait 1.4s 1.6s forwards;text-shadow:0 2px 20px rgba(0,0,0,.8)}
 .sur.a{opacity:0;animation:apparait 1.4s .2s forwards}
 @keyframes apparait{to{opacity:1}}
-.defile{position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);opacity:0;animation:apparait 1s 2.4s forwards}
+.defile{margin-top:5vh;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--gris);opacity:0;animation:apparait 1s 2.4s forwards}
 .defile::after{content:"";display:block;width:1px;height:42px;background:linear-gradient(var(--ambre),transparent);margin:12px auto 0}
+.voile.bas{background:linear-gradient(180deg,rgba(13,9,7,.35) 0%,rgba(13,9,7,0) 30%,rgba(13,9,7,.15) 55%,rgba(13,9,7,.85) 100%)}
 
 /* Chapitres plein écran, pilotés par le défilement */
 .chapitre{position:relative;height:230vh}
+.chapitre .fondu{opacity:1}
 .scene{position:sticky;top:0;height:100vh;overflow:hidden}
 .scene .photo{will-change:transform}
 .scene .texte{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 8vw;will-change:transform,opacity}
 .scene .texte.droite{align-items:flex-end;text-align:right}
 .scene .texte.centre{align-items:center;text-align:center}
-.scene h2{font-family:Cormorant,serif;font-weight:400;font-size:clamp(52px,8vw,128px);line-height:.98;max-width:12ch}
-.scene h2 em{color:var(--ambre)}
-.scene p{font-size:18px;line-height:1.7;max-width:440px;color:#e6d8c4;margin-top:26px}
+.scene h2,.film h2{font-family:Cormorant,serif;font-weight:400;font-size:clamp(52px,8vw,128px);line-height:.98;max-width:12ch}
+.scene h2 em,.film h2 em{color:var(--ambre)}
+.scene p,.film .texte p{font-size:18px;line-height:1.7;max-width:440px;color:#e6d8c4;margin-top:26px}
 .voile.g{background:linear-gradient(90deg,rgba(13,9,7,.88) 0%,rgba(13,9,7,.55) 38%,rgba(13,9,7,0) 65%),radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(0,0,0,.7) 100%)}
 .voile.d{background:linear-gradient(270deg,rgba(13,9,7,.88) 0%,rgba(13,9,7,.55) 38%,rgba(13,9,7,0) 65%),radial-gradient(ellipse at center,rgba(0,0,0,0) 35%,rgba(0,0,0,.7) 100%)}
 .voile.c{background:radial-gradient(ellipse at center,rgba(13,9,7,.78) 0%,rgba(13,9,7,.55) 45%,rgba(0,0,0,.8) 100%)}
-.scene h2,.scene p{text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.scene h2,.scene p,.film h2,.film .texte p{text-shadow:0 2px 30px rgba(0,0,0,.6)}
 .num{font-size:12px;letter-spacing:.4em;color:var(--ambre);margin-bottom:22px;text-transform:uppercase}
 
 /* Carte */
@@ -93,6 +104,8 @@ nav.plein{background:rgba(13,9,7,.82);backdrop-filter:blur(10px);padding:14px 5v
 .vignette span{position:absolute;left:24px;bottom:22px;font-family:Cormorant,serif;font-style:italic;font-size:26px}
 
 /* Réserver */
+.reserver::before{content:"";position:absolute;inset:0 0 auto;height:40vh;background:linear-gradient(var(--nuit),rgba(13,9,7,0));z-index:1;pointer-events:none}
+.reserver .contenu{z-index:2}
 .reserver{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding:140px 6vw}
 .reserver .photo{filter:brightness(.42) contrast(1.1) saturate(1.05) sepia(.18) blur(2px);transform:scale(1.08)}
 .reserver .contenu{position:relative;max-width:760px}
@@ -115,10 +128,12 @@ footer a{color:var(--ambre)}
   .rail .titre{flex-basis:70vw}.vignette{flex-basis:75vw;height:56vh}
   .scene .texte.droite{align-items:flex-start;text-align:left}
   .voile.g,.voile.d{background:linear-gradient(180deg,rgba(13,9,7,.55),rgba(13,9,7,.8))}
+  .film{height:760vh}
+  .film .texte.droite{align-items:flex-start;text-align:left}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
-  .arrivee h1 .mot span,.arrivee p.sous,.sur.a,.defile,.monte{opacity:1;transform:none;filter:none}
+  .film h1 .mot span,.film p.sous,.sur.a,.defile,.monte{opacity:1;transform:none;filter:none}
 }
 </style>
 </head>
@@ -131,38 +146,35 @@ footer a{color:var(--ambre)}
   <a class="btn" href="#reserver">Réserver</a>
 </nav>
 
-<!-- 1. On arrive -->
-<header class="arrivee">
-  <div class="photo" style="background-image:url(img/diner.jpg)"></div>
-  <div class="voile"></div>
-  <div class="texte">
-    <div class="sur a">Bistronomie · Cuisine à la flamme</div>
-    <h1 id="titre">Maison Ambre</h1>
-    <p class="sous">Une table, une flamme, une soirée qui prend son temps.</p>
-  </div>
-  <div class="defile">Entrez</div>
-</header>
-
-<!-- 2. En cuisine -->
-<section class="chapitre" id="maison" data-chapitre>
+<!-- 1. Le film : la façade, on pousse la porte, la salle, la cuisine, l'assiette -->
+<section class="film" id="maison" data-film>
   <div class="scene">
-    <div class="photo" style="background-image:url(img/chef.jpg);background-position:70% 30%"></div>
-    <div class="voile g"></div>
-    <div class="texte">
-      <div class="num">I · En cuisine</div>
+    <div class="couche facade" data-c="facade"><div class="photo" style="background-image:url(img/facade.jpg)"></div><div class="voile bas"></div></div>
+    <div class="couche" data-c="salle"><div class="photo" style="background-image:url(img/diner.jpg)"></div><div class="voile c"></div></div>
+    <div class="couche" data-c="chef"><div class="photo" style="background-image:url(img/chef.jpg);background-position:70% 30%"></div><div class="voile g"></div></div>
+    <div class="couche" data-c="dressage"><div class="photo" style="background-image:url(img/dressage.jpg)"></div><div class="voile d"></div></div>
+    <div class="lueur"></div>
+    <div class="fondu"></div>
+
+    <div class="texte accueil" data-t="accueil">
+      <div class="sur a">Bistronomie · Cuisine à la flamme</div>
+      <h1 id="titre">Maison Ambre</h1>
+      <p class="sous">Une table, une flamme, une soirée qui prend son temps.</p>
+      <div class="defile">Entrez</div>
+    </div>
+    <div class="texte centre" data-t="porte"><p class="porte">Poussez la porte…</p></div>
+    <div class="texte centre" data-t="salle">
+      <div class="num">I · Bienvenue</div>
+      <h2>Entrez, la table est <em>prête.</em></h2>
+      <p>Des bougies, du bois, une salle qui baisse la voix. Ici, on prend le temps de dîner.</p>
+    </div>
+    <div class="texte" data-t="chef">
+      <div class="num">II · En cuisine</div>
       <h2>Ici, tout est fait <em>maison.</em></h2>
       <p>Chaque matin, le chef choisit ses produits chez les maraîchers et les éleveurs de la région. La carte suit les saisons, rien n'arrive tout prêt.</p>
     </div>
-  </div>
-</section>
-
-<!-- 3. Le geste -->
-<section class="chapitre" data-chapitre>
-  <div class="scene">
-    <div class="photo" style="background-image:url(img/dressage.jpg)"></div>
-    <div class="voile d"></div>
-    <div class="texte droite">
-      <div class="num">II · Le geste</div>
+    <div class="texte droite" data-t="dressage">
+      <div class="num">III · Le geste</div>
       <h2>L'art du <em>dernier</em> détail.</h2>
       <p>Une sauce versée à table, une assiette dressée à la pince. Ce qu'on voit compte autant que ce qu'on goûte.</p>
     </div>
@@ -172,7 +184,7 @@ footer a{color:var(--ambre)}
 <!-- 4. La carte -->
 <section class="carte" id="carte">
   <div class="tete monte">
-    <div class="sur">III · La carte</div>
+    <div class="sur">IV · La carte</div>
     <h2>Ce soir, à table.</h2>
   </div>
   <div class="colonnes">
@@ -203,8 +215,9 @@ footer a{color:var(--ambre)}
   <div class="scene">
     <div class="photo" style="background-image:url(img/bar.jpg)"></div>
     <div class="voile c"></div>
+    <div class="fondu"></div>
     <div class="texte centre">
-      <div class="num">IV · Le bar</div>
+      <div class="num">V · Le bar</div>
       <h2>Le soir, le bar <em>s'allume.</em></h2>
       <p>Cocktails de saison, vins nature et spiritueux choisis. Pour commencer la soirée, ou pour ne pas la finir trop tôt.</p>
     </div>
@@ -215,7 +228,7 @@ footer a{color:var(--ambre)}
 <section class="galerie" data-rail>
   <div class="scene">
     <div class="rail" id="rail">
-      <div class="titre"><div class="num">V · En images</div><h2 class="serif" style="font-weight:400;line-height:1">Une soirée chez <em style="color:var(--ambre)">nous.</em></h2></div>
+      <div class="titre"><div class="num">VI · En images</div><h2 class="serif" style="font-weight:400;line-height:1">Une soirée chez <em style="color:var(--ambre)">nous.</em></h2></div>
       <div class="vignette"><div class="photo" style="background-image:url(img/poisson.jpg)"></div><span>Le saumon laqué</span></div>
       <div class="vignette"><div class="photo" style="background-image:url(img/cocktail.jpg)"></div><span>Le cocktail du moment</span></div>
       <div class="vignette"><div class="photo" style="background-image:url(img/vin.jpg)"></div><span>Entre amis</span></div>
@@ -228,7 +241,7 @@ footer a{color:var(--ambre)}
 <section class="reserver" id="reserver">
   <div class="photo" style="background-image:url(img/diner.jpg)"></div>
   <div class="contenu">
-    <div class="sur monte">VI · Votre table</div>
+    <div class="sur monte">VII · Votre table</div>
     <h2 class="monte">On vous garde une place.</h2>
     <p class="monte">Du mardi au samedi, le midi et le soir. Réservez en un appel, on s'occupe du reste.</p>
     <div class="actions monte">
@@ -243,7 +256,7 @@ footer a{color:var(--ambre)}
   </div>
 </section>
 
-<footer>Maison Ambre est un restaurant imaginaire. Site de démonstration réalisé par Matheo Guzzi · <a href="../">Voir les autres réalisations</a> · Photos : Unsplash</footer>
+<footer>Maison Ambre est un restaurant imaginaire. Site de démonstration réalisé par Matheo Guzzi · <a href="../">Voir les autres réalisations</a> · Photos : Unsplash, façade créée pour la démonstration</footer>
 
 <script>
 // Le titre apparaît lettre par lettre
@@ -258,31 +271,68 @@ footer a{color:var(--ambre)}
 
 var calme=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var nav=document.getElementById('nav');
+var film=document.querySelector('[data-film]');
+var C={},T={};
+film.querySelectorAll('[data-c]').forEach(function(e){C[e.dataset.c]=e});
+film.querySelectorAll('[data-t]').forEach(function(e){T[e.dataset.t]=e});
+var lueur=film.querySelector('.lueur'),fondu=film.querySelector('.fondu');
 var chapitres=[...document.querySelectorAll('[data-chapitre]')];
 var galerie=document.querySelector('[data-rail]'),rail=document.getElementById('rail');
 
 function borne(x){return Math.max(0,Math.min(1,x))}
 function adoucir(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+function seg(p,a,b){return adoucir(borne((p-a)/(b-a)))}          // 0 → 1 entre a et b
+function fen(p,a,b,c,d){return seg(p,a,b)*(1-seg(p,c,d))}         // monte, reste, redescend
+function lin(p,a,b,x,y){return x+(y-x)*borne((p-a)/(b-a))}
+
+function texte(el,v,dy){
+  el.style.opacity=v.toFixed(3);
+  el.style.transform='translateY('+((1-v)*(dy||40))+'px)';
+  el.style.filter='blur('+((1-v)*8).toFixed(1)+'px)';
+}
+function zoom(el,s){el.querySelector('.photo').style.transform=calme?'none':'scale('+s.toFixed(4)+')'}
+
+function scenario(p){
+  // 1. la façade : on avance vers la porte, de plus en plus vite
+  var z=borne((p-0.05)/0.21);z=z*z*z;
+  zoom(C.facade,1.04+3.2*z);
+  C.facade.style.opacity=(1-seg(p,0.22,0.27)).toFixed(3);
+  // le seuil : la lumière chaude de la salle nous enveloppe
+  lueur.style.opacity=(fen(p,0.17,0.235,0.235,0.31)*0.9).toFixed(3);
+  // 2. la salle, puis la cuisine, puis l'assiette, chacune en fondu sur la précédente
+  C.salle.style.opacity=seg(p,0.21,0.27).toFixed(3);   zoom(C.salle,lin(p,0.21,0.48,1.3,1.04));
+  C.chef.style.opacity=seg(p,0.45,0.53).toFixed(3);    zoom(C.chef,lin(p,0.45,0.72,1.22,1.03));
+  C.dressage.style.opacity=seg(p,0.69,0.77).toFixed(3);zoom(C.dressage,lin(p,0.69,0.97,1.22,1.03));
+  // 3. à la fin, on glisse dans la couleur de la carte : pas de bord
+  fondu.style.opacity=seg(p,0.9,0.99).toFixed(3);
+  // les textes
+  var a=1-seg(p,0.015,0.07);T.accueil.style.opacity=a.toFixed(3);T.accueil.style.transform='translateY('+(-(1-a)*50)+'px)';
+  texte(T.porte,fen(p,0.08,0.12,0.16,0.2));
+  texte(T.salle,fen(p,0.28,0.32,0.41,0.45));
+  texte(T.chef,fen(p,0.53,0.57,0.65,0.69));
+  texte(T.dressage,fen(p,0.77,0.81,0.88,0.92));
+}
 
 function tour(){
   var vh=innerHeight;
   nav.classList.toggle('plein',scrollY>vh*.6);
+  var r=film.getBoundingClientRect();
+  scenario(borne(-r.top/(r.height-vh)));
+  chapitres.forEach(function(c){
+    var r=c.getBoundingClientRect(),p=borne(-r.top/(r.height-vh));
+    var photo=c.querySelector('.photo'),txt=c.querySelector('.texte'),f=c.querySelector('.fondu');
+    // en arrivant, l'écran sort de la couleur de la section d'avant ; en partant, il s'éteint
+    var entre=adoucir(borne((vh-r.top)/vh)),sort=seg(p,0.84,0.99);
+    f.style.opacity=Math.max(1-entre,sort).toFixed(3);
+    f.style.background=sort>0?'var(--nuit)':'var(--braise)';
+    if(!calme)photo.style.transform='scale('+(1.22-0.2*p)+')';
+    texte(txt,fen(p,0.12,0.32,0.66,0.84),60);
+  });
   if(!calme){
-    chapitres.forEach(function(c){
-      var r=c.getBoundingClientRect(),p=borne(-r.top/(r.height-vh));
-      var photo=c.querySelector('.photo'),txt=c.querySelector('.texte');
-      // la photo recule doucement, comme une caméra
-      photo.style.transform='scale('+(1.22-0.2*p)+') translateY('+(p*-3)+'%)';
-      // le texte entre, reste, puis repart vers le haut
-      var entree=adoucir(borne(p/0.3)),sortie=adoucir(borne((p-0.72)/0.28));
-      txt.style.opacity=(entree*(1-sortie)).toFixed(3);
-      txt.style.transform='translateY('+((1-entree)*60-sortie*60)+'px)';
-      txt.style.filter='blur('+((1-entree)*10+sortie*8).toFixed(1)+'px)';
-    });
     var r=galerie.getBoundingClientRect(),p=borne(-r.top/(r.height-vh));
     var max=rail.scrollWidth-innerWidth;
     rail.style.transform='translateX('+(-max*adoucir(p))+'px)';
-    rail.querySelectorAll('.vignette .photo').forEach(function(ph,i){ph.style.transform='scale(1.15) translateX('+((p-0.5)*-8)+'%)'});
+    rail.querySelectorAll('.vignette .photo').forEach(function(ph){ph.style.transform='scale(1.15) translateX('+((p-0.5)*-8)+'%)'});
   }
   requestAnimationFrame(tour);
 }
