@@ -95,7 +95,7 @@
   <a href="#exos" class="quiz-link">Exercices</a>
   <a href="#blanche" class="quiz-link">Feuille blanche</a>
   <a href="#quiz" class="quiz-link">Quiz QCM</a>
-  <a href="quiz-difficile.html" class="quiz-link">🔥 Quiz difficile</a>
+  <a href="#quiz" class="quiz-link">🔥 Quiz difficile</a>
 </nav>
 <div class="mode"><label><input type="checkbox" id="recite"> <b>Mode récitation</b> : cache les réponses, touche une case floue pour la révéler</label></div>
 <main>
@@ -299,10 +299,9 @@
 </section>
 
 <section id="quiz">
-  <h2>Quiz : 15 questions</h2>
-  <p class="muted"><span id="nbq"></span> questions au total. À chaque partie, 15 sont tirées au sort, en priorité celles que tu n'as pas encore eues.</p>
+  <h2>Quiz : normal ou 🔥 difficile</h2>
+  <p class="muted"><span id="nbq"></span> questions au total. Niveau normal : 15 questions du cours. Niveau difficile : 20 questions avec calculs piégés et cas inventés (prends une feuille).</p>
   <div id="qz"></div>
-  <p style="margin-top:18px"><a class="btn" href="quiz-difficile.html">🔥 Passer au quiz difficile (cas inventés, calculs piégés)</a></p>
 </section>
 
 </main>
@@ -359,9 +358,60 @@ const Q = [
  {q:"« Le pays est moins bon partout mais se spécialise là où il est le moins mauvais. » C'est…", a:"Ricardo", w:["Smith","HOS","Krugman"], e:"Plus petit désavantage."},
  {q:"Les 3 théories classiques sont…", a:"Smith, Ricardo, HOS", w:["Vernon, Krugman, CVM","Smith, Vernon, Krugman","Ricardo, HOS, Krugman"], e:"Les contemporaines : Vernon, Krugman, CVM."},
 ];
-document.getElementById("nbq").textContent = Q.length;
-const KEY = "revision-commerce-intl-vues";
-const N = 15;
+const QD = [
+ // --- Calculs Ricardo ---
+ {q:"Pays A : 1 montre = 6 h, 1 fromage = 3 h. Pays B : 1 montre = 4 h, 1 fromage = 1 h. Qui a l'avantage comparatif en montres ?", a:"A, même si B est plus rapide dans les deux biens", w:["B, car il est plus rapide pour les montres","B, car il est plus rapide partout","Personne, B a l'avantage absolu partout"], e:"Coût d'une montre : A = 6/3 = 2 fromages ; B = 4/1 = 4 fromages. Le plus petit (A) gagne. Piège : avoir l'avantage absolu ne donne pas l'avantage comparatif."},
+ {q:"Même exemple (A : montre 6 h, fromage 3 h ; B : montre 4 h, fromage 1 h). Combien coûte 1 fromage en montres pour B ?", a:"0,25 montre", w:["4 montres","0,5 montre","2 montres"], e:"Coût du fromage = heures fromage ÷ heures montre = 1/4 = 0,25. Le coût du fromage est l'inverse de celui de la montre."},
+ {q:"Même exemple : coût d'une montre = 2 fromages chez A et 4 chez B. Quel prix d'échange profite aux DEUX pays ?", a:"1 montre contre 3 fromages", w:["1 montre contre 1,5 fromage","1 montre contre 4,5 fromages","1 montre contre 5 fromages"], e:"Le prix doit être strictement entre 2 et 4. À 1,5, A perd (il pourrait faire mieux seul) ; à 4,5 ou 5, B perd."},
+ {q:"Pays A : ordinateur 12 h, blé 8 h. Pays B : ordinateur 15 h, blé 5 h. Qui se spécialise dans le blé ?", a:"B", w:["A","Les deux","Aucun, les coûts sont égaux"], e:"Coût du blé : A = 8/12 = 0,67 ordi ; B = 5/15 = 0,33 ordi. B a le plus petit coût → blé. A fait les ordinateurs (1,5 contre 3)."},
+ {q:"Coût d'un ordinateur : 1,5 blé chez A, 3 blés chez B. Le marché mondial propose 1 ordinateur = 4 blés. Qui refuse l'échange ?", a:"B, car il peut produire lui-même 1 ordinateur pour 3 blés", w:["A, car il vend trop cher","Personne, tout le monde gagne","A et B refusent tous les deux"], e:"4 est en dehors des bornes [1,5 ; 3]. B devrait payer 4 blés ce qu'il fabrique pour 3 : il refuse."},
+ {q:"Un pays a 1 200 h. 1 ordinateur = 12 h, 1 tonne de blé = 8 h. S'il fabrique 60 ordinateurs, combien de blé au maximum ?", a:"60 tonnes", w:["150 tonnes","90 tonnes","40 tonnes"], e:"60 × 12 = 720 h utilisées. Il reste 480 h → 480 ÷ 8 = 60 tonnes."},
+ {q:"Pays A : tissu 2 h, vin 4 h. Pays B : tissu 3 h, vin 6 h. Que dit Ricardo ?", a:"Aucun gain à l'échange : les coûts d'opportunité sont identiques", w:["A se spécialise en tissu","B se spécialise en vin","A se spécialise dans les deux"], e:"A : 2/4 = 0,5 ; B : 3/6 = 0,5. Même coût → pas d'avantage comparatif, donc rien à gagner à se spécialiser."},
+ {q:"Un pays peut-il avoir l'avantage comparatif dans les DEUX biens ?", a:"Non : s'il a le plus petit coût pour un bien, il a forcément le plus grand pour l'autre", w:["Oui, s'il est plus rapide partout","Oui, s'il a plus d'heures de travail","Oui, s'il est plus grand que l'autre pays"], e:"Le coût d'un bien est l'inverse du coût de l'autre. Il peut avoir l'avantage ABSOLU partout, jamais l'avantage comparatif partout."},
+ {q:"« Avoir l'avantage absolu dans un bien garantit d'avoir l'avantage comparatif dans ce bien. »", a:"Faux", w:["Vrai","Vrai, seulement si le pays est riche","Vrai, seulement chez Smith"], e:"Exemple des montres : B est plus rapide pour les montres, mais c'est A qui a l'avantage comparatif."},
+ {q:"Pour fabriquer 1 voiture de plus, la France doit renoncer à 50 tonnes de blé. Ces 50 tonnes sont…", a:"Le coût d'opportunité de la voiture", w:["L'avantage absolu de la France","La dotation factorielle de la France","Le prix mondial de la voiture"], e:"Coût d'opportunité = ce à quoi on renonce pour produire une unité de plus."},
+ {q:"Pourquoi la FPP de Ricardo est-elle une droite ?", a:"Un seul facteur (le travail), donc un coût d'opportunité constant", w:["Parce que les deux pays sont identiques","Parce que le capital est abondant","Parce qu'il y a des économies d'échelle"], e:"Chaque heure déplacée d'un bien à l'autre « rapporte » toujours la même quantité."},
+ // --- Smith ---
+ {q:"Portugal : vin 10 h, drap 20 h. Angleterre : vin 20 h, drap 10 h. Chacun a 30 h. De combien la production totale de vin augmente-t-elle avec la spécialisation ?", a:"+1 litre (de 2 à 3)", w:["+2 litres (de 1 à 3)","+3 litres (de 0 à 3)","Elle ne change pas"], e:"Sans échange : chacun fait 1 vin + 1 drap → 2 vins au total. Avec : le Portugal met ses 30 h dans le vin → 3 vins."},
+ {q:"Le pays B est plus rapide que A pour les deux biens. Que conclurait Smith ?", a:"A n'a aucun avantage absolu : il n'a pas sa place dans l'échange", w:["A se spécialise là où il est le moins mauvais","Les deux pays gagnent quand même","B doit se spécialiser dans les deux biens"], e:"C'est la limite de Smith. « Le moins mauvais », c'est la réponse de Ricardo."},
+ {q:"Quelle mesure Adam Smith rejetterait-il ?", a:"Augmenter les droits de douane pour protéger les producteurs nationaux", w:["Baisser les impôts","Lutter contre la corruption","Garantir la paix"], e:"Smith défend le libre-échange et un État minimum (paix, pas de corruption, impôts bas)."},
+ {q:"Pour Smith, une entreprise « efficiente » est une entreprise qui…", a:"Consomme moins de ressources pour produire la même chose", w:["Vend le plus cher possible","Emploie le plus de salariés","Exporte tout ce qu'elle produit"], e:"Efficient = consommer moins de ressources."},
+ // --- HOS calculs ---
+ {q:"Bien X : 1 K et 3 L. Bien Y : 2 K et 1 L. K = 1 000, L = 1 500. Où est le coude de la FPP ?", a:"400 X et 300 Y", w:["300 X et 400 Y","500 X et 250 Y","250 X et 500 Y"], e:"X + 2Y = 1 000 et 3X + Y = 1 500. On remplace X = 1 000 − 2Y : 3 000 − 6Y + Y = 1 500 → Y = 300, X = 400."},
+ {q:"Même exemple (X : 1 K + 3 L ; Y : 2 K + 1 L ; K = 1 000, L = 1 500). Combien de X au maximum ?", a:"500", w:["1 000","1 500","400"], e:"Le capital permet 1 000 X, le travail 1 500 ÷ 3 = 500 X. On garde le plus petit : 500."},
+ {q:"Même exemple. Après le coude, combien coûte 1 X en Y ?", a:"3 Y", w:["0,5 Y","2 Y","1/3 Y"], e:"Avant le coude, le capital bloque : 1/2 = 0,5 Y. Après, le travail bloque : 3/1 = 3 Y. Le coût augmente : FPP coudée."},
+ {q:"Même exemple. Le bien Y (2 K pour 1 L) est intensif en…", a:"Capital : un pays riche en capital l'exportera", w:["Travail : un pays riche en travail l'exportera","Rien : HOS ne parle que du travail","Capital : un pays riche en travail l'exportera"], e:"Y utilise plus de K que de L. HOS : on exporte le bien qui utilise le facteur abondant."},
+ {q:"Pourquoi la FPP de HOS a-t-elle un coude ?", a:"Deux facteurs limitent la production : chaque segment correspond à celui qui bloque", w:["Parce qu'il y a deux pays","Parce que le travail se déplace entre pays","Parce que les prix changent avec le temps"], e:"Un segment = le capital bloque, l'autre = le travail bloque."},
+ {q:"Selon HOS, pourquoi l'Inde exporte-t-elle du textile ?", a:"Son travail est abondant, donc bon marché", w:["Elle a une meilleure technologie textile","Elle a lancé le textile en premier","Ses consommateurs aiment la variété"], e:"Piège : HOS suppose les technologies IDENTIQUES. L'avantage vient des facteurs."},
+ {q:"La France (riche en capital) s'ouvre au commerce. Selon Stolper-Samuelson, la rémunération relative de ses ouvriers peu qualifiés…", a:"Baisse, car le travail est son facteur rare", w:["Augmente, car le travail est son facteur rare","Ne change pas","Augmente, car la France exporte du textile"], e:"Le commerce profite au facteur abondant (ici le capital) et pèse sur le facteur rare. Les rémunérations se rapprochent de celles des autres pays."},
+ {q:"Quelle hypothèse de HOS est critiquée quand on observe que les pays n'ont pas les mêmes machines ni les mêmes savoir-faire ?", a:"Les technologies identiques", w:["Le coût d'opportunité croissant","Les deux facteurs de production","Le libre-échange"], e:"C'est une limite de la carte HOS."},
+ {q:"(Culture) Leontief (1953) trouve que les États-Unis, riches en capital, exportent surtout des biens intensifs en travail. Ce résultat…", a:"Contredit HOS (paradoxe de Leontief)", w:["Confirme HOS","Confirme Vernon","N'a aucun lien avec le commerce"], e:"HOS prédisait l'inverse : c'est pour ça qu'on parle de paradoxe."},
+ // --- Reconnaître la théorie (cas inventés) ---
+ {q:"Les Pays-Bas vendent des tomates à l'Espagne et achètent des tomates espagnoles.", a:"Krugman : commerce intra-branche", w:["HOS : dotations factorielles","Ricardo : avantage comparatif","Vernon : cycle de vie"], e:"Même produit, échange croisé entre deux pays proches."},
+ {q:"Le Bangladesh, où la main-d'œuvre est très abondante et bon marché, exporte massivement des t-shirts.", a:"HOS", w:["Krugman","Vernon","Smith"], e:"Facteur abondant (travail) → exportation de biens intensifs en travail."},
+ {q:"La trottinette électrique, inventée en Californie, est aujourd'hui fabriquée en Chine et les États-Unis l'importent.", a:"Vernon, phase de déclin", w:["Vernon, phase de lancement","Krugman","HOS"], e:"Délocalisation vers les coûts bas, puis le pays d'origine importe."},
+ {q:"Un Airbus : ailes au Royaume-Uni, fuselage en Allemagne, assemblage final à Toulouse.", a:"Chaînes de valeur mondiales", w:["Krugman","Vernon","Ricardo"], e:"La fabrication d'un même produit est découpée entre plusieurs pays."},
+ {q:"Une avocate tape plus vite que son assistant, mais elle lui laisse la saisie des dossiers.", a:"Ricardo : avantage comparatif", w:["Smith : avantage absolu","HOS","Krugman"], e:"Elle est meilleure partout, mais son temps rapporte plus en plaidant : elle se spécialise là où son avantage est le plus grand."},
+ {q:"Une start-up française est la seule à vendre son robot ménager. Elle ne sait pas encore s'il va marcher.", a:"Vernon, phase de lancement", w:["Vernon, phase de maturité","Krugman","CVM"], e:"Lancement = monopole + risque maximum."},
+ {q:"Le produit est copié par des concurrents et l'entreprise ouvre une usine-filiale au Mexique.", a:"Vernon, phase de maturité", w:["Vernon, phase de croissance","Vernon, phase de déclin","HOS"], e:"Maturité = copies, concurrence, filiales. Le déclin, c'est la délocalisation pour chercher les coûts bas."},
+ {q:"Un casque Sony et un casque Bose, même prix, même qualité : tu choisis pour le design.", a:"Différenciation horizontale", w:["Différenciation verticale","Économies d'échelle","Avantage absolu"], e:"Horizontale = image, design → subjectif."},
+ {q:"Une Dacia et une Mercedes.", a:"Différenciation verticale", w:["Différenciation horizontale","Avantage comparatif","Dotations factorielles"], e:"Verticale = prix, qualité, gamme → objectif."},
+ // --- Krugman / CVM approfondi ---
+ {q:"Une usine a 1 000 000 € de coûts fixes et 100 € de coût par unité. Quel est le coût unitaire pour 100 000 unités ?", a:"110 €", w:["100 €","200 €","1 100 €"], e:"1 000 000 ÷ 100 000 = 10 € de fixe par unité + 100 € = 110 €. Pour 10 000 unités : 200 €. C'est l'économie d'échelle."},
+ {q:"Deux pays IDENTIQUES (mêmes facteurs, mêmes technologies). Selon Krugman, ils échangent quand même parce que…", a:"Les économies d'échelle poussent chacun à produire peu de modèles, et les consommateurs aiment la variété", w:["L'un a forcément un avantage comparatif","L'un a plus de capital que l'autre","Leurs produits sont à des phases différentes du cycle"], e:"C'est tout l'apport de Krugman : pas besoin de différences entre pays."},
+ {q:"La fusion de Peugeot et Fiat dans Stellantis illustre quelle conséquence du commerce intra-branche ?", a:"La concentration des entreprises", w:["La délocalisation","L'égalisation des salaires","La spécialisation selon le facteur abondant"], e:"Pour profiter des économies d'échelle, les entreprises grossissent et fusionnent."},
+ {q:"Un sous-traitant qui assemble des smartphones veut gagner plus. Selon la courbe du sourire, il doit…", a:"Se lancer dans la conception ou dans sa propre marque", w:["Assembler encore plus de téléphones","Baisser ses prix","Délocaliser l'assemblage"], e:"La valeur est au début (R&D, design) et à la fin (marketing, SAV), pas au milieu."},
+ {q:"Un iPhone assemblé en Chine compte dans les exportations chinoises, mais la Chine garde une petite part de sa valeur. Pourquoi ?", a:"L'assemblage est le bas de la courbe du sourire", w:["La Chine n'a pas d'avantage absolu","Le produit est en phase de lancement","Les technologies sont identiques"], e:"La valeur est captée par la conception (USA) et les composants high-tech."},
+ {q:"En 2021, des usines automobiles européennes s'arrêtent faute de puces électroniques venues d'Asie. Cela illustre…", a:"La fragilité et la dépendance des chaînes de valeur mondiales", w:["Le paradoxe de Leontief","La phase de lancement de Vernon","Les économies d'échelle"], e:"Si un maillon casse, toute la chaîne s'arrête → d'où les relocalisations."},
+ // --- Liens entre théories ---
+ {q:"Quelle association « théorie → problème qu'elle résout » est FAUSSE ?", a:"Vernon → un pays sans avantage absolu est exclu", w:["Ricardo → un pays sans avantage absolu est exclu","HOS → d'où viennent les avantages comparatifs","Krugman → le commerce entre pays semblables"], e:"Le problème « pays exclu » de Smith est résolu par Ricardo. Vernon résout le côté figé de l'avantage."},
+ {q:"Quelle théorie explique le MIEUX que les échanges France–Allemagne soient énormes alors que les deux pays se ressemblent ?", a:"Krugman", w:["HOS","Ricardo","Smith"], e:"Les classiques ont besoin de différences entre pays ; Krugman non."},
+ {q:"Laquelle de ces théories raisonne sur les entreprises et les consommateurs (micro) plutôt que sur les pays ?", a:"Krugman", w:["Ricardo","HOS","Smith"], e:"La carte Krugman : « raisonnement micro-économique »."},
+];
+
+document.getElementById("nbq").textContent = Q.length + QD.length;
+let P = Q, KEY = "revision-commerce-intl-vues";
+let N = 15;
 let tirage = [], i = 0, score = 0, erreurs = [];
 const box = document.getElementById("qz");
 const melange = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
@@ -369,11 +419,11 @@ const vues = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; }
 
 function nouvellePartie() {
   let deja = vues();
-  let neuves = melange(Q.map((_, k) => k).filter(k => !deja.includes(k)));
+  let neuves = melange(P.map((_, k) => k).filter(k => !deja.includes(k)));
   if (neuves.length < N) { // on a tout vu : on recommence un cycle
     const reste = neuves;
     deja = [];
-    neuves = reste.concat(melange(Q.map((_, k) => k).filter(k => !reste.includes(k))));
+    neuves = reste.concat(melange(P.map((_, k) => k).filter(k => !reste.includes(k))));
   }
   tirage = neuves.slice(0, N);
   localStorage.setItem(KEY, JSON.stringify(deja.concat(tirage)));
@@ -382,7 +432,7 @@ function nouvellePartie() {
 }
 
 function question() {
-  const item = Q[tirage[i]];
+  const item = P[tirage[i]];
   const opts = melange([item.a, ...item.w]);
   box.innerHTML = `
     <div class="muted">Question ${i + 1} / ${N} · Score : ${score}</div>
@@ -404,21 +454,26 @@ function repondre(b, item) {
 }
 
 function fin() {
-  const msg = score >= 13 ? "Excellent, c'est maîtrisé !" : score >= 10 ? "Bien, encore un petit effort." : score >= 7 ? "Moyen : relis la fiche puis refais un quiz." : "Relis bien la fiche avant de recommencer.";
+  const r = score / N;
+  const msg = r >= .85 ? "Excellent, c'est maîtrisé !" : r >= .65 ? "Bien, encore un petit effort." : r >= .45 ? "Moyen : relis la fiche puis refais un quiz." : "Relis bien la fiche avant de recommencer.";
   box.innerHTML = `
     <div class="score">${score} / ${N}</div>
     <p>${msg}</p>
     ${erreurs.length ? `<h3>À revoir</h3><ul class="recap">${erreurs.map(e => `<li><b>${e.q}</b><br>→ ${e.a}</li>`).join("")}</ul>` : ""}
-    <button class="btn" id="rejouer">Nouveau quiz (15 autres questions)</button>
-    <button class="btn ghost" id="reset">Remettre le compteur à zéro</button>`;
+    <button class="btn" id="rejouer">Rejouer</button>
+    <button class="btn ghost" id="reset">Remettre le compteur à zéro</button> <button class="btn ghost" id="menu">Changer de niveau</button>`;
   document.getElementById("rejouer").onclick = () => { nouvellePartie(); document.getElementById("quiz").scrollIntoView(); };
+  document.getElementById("menu").onclick = menu;
   document.getElementById("reset").onclick = () => { localStorage.removeItem(KEY); nouvellePartie(); };
 }
 
-box.innerHTML = `<p>Prêt ? Tu as déjà vu <b>${Math.min(vues().length, Q.length)}</b> questions sur ${Q.length}.</p><button class="btn" id="go">Commencer le quiz</button>`;
-document.getElementById("go").onclick = nouvellePartie;
-
-
+function menu() {
+  box.innerHTML = `<p>Choisis ton niveau :</p>
+  <div class="row"><button class="btn" id="goN">Normal · 15 questions du cours</button><button class="btn ko" id="goD">🔥 Difficile · 20 questions (calculs piégés, cas inventés)</button></div>`;
+  document.getElementById("goN").onclick = () => { P = Q; N = 15; KEY = "revision-commerce-intl-vues"; nouvellePartie(); };
+  document.getElementById("goD").onclick = () => { P = QD; N = 20; KEY = "revision-commerce-intl-difficile-vues"; nouvellePartie(); };
+}
+menu();
 // ---------- Flashcards adaptatives ----------
 const F=[
 ["Smith : auteur, date, livre ?","Adam Smith, 1776, La Richesse des nations"],
