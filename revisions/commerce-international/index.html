@@ -56,6 +56,16 @@
   .phrase{font-size:1.08rem;font-weight:600;background:var(--bg);border-radius:10px;padding:12px 14px;margin:6px 0 12px}
   .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
   @media(max-width:620px){td,th{padding:6px 7px;font-size:.9rem}}
+  .fc{min-height:170px;border:2px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;background:#fff;font-size:1.08rem}
+  .fc .rep{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-weight:600;color:var(--acc)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row .btn{flex:1}
+  .btn.ko{background:var(--ko)}.btn.okb{background:var(--ok)}
+  textarea{width:100%;min-height:160px;font:inherit;padding:12px;border:2px solid var(--line);border-radius:10px}
+  .kwlist span{display:inline-block;margin:3px;padding:4px 9px;border-radius:99px;font-size:.88rem}
+  .kwlist .y{background:var(--g)}.kwlist .n{background:var(--r)}
+  .enonce{background:var(--bg);border-radius:10px;padding:12px 14px;margin:10px 0}
+  .corr{display:none;margin-top:10px}.corr.on{display:block}
   .ok{background:var(--g);border-left:4px solid var(--ok);padding:10px 14px;border-radius:8px;margin:10px 0}
   .lim{display:block;color:var(--ko);font-size:.95rem}
   .story li{margin:10px 0}
@@ -81,6 +91,9 @@
   <a href="#cvm">CVM</a>
   <a href="#calculs">Calculs</a>
   <a href="#methode">Méthode</a>
+  <a href="#flash" class="quiz-link">Flashcards</a>
+  <a href="#exos" class="quiz-link">Exercices</a>
+  <a href="#blanche" class="quiz-link">Feuille blanche</a>
   <a href="#quiz" class="quiz-link">Quiz QCM</a>
 </nav>
 <div class="mode"><label><input type="checkbox" id="recite"> <b>Mode récitation</b> : cache les réponses, touche une case floue pour la révéler</label></div>
@@ -258,8 +271,30 @@
     <li><b>10 min</b> : raconte « l'histoire » (partie 2) à voix haute sans regarder.</li>
     <li><b>20 min</b> : active le <b>mode récitation</b> en haut. Pour chaque carte, récite la phrase, puis l'exemple, puis la limite, et touche pour vérifier.</li>
     <li><b>10 min</b> : refais les deux calculs sur une feuille blanche.</li>
+    <li><b>Ensuite</b> : flashcards jusqu'à tout vert, 2 exercices de chaque, 2 feuilles blanches.</li>
     <li><b>5 min</b> : fais le quiz. Le matin de l'éval : relis seulement le tableau et les phrases.</li>
   </ol>
+</section>
+
+<section id="flash">
+  <h2>🔁 Flashcards qui reviennent tant que tu rates</h2>
+  <p class="muted">Dis la réponse <b>dans ta tête</b> (ou à voix haute), touche la carte pour vérifier, puis sois honnête : une carte ratée revient 3 cartes plus loin, jusqu'à ce que tu la saches.</p>
+  <div id="fcz"></div>
+</section>
+
+<section id="exos">
+  <h2>🧮 Exercices avec des chiffres au hasard</h2>
+  <p class="muted">Fais-le sur une feuille, puis ouvre la correction. Un nouvel exercice à chaque clic, pour ne pas apprendre les chiffres par cœur.</p>
+  <h3>Ricardo</h3>
+  <div id="exR"></div>
+  <h3>HOS : la FPP coudée</h3>
+  <div id="exH"></div>
+</section>
+
+<section id="blanche">
+  <h2>📝 Feuille blanche</h2>
+  <p class="muted">Écris tout ce que tu sais sur la carte demandée (auteur, date, phrase, mots-clés, exemple, conséquences, limite), sans regarder. Puis compare.</p>
+  <div id="fb"></div>
 </section>
 
 <section id="quiz">
@@ -380,6 +415,132 @@ function fin() {
 
 box.innerHTML = `<p>Prêt ? Tu as déjà vu <b>${Math.min(vues().length, Q.length)}</b> questions sur ${Q.length}.</p><button class="btn" id="go">Commencer le quiz</button>`;
 document.getElementById("go").onclick = nouvellePartie;
+
+
+// ---------- Flashcards adaptatives ----------
+const F=[
+["Smith : auteur, date, livre ?","Adam Smith, 1776, La Richesse des nations"],
+["Smith : la phrase de la théorie ?","Un pays se spécialise là où il produit moins cher que les autres, et importe le reste"],
+["Smith : les mots-clés ?","Intérêts égoïstes, division du travail, spécialisation, DIT, libre-échange, richesse"],
+["Smith : la valeur travail ?","Le prix = le temps passé à produire"],
+["Smith : l'État minimum ?","Paix, pas de corruption, impôts bas"],
+["Smith : l'exemple ?","Portugal 30 h → 3 l de vin, Angleterre 30 h → 3 m de draps. Avant 2 l + 2 m, après 3 l + 3 m"],
+["Smith : les conséquences ?","Prix des importations ↓, pouvoir d'achat ↑, croissance, plus d'emploi"],
+["Smith : la limite ?","Un pays sans aucun avantage absolu est exclu de l'échange"],
+["Ricardo : auteur et date ?","David Ricardo, 1817"],
+["Ricardo : la phrase ?","Un pays se spécialise là où son coût d'opportunité est le plus faible : plus grand avantage ou plus petit désavantage"],
+["Ricardo : formule du coût d'opportunité de A ?","Heures pour A ÷ heures pour B"],
+["Ricardo : les 3 points à savoir ?","Valable pour toutes les nations ; contre-intuitif selon Samuelson ; fondement du libre-échange"],
+["Ricardo : l'exemple ?","Portugal drap 90 h, vin 80 h ; Angleterre drap 100 h, vin 120 h. L'Angleterre fait le drap (0,83 < 1,125), le Portugal le vin"],
+["Ricardo : les conséquences ?","Production mondiale ↑ et niveau de vie ↑ (UE → automobile, Chine → textile)"],
+["Ricardo : la limite ?","N'explique pas que la France et l'Allemagne fassent toutes deux des voitures"],
+["HOS : auteurs et dates ?","Heckscher, Ohlin, Samuelson, 1933–1940"],
+["HOS : la phrase ?","Un pays exporte les biens qui utilisent beaucoup le facteur dont il est abondamment doté"],
+["HOS : pays riche en L → ? Pays riche en K → ?","L : textile, habillement, assemblage. K : automobile, machines, high-tech"],
+["HOS : Stolper-Samuelson ?","1940 : les rémunérations des facteurs s'égalisent entre pays"],
+["HOS : l'exemple ?","L'Inde et la Chine, riches en main-d'œuvre, exportent des biens intensifs en travail"],
+["HOS : les conséquences ?","FPP coudée, coût d'opportunité croissant, gains à l'échange"],
+["HOS : les limites ?","Technologies supposées identiques ; ignore multinationales et CVM ; explique mal France–Allemagne"],
+["Ricardo vs HOS : la FPP ?","Ricardo : coût constant, FPP droite. HOS : coût croissant, FPP coudée"],
+["Vernon : auteur et date ?","Raymond Vernon, 1966"],
+["Vernon : la phrase ?","La production se déplace selon l'âge du produit : innovation au pays d'origine, puis exportation, filiales, délocalisation"],
+["Vernon : les 4 phases ?","Lancement (monopole, risque max) → croissance (exportations) → maturité (filiales, copies, concurrence) → déclin (délocalisation)"],
+["Vernon : l'exemple ?","Le PC : USA (Apple, IBM, HP) → Europe et Japon → usines en Irlande → Taïwan et Chine (Foxconn, Lenovo)"],
+["Vernon : les conséquences ?","L'innovation reste aux USA, le volume part vers les PED ou les PECO"],
+["Vernon : l'apport ?","L'avantage d'un pays n'est plus figé, il évolue dans le temps"],
+["Krugman : auteur et date ?","Paul Krugman, années 1970"],
+["Krugman : la phrase ?","Des pays proches échangent des produits de la même branche, différenciés, grâce aux économies d'échelle"],
+["Krugman : les mots-clés ?","Demande similaire, différenciation, économies d'échelle, échange croisé"],
+["Différenciation horizontale / verticale ?","Horizontale : image, design → subjective. Verticale : prix, qualité, gamme → objective"],
+["Économies d'échelle ?","Le coût unitaire baisse quand le volume augmente"],
+["Krugman : l'exemple ?","La France vend des Renault à l'Allemagne, l'Allemagne vend des Volkswagen à la France"],
+["Krugman : les conséquences ?","Concentration des entreprises, plus de variété pour les consommateurs"],
+["Krugman : l'apport ?","Explique le commerce entre pays semblables (limite des classiques)"],
+["CVM : la phrase ?","La production d'un bien est découpée en étapes dans plusieurs pays : on échange des tâches et des pièces"],
+["CVM : la courbe du sourire ?","Beaucoup de valeur au début (R&D, design) et à la fin (marketing, SAV), peu au milieu (assemblage)"],
+["CVM : exemple et limite ?","L'iPhone. Limite : chaîne fragile en cas de crise (Covid) → relocalisations"],
+["L'ordre des 6 théories ?","Smith → Ricardo → HOS → Vernon → Krugman → CVM (« Sans Rire, Hugo Va Kiffer Ça »)"],
+["Classiques vs contemporaines ?","Classiques (Smith, Ricardo, HOS) : échange entre pays différents. Contemporaines (Vernon, Krugman, CVM) : répondent à leurs limites"]
+];
+const fz=document.getElementById("fcz");let file=[],sues=new Set(),ratees=new Set();
+function fcStart(){file=melange(F.map((_,k)=>k));sues=new Set();ratees=new Set();fcShow(false)}
+function fcShow(retour){
+  if(!file.length){fz.innerHTML=`<div class="score">🎉 ${F.length} / ${F.length}</div><p>Tout est su ! ${ratees.size?`Tu avais raté ${ratees.size} carte(s) au début : refais un tour demain matin.`:""}</p><button class="btn" id="fcR">Recommencer</button>`;document.getElementById("fcR").onclick=fcStart;return}
+  const k=file[0],c=F[k];
+  fz.innerHTML=`<div class="muted">Sues : ${sues.size} / ${F.length} · reste ${file.length} carte(s) à passer</div><div class="bar"><i style="width:${sues.size/F.length*100}%"></i></div>
+  <div class="fc" id="fcc"><div>${c[0]}</div>${retour?`<div class="rep">${c[1]}</div>`:`<div class="muted" style="margin-top:10px">touche pour retourner</div>`}</div>
+  ${retour?`<div class="row" style="margin-top:12px"><button class="btn ko" id="fcK">❌ Raté</button><button class="btn okb" id="fcO">✅ Je savais</button></div>`:""}`;
+  if(!retour)document.getElementById("fcc").onclick=()=>fcShow(true);
+  else{document.getElementById("fcK").onclick=()=>{ratees.add(k);file.shift();file.splice(Math.min(3,file.length),0,k);fcShow(false)};
+       document.getElementById("fcO").onclick=()=>{file.shift();sues.add(k);fcShow(false)}}
+}
+fz.innerHTML=`<p>${F.length} cartes.</p><button class="btn" id="fcG">Commencer les flashcards</button>`;document.getElementById("fcG").onclick=fcStart;
+
+// ---------- Exercices ----------
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const nb=x=>(Math.round(x*100)/100).toString().replace(".",",");
+const PAIRES=[["France","Brésil","voitures","café"],["Allemagne","Inde","machines","textile"],["Japon","Maroc","ordinateurs","tomates"],["Italie","Vietnam","vin","riz"],["Espagne","Chine","huile","jouets"]];
+function exR(){
+  const [p1,p2,A,B]=PAIRES[rnd(0,PAIRES.length-1)];let a1,b1,a2,b2;
+  do{a1=rnd(1,9);b1=rnd(1,9);a2=rnd(1,9);b2=rnd(1,9)}while(a1/b1===a2/b2);
+  const L1=rnd(2,10)*100,L2=rnd(2,10)*100,c1=a1/b1,c2=a2/b2,spA=c1<c2?p1:p2,spB=c1<c2?p2:p1;
+  const abs=(x,y,n1,n2)=>x<y?n1:x>y?n2:"égalité";
+  document.getElementById("exR").innerHTML=`<div class="enonce">Heures de travail pour produire 1 unité :<br>
+  <b>${p1}</b> : ${A} ${a1} h, ${B} ${b1} h, avec ${L1} h de travail.<br><b>${p2}</b> : ${A} ${a2} h, ${B} ${b2} h, avec ${L2} h de travail.<br><br>
+  1. Qui a l'avantage absolu dans chaque bien ? 2. Calcule le coût d'opportunité de 1 ${A} dans chaque pays. 3. Qui se spécialise dans quoi ? 4. Donne les maximums de la FPP de chaque pays. 5. Entre quelles bornes le prix de 1 ${A} (en ${B}) doit-il être ?</div>
+  <div class="row"><button class="btn" id="rC">Voir la correction</button><button class="btn ghost" id="rN">Nouvel exercice</button></div>
+  <div class="corr" id="rCo"><ol>
+  <li>Avantage absolu (le moins d'heures) : en ${A} → <b>${abs(a1,a2,p1,p2)}</b> (${a1} h contre ${a2} h) ; en ${B} → <b>${abs(b1,b2,p1,p2)}</b> (${b1} h contre ${b2} h).</li>
+  <li>Coût d'opportunité de 1 ${A} = heures ${A} ÷ heures ${B} : ${p1} = ${a1}/${b1} = <b>${nb(c1)}</b> ${B} ; ${p2} = ${a2}/${b2} = <b>${nb(c2)}</b> ${B}.</li>
+  <li>Le plus petit coût gagne : <b>${spA}</b> se spécialise en ${A}, <b>${spB}</b> en ${B}.</li>
+  <li>FPP ${p1} : ${L1}/${a1} = <b>${nb(L1/a1)}</b> ${A} max, ou ${L1}/${b1} = <b>${nb(L1/b1)}</b> ${B} max. FPP ${p2} : ${L2}/${a2} = <b>${nb(L2/a2)}</b> ${A}, ou ${L2}/${b2} = <b>${nb(L2/b2)}</b> ${B}.</li>
+  <li>Le prix de 1 ${A} doit être <b>entre ${nb(Math.min(c1,c2))} et ${nb(Math.max(c1,c2))}</b> ${B} : les deux pays gagnent.</li></ol></div>`;
+  document.getElementById("rC").onclick=()=>document.getElementById("rCo").classList.toggle("on");
+  document.getElementById("rN").onclick=exR;
+}
+const BIENS=[["vêtements","nourriture"],["téléphones","blé"],["meubles","fruits"],["vélos","lait"]];
+function exH(){
+  const [X,Y]=BIENS[rnd(0,BIENS.length-1)];let kx,lx,ky,ly;
+  do{kx=rnd(1,4);lx=rnd(1,4);ky=rnd(1,4);ly=rnd(1,4)}while(kx*ly===ky*lx);
+  const x0=rnd(4,16)*50,y0=rnd(4,16)*50,K=kx*x0+ky*y0,L=lx*x0+ly*y0;
+  const yK=K/ky,yL=L/ly,first=yK<yL?"K":"L";
+  const coK=kx/ky,coL=lx/ly,co1=first==="K"?coK:coL,co2=first==="K"?coL:coK;
+  const nm=f=>f==="K"?"le capital":"le travail",oth=first==="K"?"L":"K";
+  document.getElementById("exH").innerHTML=`<div class="enonce">1 unité de <b>${X}</b> demande ${kx} K et ${lx} L. 1 unité de <b>${Y}</b> demande ${ky} K et ${ly} L.<br>Le pays dispose de <b>K = ${K}</b> et <b>L = ${L}</b>.<br><br>
+  1. Écris les deux contraintes. 2. Trouve le coude de la FPP. 3. Quel facteur bloque avant le coude, et quel est le coût d'opportunité de 1 ${X} ? 4. Et après le coude ?</div>
+  <div class="row"><button class="btn" id="hC">Voir la correction</button><button class="btn ghost" id="hN">Nouvel exercice</button></div>
+  <div class="corr" id="hCo"><ol>
+  <li>Capital : ${kx}Q<sub>${X[0]}</sub> + ${ky}Q<sub>${Y[0]}</sub> ≤ ${K}. Travail : ${lx}Q<sub>${X[0]}</sub> + ${ly}Q<sub>${Y[0]}</sub> ≤ ${L}.</li>
+  <li>On résout les deux équations ensemble (on multiplie l'une pour éliminer un bien, puis on soustrait) : <b>coude = (${x0} ${X} ; ${y0} ${Y})</b>. Vérif : ${kx}×${x0} + ${ky}×${y0} = ${K} ✓ et ${lx}×${x0} + ${ly}×${y0} = ${L} ✓.</li>
+  <li>Sur l'axe ${Y} : K permet ${nb(yK)}, L permet ${nb(yL)} → c'est <b>${nm(first)}</b> qui bloque avant le coude. Coût d'opportunité de 1 ${X} = <b>${nb(co1)}</b> ${Y}.</li>
+  <li>Après le coude, c'est <b>${nm(oth)}</b> qui bloque : 1 ${X} coûte <b>${nb(co2)}</b> ${Y}. ${co2>co1?"Le coût augmente : c'est la FPP coudée de HOS.":"⚠️ Ici le coût baisse : dans le cours, l'axe et l'ordre sont choisis pour que le coût augmente."}</li></ol></div>`;
+  document.getElementById("hC").onclick=()=>document.getElementById("hCo").classList.toggle("on");
+  document.getElementById("hN").onclick=exH;
+}
+exR();exH();
+
+// ---------- Feuille blanche ----------
+const FB={smith:["Smith","Smith","1776","richesse des nations","avantage absolu","moins cher","division du travail","specialisation","libre-echange","valeur travail","etat minimum","portugal","pouvoir d'achat","exclu"],
+ricardo:["Ricardo","Ricardo","1817","avantage comparatif","cout d'opportunite","plus faible","desavantage","toutes les nations","samuelson","libre-echange","portugal","drap","niveau de vie","allemagne"],
+hos:["HOS","Heckscher","Ohlin","Samuelson","facteur","abondant","travail","capital","stolper","egalis","inde","coude","technolog","multinationales"],
+vernon:["Vernon","Vernon","1966","age du produit","lancement","croissance","maturite","declin","exportation","filiales","delocalisation","monopole","pc","fige"],
+krugman:["Krugman","Krugman","1970","intra-branche","differenci","horizontale","verticale","economies d'echelle","demande similaire","renault","volkswagen","variete","concentration","pays semblables"],
+cvm:["CVM (chaînes de valeur mondiales)","chaine","decoup","taches","multinationales","biens intermediaires","sourire","assemblage","design","marketing","iphone","covid","relocalis"]};
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/’/g,"'");
+function fbNew(){
+  const ids=Object.keys(FB),id=ids[rnd(0,ids.length-1)],[nom,...kw]=FB[id];
+  document.getElementById("fb").innerHTML=`<div class="enonce">Récite la carte <b>${nom}</b> : auteur, date, phrase, mots-clés, exemple, conséquences, limite ou apport.</div>
+  <textarea id="fbT" placeholder="Écris de tête ici…"></textarea>
+  <div class="row"><button class="btn" id="fbV">Vérifier</button><button class="btn ghost" id="fbN">Une autre carte</button></div><div id="fbR"></div>`;
+  document.getElementById("fbN").onclick=fbNew;
+  document.getElementById("fbV").onclick=()=>{
+    const t=norm(document.getElementById("fbT").value),ok=kw.filter(k=>t.includes(norm(k)));
+    document.getElementById("fbR").innerHTML=`<p style="margin-top:12px"><b>${ok.length} / ${kw.length}</b> éléments clés trouvés${ok.length>=kw.length-2?" : très bien !":ok.length>=kw.length/2?" : pas mal, complète.":" : relis la carte et recommence."}</p>
+    <div class="kwlist">${kw.map(k=>`<span class="${ok.includes(k)?"y":"n"}">${ok.includes(k)?"✓":"✗"} ${k}</span>`).join("")}</div>
+    <p class="muted">Les ✗ sont ce qui manque (sans accents). Compare avec la carte complète :</p>${document.getElementById(id).innerHTML.replace(/<h2[\s\S]*?<\/h2>/,"")}`;
+  };
+}
+fbNew();
 
 const cb=document.getElementById("recite");
 cb.checked=localStorage.getItem("ci-recite")==="1"; document.body.classList.toggle("recite",cb.checked);
