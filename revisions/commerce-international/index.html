@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fiche de révision : Commerce international</title>
+<style>
+  :root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5d6670;--line:#e4e0d8;--acc:#3b5bdb;--ok:#2b8a3e;--ko:#c92a2a;--hl:#fff3bf;--g:#d3f9d8;--r:#ffe3e3;--b:#d0ebff}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--ink);color:#fff;padding:28px 20px}
+  header h1{margin:0;font-size:1.6rem}
+  header p{margin:6px 0 0;opacity:.8}
+  nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:8px 12px}
+  nav a{display:inline-block;margin-right:6px;padding:6px 10px;border-radius:999px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:.88rem}
+  nav a.quiz-link{background:var(--acc);color:#fff}
+  main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+  h2{margin:0 0 12px;font-size:1.25rem;color:var(--acc)}
+  h3{margin:18px 0 6px;font-size:1.05rem}
+  ul{margin:6px 0;padding-left:22px}
+  li{margin:3px 0}
+  .def{background:var(--hl);border-left:4px solid #f08c00;padding:10px 14px;border-radius:8px;margin:10px 0}
+  .warn{background:var(--r);border-left:4px solid var(--ko);padding:10px 14px;border-radius:8px;margin:10px 0}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .box{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .box h4{margin:0 0 6px}
+  .steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .steps span{background:var(--b);padding:6px 10px;border-radius:8px;font-size:.92rem}
+  table{width:100%;border-collapse:collapse;margin:8px 0}
+  td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--bg)}
+  .hat{display:inline-block;width:14px;height:14px;border-radius:50%;border:1px solid #999;vertical-align:-2px;margin-right:6px}
+  .tag{font-size:.8rem;color:var(--muted)}
+  /* Quiz */
+  #quiz .bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin:8px 0 16px}
+  #quiz .bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+  .q{font-weight:600;font-size:1.08rem;margin:6px 0 12px}
+  .opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;font:inherit;cursor:pointer}
+  .opt:hover:not(:disabled){border-color:var(--acc)}
+  .opt.good{border-color:var(--ok);background:var(--g)}
+  .opt.bad{border-color:var(--ko);background:var(--r)}
+  .opt:disabled{cursor:default}
+  .expl{margin-top:10px;padding:10px 14px;border-radius:8px;background:var(--bg);font-size:.95rem}
+  .btn{display:inline-block;margin-top:14px;padding:11px 18px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  .btn.ghost{background:var(--bg);color:var(--ink)}
+  .score{font-size:2.4rem;font-weight:700;margin:6px 0}
+  .recap li{margin:8px 0}
+  .muted{color:var(--muted);font-size:.9rem}
+  @media(max-width:620px){.two{grid-template-columns:1fr}section{padding:16px}}
+
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .carte{border-left:8px solid var(--k)}
+  .carte h2{color:var(--ink)}
+  .phrase{font-size:1.08rem;font-weight:600;background:var(--bg);border-radius:10px;padding:12px 14px;margin:6px 0 12px}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  @media(max-width:620px){td,th{padding:6px 7px;font-size:.9rem}}
+  .ok{background:var(--g);border-left:4px solid var(--ok);padding:10px 14px;border-radius:8px;margin:10px 0}
+  .lim{display:block;color:var(--ko);font-size:.95rem}
+  .story li{margin:10px 0}
+  .graph{width:100%;max-width:420px;display:block;margin:12px auto}
+  .mode{position:sticky;top:46px;z-index:4;background:#fff8db;border-bottom:1px solid var(--line);padding:8px 16px;font-size:.92rem;text-align:center}
+  body.recite .c{filter:blur(6px);background:#e9ecef;border-radius:6px;cursor:pointer;user-select:none;transition:filter .2s}
+  body.recite .c.vu{filter:none;background:var(--hl)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Commerce international</h1>
+  <p>Fiche par cœur (R3.05) : 6 théories, 2 calculs, mode récitation + quiz</p>
+</header>
+<nav>
+  <a href="#ordre">1. L'ordre</a>
+  <a href="#histoire">2. L'histoire</a>
+  <a href="#smith">Smith</a>
+  <a href="#ricardo">Ricardo</a>
+  <a href="#hos">HOS</a>
+  <a href="#vernon">Vernon</a>
+  <a href="#krugman">Krugman</a>
+  <a href="#cvm">CVM</a>
+  <a href="#calculs">Calculs</a>
+  <a href="#methode">Méthode</a>
+  <a href="#quiz" class="quiz-link">Quiz QCM</a>
+</nav>
+<div class="mode"><label><input type="checkbox" id="recite"> <b>Mode récitation</b> : cache les réponses, touche une case floue pour la révéler</label></div>
+<main>
+
+<section id="ordre">
+  <h2>1. L'ordre des 6 théories</h2>
+  <div class="def">Phrase pour retenir l'ordre : <b>« Sans Rire, Hugo Va Kiffer Ça »</b> → Smith, Ricardo, HOS, Vernon, Krugman, CVM</div>
+  <div class="scroll"><table>
+    <tr><th></th><th>Théorie</th><th>Auteur</th><th>Date</th><th>En 3 mots</th></tr>
+    <tr><td><span class="dot" style="background:#f08c00"></span><b>S</b></td><td>Avantage absolu</td><td><span class="c">Adam Smith</span></td><td><span class="c">1776</span></td><td><span class="c">produire moins cher</span></td></tr>
+    <tr><td><span class="dot" style="background:#e64980"></span><b>R</b></td><td>Avantage comparatif</td><td><span class="c">David Ricardo</span></td><td><span class="c">1817</span></td><td><span class="c">coût d'opportunité</span></td></tr>
+    <tr><td><span class="dot" style="background:#7048e8"></span><b>H</b></td><td>Dotations factorielles</td><td><span class="c">Heckscher, Ohlin, Samuelson</span></td><td><span class="c">1933–1940</span></td><td><span class="c">facteur abondant</span></td></tr>
+    <tr><td><span class="dot" style="background:#1c7ed6"></span><b>V</b></td><td>Cycle de vie du produit</td><td><span class="c">Raymond Vernon</span></td><td><span class="c">1966</span></td><td><span class="c">l'âge du produit</span></td></tr>
+    <tr><td><span class="dot" style="background:#2b8a3e"></span><b>K</b></td><td>Commerce intra-branche</td><td><span class="c">Paul Krugman</span></td><td><span class="c">années 1970</span></td><td><span class="c">pays semblables</span></td></tr>
+    <tr><td><span class="dot" style="background:#e8b400"></span><b>Ç</b></td><td>Chaînes de valeur mondiales</td><td><span class="c">(CVM)</span></td><td><span class="c">années 1990–2000</span></td><td><span class="c">production découpée</span></td></tr>
+  </table></div>
+  <p>Les 3 <b>classiques</b> (Smith, Ricardo, HOS) expliquent l'échange entre pays <b>différents</b>. Les 3 <b>contemporaines</b> (Vernon, Krugman, CVM) répondent à leurs limites.</p>
+</section>
+
+<section id="histoire">
+  <h2>2. L'histoire qui relie tout</h2>
+  <p class="muted">Chaque théorie répond à la limite de la précédente. Raconte-la à voix haute sans regarder.</p>
+  <ol class="story">
+    <li><b>Smith</b> : chacun fait ce qu'il produit moins cher. <span class="lim">Problème : <span class="c">un pays meilleur en rien est exclu de l'échange.</span></span></li>
+    <li><b>Ricardo</b> répond : <span class="c">même ce pays gagne, s'il se spécialise là où il est le moins mauvais.</span> <span class="lim">Problème : <span class="c">d'où viennent ces avantages ?</span></span></li>
+    <li><b>HOS</b> répond : <span class="c">des facteurs que le pays possède, travail (L) ou capital (K).</span> <span class="lim">Problème : <span class="c">tout est figé, et France–Allemagne ne devraient pas échanger.</span></span></li>
+    <li><b>Vernon</b> répond au côté figé : <span class="c">l'avantage change avec l'âge du produit.</span></li>
+    <li><b>Krugman</b> répond au cas France–Allemagne : <span class="c">des pays semblables échangent des produits différenciés.</span></li>
+    <li><b>CVM</b> répond à « HOS ignore les multinationales » : <span class="c">la production d'un même produit est découpée entre plusieurs pays.</span></li>
+  </ol>
+</section>
+
+<section id="smith" class="carte" style="--k:#f08c00">
+  <h2>🟠 Smith · avantage absolu · 1776</h2>
+  <div class="phrase c">« Un pays se spécialise là où il produit moins cher que les autres, et importe le reste. »</div>
+  <p class="kw"><b>Mots-clés :</b> <span class="c">intérêts égoïstes · division du travail · spécialisation · DIT · libre-échange · richesse</span></p>
+  <ul>
+    <li>Livre : <span class="c"><i>La Richesse des nations</i> (1776)</span></li>
+    <li>Valeur travail : <span class="c">le prix = le temps passé à produire</span></li>
+    <li>Avantage absolu = <span class="c">un avantage de coût ; efficient = consomme moins de ressources</span></li>
+    <li>État minimum : <span class="c">paix, pas de corruption, impôts bas</span></li>
+  </ul>
+  <div class="two">
+    <div class="box"><h4>Exemple</h4><span class="c">Portugal : 30 h → 3 l de vin. Angleterre : 30 h → 3 m de draps. Avant : 2 l + 2 m au total. Après spécialisation : <b>3 l + 3 m</b>.</span></div>
+    <div class="box"><h4>Conséquences</h4><span class="c">Prix des importations ↓, pouvoir d'achat ↑, croissance, plus d'emploi.</span></div>
+  </div>
+  <div class="warn"><b>Limite :</b> <span class="c">un pays sans aucun avantage absolu est exclu de l'échange.</span></div>
+</section>
+
+<section id="ricardo" class="carte" style="--k:#e64980">
+  <h2>🌸 Ricardo · avantage comparatif · 1817</h2>
+  <div class="phrase c">« Un pays se spécialise là où son coût d'opportunité est le plus faible : son plus grand avantage ou son plus petit désavantage. »</div>
+  <p class="kw"><b>Mots-clés :</b> <span class="c">coût d'opportunité · avantage comparatif · spécialisation · tout le monde gagne</span></p>
+  <ul>
+    <li>Coût d'opportunité de A = <span class="c">heures pour A ÷ heures pour B</span></li>
+    <li><span class="c">Valable pour toutes les nations</span></li>
+    <li><span class="c">Contre-intuitif selon Samuelson</span></li>
+    <li><span class="c">Fondement du libre-échange</span></li>
+  </ul>
+  <div class="two">
+    <div class="box"><h4>Exemple</h4><span class="c">Portugal : drap 90 h, vin 80 h. Angleterre : drap 100 h, vin 120 h. Le Portugal est meilleur partout, mais l'Angleterre fait le drap (100/120 = <b>0,83</b> &lt; 90/80 = <b>1,125</b>) et le Portugal le vin.</span></div>
+    <div class="box"><h4>Conséquences</h4><span class="c">Production mondiale ↑ et niveau de vie ↑. Aujourd'hui : UE → automobile, Chine → textile.</span></div>
+  </div>
+  <div class="warn"><b>Limite :</b> <span class="c">n'explique pas que la France et l'Allemagne fassent toutes les deux des voitures.</span></div>
+</section>
+
+<section id="hos" class="carte" style="--k:#7048e8">
+  <h2>🟣 HOS · dotations factorielles · 1933–1940</h2>
+  <div class="phrase c">« Un pays exporte les biens qui utilisent beaucoup le facteur dont il est abondamment doté. »</div>
+  <p class="kw"><b>Mots-clés :</b> <span class="c">travail L · capital K · facteur abondant · bon marché · exportation</span></p>
+  <ul>
+    <li><span class="c">Explique d'où viennent les avantages comparatifs</span></li>
+    <li>Riche en <b>L</b> : <span class="c">textile, habillement, assemblage</span></li>
+    <li>Riche en <b>K</b> : <span class="c">automobile, machines, high-tech</span></li>
+    <li>Stolper-Samuelson (1940) : <span class="c">les rémunérations des facteurs s'égalisent entre pays</span></li>
+  </ul>
+  <div class="two">
+    <div class="box"><h4>Exemple</h4><span class="c">L'Inde et la Chine, riches en main-d'œuvre, exportent des biens intensifs en travail grâce à un avantage de coût.</span></div>
+    <div class="box"><h4>Conséquences</h4><span class="c">FPP coudée, coût d'opportunité croissant, gains à l'échange.</span></div>
+  </div>
+  <div class="warn"><b>Limites :</b> <span class="c">technologies supposées identiques ; ignore les multinationales et les CVM ; explique mal France–Allemagne.</span></div>
+</section>
+
+<section id="vernon" class="carte" style="--k:#1c7ed6">
+  <h2>🔵 Vernon · cycle de vie du produit · 1966</h2>
+  <div class="phrase c">« La production se déplace selon l'âge du produit : innovation au pays d'origine, puis exportation, filiales, délocalisation. »</div>
+  <table>
+    <tr><th>Phase</th><th>Ce qui se passe</th></tr>
+    <tr><td><b>1. Lancement</b></td><td><span class="c">monopole, risque maximum, production au pays d'origine</span></td></tr>
+    <tr><td><b>2. Croissance</b></td><td><span class="c">exportations</span></td></tr>
+    <tr><td><b>3. Maturité</b></td><td><span class="c">filiales à l'étranger, copies, concurrence, différenciation</span></td></tr>
+    <tr><td><b>4. Déclin</b></td><td><span class="c">délocalisation, recherche des coûts bas</span></td></tr>
+  </table>
+  <div class="two">
+    <div class="box"><h4>Exemple : le PC</h4><span class="c">Lancé aux USA (Apple, IBM, HP) → exporté en Europe et au Japon → usines en Irlande → production à Taïwan et en Chine (Foxconn, Lenovo).</span></div>
+    <div class="box"><h4>Conséquences</h4><span class="c">L'innovation reste aux USA, le volume part vers les PED ou les PECO.</span></div>
+  </div>
+  <div class="ok"><b>Apport :</b> <span class="c">l'avantage d'un pays n'est plus figé, il évolue dans le temps (diffusion des innovations).</span></div>
+</section>
+
+<section id="krugman" class="carte" style="--k:#2b8a3e">
+  <h2>🟢 Krugman · commerce intra-branche · années 1970</h2>
+  <div class="phrase c">« Des pays proches échangent des produits de la même branche, différenciés, grâce aux économies d'échelle. »</div>
+  <p class="kw"><b>Mots-clés :</b> <span class="c">demande similaire · différenciation · économies d'échelle · échange croisé</span></p>
+  <ul>
+    <li>Différenciation <b>horizontale</b> : <span class="c">même service, image, design → subjective</span></li>
+    <li>Différenciation <b>verticale</b> : <span class="c">prix, qualité, gamme → objective</span></li>
+    <li>Économies d'échelle : <span class="c">le coût unitaire baisse quand le volume augmente</span></li>
+    <li><span class="c">Raisonnement microéconomique</span></li>
+  </ul>
+  <div class="two">
+    <div class="box"><h4>Exemple</h4><span class="c">La France vend des Renault à l'Allemagne, l'Allemagne vend des Volkswagen à la France.</span></div>
+    <div class="box"><h4>Conséquences</h4><span class="c">Concentration des entreprises, plus de variété pour les consommateurs.</span></div>
+  </div>
+  <div class="ok"><b>Apport :</b> <span class="c">explique le commerce entre pays semblables, la limite des classiques.</span></div>
+</section>
+
+<section id="cvm" class="carte" style="--k:#e8b400">
+  <h2>🟡 CVM · chaînes de valeur mondiales · années 1990–2000</h2>
+  <p class="muted">⚠️ Cette carte n'était pas dans la page copiée : vérifie-la dans ton support de cours.</p>
+  <div class="phrase c">« La production d'un bien est découpée en étapes réparties dans plusieurs pays : on échange des tâches et des pièces, plus seulement des produits finis. »</div>
+  <p class="kw"><b>Mots-clés :</b> <span class="c">fragmentation · DIPP (décomposition internationale du processus productif) · biens intermédiaires · firmes multinationales · commerce de tâches</span></p>
+  <ul>
+    <li>Courbe du sourire : <span class="c">beaucoup de valeur au début (R&amp;D, design) et à la fin (marketing, SAV), peu au milieu (assemblage)</span></li>
+  </ul>
+  <div class="two">
+    <div class="box"><h4>Exemple</h4><span class="c">L'iPhone : conçu aux USA, composants du Japon, de Corée et de Taïwan, assemblé en Chine.</span></div>
+    <div class="box"><h4>Conséquences</h4><span class="c">Coûts ↓, pays dépendants les uns des autres, les PED entrent dans le commerce mondial par l'assemblage.</span></div>
+  </div>
+  <div class="warn"><b>Limites :</b> <span class="c">chaîne fragile en cas de crise (pénuries pendant le Covid) → relocalisations.</span></div>
+</section>
+
+<section id="calculs">
+  <h2>Les calculs à savoir faire</h2>
+  <h3>Ricardo en 6 étapes</h3>
+  <p class="muted">Domestique : fromage 2 h, vin 1 h, 1 000 h. Étranger : fromage 2 h, vin 4 h, 800 h.</p>
+  <ol>
+    <li>Coût d'opportunité du fromage = heures fromage ÷ heures vin : <span class="c">Domestique 2/1 = <b>2</b> vins ; Étranger 2/4 = <b>0,5</b> vin</span></li>
+    <li>Qui a l'avantage comparatif ? <span class="c">le plus petit → l'Étranger fait le fromage, le Domestique le vin</span></li>
+    <li>Avantage absolu ? <span class="c">celui qui met le moins d'heures : égalité en fromage, Domestique en vin</span></li>
+    <li>FPP Domestique (heures ÷ heures par unité) : <span class="c">500 fromages ou 1 000 vins</span></li>
+    <li>FPP Étranger : <span class="c">400 fromages ou 200 vins</span></li>
+    <li>Prix d'échange où tout le monde gagne : <span class="c">entre les deux coûts, entre 0,5 et 2</span></li>
+  </ol>
+  <div class="def">Phrase réflexe : <b>« On divise les heures, le plus petit gagne, le prix est entre les deux. »</b></div>
+
+  <h3>HOS : trouver le coude</h3>
+  <p class="muted">Vêtement : 2 K + 2 L. Nourriture : 3 K + 1 L. K = 3 000, L = 2 000.</p>
+  <ol>
+    <li>Contraintes : <span class="c">capital 2QV + 3QN ≤ 3 000 ; travail 2QV + QN ≤ 2 000</span></li>
+    <li>On soustrait : <span class="c">2QN = 1 000 → QN = 500 et QV = 750 → coude (750 ; 500)</span></li>
+    <li>Avant le coude : <span class="c">le capital bloque, 1 vêtement coûte 2/3 de nourriture</span></li>
+    <li>Après le coude : <span class="c">le travail bloque, 1 vêtement coûte 2 nourritures</span></li>
+  </ol>
+  <svg viewBox="0 0 320 240" class="graph" role="img" aria-label="FPP coudée">
+    <line x1="40" y1="200" x2="300" y2="200" stroke="#333"/><line x1="40" y1="200" x2="40" y2="20" stroke="#333"/>
+    <polyline points="40,40 220,120 280,200" fill="none" stroke="#7048e8" stroke-width="3"/>
+    <circle cx="220" cy="120" r="5" fill="#7048e8"/>
+    <text x="226" y="114" font-size="12">coude (750 ; 500)</text>
+    <text x="100" y="70" font-size="12" fill="#7048e8">pente 2/3 (K bloque)</text>
+    <text x="250" y="165" font-size="12" fill="#7048e8">pente 2</text>
+    <text x="8" y="44" font-size="11">1000</text><text x="268" y="216" font-size="11">1000</text>
+    <text x="200" y="232" font-size="12">Vêtements →</text><text x="2" y="14" font-size="12">↑ Nourriture</text>
+  </svg>
+  <div class="two">
+    <div class="box"><h4>Ricardo</h4><span class="c">coût d'opportunité <b>constant</b>, FPP <b>droite</b></span></div>
+    <div class="box"><h4>HOS</h4><span class="c">coût d'opportunité <b>croissant</b>, FPP <b>coudée</b></span></div>
+  </div>
+</section>
+
+<section id="methode">
+  <h2>Comment l'apprendre (≈ 45 min)</h2>
+  <ol>
+    <li><b>10 min</b> : raconte « l'histoire » (partie 2) à voix haute sans regarder.</li>
+    <li><b>20 min</b> : active le <b>mode récitation</b> en haut. Pour chaque carte, récite la phrase, puis l'exemple, puis la limite, et touche pour vérifier.</li>
+    <li><b>10 min</b> : refais les deux calculs sur une feuille blanche.</li>
+    <li><b>5 min</b> : fais le quiz. Le matin de l'éval : relis seulement le tableau et les phrases.</li>
+  </ol>
+</section>
+
+<section id="quiz">
+  <h2>Quiz : 15 questions</h2>
+  <p class="muted"><span id="nbq"></span> questions au total. À chaque partie, 15 sont tirées au sort, en priorité celles que tu n'as pas encore eues.</p>
+  <div id="qz"></div>
+</section>
+
+</main>
+
+<script>
+const Q = [
+ {q:"Qui a écrit « La Richesse des nations », et quand ?", a:"Adam Smith, en 1776", w:["David Ricardo, en 1817","Paul Krugman, en 1979","Raymond Vernon, en 1966"], e:"Smith, 1776 : l'avantage absolu."},
+ {q:"En quelle année Ricardo présente-t-il l'avantage comparatif ?", a:"1817", w:["1776","1933","1966"], e:"Ricardo, 1817."},
+ {q:"Quel est l'ordre chronologique des théories ?", a:"Smith → Ricardo → HOS → Vernon → Krugman → CVM", w:["Ricardo → Smith → HOS → Krugman → Vernon → CVM","Smith → HOS → Ricardo → Vernon → CVM → Krugman","HOS → Smith → Ricardo → Vernon → Krugman → CVM"], e:"« Sans Rire, Hugo Va Kiffer Ça »."},
+ {q:"Selon Smith, un pays se spécialise…", a:"Là où il produit moins cher que les autres", w:["Là où son coût d'opportunité est le plus faible","Dans le bien qui utilise son facteur abondant","Dans les produits différenciés de sa branche"], e:"Avantage absolu = avantage de coût."},
+ {q:"Pour Smith, d'où vient la valeur d'un bien ?", a:"Du temps de travail passé à le produire", w:["De sa rareté","De la demande des consommateurs","Du capital utilisé"], e:"Valeur travail : prix = temps passé à produire."},
+ {q:"Quel rôle Smith donne-t-il à l'État ?", a:"Un État minimum : paix, pas de corruption, impôts bas", w:["Un État qui protège par des droits de douane","Un État qui planifie la production","Un État qui fixe les prix"], e:"État minimum."},
+ {q:"Exemple de Smith : avant spécialisation 2 l + 2 m, après spécialisation…", a:"3 l + 3 m", w:["2 l + 2 m","4 l + 4 m","3 l + 2 m"], e:"Chaque pays met ses 30 h dans son bien : 3 l + 3 m."},
+ {q:"Quelle est la limite de la théorie de Smith ?", a:"Un pays sans aucun avantage absolu est exclu de l'échange", w:["Elle n'explique pas le commerce France–Allemagne","Elle suppose des technologies identiques","Elle oublie les multinationales"], e:"Ricardo répondra à cette limite."},
+ {q:"Selon Ricardo, un pays se spécialise là où…", a:"Son coût d'opportunité est le plus faible", w:["Il produit moins cher que tous les autres","Il a le plus de capital","Il a lancé le produit en premier"], e:"Plus grand avantage ou plus petit désavantage."},
+ {q:"Comment calcule-t-on le coût d'opportunité du bien A ?", a:"Heures pour produire A ÷ heures pour produire B", w:["Heures pour B ÷ heures pour A","Heures pour A × heures pour B","Heures totales ÷ heures pour A"], e:"CO(A) = aLA / aLB."},
+ {q:"Portugal : drap 90 h, vin 80 h. Angleterre : drap 100 h, vin 120 h. Qui fait le drap ?", a:"L'Angleterre (0,83 contre 1,125)", w:["Le Portugal, car il est meilleur partout","Les deux","Aucun des deux"], e:"100/120 = 0,83 < 90/80 = 1,125."},
+ {q:"Selon Samuelson, l'avantage comparatif est…", a:"Contre-intuitif", w:["Faux","Réservé aux pays riches","Une théorie dynamique"], e:"Contre-intuitif, mais valable pour toutes les nations."},
+ {q:"Quelle est la limite de Ricardo ?", a:"Il n'explique pas que la France et l'Allemagne fassent toutes deux des voitures", w:["Un pays sans avantage absolu est exclu","Il ignore la différenciation horizontale","L'avantage d'un pays évolue dans le temps"], e:"Krugman y répondra."},
+ {q:"Pays 2 : fromage 2 h, vin 4 h. Pays 1 : coût d'opportunité du fromage = 2. Qui a l'avantage comparatif en fromage ?", a:"Le pays 2 (coût 0,5)", w:["Le pays 1","Aucun","Les deux"], e:"2/4 = 0,5 < 2."},
+ {q:"Domestique : 1 000 h, fromage 2 h. Combien de fromages au maximum ?", a:"500", w:["1 000","2 000","250"], e:"1 000 ÷ 2 = 500."},
+ {q:"Étranger : 800 h, vin 4 h. Combien de vins au maximum ?", a:"200", w:["400","800","3 200"], e:"800 ÷ 4 = 200."},
+ {q:"Coûts d'opportunité du fromage : 2 et 0,5. Pour que les deux pays gagnent, le prix du fromage en vin doit être…", a:"Entre 0,5 et 2", w:["Inférieur à 0,5","Supérieur à 2","Exactement égal à 1"], e:"Le prix est entre les deux coûts."},
+ {q:"Pays A : drap 3 h, vin 6 h. Pays B : drap 4 h, vin 2 h. Qui fait le drap ?", a:"Le pays A (0,5 contre 2)", w:["Le pays B","Les deux","Aucun"], e:"A : 3/6 = 0,5 ; B : 4/2 = 2."},
+ {q:"Selon HOS, un pays exporte les biens qui…", a:"Utilisent beaucoup le facteur dont il est abondamment doté", w:["Il produit en moins d'heures","Sont au début de leur cycle de vie","Sont différenciés par l'image"], e:"Facteur abondant = bon marché = exportation."},
+ {q:"Un pays riche en travail (L) se spécialise plutôt dans…", a:"Le textile, l'habillement, l'assemblage", w:["L'automobile et les machines","Le high-tech","La recherche et le design"], e:"Riche en K : automobile, machines, high-tech."},
+ {q:"Que dit le théorème de Stolper-Samuelson (1940) ?", a:"Les rémunérations des facteurs s'égalisent entre pays", w:["Le coût d'opportunité est constant","Les produits passent par 4 phases","Le coût unitaire baisse avec le volume"], e:"Égalisation des rémunérations des facteurs."},
+ {q:"Qu'apporte HOS par rapport à Ricardo ?", a:"Il explique d'où viennent les avantages comparatifs", w:["Il explique le commerce entre pays semblables","Il rend l'avantage dynamique","Il découpe la production en tâches"], e:"Les avantages viennent des dotations en facteurs."},
+ {q:"Laquelle est une limite de HOS ?", a:"Technologies supposées identiques, multinationales et CVM ignorées", w:["Un pays sans avantage absolu est exclu","Le coût d'opportunité est constant","Il ne parle pas du travail"], e:"Et il explique mal France–Allemagne."},
+ {q:"K = 3 000 et L = 2 000 ; vêtement 2K + 2L, nourriture 3K + 1L. Où est le coude de la FPP ?", a:"750 vêtements et 500 nourritures", w:["500 vêtements et 750 nourritures","1 000 vêtements et 0 nourriture","1 000 vêtements et 1 000 nourritures"], e:"On soustrait : 2QN = 1 000 → QN = 500, QV = 750."},
+ {q:"Avant le coude (peu de vêtements), combien coûte un vêtement en nourriture ?", a:"2/3 de nourriture (le capital bloque)", w:["2 nourritures (le travail bloque)","1 nourriture","3 nourritures"], e:"Puis 2 après le coude."},
+ {q:"Quelle phrase oppose correctement Ricardo et HOS ?", a:"Ricardo : coût constant, FPP droite. HOS : coût croissant, FPP coudée", w:["Ricardo : FPP coudée. HOS : FPP droite","Les deux ont une FPP droite","Ricardo : coût croissant. HOS : coût constant"], e:"À savoir par cœur."},
+ {q:"Selon Vernon, la production se déplace selon…", a:"L'âge du produit", w:["Le facteur abondant","Le coût d'opportunité","La différenciation"], e:"Innovation → exportation → filiales → délocalisation."},
+ {q:"Quelles sont les 4 phases de Vernon, dans l'ordre ?", a:"Lancement → croissance → maturité → déclin", w:["Croissance → lancement → déclin → maturité","Lancement → maturité → croissance → déclin","Maturité → lancement → croissance → déclin"], e:"Lancement, croissance, maturité, déclin."},
+ {q:"Chez Vernon, que se passe-t-il en phase de croissance ?", a:"Les exportations", w:["La délocalisation","Les filiales à l'étranger","Le monopole et le risque maximum"], e:"Croissance = exportations."},
+ {q:"Chez Vernon, que se passe-t-il en phase de maturité ?", a:"Filiales à l'étranger, copies, concurrence, différenciation", w:["Monopole et risque maximum","Délocalisation vers les coûts bas","Exportations seulement"], e:"Maturité = filiales."},
+ {q:"Chez Vernon, la phase de lancement se caractérise par…", a:"Un monopole et un risque maximum", w:["Une forte concurrence","La délocalisation","Les copies"], e:"Lancement = monopole, risque max."},
+ {q:"Quel est l'exemple de Vernon dans le cours ?", a:"Le PC : USA → Europe et Japon → Irlande → Taïwan et Chine", w:["Renault et Volkswagen","Le vin et le drap","L'iPhone assemblé en Chine"], e:"Apple, IBM, HP puis Foxconn, Lenovo."},
+ {q:"Quel est l'apport de Vernon ?", a:"L'avantage d'un pays n'est plus figé, il évolue dans le temps", w:["Le commerce entre pays semblables","Le coût d'opportunité","L'égalisation des rémunérations"], e:"Une vision dynamique."},
+ {q:"Selon Krugman, qui échange quoi ?", a:"Des pays proches échangent des produits de la même branche, différenciés", w:["Des pays différents échangent des produits différents","Les pays riches exportent les innovations","Les pays riches en travail exportent du textile"], e:"Commerce intra-branche, échange croisé."},
+ {q:"Grâce à quoi le commerce intra-branche existe-t-il selon Krugman ?", a:"Aux économies d'échelle et à la différenciation", w:["Au coût d'opportunité","Aux dotations factorielles","À la valeur travail"], e:"+ une demande similaire."},
+ {q:"La différenciation horizontale porte sur…", a:"L'image, le design (subjective)", w:["Le prix, la qualité, la gamme (objective)","Le coût de production","Le pays d'origine"], e:"Horizontale = subjective."},
+ {q:"La différenciation verticale porte sur…", a:"Le prix, la qualité, la gamme (objective)", w:["L'image, le design (subjective)","Le nombre d'heures de travail","Le capital"], e:"Verticale = objective."},
+ {q:"Que sont les économies d'échelle ?", a:"Le coût unitaire baisse quand le volume produit augmente", w:["Les rémunérations s'égalisent","Le coût d'opportunité augmente","La production est délocalisée"], e:"Plus on produit, moins chaque unité coûte."},
+ {q:"Quel exemple illustre Krugman ?", a:"La France vend des Renault à l'Allemagne, qui vend des Volkswagen à la France", w:["Le Portugal fait le vin, l'Angleterre le drap","L'Inde exporte du textile","Le PC part des USA vers la Chine"], e:"Échange croisé dans l'automobile."},
+ {q:"Quelles sont les conséquences du commerce intra-branche ?", a:"Concentration des entreprises et plus de variété", w:["Délocalisation vers les PED","Exclusion des pays sans avantage","Rémunérations qui s'égalisent"], e:"Concentration + variété pour les consommateurs."},
+ {q:"Le raisonnement de Krugman est…", a:"Microéconomique", w:["Macroéconomique","Uniquement historique","Basé sur la valeur travail"], e:"Raisonnement micro-économique."},
+ {q:"Qu'est-ce qu'une chaîne de valeur mondiale ?", a:"La production d'un bien découpée en étapes dans plusieurs pays", w:["Un échange de produits finis entre pays semblables","Le déplacement d'un produit selon son âge","Une spécialisation selon le facteur abondant"], e:"On échange des tâches et des pièces."},
+ {q:"Selon la courbe du sourire, où est la valeur la plus faible ?", a:"Au milieu : fabrication et assemblage", w:["Au début : R&D et design","À la fin : marketing et SAV","Partout pareil"], e:"Beaucoup de valeur au début et à la fin."},
+ {q:"Quelle limite des CVM le Covid a-t-il montrée ?", a:"La chaîne est fragile : pénuries, d'où les relocalisations", w:["Les pays semblables n'échangent plus","Les rémunérations s'égalisent","Le coût d'opportunité devient constant"], e:"Dépendance et fragilité."},
+ {q:"Quelle théorie répond à « HOS ignore les multinationales » ?", a:"Les chaînes de valeur mondiales", w:["Smith","Ricardo","Vernon"], e:"CVM = multinationales qui découpent la production."},
+ {q:"« L'Inde, riche en main-d'œuvre, exporte des biens intensifs en travail. » C'est…", a:"HOS", w:["Smith","Krugman","Vernon"], e:"Facteur abondant."},
+ {q:"« Un produit lancé aux USA finit fabriqué en Chine. » C'est…", a:"Vernon", w:["HOS","Krugman","Ricardo"], e:"Cycle de vie du produit."},
+ {q:"« Le pays est moins bon partout mais se spécialise là où il est le moins mauvais. » C'est…", a:"Ricardo", w:["Smith","HOS","Krugman"], e:"Plus petit désavantage."},
+ {q:"Les 3 théories classiques sont…", a:"Smith, Ricardo, HOS", w:["Vernon, Krugman, CVM","Smith, Vernon, Krugman","Ricardo, HOS, Krugman"], e:"Les contemporaines : Vernon, Krugman, CVM."},
+];
+document.getElementById("nbq").textContent = Q.length;
+const KEY = "revision-commerce-intl-vues";
+const N = 15;
+let tirage = [], i = 0, score = 0, erreurs = [];
+const box = document.getElementById("qz");
+const melange = a => { a = a.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
+const vues = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+
+function nouvellePartie() {
+  let deja = vues();
+  let neuves = melange(Q.map((_, k) => k).filter(k => !deja.includes(k)));
+  if (neuves.length < N) { // on a tout vu : on recommence un cycle
+    const reste = neuves;
+    deja = [];
+    neuves = reste.concat(melange(Q.map((_, k) => k).filter(k => !reste.includes(k))));
+  }
+  tirage = neuves.slice(0, N);
+  localStorage.setItem(KEY, JSON.stringify(deja.concat(tirage)));
+  i = 0; score = 0; erreurs = [];
+  question();
+}
+
+function question() {
+  const item = Q[tirage[i]];
+  const opts = melange([item.a, ...item.w]);
+  box.innerHTML = `
+    <div class="muted">Question ${i + 1} / ${N} · Score : ${score}</div>
+    <div class="bar"><i style="width:${(i / N) * 100}%"></i></div>
+    <div class="q">${item.q}</div>
+    ${opts.map(o => `<button class="opt">${o}</button>`).join("")}
+    <div id="suite"></div>`;
+  box.querySelectorAll(".opt").forEach(b => b.onclick = () => repondre(b, item));
+}
+
+function repondre(b, item) {
+  const ok = b.textContent === item.a;
+  box.querySelectorAll(".opt").forEach(x => { x.disabled = true; if (x.textContent === item.a) x.classList.add("good"); });
+  if (ok) score++; else { b.classList.add("bad"); erreurs.push(item); }
+  document.getElementById("suite").innerHTML = `
+    <div class="expl">${ok ? "✅ Bonne réponse." : "❌ Raté."} ${item.e}</div>
+    <button class="btn" id="next">${i + 1 < N ? "Question suivante" : "Voir mon score"}</button>`;
+  document.getElementById("next").onclick = () => { i++; i < N ? question() : fin(); };
+}
+
+function fin() {
+  const msg = score >= 13 ? "Excellent, c'est maîtrisé !" : score >= 10 ? "Bien, encore un petit effort." : score >= 7 ? "Moyen : relis la fiche puis refais un quiz." : "Relis bien la fiche avant de recommencer.";
+  box.innerHTML = `
+    <div class="score">${score} / ${N}</div>
+    <p>${msg}</p>
+    ${erreurs.length ? `<h3>À revoir</h3><ul class="recap">${erreurs.map(e => `<li><b>${e.q}</b><br>→ ${e.a}</li>`).join("")}</ul>` : ""}
+    <button class="btn" id="rejouer">Nouveau quiz (15 autres questions)</button>
+    <button class="btn ghost" id="reset">Remettre le compteur à zéro</button>`;
+  document.getElementById("rejouer").onclick = () => { nouvellePartie(); document.getElementById("quiz").scrollIntoView(); };
+  document.getElementById("reset").onclick = () => { localStorage.removeItem(KEY); nouvellePartie(); };
+}
+
+box.innerHTML = `<p>Prêt ? Tu as déjà vu <b>${Math.min(vues().length, Q.length)}</b> questions sur ${Q.length}.</p><button class="btn" id="go">Commencer le quiz</button>`;
+document.getElementById("go").onclick = nouvellePartie;
+
+const cb=document.getElementById("recite");
+cb.checked=localStorage.getItem("ci-recite")==="1"; document.body.classList.toggle("recite",cb.checked);
+cb.onchange=()=>{document.body.classList.toggle("recite",cb.checked);localStorage.setItem("ci-recite",cb.checked?"1":"0");document.querySelectorAll(".c.vu").forEach(x=>x.classList.remove("vu"));};
+document.querySelectorAll(".c").forEach(x=>x.onclick=()=>{if(document.body.classList.contains("recite"))x.classList.toggle("vu");});
+</script>
+</body>
+</html>
