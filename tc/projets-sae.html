@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathéo Guzzi — Projets / SAE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div id="progress"></div>
+
+<header id="siteHeader">
+  <nav>
+    <a href="index.html" class="logo">Mathéo <span>Guzzi</span></a>
+    <ul class="navlinks">
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="apropos.html">À propos</a></li>
+      <li><a href="parcours.html">Parcours</a></li>
+      <li><a href="competences.html">Compétences</a></li>
+      <li><a href="projets-sae.html">Projets</a></li>
+      <li><a href="experiences.html">Expériences</a></li>
+      <li><a href="projet-pro.html">Projet pro</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.5 14.5c-1.2.5-2.5.8-3.9.8-5.5 0-10-4.5-10-10 0-1.4.3-2.7.8-3.9C4.1 3 2 6.2 2 10c0 5.5 4.5 10 10 10 3.8 0 7-2.1 8.5-5.5z"/></svg>
+      </button>
+      <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<div id="mnav">
+  <a href="index.html">Accueil</a>
+  <a href="apropos.html">À propos</a>
+  <a href="parcours.html">Parcours</a>
+  <a href="competences.html">Compétences</a>
+  <a href="projets-sae.html">Projets / SAE</a>
+  <a href="experiences.html">Expériences</a>
+  <a href="projet-pro.html">Projet pro</a>
+  <a href="contact.html" class="cta">Contact</a>
+</div>
+
+<main>
+  <div class="page-hero wrap reveal">
+    <p class="kicker">04 — Réalisations</p>
+    <h1>Projets &amp; SAE</h1>
+    <p>Classés par année, puis par semestre — clique sur une carte pour le détail complet.</p>
+  </div>
+
+  <section class="wrap reveal" style="padding-bottom:0;">
+    <div class="tc-tabs" id="tcTabs">
+      <button class="tc-tab-btn tc1" data-tab="tc1">
+        <span class="tc-tab-year">TC1 — 2025/2026</span>
+        <span class="tc-tab-desc">Semestres 1 &amp; 2</span>
+      </button>
+      <button class="tc-tab-btn tc2 active" data-tab="tc2">
+        <span class="tc-tab-year">TC2 — 2026/2027</span>
+        <span class="tc-tab-desc">Semestres 3 &amp; 4</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== PANEL TC1 ==================== -->
+  <section class="wrap tc-panel" data-tab-panel="tc1">
+    <div class="filter-bar" id="filterBarTc1">
+      <button class="filter-btn active" data-filter="tous">Tous</button>
+      <button class="filter-btn" data-filter="marketing">Marketing</button>
+      <button class="filter-btn" data-filter="vente">Vente</button>
+      <button class="filter-btn" data-filter="communication">Communication</button>
+      <button class="filter-btn" data-filter="digital">Digital</button>
+    </div>
+
+    <div class="semester-block">
+      <p class="tc-block-num">Semestre 1</p>
+      <div class="project-list" data-project-list>
+        <div class="project-card" data-tags="marketing">
+          <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
+            <div>
+              <h3>[Titre du projet — ex. Étude de marché Evian]</h3>
+              <div class="p-meta"><span class="tag">[Semestre à confirmer]</span><span class="tag">Marketing</span></div>
+            </div>
+            <div class="project-toggle">+</div>
+          </div>
+          <div class="project-body">
+            <div class="project-body-inner">
+              <div class="pb-block"><h5>Contexte</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Objectif</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Travail réalisé</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Mon rôle</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Compétences mobilisées</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Résultat &amp; ce que j'ai appris</h5><p>[À COMPLÉTER]</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card" data-tags="marketing digital">
+          <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
+            <div>
+              <h3>HomeVibe — Boutique e-commerce</h3>
+              <div class="p-meta"><span class="tag">[Semestre à confirmer]</span><span class="tag">Marketing</span><span class="tag">Digital</span></div>
+            </div>
+            <div class="project-toggle">+</div>
+          </div>
+          <div class="project-body">
+            <div class="project-body-inner">
+              <div class="pb-block"><h5>Contexte</h5><p>[À COMPLÉTER — cadre du projet : personnel, cours, SAE.]</p></div>
+              <div class="pb-block"><h5>Objectif</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Travail réalisé</h5><p>[À COMPLÉTER — conception de la boutique, fiches produits, choix marketing.]</p></div>
+              <div class="pb-block"><h5>Mon rôle</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Compétences mobilisées</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Résultat &amp; ce que j'ai appris</h5><p>[À COMPLÉTER]</p></div>
+            </div>
+            <div class="pb-link"><a href="shop/index.html">Voir le site en ligne →</a></div>
+          </div>
+        </div>
+
+        <div class="project-card" data-tags="communication">
+          <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
+            <div>
+              <h3>Quitus — Landing page</h3>
+              <div class="p-meta"><span class="tag">[Semestre à confirmer]</span><span class="tag">Communication</span></div>
+            </div>
+            <div class="project-toggle">+</div>
+          </div>
+          <div class="project-body">
+            <div class="project-body-inner">
+              <div class="pb-block"><h5>Contexte</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Objectif</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Travail réalisé</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Mon rôle</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Compétences mobilisées</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Résultat &amp; ce que j'ai appris</h5><p>[À COMPLÉTER]</p></div>
+            </div>
+            <div class="pb-link"><a href="quitus/index.html">Voir le site en ligne →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="semester-block">
+      <p class="tc-block-num">Semestre 2</p>
+      <div class="project-list" data-project-list>
+        <div class="project-card project-card-empty">
+          <div class="project-head">
+            <div>
+              <h3>[Titre du projet / SAE du Semestre 2 à ajouter]</h3>
+              <div class="p-meta"><span class="tag">[Domaine à préciser]</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PANEL TC2 ==================== -->
+  <section class="wrap tc-panel" data-tab-panel="tc2">
+    <div class="filter-bar" id="filterBarTc2">
+      <button class="filter-btn active" data-filter="tous">Tous</button>
+      <button class="filter-btn" data-filter="marketing">Marketing</button>
+      <button class="filter-btn" data-filter="vente">Vente</button>
+      <button class="filter-btn" data-filter="communication">Communication</button>
+      <button class="filter-btn" data-filter="digital">Digital</button>
+    </div>
+
+    <div class="semester-block">
+      <p class="tc-block-num">Semestre 3</p>
+      <div class="project-list" data-project-list>
+        <div class="project-card" data-tags="vente">
+          <div class="project-head" onclick="this.parentElement.classList.toggle('open')">
+            <div>
+              <h3>[Titre du projet / SAE de Semestre 3 à ajouter]</h3>
+              <div class="p-meta"><span class="tag">[Domaine à préciser]</span></div>
+            </div>
+            <div class="project-toggle">+</div>
+          </div>
+          <div class="project-body">
+            <div class="project-body-inner">
+              <div class="pb-block"><h5>Contexte</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Objectif</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Travail réalisé</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Mon rôle</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Compétences mobilisées</h5><p>[À COMPLÉTER]</p></div>
+              <div class="pb-block"><h5>Résultat &amp; ce que j'ai appris</h5><p>[À COMPLÉTER]</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="semester-block">
+      <p class="tc-block-num">Semestre 4</p>
+      <div class="project-list" data-project-list>
+        <div class="project-card project-card-empty">
+          <div class="project-head">
+            <div>
+              <h3>[Titre du projet / SAE du Semestre 4 à ajouter]</h3>
+              <div class="p-meta"><span class="tag">[Domaine à préciser]</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <div class="wrap cta-band-inner">
+      <h3>Ces projets s'appuient sur des expériences concrètes.</h3>
+      <a href="experiences.html" class="btn btn-solid">Voir mes expériences →</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>© <span id="year"></span> Mathéo Guzzi — Tous droits réservés</span>
+    <a href="contact.html">Me contacter →</a>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
