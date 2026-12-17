@@ -6,41 +6,45 @@
 <meta name="robots" content="noindex">
 <title>Quiz : Créativité et Innovation</title>
 <style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5d6670;--line:#e4e0d8;--acc:#3b5bdb;--ok:#2b8a3e;--ko:#c92a2a;--g:#d3f9d8;--r:#ffe3e3}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#111;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
-h1{font-size:1.8rem;line-height:1.15;margin:0 0 6px}
-a{color:#111}
-.muted{color:#555}
-.bleu{color:#1c62d6}.rouge{color:#d6281c}.vert{color:#1f8a3b}.violet{color:#8a2be2}
-button,select{font:inherit;color:#111;background:#fff;border:1.5px solid #111;border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
-button:hover{background:#f2f2f2}
-button:focus-visible,select:focus-visible{outline:3px solid #1c62d6;outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.hd{background:var(--ink);color:#fff;padding:26px 20px}
+.hd h1{margin:0;font-size:1.6rem;line-height:1.2}.hd p{margin:6px 0 0;opacity:.8}.hd a{color:#fff}
+main{max-width:860px;margin:0 auto;padding:6px 16px 60px}
+a{color:var(--acc)}
+.muted{color:var(--muted)}
+.bleu{color:var(--acc)}.rouge{color:var(--ko)}.vert{color:var(--ok)}
+button,select{font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#go,#nx,#again{background:var(--acc);border-color:var(--acc);color:#fff}
+#stop,#redo{background:var(--bg)}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-.box{border:1.5px solid #111;border-radius:12px;padding:18px;margin-top:18px}
-.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.95rem}
-.theme{font-weight:600}
-#q{font-size:1.2rem;font-weight:600;margin:12px 0 14px}
-#ch{display:grid;gap:10px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:18px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.92rem;color:var(--muted)}
+.theme{font-weight:600;color:var(--acc)}
+#q{font-size:1.12rem;font-weight:600;margin:12px 0 14px}
+#ch{display:grid;gap:8px}
 #ch button{text-align:left;width:100%}
+#ch button:hover:not(:disabled){border-color:var(--acc)}
 #ch button b{margin-right:8px}
-#ch button.ok{border-color:#1f8a3b;color:#1f8a3b;font-weight:600}
-#ch button.ko{border-color:#d6281c;color:#d6281c;text-decoration:line-through}
-#ch button:disabled{cursor:default;background:#fff}
-#fb{margin-top:14px}
+#ch button.ok{border-color:var(--ok);background:var(--g)}
+#ch button.ko{border-color:var(--ko);background:var(--r)}
+#ch button:disabled{cursor:default}
+#fb{margin-top:10px;padding:2px 14px;border-radius:8px;background:var(--bg)}
+#fb:empty{display:none}
 #fb .v{font-weight:700}
-.bar{height:6px;border:1px solid #111;border-radius:6px;margin-top:10px;overflow:hidden}
-.bar i{display:block;height:100%;background:#111;width:0}
-ol{padding-left:22px}
-li{margin:10px 0}
+.bar{height:8px;background:var(--bg);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+#res{font-size:2.2rem}
+ol{padding-left:22px}li{margin:10px 0}
 .hide{display:none}
-@media (prefers-reduced-motion:no-preference){.bar i{transition:width .2s}}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s}}
 </style>
 </head>
 <body>
+<div class="hd"><h1>Quiz : Créativité et Innovation</h1><p><a href="./">← Retour à la fiche</a></p></div>
 <main>
-<p><a href="./">← Retour à la fiche</a></p>
-<h1>Quiz : Créativité et Innovation</h1>
 <p class="muted"><span id="nb"></span> questions sur les parties 1 et 2 du cours, plus des questions bonus pour aller plus loin. Les réponses sont mélangées à chaque partie.</p>
 
 <div id="start" class="box">
