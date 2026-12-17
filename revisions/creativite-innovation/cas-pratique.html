@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cas pratique : la méthode APCO</title>
+<style>
+  :root{--bg:#f7f5f0;--card:#fff;--ink:#1f2328;--muted:#5d6670;--line:#e4e0d8;--acc:#3b5bdb;--ok:#2b8a3e;--mid:#e67700;--ko:#c92a2a;--g:#d3f9d8;--o:#fff4e6;--r:#ffe3e3;--hl:#fff3bf;--b:#d0ebff}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:var(--ink);color:#fff;padding:24px 20px}
+  header h1{margin:0;font-size:1.5rem}
+  header p{margin:6px 0 0;opacity:.85}
+  header a{color:#a5d8ff}
+  main{max-width:780px;margin:0 auto;padding:20px 16px 60px}
+  section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0}
+  h2{margin:0 0 10px;font-size:1.25rem;color:var(--acc)}
+  h3{margin:16px 0 6px;font-size:1.05rem}
+  .def{background:var(--hl);border-left:4px solid #f08c00;padding:12px 14px;border-radius:8px;margin:10px 0}
+  .warn{background:var(--r);border-left:4px solid var(--ko);padding:10px 14px;border-radius:8px;margin:10px 0}
+  .muted{color:var(--muted);font-size:.92rem}
+  label{display:block;font-weight:600;margin:10px 0 4px}
+  input[type=text],textarea{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  textarea{min-height:90px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+  select{font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;min-height:44px;max-width:100%}
+  .btn{display:inline-block;margin-top:12px;padding:12px 18px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer;min-height:44px;text-decoration:none}
+  .btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .cr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:var(--bg)}
+  .cr .t{font-weight:600}
+  .crit{margin:6px 0;padding:8px 12px;border-radius:8px;display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+  .crit.ok{background:var(--g)} .crit.mid{background:var(--o)} .crit.ko{background:var(--r)}
+  .crit small{display:block;color:var(--muted)}
+  .chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:pointer}
+  .chk input{width:18px;height:18px;margin-top:4px;flex:none}
+  table{width:100%;border-collapse:collapse;margin:8px 0}
+  td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--bg)}
+  .big{font-size:3rem;font-weight:800;margin:0}
+  .steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+  .steps span{background:var(--b);padding:6px 10px;border-radius:8px;font-size:.92rem}
+  #chrono{font-weight:700;font-variant-numeric:tabular-nums}
+  .hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Cas pratique : la méthode APCO</h1>
+  <p>Noté sur 20, avec corrigé · <a href="./">← Retour à la fiche</a> · <a href="controle.html">Examen blanc →</a></p>
+</header>
+<main>
+
+<section id="intro">
+  <h2>Le sujet type</h2>
+  <p>Une entreprise a une idée. Tu dois l'évaluer avec la méthode APCO, comme au contrôle :</p>
+  <div class="steps"><span>3 Plus</span><span>3 Potentiels</span><span>3 Craintes (en questions)</span><span>3 Options par crainte</span><span>1 conclusion</span></div>
+  <label for="sujet">Choisis un sujet (ou laisse le hasard) :</label>
+  <select id="sujet"></select>
+  <div class="row"><button class="btn" id="go">Commencer le cas pratique</button><span class="muted">Chrono conseillé : 30 minutes.</span></div>
+</section>
+
+<div id="copie" class="hide">
+  <section>
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="titre"></h2><span class="muted">⏱ <span id="chrono">00:00</span></span></div>
+    <div class="def" id="enonce"></div>
+    <p class="muted">Écris des phrases courtes et précises, qui parlent de <b>cette</b> entreprise. Les craintes se formulent <b>en questions</b> (« Comment… ? »).</p>
+  </section>
+  <section>
+    <h2>1. Plus : quels sont les points forts de l'idée ?</h2>
+    <div id="f-plus"></div>
+  </section>
+  <section>
+    <h2>2. Potentiel : quels avantages futurs pour l'idée ?</h2>
+    <div id="f-pot"></div>
+  </section>
+  <section>
+    <h2>3. Craintes : quels sont les inconvénients ?</h2>
+    <div id="f-cr"></div>
+  </section>
+  <section>
+    <h2>4. Options : 3 solutions pour chaque crainte</h2>
+    <div id="f-op"></div>
+  </section>
+  <section>
+    <h2>5. Conclusion</h2>
+    <label for="concl">Ton avis : on lance, on teste, ou on abandonne ? Pourquoi ?</label>
+    <textarea id="concl"></textarea>
+    <button class="btn" id="rendre">Rendre ma copie</button>
+  </section>
+</div>
+
+<div id="corr" class="hide"></div>
+</main>
+
+<script>
+{
+const S=[
+ {t:"Decathlon et le reconditionné",e:"Decathlon envisage de ne plus vendre que des articles de sport reconditionnés (vélos, raquettes, tentes, matériel de fitness… remis en état et garantis).",
+  p:["Prix plus bas pour les clients (étudiants, familles, débutants)","Image écologique : moins de déchets et de fabrication","Savoir-faire déjà présent : ateliers de réparation en magasin"],
+  po:["Conquérir de nouveaux clients sensibles à l'écologie et au pouvoir d'achat","Prendre de l'avance sur les lois anti-gaspillage","Fidéliser grâce à la reprise de l'ancien matériel contre un bon d'achat"],
+  c:["Comment avoir assez de stock d'occasion pour tous les magasins ?","Comment rassurer les clients sur la qualité et la sécurité d'un article déjà utilisé ?","Comment rester rentable avec des prix plus bas et une remise en état coûteuse ?"],
+  o:[["Racheter le matériel des clients contre des bons d'achat","Récupérer les invendus et les retours","Partenariats avec les clubs et les écoles"],["Contrôle de chaque article par l'atelier","Garantie d'un an comme sur le neuf","Note d'état claire avec photos"],["Vendre des services : réparation, entretien, location","Ateliers centralisés pour baisser les coûts","Communiquer sur l'écologie pour justifier un prix juste"]],
+  k:"Idée intéressante mais risquée sur le stock : la tester d'abord dans quelques magasins pilotes."},
+ {t:"La boulangerie qui livre à vélo",e:"La boulangerie « Au Bon Pain », installée en centre-ville depuis 20 ans, veut livrer pain et viennoiseries à domicile chaque matin avant 8 h, à vélo.",
+  p:["Clientèle fidèle qui connaît déjà la boulangerie","Service pratique : le petit-déjeuner arrive à la maison","Livraison à vélo : rapide en ville, peu coûteuse et écologique"],
+  po:["Livrer aussi les entreprises et les hôtels du quartier","Créer un abonnement du matin qui assure des ventes régulières","Toucher les personnes âgées ou qui ne peuvent pas se déplacer"],
+  c:["Comment trouver des livreurs qui travaillent si tôt le matin ?","Comment garder le pain chaud et intact pendant la livraison ?","Comment rendre la livraison rentable pour de petites commandes ?"],
+  o:[["Recruter des étudiants pour quelques heures par semaine","Mieux payer les créneaux très matinaux","Passer par une plateforme de livreurs indépendants"],["Sacs isothermes et emballages adaptés","Limiter la zone à 10 minutes de vélo","Cuire juste avant le départ des tournées"],["Fixer un minimum de commande","Facturer des frais de livraison ou proposer un abonnement","Organiser des tournées par quartier pour grouper les commandes"]],
+  k:"Idée faisable et peu risquée : la lancer sur un quartier test avec un abonnement, puis élargir."},
+ {t:"McDonald's 100 % végétarien",e:"McDonald's France réfléchit à proposer un menu entièrement végétarien (burger, accompagnement, dessert) dans tous ses restaurants.",
+  p:["Marque très connue avec un énorme réseau de restaurants","Répond à une demande croissante de repas sans viande","Savoir-faire en lancement rapide de nouveaux produits"],
+  po:["Attirer les clients végétariens et les groupes où l'un d'eux ne mange pas de viande","Améliorer son image santé et écologique","Créer une gamme végétarienne plus large à l'avenir"],
+  c:["Comment éviter que les clients habituels trouvent le goût moins bon ?","Comment garantir qu'il n'y ait aucun mélange avec la viande en cuisine ?","Comment garder des prix aussi bas avec de nouveaux fournisseurs ?"],
+  o:[["Tests de goût avant le lancement","Recette proche du burger classique","Offre découverte à petit prix pour faire goûter"],["Plaques et ustensiles séparés","Former les équipes","Afficher un label et des règles claires"],["Négocier de gros volumes avec les fournisseurs","Utiliser des ingrédients simples (légumes, céréales)","Lancer d'abord dans quelques villes pour ajuster le prix"]],
+  k:"L'idée est cohérente avec les tendances : la tester dans quelques villes avant de l'étendre à toute la France."},
+ {t:"La salle de sport ouverte 24 h/24",e:"La salle de sport « FitZone » veut ouvrir 24 h/24 et 7 j/7, sans personnel la nuit, avec un accès par badge ou par appli.",
+  p:["Grande liberté d'horaires pour les clients (travail de nuit, étudiants)","Avantage face aux concurrents qui ferment à 22 h","Peu de frais de personnel la nuit"],
+  po:["Attirer de nouveaux profils (soignants, travailleurs de nuit)","Augmenter le nombre d'abonnés sans agrandir la salle","Ouvrir d'autres salles sur le même modèle"],
+  c:["Comment assurer la sécurité des clients la nuit sans personnel ?","Comment éviter les dégradations et les vols ?","Comment aider un client qui se blesse ou a un malaise ?"],
+  o:[["Caméras et alarme reliées à une société de sécurité","Accès réservé aux abonnés avec badge personnel","Éclairage et parking surveillés"],["Badge nominatif qui enregistre chaque entrée","Règlement signé avec sanctions","Matériel fixé et vérifié chaque matin"],["Bouton d'appel d'urgence relié à un service","Défibrillateur et affiches des gestes de secours","Interdire certains exercices dangereux la nuit"]],
+  k:"Idée attractive mais la sécurité doit être réglée avant : ouvrir la nuit d'abord quelques jours par semaine."},
+ {t:"Kiabi loue les vêtements bébé",e:"L'enseigne Kiabi envisage de louer les vêtements pour bébés (0 à 2 ans) au lieu de les vendre : les parents paient un abonnement et échangent les vêtements quand le bébé grandit.",
+  p:["Les bébés grandissent vite : les parents changent souvent de taille","Moins cher pour les parents que d'acheter à chaque taille","Kiabi a déjà des magasins et une clientèle de familles"],
+  po:["Revenus réguliers grâce à l'abonnement","Image responsable : moins de vêtements jetés","Étendre plus tard la location aux vêtements enfants"],
+  c:["Comment s'assurer que les vêtements reviennent en bon état ?","Comment rassurer les parents sur l'hygiène des vêtements déjà portés ?","Comment gérer la logistique des échanges et du lavage ?"],
+  o:[["Caution ou frais en cas de vêtement abîmé","Contrôle à chaque retour","Revendre en seconde main les vêtements trop usés"],["Lavage professionnel garanti","Label d'hygiène affiché","Possibilité de choisir des vêtements neufs en option"],["Échanges en magasin et par la poste","Un partenaire de blanchisserie","Une appli pour suivre ses vêtements et les échanges"]],
+  k:"Idée originale et dans l'air du temps : la tester dans une région avec un nombre limité d'abonnés."},
+ {t:"Le supermarché zéro plastique",e:"Un supermarché de quartier veut supprimer tous les emballages plastiques et passer à la vente en vrac (les clients viennent avec leurs contenants).",
+  p:["Réponse à la demande des clients pour moins de déchets","Image écologique forte qui le différencie","Le client achète la quantité exacte dont il a besoin"],
+  po:["Attirer une nouvelle clientèle engagée","Économiser sur les emballages à long terme","Anticiper les lois qui limitent le plastique"],
+  c:["Comment faire si les clients oublient leurs contenants ?","Comment respecter l'hygiène pour les produits frais ?","Comment garder les clients habitués aux produits emballés ?"],
+  o:[["Vendre ou prêter des bocaux consignés","Sacs en papier ou en tissu disponibles","Rappel par SMS ou appli avant les courses"],["Distributeurs fermés et nettoyés chaque jour","Former le personnel aux règles d'hygiène","Garder certains produits sensibles en emballage recyclable"],["Passage progressif rayon par rayon","Prix plus bas en vrac","Animations et dégustations pour expliquer le vrac"]],
+  k:"Idée positive mais à faire progressivement, rayon par rayon, pour ne pas perdre les clients."},
+ {t:"La marque de cosmétiques et les recharges",e:"Une marque de cosmétiques veut installer dans ses boutiques des fontaines de recharge : les clients remplissent leur flacon vide au lieu d'en racheter un neuf.",
+  p:["Moins de déchets d'emballage","Prix de la recharge plus bas que le produit neuf","Fait revenir les clients en boutique"],
+  po:["Fidéliser grâce à des points de fidélité à chaque recharge","Améliorer son image auprès des jeunes","Étendre les recharges à d'autres produits ou au site internet"],
+  c:["Comment garantir l'hygiène des flacons réutilisés ?","Comment financer l'installation des fontaines ?","Comment expliquer le fonctionnement aux clients ?"],
+  o:[["Station de nettoyage des flacons","Flacons consignés lavés par la marque","Contrôle visuel par le vendeur"],["Tester dans quelques boutiques d'abord","Chercher des aides pour les projets écologiques","Petite hausse du prix du flacon de départ"],["Vendeurs formés pour accompagner","Affiches et vidéo explicatives","Première recharge offerte"]],
+  k:"Idée réalisable et utile pour l'image : la tester dans quelques boutiques avant de généraliser."},
+ {t:"Le club de foot et son appli",e:"Un club de football amateur de 300 licenciés veut créer sa propre application pour réserver les terrains, payer la licence et suivre les matchs.",
+  p:["Tout est réuni au même endroit pour les licenciés et les parents","Moins de papiers et de paiements en liquide","Le club a déjà une communauté active"],
+  po:["Attirer des sponsors grâce à de la publicité dans l'appli","Gagner du temps pour les bénévoles","Vendre des articles du club dans l'appli"],
+  c:["Comment financer la création de l'application ?","Comment faire si certains parents n'utilisent pas d'applis ?","Comment maintenir l'appli à jour avec des bénévoles ?"],
+  o:[["Utiliser une appli existante pour les clubs plutôt que d'en créer une","Faire financer par un sponsor local","Projet tutoré avec des étudiants"],["Garder une permanence au club","Former les parents lors d'une réunion","Laisser le paiement par chèque possible"],["Nommer un bénévole responsable","Choisir un outil simple à mettre à jour","Prestataire pour les mises à jour importantes"]],
+  k:"Bonne idée mais coûteuse : commencer avec une appli déjà existante pour les clubs."}
+];
+const $=id=>document.getElementById(id);
+const fmt=n=>String(Math.round(n*100)/100).replace(".",",");
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+$('sujet').innerHTML='<option value="">Au hasard</option>'+S.map((s,i)=>`<option value="${i}">${s.t}</option>`).join('');
+let cur,t0,tid;
+const field=(id,ph)=>`<input type="text" id="${id}" placeholder="${ph}">`;
+function go(){
+  const v=$('sujet').value;cur=S[v===''?Math.random()*S.length|0:+v];
+  $('titre').textContent=cur.t;$('enonce').innerHTML='<b>Le sujet :</b> '+esc(cur.e)+'<br><br><b>Consigne :</b> évaluez cette idée avec la méthode APCO.';
+  $('f-plus').innerHTML=[1,2,3].map(n=>`<label for="p${n}">Plus ${n}</label>`+field('p'+n,'Un point fort de l\'idée aujourd\'hui')).join('');
+  $('f-pot').innerHTML=[1,2,3].map(n=>`<label for="po${n}">Potentiel ${n}</label>`+field('po'+n,'Ce que l\'idée pourra apporter plus tard')).join('');
+  $('f-cr').innerHTML=[1,2,3].map(n=>`<label for="c${n}">Crainte ${n}</label>`+field('c'+n,'Comment… ?')).join('');
+  $('f-op').innerHTML=[1,2,3].map(n=>`<div class="cr"><div class="t">Crainte ${n} : <span id="rap${n}" class="muted">(écris d'abord ta crainte ${n})</span></div>`+[1,2,3].map(m=>`<label for="o${n}${m}">Option ${m}</label>`+field(`o${n}${m}`,'Une solution à cette crainte')).join('')+'</div>').join('');
+  [1,2,3].forEach(n=>$('c'+n).addEventListener('input',()=>{$('rap'+n).textContent=$('c'+n).value||'(écris d\'abord ta crainte '+n+')'}));
+  $('concl').value='';
+  $('intro').classList.add('hide');$('corr').classList.add('hide');$('copie').classList.remove('hide');
+  t0=Date.now();clearInterval(tid);tid=setInterval(()=>{const s=(Date.now()-t0)/1000|0;$('chrono').textContent=String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0');$('chrono').style.color=s>1800?'#c92a2a':''},1000);
+  window.scrollTo(0,0);$('p1').focus();
+}
+const val=id=>$(id).value.trim();
+const mots=s=>s.split(/\s+/).filter(Boolean).length;
+const nrm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const FUTUR=/\b(pourra|pourrait|pourront|plus tard|a l'avenir|futur|dans le futur|a terme|prochaine|demain)\b/;
+let auto=0,lignes=[];
+function corriger(){
+  clearInterval(tid);
+  lignes=[];auto=0;
+  const add=(etat,txt,pts,sur,detail)=>{lignes.push({etat,txt,pts,sur,detail});auto+=pts};
+  const P=[1,2,3].map(n=>val('p'+n)),PO=[1,2,3].map(n=>val('po'+n)),C=[1,2,3].map(n=>val('c'+n));
+  // Plus : 3 x 1
+  P.forEach((x,i)=>{let p=x&&mots(x)>=3?1:x?0.5:0,d=!x?'vide':mots(x)<3?'trop court, développe':'';
+    if(x&&FUTUR.test(nrm(x))){p=Math.max(0,p-0.5);d='parle du futur : ça ressemble plutôt à un Potentiel'}
+    add(p==1?'ok':p?'mid':'ko',`Plus ${i+1}`,p,1,d)});
+  // Potentiel : 3 x 1
+  PO.forEach((x,i)=>{let p=x&&mots(x)>=3?1:x?0.5:0,d=!x?'vide':mots(x)<3?'trop court, développe':'';
+    if(x&&P.some(y=>y&&nrm(y)==nrm(x))){p=0;d='identique à un Plus'}
+    add(p==1?'ok':p?'mid':'ko',`Potentiel ${i+1}`,p,1,d)});
+  // Craintes : 3 x 1 (0,5 si pas en question)
+  C.forEach((x,i)=>{let p=0,d='vide';if(x){const q=/\?\s*$/.test(x)||/^(comment|quel|quelle|quels|quelles|est-ce|pourquoi|combien|que |qui )/i.test(nrm(x));p=(mots(x)>=3?0.5:0.25)+(q?0.5:0);d=q?(mots(x)<3?'trop court':''):'pas formulée en question (−0,5)'}
+    add(p==1?'ok':p?'mid':'ko',`Crainte ${i+1}`,p,1,d)});
+  // Options : 9 x 0,5
+  [1,2,3].forEach(n=>{const os=[1,2,3].map(m=>val(`o${n}${m}`));const ok=os.filter(x=>x&&mots(x)>=2).length;const dup=new Set(os.filter(Boolean).map(nrm)).size<os.filter(Boolean).length;
+    const p=Math.max(0,ok*0.5-(dup?0.5:0));add(p==1.5?'ok':p?'mid':'ko',`Options de la crainte ${n}`,p,1.5,ok<3?`${ok} option(s) sur 3`:dup?'deux options identiques':'')});
+  // Conclusion : 1,5
+  const k=val('concl'),avis=/(lanc|test|abandon|pilote|essai|tenter|recommand|valid|mettre en place|on y va|go|stop|attendre)/.test(nrm(k));
+  const pk=!k?0:(mots(k)>=10?1:0.5)+(avis?0.5:0);
+  add(pk==1.5?'ok':pk?'mid':'ko','Conclusion',pk,1.5,!k?'vide':!avis?'donne un avis clair : lancer, tester ou abandonner':mots(k)<10?'justifie davantage':'');
+  afficher();
+}
+const GRILLE=["Mes Plus parlent vraiment de CETTE entreprise et de CETTE idée (pas des phrases qui marchent pour tout)","Mes Potentiels parlent bien du futur, et pas d'un point fort qui existe déjà","Mes Craintes sont de vrais inconvénients de l'idée (stock, coût, clients, sécurité, organisation…)","Chaque Option répond vraiment à SA crainte (pas une solution au hasard)","Ma conclusion donne un avis clair et le justifie avec ce que j'ai écrit"];
+function afficher(){
+  const pts=a=>a.map((x,i)=>`<li>${esc(x)}</li>`).join('');
+  const ta=(lbl,ids)=>ids.map(id=>val(id)?`<li>${esc(val(id))}</li>`:'<li class="muted">(vide)</li>').join('');
+  $('corr').innerHTML=`
+  <section id="note"></section>
+  <section><h2>Correction automatique de la forme (15 points)</h2>
+  ${lignes.map(l=>`<div class="crit ${l.etat}"><div>${l.etat=='ok'?'✅':l.etat=='mid'?'🟠':'❌'} ${l.txt}<small>${l.detail||'bien'}</small></div><b>${fmt(l.pts)} / ${fmt(l.sur)}</b></div>`).join('')}
+  </section>
+  <section><h2>Le corrigé</h2><p class="muted">Ce n'est qu'une correction possible : d'autres réponses sont justes si elles sont précises et logiques.</p>
+  <table><tr><th>Ta copie</th><th>Corrigé</th></tr>
+  <tr><td><b>Plus</b><ul>${ta('',['p1','p2','p3'])}</ul></td><td><b>Plus</b><ul>${pts(cur.p)}</ul></td></tr>
+  <tr><td><b>Potentiel</b><ul>${ta('',['po1','po2','po3'])}</ul></td><td><b>Potentiel</b><ul>${pts(cur.po)}</ul></td></tr>
+  <tr><td><b>Craintes</b><ul>${ta('',['c1','c2','c3'])}</ul></td><td><b>Craintes</b><ul>${pts(cur.c)}</ul></td></tr>
+  ${[0,1,2].map(n=>`<tr><td><b>Options crainte ${n+1}</b><ul>${ta('',[1,2,3].map(m=>`o${n+1}${m}`))}</ul></td><td><b>Options : ${esc(cur.c[n])}</b><ul>${pts(cur.o[n])}</ul></td></tr>`).join('')}
+  <tr><td><b>Conclusion</b><p>${val('concl')?esc(val('concl')):'<span class="muted">(vide)</span>'}</p></td><td><b>Conclusion</b><p>${esc(cur.k)}</p></td></tr>
+  </table></section>
+  <section><h2>Le fond : corrige-toi honnêtement (5 points)</h2>
+  <p class="muted">Compare ta copie au corrigé et coche ce qui est vrai pour toi. 1 point par case.</p>
+  ${GRILLE.map((g,i)=>`<label class="chk"><input type="checkbox" id="g${i}"><span>${g}</span></label>`).join('')}
+  <div class="row"><button class="btn" id="autre">Un autre cas pratique</button><button class="btn ghost" id="refaire">Refaire ce sujet</button></div>
+  </section>`;
+  GRILLE.forEach((g,i)=>$('g'+i).onchange=note);
+  $('autre').onclick=()=>{$('sujet').value='';$('copie').classList.add('hide');$('corr').classList.add('hide');$('intro').classList.remove('hide');window.scrollTo(0,0)};
+  $('refaire').onclick=()=>{$('sujet').value=String(S.indexOf(cur));go()};
+  $('copie').classList.add('hide');$('corr').classList.remove('hide');note();window.scrollTo(0,0);
+}
+function note(){
+  const f=GRILLE.filter((g,i)=>$('g'+i).checked).length,t=Math.round((auto+f)*2)/2;
+  const s=(Date.now()-t0)/60000|0;
+  $('note').innerHTML=`<div class="muted">Ta note · sujet : ${esc(cur.t)} · temps : ${s} min</div><p class="big">${fmt(t)} / 20</p><p>Forme : <b>${fmt(auto)} / 15</b> · Fond : <b>${f} / 5</b> <span class="muted">(coche la grille en bas après avoir lu le corrigé)</span></p>`;
+}
+$('go').onclick=go;$('rendre').onclick=corriger;
+}
+</script>
+</body>
+</html>
