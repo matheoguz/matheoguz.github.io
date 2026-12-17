@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Quiz : Créativité et Innovation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:1.8rem;line-height:1.15;margin:0 0 6px}
+a{color:#111}
+.muted{color:#555}
+.bleu{color:#1c62d6}.rouge{color:#d6281c}.vert{color:#1f8a3b}.violet{color:#8a2be2}
+button,select{font:inherit;color:#111;background:#fff;border:1.5px solid #111;border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
+button:hover{background:#f2f2f2}
+button:focus-visible,select:focus-visible{outline:3px solid #1c62d6;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+.box{border:1.5px solid #111;border-radius:12px;padding:18px;margin-top:18px}
+.top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.95rem}
+.theme{font-weight:600}
+#q{font-size:1.2rem;font-weight:600;margin:12px 0 14px}
+#ch{display:grid;gap:10px}
+#ch button{text-align:left;width:100%}
+#ch button b{margin-right:8px}
+#ch button.ok{border-color:#1f8a3b;color:#1f8a3b;font-weight:600}
+#ch button.ko{border-color:#d6281c;color:#d6281c;text-decoration:line-through}
+#ch button:disabled{cursor:default;background:#fff}
+#fb{margin-top:14px}
+#fb .v{font-weight:700}
+.bar{height:6px;border:1px solid #111;border-radius:6px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:#111;width:0}
+ol{padding-left:22px}
+li{margin:10px 0}
+.hide{display:none}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .2s}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">← Retour à la fiche</a></p>
+<h1>Quiz : Créativité et Innovation</h1>
+<p class="muted"><span id="nb"></span> questions sur les parties 1 et 2 du cours, plus des questions bonus pour aller plus loin. Les réponses sont mélangées à chaque partie.</p>
+
+<div id="start" class="box">
+<div class="row">
+<label for="mode"><b>Mode :</b></label>
+<select id="mode">
+<option value="20">Contrôle blanc : 20 questions au hasard</option>
+<option value="40">Entraînement : 40 questions au hasard</option>
+<option value="all">Toutes les questions</option>
+</select>
+</div>
+<div class="row">
+<label for="th"><b>Questions :</b></label>
+<select id="th"></select>
+</div>
+<div class="row"><button id="go"><b>Commencer</b></button></div>
+<p class="muted" style="margin:0;font-size:.9rem">Astuce clavier : touches 1 à 4 pour répondre, Entrée pour passer à la suite.</p>
+</div>
+
+<div id="play" class="box hide">
+<div class="top"><span class="theme" id="tl"></span><span id="pos"></span><span>Score : <b id="sc">0</b></span></div>
+<div class="bar"><i id="pb"></i></div>
+<p id="q"></p>
+<div id="ch"></div>
+<div id="fb"></div>
+<div class="row"><button id="nx" class="hide"><b>Question suivante →</b></button><button id="stop">Arrêter</button></div>
+</div>
+
+<div id="end" class="box hide">
+<h2 id="res" style="margin-top:0"></h2>
+<p id="msg"></p>
+<div class="row"><button id="again"><b>Rejouer</b></button><button id="redo" class="hide">Refaire seulement mes erreurs</button></div>
+<div id="errs"></div>
+</div>
+</main>
+
+<script>
+{
+const TH={"CR":"Créativité vs innovation","IC":"L'individu créatif","MA":"Idées et marketing en amont","DT":"Design thinking","OC":"Outils créatifs","N":"Types selon la nature","I":"Types selon l'intensité","D":"ISO 56000","X":"Notions clés (bonus)","C":"Séance de créativité","E":"Évaluer une idée","A":"La méthode APCO","O":"Autres méthodes (bonus)","M":"Diffusion et marché (bonus)","P":"Protéger une innovation (bonus)","S":"Stratégie et outils (bonus)"};
+const PART={"p1":["CR","IC","MA","DT","OC"],"p2":["N","I","D","C","E","A"],"bonus":["X","O","M","P","S"]};
+// [thème, question, bonne réponse, [mauvaises réponses], explication]
+const Q=[
+["CR","Quelle est la définition de la créativité ?","Un état d'esprit et une aptitude cognitive à produire des idées nouvelles et pertinentes",["La capacité à mettre en œuvre ses idées","Un résultat concret adopté par des utilisateurs","Une phase de sélection des idées"],"Créativité = avoir des idées (état d'esprit + aptitude cognitive)."],
+["CR","Quelle est la définition de l'innovation ?","La capacité à mettre en œuvre ses idées : un passage à l'action",["La capacité à avoir des milliers d'idées","Une aptitude cognitive à produire des idées","Une réflexion sans jugement ni filtre"],"Innovation = passage à l'action."],
+["CR","Quelqu'un a eu des milliers d'idées mais n'en a concrétisé aucune. Il est…","Créatif, mais pas innovateur",["Innovateur, mais pas créatif","Créatif et innovateur","Ni créatif ni innovateur"],"Avoir des idées rend créatif ; ne pas les concrétiser ne fait pas de quelqu'un un innovateur."],
+["CR","Quel est le lien entre créativité et innovation ?","La créativité est un passage obligé de l'innovation, mais l'innovation est un processus",["L'innovation est un passage obligé de la créativité","Ce sont deux synonymes","Elles n'ont aucun lien"],"Pas d'innovation sans créativité, mais l'innovation va plus loin : c'est un processus."],
+["CR","Quel est le point commun entre créativité et innovation ?","La capacité à voir autrement un problème ou un besoin",["Le budget disponible","Le passage à l'action","L'adoption par des utilisateurs"],"C'est leur « matière première » commune."],
+["CR","Quelle est la différence clé entre créativité et innovation ?","La créativité peut rester sur le papier ; l'innovation implique un résultat concret adopté par des utilisateurs",["La créativité coûte plus cher que l'innovation","L'innovation ne concerne que la technologie","La créativité se fait seul, l'innovation en groupe"],"Innovation = résultat concret + adopté par des utilisateurs."],
+["CR","En marketing, que devient une entreprise créative SANS capacité d'innovation ?","Elle perd de la valeur",["Elle s'essouffle","Elle devient leader","Elle ne change pas"],"Créative sans innovation → perd de la valeur."],
+["CR","En marketing, que devient une entreprise innovante SANS créativité ?","Elle s'essouffle",["Elle perd de la valeur immédiatement","Elle gagne des parts de marché","Elle devient plus créative"],"Innovante sans créativité → s'essouffle."],
+["CR","Pour passer de la créativité à l'innovation, les idées doivent…","Être mises en application pour aboutir à des solutions concrètes",["Être notées sur des post-it","Être jugées par le chapeau noir","Rester confidentielles"],"Le passage = mise en application → solutions concrètes."],
+["IC","Un individu créatif fait fonctionner ses capacités…","Associatives : relier des idées, images ou concepts a priori éloignés",["Mémorielles : retenir un maximum d'informations","Analytiques : trier les idées","Techniques : fabriquer des prototypes"],"Capacités associatives = relier des choses éloignées."],
+["IC","Que veut dire « interaction permanente » pour l'individu créatif ?","L'individu modifie son environnement et l'environnement modifie l'individu",["Il doit toujours travailler en équipe","Il doit être connecté en permanence","Il change d'idée tout le temps"],"C'est un échange dans les deux sens entre l'individu et son environnement."],
+["IC","La créativité est une capacité qui…","S'entraîne, se stimule et se travaille en groupe",["Est innée et ne se travaille pas","Ne se développe qu'en solitaire","Disparaît avec l'âge"],"Elle s'entraîne, se stimule, se travaille en groupe."],
+["IC","La pensée divergente correspond à…","La phase de production : générer le plus d'idées possible sans jugement ni filtre",["La phase de sélection des idées les plus réalistes","La phase de test du produit","La phase d'encadrement du groupe"],"Divergente = production / exploration."],
+["IC","La pensée convergente correspond à…","La phase de sélection : analyser, trier et retenir les idées les plus pertinentes et réalistes",["Générer un maximum d'idées sans filtre","Transposer le problème dans un autre domaine","Donner son ressenti à chaud"],"Convergente = sélection."],
+["IC","La pensée divergente est l'étape…","De l'exploration",["De la sélection","Du test","Du prototype"],"Divergente = exploration."],
+["IC","Lequel de ces éléments FAVORISE la créativité ?","La diversité des profils réunis",["Un délai très court","Un budget très serré","Un cadre où l'on juge chaque idée"],"Favorisent : diversité des profils, cadre bienveillant, temps dédié, ouverture sur l'extérieur."],
+["IC","Lequel de ces éléments est un FREIN à la créativité ?","Une contrainte (budget, délais, matière)",["Un cadre bienveillant","Du temps dédié","L'ouverture sur l'extérieur"],"Les contraintes de budget, délais ou matière freinent la créativité."],
+["IC","Pourquoi un cadre bienveillant favorise-t-il la créativité ?","Parce qu'il est sans jugement",["Parce qu'il impose des délais","Parce qu'il limite le nombre d'idées","Parce qu'il réduit le budget"],"Cadre bienveillant = sans jugement."],
+["MA","D'où proviennent les idées d'innovation ?","De la créativité des acteurs de l'innovation au sein de l'entreprise elle-même",["Uniquement des concurrents","Uniquement d'agences extérieures","Du hasard"],"Des acteurs de l'innovation dans l'entreprise."],
+["MA","Qu'est-ce qui est essentiel pour transformer une idée en projet viable ?","Le retour d'expérience et les connaissances des acteurs",["Le nombre de post-it utilisés","Le chapeau rouge","Un très gros budget publicitaire"],"Retour d'expérience + connaissances des acteurs."],
+["MA","Comment appelle-t-on le marketing qui intervient très en amont du lancement produit ?","Le marketing en amont (ou marketing par l'innovation)",["Le marketing opérationnel","Le marketing direct","Le marketing d'influence"],"Marketing en amont = marketing par l'innovation."],
+["MA","Le marketing adapté à l'innovation doit tenir compte…","Des contraintes liées à l'incertitude, mais aussi des opportunités de l'innovation",["Uniquement du prix des concurrents","Uniquement de la publicité","Seulement des ventes passées"],"Incertitude (contraintes) + opportunités."],
+["MA","L'innovation participative fait appel à…","L'ensemble des salariés",["Les utilisateurs (consommateurs)","Uniquement les dirigeants","Une agence de design"],"Participative = tous les salariés."],
+["MA","L'innovation collaborative fait appel à…","Les utilisateurs (consommateurs) intégrés au processus",["L'ensemble des salariés","Uniquement le service R&D","Les actionnaires"],"Collaborative = les utilisateurs intégrés au processus."],
+["MA","« Design au service de l'innovation » : on passe…","Du « design produit » à « l'innovation par le design »",["De l'innovation au simple dessin","Du marketing au design graphique","Du prototype au test"],"Design produit → innovation par le design."],
+["MA","Lequel est un rôle du marketing en amont ?","Contribuer à la construction d'une offre nouvelle de produit ou service",["Fixer le prix de vente final","Gérer le SAV","Organiser les soldes"],"Il construit une offre nouvelle."],
+["MA","Le marketing en amont donne des orientations concrètes pour…","La mise en œuvre de solutions techniques adaptées aux besoins émergents",["La décoration des magasins","Le recrutement des vendeurs","La comptabilité de l'entreprise"],"Solutions techniques adaptées aux besoins émergents."],
+["MA","Le marketing en amont doit aussi…","Se mettre à l'écoute des évolutions de l'environnement de l'entreprise",["Ignorer les concurrents","Se concentrer uniquement sur les ventes","Éviter les clients"],"Écoute des évolutions de l'environnement."],
+["MA","Dans la stratégie Push (selon le cours), le besoin est…","Déjà déterminé, donc l'innovation est cohérente avec le besoin du client",["Émergent, pas encore présent sur le marché","Inexistant","Créé par la publicité"],"Push = besoin déjà déterminé."],
+["MA","Dans la stratégie Pull (selon le cours), le besoin est…","Émergent : on répond à un besoin pas encore présent sur le marché",["Déjà déterminé","Fixé par le client à l'avance","Toujours le même"],"Pull = besoin émergent, on crée la présence du besoin."],
+["MA","En stratégie Pull, comment repère-t-on le besoin ?","En observant le comportement, l'insatisfaction…",["En copiant les concurrents","En baissant les prix","En lançant directement le produit"],"Observation du comportement et de l'insatisfaction."],
+["DT","Le design thinking est une démarche…","Itérative et centrée sur l'utilisateur",["Linéaire et centrée sur le produit","Centrée sur le prix","Réservée aux designers"],"Itérative + centrée sur l'utilisateur."],
+["DT","Sur quoi repose le design thinking ?","Sur l'empathie : comprendre en profondeur avant de chercher à résoudre",["Sur la vitesse de production","Sur le prix le plus bas","Sur la publicité"],"Empathie d'abord, résolution ensuite."],
+["DT","Pourquoi dit-on que le design thinking est itératif ?","Parce que le test peut redéfinir le problème et relancer la démarche",["Parce qu'on ne fait qu'une seule étape","Parce qu'on ne teste jamais","Parce qu'on répète le même produit"],"Le test peut redéfinir le problème → on relance."],
+["DT","Quel est l'ordre des 5 étapes du design thinking ?","Compréhension → Analyse → Idéation → Prototypage → Test",["Idéation → Compréhension → Test → Analyse → Prototypage","Analyse → Idéation → Compréhension → Test → Prototypage","Prototypage → Test → Compréhension → Analyse → Idéation"],"Compréhension, Analyse, Idéation, Prototypage, Test."],
+["DT","L'étape « Compréhension » du design thinking correspond à…","L'empathie : identifier les besoins des utilisateurs par échange et observation",["Générer des idées","Fabriquer une version d'essai","Tester et améliorer le produit"],"Compréhension = empathie."],
+["DT","L'étape « Analyse » du design thinking correspond à…","La définition : synthétiser les infos collectées et définir le problème",["La génération d'idées","Le prototypage","L'observation des utilisateurs"],"Analyse = définition du problème, centré sur l'humain."],
+["DT","L'étape « Idéation » du design thinking correspond à…","La génération d'idées et de nouvelles solutions, à l'aide d'outils créatifs",["La définition du problème","Le test du produit","L'observation des utilisateurs"],"Idéation = génération."],
+["DT","Qu'est-ce qu'un prototype dans le design thinking ?","Une version d'essai à petite échelle et peu coûteuse pour étudier les solutions",["Le produit final vendu en magasin","Une étude de marché","Une campagne de publicité"],"Petite échelle, peu coûteux."],
+["DT","Quelle est la dernière étape du design thinking ?","Le test : tester le produit et l'améliorer",["L'idéation","La compréhension","Le lancement publicitaire"],"5e étape = Test (et amélioration)."],
+["DT","Le design thinking est une approche centrée sur…","L'humain, qui structure la démarche créative de bout en bout",["La technologie uniquement","Les actionnaires","Le prix"],"Centré sur l'humain, de bout en bout."],
+["OC","Dans un mind mapping, combien de mots maximum autour du mot central ?","8",["3","12","Aucune limite"],"Pas plus de 8 mots autour du mot central."],
+["OC","Qu'est-ce que le brainstorming direct ?","Un mind mapping à l'oral, en rebondissant sur les idées des autres",["Écrire ses idées seul sur des post-it","Passer sa fiche à son voisin","Inverser le sujet de départ"],"Direct = à l'oral, on rebondit."],
+["OC","Quelle méthode utilise des post-it pour une réflexion plus intime ?","Le brainstorming indirect",["Le brainstorming direct","La méthode 635","SCAMPER"],"Indirect = post-it, plus intime."],
+["OC","Dans la méthode 635, combien d'idées chaque participant écrit-il avant de passer sa fiche ?","3",["6","5","1"],"3 idées, puis on passe la fiche au voisin qui en ajoute 3."],
+["OC","Dans la méthode 635, que fait-on après avoir écrit ses idées ?","On passe sa fiche à son voisin qui rajoute 3 autres idées",["On vote pour la meilleure idée","On jette la fiche","On inverse le sujet"],"On s'appuie sur les idées des autres."],
+["OC","La méthode Analogie consiste à…","Transposer le problème dans un domaine opposé (ex : livraison et hôpital)",["Partir du sujet inversé","Faire évoluer un produit existant","Écrire 3 idées puis passer la fiche"],"Analogie = transposer dans un autre domaine."],
+["OC","La méthode Inverse consiste à…","Trouver des idées sur le sujet inversé, puis les inverser pour le sujet de base",["Transposer le problème dans un domaine opposé","Mettre 6 chapeaux","Poser les questions QQOQCCP"],"On part de l'inverse, puis on ré-inverse les idées."],
+["OC","À quoi sert la méthode SCAMPER ?","À faire évoluer un produit déjà existant",["À créer un produit à partir de rien","À résumer une situation","À répartir les rôles d'un groupe"],"SCAMPER = améliorer un produit existant."],
+["OC","Que signifie le « C » de SCAMPER ?","Combiner",["Créer","Comparer","Concevoir"],"Substituer, Combiner, Adapter, Modifier, Proposer, Éliminer, Réorganiser."],
+["OC","Que signifie le « E » de SCAMPER ?","Éliminer",["Évaluer","Expérimenter","Écouter"],"E = Éliminer."],
+["OC","À quoi servent les six chapeaux de Bono ?","À structurer la réflexion collective avec d'autres visions",["À faire évoluer un produit existant","À générer 108 idées en 30 minutes","À résumer avec 7 questions"],"Structurer la réflexion collective."],
+["OC","Quel chapeau de Bono est rationnel et apporte les faits (ex : étude de marché) ?","Le blanc",["Le bleu","Le jaune","Le vert"],"Blanc = faits, rationnel."],
+["OC","Quel chapeau de Bono donne son ressenti, ses intuitions, réagit à chaud ?","Le rouge",["Le noir","Le blanc","Le bleu"],"Rouge = émotions, intuitions."],
+["OC","Quel chapeau de Bono parle des risques ?","Le noir",["Le rouge","Le jaune","Le vert"],"Noir = risques."],
+["OC","Quel chapeau de Bono parle des bénéfices et pense optimiste ?","Le jaune",["Le vert","Le blanc","Le bleu"],"Jaune = optimisme, bénéfices."],
+["OC","Quel chapeau de Bono apporte des idées nouvelles ?","Le vert",["Le jaune","Le rouge","Le noir"],"Vert = idées nouvelles."],
+["OC","Quel chapeau de Bono est l'encadrant ?","Le bleu",["Le blanc","Le noir","Le vert"],"Bleu = encadrant, il organise."],
+["OC","À quoi sert le QQOQCCP ?","À résumer (Qui, Quoi, Où, Quand, Comment, Combien, Pourquoi)",["À faire évoluer un produit existant","À transposer un problème","À trier les idées par couleur"],"QQOQCCP = résumer une situation."],
+["OC","Quel est l'apport de la créativité augmentée par l'IA ?","Multiplier les idées (et demander ce qui est faisable, réalisable…)",["Remplacer complètement le groupe","Supprimer l'étape de test","Fixer le prix du produit"],"L'IA permet de multiplier les idées."],
+["N","Une entreprise lance un nouveau téléphone pliable. Quel type d'innovation selon sa nature ?","Innovation produit",["Innovation de procédé","Innovation marketing","Innovation organisationnelle"],"C'est un nouveau produit mis sur le marché."],
+["N","Une usine installe des robots pour fabriquer plus vite les mêmes produits. Quel type ?","Innovation de procédé",["Innovation produit","Innovation marketing","Innovation organisationnelle"],"Le produit ne change pas : c'est la méthode de production qui change."],
+["N","Une marque change complètement l'emballage et le prix de son yaourt pour relancer les ventes. Quel type ?","Innovation marketing",["Innovation produit","Innovation de procédé","Innovation organisationnelle"],"Emballage et prix font partie du mix marketing."],
+["N","Une entreprise met en place le télétravail pour améliorer la qualité de son service. Quel type ?","Innovation organisationnelle",["Innovation produit","Innovation marketing","Innovation de procédé"],"C'est une nouvelle organisation du travail."],
+["N","Une banque lance un nouveau service : ouvrir un compte en 5 minutes sur une appli. Quel type ?","Innovation produit",["Innovation organisationnelle","Innovation de procédé","Ce n'est pas une innovation"],"Un nouveau service compte comme une innovation produit (biens ET services)."],
+["N","L'innovation marketing consiste à retravailler…","Le mix marketing pour réussir le lancement d'une offre",["Les machines de production","L'organigramme de l'entreprise","Les brevets de l'entreprise"],"C'est la définition du cours : retravailler le fond du mix marketing."],
+["N","Combien y a-t-il de types d'innovation selon leur nature ?","4",["2","3","5"],"Produit, procédé, marketing, organisationnelle."],
+["N","Quelle innovation est décrite comme « proche de l'innovation de procédé » ?","L'innovation organisationnelle",["L'innovation marketing","L'innovation produit","L'innovation radicale"],"Elle change l'organisation du travail, ce qui ressemble à un changement de procédé."],
+["N","L'innovation de procédé porte sur…","Les méthodes de production",["Le prix de vente","La publicité","L'emballage"],"Mise au point ou adaptation de nouvelles méthodes de production."],
+["N","Le travail à la chaîne de Ford (1913) est surtout un exemple d'innovation…","De procédé",["Marketing","De rupture technologique du produit","Radicale"],"Ford change la façon de produire la voiture, pas la voiture elle-même."],
+["N","Une marque vend désormais ses produits par abonnement mensuel au lieu de la vente à l'unité. Quel type ?","Innovation marketing",["Innovation de procédé","Innovation organisationnelle","Innovation produit"],"On change le prix et la façon de vendre : c'est le mix marketing."],
+["N","Une marque de vêtements décide de vendre uniquement en ligne. Quel élément du mix marketing change ?","La distribution",["Le produit","La production","Le recrutement"],"Le lieu de vente (place / distribution) change : innovation marketing."],
+["N","D'où viennent les 4 types d'innovation selon la nature (produit, procédé, marketing, organisation) ?","Du Manuel d'Oslo de l'OCDE",["Du Code du commerce","De la norme ISO 9001","Du rapport Brundtland"],"Le Manuel d'Oslo (OCDE, édition 2005) définit ces 4 types."],
+["N","Vrai ou faux : une innovation produit peut être une simple amélioration d'un produit existant.","Vrai",["Faux"],"Le cours : apparition d'un nouveau produit OU amélioration."],
+["N","Une entreprise réorganise ses équipes en petits groupes autonomes pour répondre plus vite aux clients. Quel type ?","Innovation organisationnelle",["Innovation produit","Innovation marketing","Innovation incrémentale de procédé"],"Nouvelle organisation du travail pour améliorer le service."],
+["N","Nouvelle publicité avec un influenceur et nouveau slogan : de quel type d'innovation s'agit-il ?","Innovation marketing",["Innovation produit","Innovation de procédé","Innovation organisationnelle"],"La communication (promotion) fait partie du mix marketing."],
+["N","Lequel N'EST PAS un type d'innovation selon la nature ?","Incrémentale",["Produit","Marketing","Organisationnelle"],"Incrémentale est un type selon l'intensité, pas selon la nature."],
+["I","Une marque de rasoirs ajoute une lame de plus à son modèle. Quelle intensité ?","Incrémentale",["Radicale","De rupture","Adjacente"],"Amélioration continue d'un produit existant."],
+["I","Le streaming a remplacé la location de DVD. Quel type d'innovation ?","De rupture",["Incrémentale","Adjacente","Organisationnelle"],"Une nouvelle technologie remplace la technologie dominante."],
+["I","Dyson, connu pour ses aspirateurs, lance un sèche-cheveux en utilisant son savoir-faire en moteurs. Quel type ?","Adjacente",["Radicale","Incrémentale","De rupture"],"Extension vers un nouveau produit en s'appuyant sur ses compétences."],
+["I","Une entreprise lance un produit nouveau sur un marché nouveau, sans lien avec son métier. Quel type ?","Radicale",["Adjacente","Incrémentale","De procédé"],"Nouveau produit, nouveau marché, sans lien avec la problématique de l'entreprise."],
+["I","Quelle innovation est la plus fréquente et la moins risquée ?","Incrémentale",["Radicale","De rupture","Adjacente"],"On améliore ce qu'on connaît déjà."],
+["I","Quelle innovation est la plus risquée pour l'entreprise ?","Radicale",["Incrémentale","Adjacente","Marketing"],"Tout est nouveau : le produit, le marché, sans lien avec ses compétences."],
+["I","L'innovation incrémentale s'appuie sur…","Les compétences et le retour d'expérience de l'entreprise",["Un marché inconnu","Une technologie qui n'existe pas encore","Le hasard"],"C'est la définition du cours."],
+["I","L'appareil photo numérique face à l'argentique (Kodak) : quel type ?","De rupture",["Incrémentale","Adjacente","Organisationnelle"],"Le numérique a remplacé la technologie dominante (l'argentique)."],
+["I","L'innovation adjacente, c'est…","Étendre son activité vers un nouveau produit ou un nouveau marché grâce à ses compétences",["Améliorer un peu un produit chaque année","Remplacer une technologie dominante","Changer l'organisation du travail"],"Le mot clé : extension, en s'appuyant sur les compétences."],
+["I","L'innovation de rupture finit par…","Remplacer une technologie dominante",["Disparaître rapidement","Baisser les prix des concurrents","Améliorer un détail du produit"],"Et elle fait naître un nouveau produit."],
+["I","Le nouveau smartphone d'une marque avec un meilleur appareil photo que l'an dernier : quel type ?","Incrémentale",["De rupture","Radicale","Adjacente"],"Amélioration continue du même produit."],
+["I","Les ampoules LED qui remplacent les ampoules à incandescence : quel type ?","De rupture",["Incrémentale","Adjacente","Marketing"],"Nouvelle technologie qui remplace l'ancienne."],
+["I","Quel est l'ordre du moins nouveau au plus nouveau ?","Incrémentale → adjacente → rupture → radicale",["Adjacente → incrémentale → radicale → rupture","Radicale → rupture → adjacente → incrémentale","Incrémentale → rupture → adjacente → radicale"],"De l'amélioration continue jusqu'au tout nouveau marché."],
+["I","Une marque de céréales lance une version moins sucrée de sa recette. Quel type ?","Incrémentale",["Radicale","De rupture","Adjacente"],"Simple amélioration du produit existant."],
+["I","Une marque de chaussures de running lance des montres GPS pour coureurs. Quel type ?","Adjacente",["Incrémentale","De rupture","Organisationnelle"],"Nouveau produit, même clientèle, appui sur sa connaissance des sportifs."],
+["I","Qui a popularisé la notion d'« innovation disruptive » (de rupture) ?","Clayton Christensen",["Philip Kotler","Michael Porter","Henri Fayol"],"Dans « The Innovator's Dilemma » (1997)."],
+["I","Vrai ou faux : une innovation de rupture vient toujours de l'entreprise leader du marché.","Faux",["Vrai"],"Elle vient souvent de nouveaux entrants (ex. Netflix face aux loueurs de DVD)."],
+["I","Pourquoi une entreprise leader peut-elle rater une rupture (ex. Kodak) ?","Elle protège son activité actuelle qui rapporte encore",["Elle n'a jamais d'argent","La loi lui interdit d'innover","Elle n'a pas de clients"],"C'est le « dilemme de l'innovateur »."],
+["I","Quel autre nom donne-t-on souvent à l'innovation incrémentale ?","Innovation de continuité",["Innovation de rupture","Innovation radicale","Innovation inversée"],"Elle continue et améliore l'existant."],
+["I","Une voiture électrique qui remplace peu à peu les moteurs essence est un exemple d'innovation…","De rupture",["Incrémentale","Organisationnelle","Marketing"],"Nouvelle technologie qui tend à remplacer la technologie dominante."],
+["D","Selon la norme ISO 56000, une innovation est…","Une entité nouvelle ou modifiée qui crée ou redistribue de la valeur",["Une invention brevetée","Un produit vendu plus cher","Une idée originale même jamais réalisée"],"Définition de l'ISO 56000."],
+["D","La norme ISO 56000 concerne…","Le management de l'innovation",["La qualité","L'environnement","La sécurité alimentaire"],"Qualité = ISO 9001, environnement = ISO 14001."],
+["X","Quelle est la différence entre une invention et une innovation ?","L'innovation est une invention mise sur le marché et adoptée",["Il n'y a aucune différence","L'invention est toujours plus récente","L'innovation est forcément technologique"],"Une invention reste une idée ou un prototype tant qu'elle n'est pas adoptée."],
+["X","Vrai ou faux : toute invention est une innovation.","Faux",["Vrai"],"Beaucoup d'inventions ne sont jamais commercialisées ni utilisées."],
+["D","La norme ISO 56000 met surtout en avant…","La création de valeur ajoutée",["La baisse des coûts","Le dépôt de brevets","La publicité"],"C'est le point clé du cours."],
+["X","Quel économiste a popularisé l'idée de « destruction créatrice » ?","Joseph Schumpeter",["Adam Smith","John Maynard Keynes","Milton Friedman"],"Schumpeter voit l'innovation comme le moteur de l'économie."],
+["X","La « destruction créatrice », c'est…","Les innovations font disparaître des activités anciennes et en créent de nouvelles",["Détruire les produits invendus","Casser les prix pour tuer la concurrence","Supprimer la R&D"],"Ex. : le smartphone a fait reculer les GPS et baladeurs."],
+["D","Pour l'ISO 56000, la valeur créée par une innovation peut être…","Financière ou non financière (sociale, environnementale…)",["Seulement financière","Seulement technologique","Seulement pour l'actionnaire"],"La valeur n'est pas qu'en euros."],
+["D","Vrai ou faux : une innovation peut être un service ou une organisation, pas seulement un objet.","Vrai",["Faux"],"C'est pour ça qu'on a 4 types selon la nature."],
+["X","Que signifie R&D ?","Recherche et développement",["Rentabilité et dépenses","Réseau et distribution","Relation et demande"],"Le service qui cherche et met au point les nouveautés."],
+["X","La sérendipité, c'est…","Découvrir quelque chose par hasard en cherchant autre chose",["Copier un concurrent","Lancer un produit en série","Breveter une idée"],"Ex. : le Post-it, la pénicilline."],
+["X","L'éco-innovation, c'est une innovation qui…","Réduit l'impact sur l'environnement",["Coûte toujours moins cher","Est vendue seulement en ligne","Ne crée aucune valeur"],"Ex. : emballages recyclables, produits rechargeables."],
+["X","L'innovation frugale, c'est…","Faire simple, utile et peu cher avec peu de ressources",["Dépenser beaucoup en R&D","Copier les produits de luxe","Supprimer le service client"],"Ex. : réfrigérateur en argile sans électricité (Inde)."],
+["X","L'innovation ouverte (open innovation) consiste à…","Innover avec des partenaires extérieurs (start-up, écoles, clients)",["Ouvrir ses magasins le dimanche","Rendre tous ses produits gratuits","Innover seul en secret"],"Concept d'Henry Chesbrough (2003)."],
+["X","Une innovation de « business model » consiste à…","Changer la façon de créer de la valeur et de gagner de l'argent",["Changer de logo","Embaucher plus de commerciaux","Baisser tous les prix de 10 %"],"Ex. : gratuit + version payante (freemium), abonnement."],
+["A","Que signifie APCO ?","Plus (avantages), Potentiel, Craintes, Options",["Analyse, Prix, Clients, Offre","Avantages, Problèmes, Concurrents, Objectifs","Atouts, Produit, Coûts, Opportunités"],"Les 4 étapes de la méthode."],
+["A","Combien d'étapes compte la méthode APCO ?","4",["3","5","6"],"Une étape par lettre."],
+["A","À quoi sert la méthode APCO ?","Explorer et évaluer la pertinence d'une nouvelle idée ou opportunité d'affaires",["Calculer le prix de vente","Recruter un salarié","Faire le bilan comptable"],"C'est la définition du cours."],
+["A","APCO est souvent utilisé en complément de…","L'analyse SWOT",["La comptabilité","Le cahier de recettes","La fiche de paie"],"Le SWOT fait le diagnostic, APCO fait avancer l'idée."],
+["A","Quelle étape liste les points forts de l'idée ?","Plus",["Potentiel","Craintes","Options"],"« Quels sont les points forts de l'idée ? »"],
+["A","Quelle étape imagine les avantages futurs de l'idée ?","Potentiel",["Plus","Craintes","Options"],"« Quels avantages futurs pour l'idée ? »"],
+["A","Quelle étape liste les inconvénients de l'idée ?","Craintes",["Plus","Potentiel","Options"],"« Quels sont les inconvénients ? »"],
+["A","Quelle étape cherche des solutions aux problèmes ?","Options",["Plus","Potentiel","Craintes"],"« Quelles solutions pour répondre aux problèmes ? »"],
+["A","Dans APCO, combien de solutions cherche-t-on pour chaque crainte ?","3",["1","2","10"],"3 solutions par crainte."],
+["A","Combien de points forts note-t-on au minimum à l'étape Plus ?","3",["1","2","10"],"3 points forts ou plus."],
+["A","Comment formule-t-on souvent les craintes ?","Sous forme de questions (ex. « Comment financer… ? »)",["Sous forme de chiffres","Sous forme de dessins","On ne les écrit pas"],"Une question invite à chercher une solution."],
+["A","Quel est le bon ordre des étapes ?","Plus → Potentiel → Craintes → Options",["Craintes → Options → Plus → Potentiel","Potentiel → Plus → Options → Craintes","Options → Craintes → Potentiel → Plus"],"Le positif d'abord, puis le négatif, puis les solutions."],
+["A","Idée : un food-truck de crêpes devant la fac. « Des centaines d'étudiants passent ici chaque jour » relève de…","Plus",["Potentiel","Craintes","Options"],"C'est un point fort actuel."],
+["A","Même idée : « Plus tard, on pourra faire des mariages et des événements » relève de…","Potentiel",["Plus","Craintes","Options"],"C'est un avantage futur."],
+["A","Même idée : « Comment obtenir l'autorisation de la mairie ? » relève de…","Craintes",["Plus","Potentiel","Options"],"C'est un inconvénient, formulé en question."],
+["A","Même idée : « Contacter la mairie, se placer sur un marché, s'associer à un bar » relève de…","Options",["Plus","Potentiel","Craintes"],"Ce sont 3 solutions pour une crainte."],
+["A","Quelle est la grande différence entre APCO et SWOT ?","APCO se termine par des solutions aux craintes",["APCO ne parle que du négatif","SWOT cherche des solutions, pas APCO","Il n'y a aucune différence"],"L'étape Options fait avancer l'idée au lieu de seulement la juger."],
+["A","Vrai ou faux : avec APCO, on abandonne l'idée dès qu'on trouve une crainte.","Faux",["Vrai"],"Au contraire, on cherche 3 options pour chaque crainte."],
+["C","Combien d'items sert-on pour cadrer une séance de créativité ?","5",["3","4","7"],"Rôle, endroit, caractéristiques, acteurs, domaine."],
+["C","Quels sont les 5 items pour cadrer une séance de créativité ?","Rôle, endroit, caractéristiques, acteurs, domaine",["Prix, produit, place, promotion, personnel","Qui, quoi, où, quand, comment","Forces, faiblesses, opportunités, menaces, risques"],"À ne pas confondre avec les 4P ou le QQOQCP."],
+["C","« Dans quel but le produit sera-t-il utilisé ? » correspond à l'item…","Rôle",["Endroit","Acteurs","Domaine"],"Le rôle = la fonction du produit."],
+["C","« Où le produit sera-t-il utilisé ? vendu ? » correspond à l'item…","Endroit",["Rôle","Domaine","Caractéristiques"],"L'endroit d'usage et de vente."],
+["C","« Cible, utilisateurs, clients, intermédiaires » correspond à l'item…","Acteurs",["Domaine","Rôle","Endroit"],"Toutes les personnes concernées."],
+["C","« Ce qui entoure le sujet, services rattachés » correspond à l'item…","Domaine",["Acteurs","Caractéristiques","Rôle"],"L'environnement du produit."],
+["C","« Caractéristiques et fonctions liées au sujet » correspond à l'item…","Caractéristiques",["Rôle","Endroit","Domaine"],"Ce que le produit a et fait."],
+["C","Pourquoi cadrer une séance de créativité avant de commencer ?","Pour que les idées répondent bien au problème posé",["Pour éviter d'avoir trop d'idées","Pour choisir l'idée avant la séance","Pour juger les participants"],"Un sujet bien posé donne des idées utiles."],
+["C","Quelles sont les deux grandes phases d'une séance de créativité ?","Divergence puis convergence",["Convergence puis divergence","Vente puis achat","Analyse puis comptabilité"],"D'abord ouvrir (beaucoup d'idées), puis fermer (choisir)."],
+["C","Pendant la phase de divergence, on…","Produit un maximum d'idées sans les juger",["Choisit la meilleure idée","Calcule le budget","Rédige le contrat"],"La quantité compte plus que la qualité à ce moment."],
+["C","Pendant la phase de convergence, on…","Trie, regroupe et évalue les idées",["Produit des idées folles","Interdit toute critique","Change de sujet"],"On utilise alors les critères d'évaluation."],
+["C","Qui guide une séance de créativité ?","L'animateur (ou facilitateur)",["Le client final","Le comptable","Personne"],"Il fait respecter les règles et le temps."],
+["C","Idée : une gourde connectée. « Sportifs, parents, magasins de sport » relève de l'item…","Acteurs",["Rôle","Endroit","Domaine"],"Cible, clients et intermédiaires."],
+["C","Même idée : « Salle de sport, bureau, randonnée » relève de l'item…","Endroit",["Acteurs","Caractéristiques","Rôle"],"Là où la gourde sera utilisée."],
+["C","Même idée : « Capteur, batterie, double paroi isolante » relève de l'item…","Caractéristiques",["Domaine","Rôle","Acteurs"],"Ce sont les caractéristiques du produit."],
+["C","Même idée : « Appli de suivi, service après-vente, recharges » relève de l'item…","Domaine",["Endroit","Rôle","Caractéristiques"],"Les services rattachés au produit."],
+["E","Quels sont les 3 critères pour évaluer une idée ?","Efficacité, originalité, faisabilité",["Prix, qualité, quantité","Forces, faiblesses, menaces","Rôle, endroit, domaine"],"Les 3 critères du cours."],
+["E","Le critère d'efficacité vérifie que l'idée…","Répond au cahier des charges et résout le problème",["Est la moins chère","N'existe nulle part ailleurs","Plaît au patron"],"Efficace = elle fait ce qu'on attend d'elle."],
+["E","Le critère d'originalité vérifie…","S'il existe déjà une offre concurrente similaire",["Si l'idée est réalisable","Si l'idée coûte peu","Si l'idée est légale"],"Originale = différente de ce qui existe."],
+["E","Le critère de faisabilité vérifie que l'idée est réalisable…","Techniquement et organisationnellement",["Seulement financièrement","Seulement juridiquement","Seulement en publicité"],"On a les moyens techniques et humains de la faire."],
+["E","Une idée géniale mais impossible à fabriquer échoue sur quel critère ?","Faisabilité",["Originalité","Efficacité","Aucun"],"Elle n'est pas réalisable techniquement."],
+["E","Une idée qui existe déjà chez 5 concurrents échoue sur quel critère ?","Originalité",["Faisabilité","Efficacité","Aucun"],"Il existe déjà des offres similaires."],
+["E","Une idée qui ne résout pas le problème du client échoue sur quel critère ?","Efficacité",["Originalité","Faisabilité","Aucun"],"Elle ne répond pas au cahier des charges."],
+["E","Le cahier des charges, c'est…","Le document qui décrit les besoins et contraintes du projet",["Le registre des ventes","La liste des salariés","Le bilan comptable"],"Il sert de référence pour juger l'efficacité."],
+["E","Pour comparer plusieurs idées avec des critères notés et pondérés, on utilise…","Une grille d'évaluation multicritère",["Un SWOT","Un organigramme","Une facture"],"Chaque idée reçoit une note par critère."],
+["E","« Pondérer » un critère veut dire…","Lui donner un coefficient selon son importance",["Le supprimer","Le noter sur 100","Le mettre en dernier"],"Comme les coefficients d'un bulletin."],
+["E","Idée A : efficacité 4 (coef 3), originalité 2 (coef 1), faisabilité 3 (coef 2). Score total ?","20",["9","18","24"],"4×3 + 2×1 + 3×2 = 12 + 2 + 6 = 20."],
+["E","Pour vérifier l'originalité d'une idée, on peut faire…","Un benchmark ou une veille concurrentielle",["Un inventaire du stock","Une fiche de paie","Un bilan carbone"],"On regarde ce que font déjà les concurrents."],
+["E","La faisabilité organisationnelle concerne surtout…","Les moyens humains, le temps et l'organisation",["La couleur du produit","Le nom de la marque","Les avis clients"],"A-t-on les bonnes personnes et le temps ?"],
+["E","Vrai ou faux : une idée très originale est forcément une bonne idée.","Faux",["Vrai"],"Elle doit aussi être efficace et faisable."],
+["O","Qui a inventé le brainstorming ?","Alex Osborn",["Edward de Bono","Tony Buzan","Philip Kotler"],"Un publicitaire américain, dans les années 1940-1950."],
+["O","Quelle est la règle principale du brainstorming ?","Ne pas critiquer les idées pendant la séance",["Ne garder qu'une idée","Parler chacun son tour pendant 10 minutes","Voter avant de proposer"],"La critique bloque la créativité."],
+["O","Laquelle N'EST PAS une règle du brainstorming ?","Juger chaque idée dès qu'elle est dite",["Viser la quantité d'idées","Accepter les idées folles","Rebondir sur les idées des autres"],"On juge seulement après, en phase de convergence."],
+["O","La méthode 6-3-5, c'est…","6 personnes écrivent 3 idées en 5 minutes",["6 idées, 3 votes, 5 gagnants","6 heures, 3 jours, 5 semaines","6 critères, 3 notes, 5 prix"],"C'est une forme de brainwriting."],
+["O","Le brainwriting consiste à…","Écrire ses idées au lieu de les dire à voix haute",["Rédiger le rapport final","Écrire le cahier des charges","Copier les idées des concurrents"],"Pratique pour les timides : tout le monde participe."],
+["O","Qui a créé la méthode des « six chapeaux » ?","Edward de Bono",["Alex Osborn","Tony Buzan","Joseph Schumpeter"],"Chaque chapeau = une façon de penser."],
+["O","La carte mentale (mind mapping) part…","D'une idée centrale avec des branches autour",["D'un tableau à 4 cases","D'une liste de prix","D'un vote à main levée"],"Popularisée par Tony Buzan."],
+["O","Dans la méthode SCAMPER, le S veut dire…","Substituer",["Simplifier","Supprimer","Sélectionner"],"Substituer, Combiner, Adapter, Modifier, Proposer d'autres usages, Éliminer, Réorganiser."],
+["O","Le velcro, inspiré des fleurs de bardane qui s'accrochent aux vêtements, est un exemple de…","Biomimétisme (s'inspirer de la nature)",["Brainwriting","Innovation organisationnelle","Benchmarking"],"C'est aussi une méthode par analogie."],
+["O","La méthode des analogies consiste à…","S'inspirer d'un autre domaine pour trouver des idées",["Copier exactement un concurrent","Comparer les prix","Analyser les ventes passées"],"Ex. : s'inspirer de la nature, d'un autre secteur."],
+["O","Le brainstorming inversé consiste à…","Chercher comment aggraver le problème, puis inverser les idées",["Faire la séance à l'envers dans le temps","Laisser le client animer","Critiquer toutes les idées"],"Ex. : « comment faire fuir les clients ? » puis on fait l'inverse."],
+["O","Un prototype, c'est…","Une première version simple du produit pour le tester",["Le produit final vendu en magasin","Le brevet du produit","La publicité du produit"],"On teste avant d'investir beaucoup."],
+["O","Le MVP (produit minimum viable) vient de la méthode…","Lean startup",["Six chapeaux","SWOT","PESTEL"],"Eric Ries : lancer vite une version minimale et apprendre."],
+["M","Selon Rogers, dans quel ordre les consommateurs adoptent-ils une innovation ?","Innovateurs, adopteurs précoces, majorité précoce, majorité tardive, retardataires",["Retardataires, majorité tardive, majorité précoce, adopteurs précoces, innovateurs","Majorité précoce, innovateurs, retardataires, adopteurs précoces, majorité tardive","Adopteurs précoces, innovateurs, majorité tardive, majorité précoce, retardataires"],"La courbe de diffusion des innovations de Rogers."],
+["M","Selon Rogers, quelle part des consommateurs sont des « innovateurs » ?","2,5 %",["13,5 %","34 %","50 %"],"Les tout premiers à essayer."],
+["M","Selon Rogers, quelle part sont des « adopteurs précoces » ?","13,5 %",["2,5 %","34 %","16 %"],"Ce sont souvent des leaders d'opinion."],
+["M","Selon Rogers, majorité précoce + majorité tardive représentent…","68 %",["34 %","50 %","84 %"],"34 % + 34 %."],
+["M","Selon Rogers, quelle part sont des « retardataires » ?","16 %",["2,5 %","13,5 %","34 %"],"Les derniers à adopter, voire jamais."],
+["M","Le « gouffre » (chasm) décrit par Geoffrey Moore se situe entre…","Les adopteurs précoces et la majorité précoce",["Les innovateurs et les adopteurs précoces","La majorité tardive et les retardataires","Le lancement et la croissance des concurrents"],"Beaucoup d'innovations n'arrivent pas à passer au grand public."],
+["M","Quelles sont les phases du cycle de vie d'un produit ?","Lancement, croissance, maturité, déclin",["Idée, brevet, vente, profit","Divergence, convergence, test, vente","Achat, usage, panne, recyclage"],"Le cycle de vie classique."],
+["M","En phase de maturité, comment une entreprise relance souvent son produit ?","Par une innovation incrémentale (nouvelle version, nouveau format)",["En arrêtant toute communication","En augmentant fortement le prix","En supprimant le produit"],"On prolonge la vie du produit."],
+["M","En phase de lancement d'une innovation, en général…","Les ventes sont faibles et les coûts élevés",["Les ventes sont au maximum","Le produit est en déclin","La concurrence est très forte"],"Il faut faire connaître le produit."],
+["M","L'avantage du « pionnier » (premier arrivé sur le marché) est…","D'être le premier à se faire connaître et à fidéliser",["De ne jamais avoir de concurrents","De ne rien dépenser","D'éviter tout risque"],"Mais les suiveurs peuvent copier et apprendre de ses erreurs."],
+["M","La stratégie « océan bleu » consiste à…","Créer un nouvel espace de marché sans concurrence directe",["Baisser les prix face aux concurrents","Vendre seulement à l'étranger","Faire de la pub à la télé"],"Kim et Mauborgne (2005). Océan rouge = marché saturé."],
+["M","Lequel N'EST PAS un frein à l'adoption d'une innovation ?","Un avantage clair par rapport à l'ancien produit",["Un prix trop élevé","Les habitudes des clients","La peur du risque"],"Un avantage clair aide au contraire l'adoption."],
+["M","La veille qui surveille les nouvelles lois s'appelle la veille…","Réglementaire (juridique)",["Concurrentielle","Technologique","Commerciale"],"Les autres veilles : technologique, concurrentielle, commerciale."],
+["M","Le benchmarking consiste à…","Comparer ses pratiques à celles des meilleurs ou des concurrents",["Fixer le prix le plus bas","Breveter une idée","Recruter des vendeurs"],"Pour s'en inspirer et s'améliorer."],
+["M","Un test de marché consiste à…","Lancer le produit sur une zone limitée avant le lancement national",["Vendre le produit à perte","Arrêter un produit qui marche","Interroger uniquement les salariés"],"On mesure les réactions réelles avant d'investir plus."],
+["P","En France, où dépose-t-on un brevet, une marque ou un dessin et modèle ?","À l'INPI",["À l'INSEE","À l'URSSAF","À la CCI"],"Institut national de la propriété industrielle."],
+["P","Combien de temps dure au maximum un brevet ?","20 ans",["5 ans","10 ans","Toute la vie de l'inventeur"],"Après, l'invention tombe dans le domaine public."],
+["P","Quelles sont les conditions pour breveter une invention ?","Nouveauté, activité inventive, application industrielle",["Originalité, beauté, prix","Utilité, couleur, taille","Rentabilité, notoriété, design"],"Les 3 conditions de brevetabilité."],
+["P","Combien de temps est protégée une marque déposée ?","10 ans, renouvelable sans limite",["5 ans non renouvelable","20 ans maximum","1 an"],"Tant qu'on renouvelle, la marque reste protégée."],
+["P","Un dessin et modèle protège…","L'apparence d'un produit (forme, couleurs, lignes)",["Le fonctionnement technique","Le nom de l'entreprise","Le prix"],"5 ans, renouvelable jusqu'à 25 ans."],
+["P","Un brevet protège…","Une invention technique",["Un logo","Un slogan","Une couleur"],"Le nom et le logo, c'est la marque."],
+["P","L'enveloppe Soleau sert à…","Prouver la date d'une création",["Protéger comme un brevet","Payer moins d'impôts","Vendre à l'étranger"],"Ce n'est pas un titre de propriété."],
+["P","Vrai ou faux : une simple idée peut être protégée par un brevet.","Faux",["Vrai"],"Une idée ne se protège pas, seulement sa réalisation concrète."],
+["P","Que doit faire l'entreprise en échange de la protection d'un brevet ?","Rendre publique la description de son invention",["Payer un salaire à l'État","Vendre l'invention à prix coûtant","Partager ses bénéfices"],"Tout le monde pourra l'utiliser une fois le brevet expiré."],
+["P","La recette secrète d'une boisson célèbre est protégée surtout par…","Le secret (savoir-faire non divulgué)",["Un brevet de 20 ans","Une marque","Le droit d'auteur"],"Un brevet aurait rendu la recette publique."],
+["P","Le crédit d'impôt recherche (CIR) est…","Une aide fiscale pour les dépenses de R&D",["Une taxe sur les innovations","Un prêt bancaire obligatoire","Une assurance contre l'échec"],"L'État encourage l'innovation."],
+["P","Le droit d'auteur, en France…","Existe sans dépôt, dès la création de l'œuvre",["Doit être déposé à l'INPI","Dure 20 ans","Ne concerne que les livres"],"Il dure jusqu'à 70 ans après la mort de l'auteur."],
+["S","Que signifie SWOT ?","Forces, faiblesses, opportunités, menaces",["Stratégie, ventes, offre, tarif","Service, web, objectif, test","Segment, valeur, offre, territoire"],"Strengths, Weaknesses, Opportunities, Threats."],
+["S","Dans le SWOT, les forces et faiblesses sont…","Internes à l'entreprise",["Externes à l'entreprise","Liées aux concurrents seulement","Liées à l'État seulement"],"Opportunités et menaces sont externes."],
+["S","Que signifie PESTEL ?","Politique, économique, social, technologique, écologique, légal",["Prix, emballage, service, tarif, enseigne, logo","Produit, entreprise, salariés, temps, emploi, loi","Plan, étude, stratégie, test, évaluation, lancement"],"Analyse de l'environnement externe."],
+["S","Les 4P du mix marketing sont…","Produit, prix, place (distribution), promotion (communication)",["Produit, personnel, profit, publicité","Prix, plan, process, partenaire","Place, profit, public, prototype"],"L'innovation marketing touche un ou plusieurs de ces P."],
+["S","Le Business Model Canvas compte…","9 blocs",["4 blocs","6 blocs","12 blocs"],"Outil d'Alexander Osterwalder pour décrire un modèle d'affaires."],
+["S","L'« entonnoir de l'innovation » montre que…","Beaucoup d'idées au départ, très peu arrivent sur le marché",["Toutes les idées sont lancées","Les idées augmentent avec le temps","Le prix baisse avec le temps"],"On trie les idées à chaque étape."],
+["S","La méthode Stage-Gate découpe un projet d'innovation en…","Étapes séparées par des portes de décision",["Équipes séparées par des murs","Produits séparés par des prix","Pays séparés par des frontières"],"À chaque porte : on continue, on corrige ou on arrête."],
+["S","Le cycle de la méthode lean startup est…","Construire, mesurer, apprendre",["Acheter, stocker, vendre","Penser, attendre, lancer","Copier, coller, vendre"],"On avance par petits tests rapides."],
+["S","En lean startup, « pivoter » veut dire…","Changer de direction quand les tests montrent que ça ne marche pas",["Tourner sur soi-même","Licencier l'équipe","Doubler le prix"],"On garde ce qu'on a appris et on ajuste."],
+["S","Pourquoi une entreprise innove-t-elle ?","Pour se différencier et rester compétitive",["Pour dépenser son argent","Parce que la loi l'oblige","Pour avoir moins de clients"],"Sans innovation, les concurrents prennent la place."],
+["S","Lequel est un risque de l'innovation ?","L'échec commercial et le coût élevé",["Avoir trop de clients fidèles","Une meilleure image de marque","Un avantage concurrentiel"],"Beaucoup de nouveaux produits échouent."],
+["S","Le financement participatif (crowdfunding), c'est…","Financer un projet grâce aux dons ou avances de nombreux particuliers",["Un prêt de la banque de France","Une subvention européenne obligatoire","Un impôt sur l'innovation"],"Ex. : Ulule, KissKissBankBank."],
+["S","Un incubateur, c'est…","Une structure qui accompagne les jeunes start-up",["Une machine de production","Un magasin d'usine","Un service de comptabilité"],"Conseils, locaux, réseau."],
+["S","L'intrapreneuriat, c'est…","Un salarié qui porte un projet innovant à l'intérieur de son entreprise",["Créer sa propre entreprise seul","Racheter une entreprise","Travailler pour l'État"],"L'entreprise encourage l'esprit d'entrepreneur en interne."],
+["S","La co-création, c'est…","Imaginer un produit avec les clients",["Copier un produit concurrent","Fusionner deux entreprises","Créer un logo"],"Les clients participent à l'innovation."],
+["S","La norme ISO 26000 concerne…","La responsabilité sociétale des entreprises (RSE)",["Le management de l'innovation","La qualité","Les brevets"],"Ne pas confondre avec ISO 56000 (innovation)."],
+["S","Une entreprise propose une appli gratuite avec une version payante plus complète. Ce modèle s'appelle…","Freemium",["Low cost","Dropshipping","Franchise"],"Free (gratuit) + premium."]
+];
+
+const $=id=>document.getElementById(id);
+$('nb').textContent=Q.length;
+const cnt=ks=>Q.filter(q=>ks.includes(q[0])).length;
+$('th').innerHTML='<option value="">Tout le cours + bonus</option><option value="p1">Partie 1 du cours ('+cnt(PART.p1)+')</option><option value="p2">Partie 2 du cours ('+cnt(PART.p2)+')</option><option value="cours">Parties 1 et 2, sans bonus ('+cnt([...PART.p1,...PART.p2])+')</option><option value="bonus">Bonus hors cours ('+cnt(PART.bonus)+')</option>'+Object.entries(TH).map(([k,v])=>'<option value="'+k+'">'+v+' ('+cnt([k])+')</option>').join('');
+const filt=t=>!t?()=>true:t=='cours'?q=>!PART.bonus.includes(q[0]):PART[t]?q=>PART[t].includes(q[0]):q=>q[0]==t;
+$('mode').options[2].textContent=`Toutes les questions (${Q.length})`;
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let list=[],i=0,score=0,done=false,errs=[];
+function begin(src){list=src;i=0;score=0;errs=[];$('sc').textContent=0;$('start').classList.add('hide');$('end').classList.add('hide');$('play').classList.remove('hide');show()}
+$('go').onclick=()=>{const t=$('th').value,m=$('mode').value;let pool=mix(Q.filter(filt(t)));if(m!='all')pool=pool.slice(0,+m);begin(pool)};
+function show(){
+ const q=list[i];done=false;
+ $('tl').textContent=TH[q[0]];$('pos').textContent=`Question ${i+1} / ${list.length}`;
+ $('pb').style.width=(i/list.length*100)+'%';
+ $('q').textContent=q[1];
+ const opts=q[3].length==1?['Vrai','Faux']:mix([q[2],...q[3]]);
+ $('ch').innerHTML='';
+ opts.forEach((o,k)=>{const b=document.createElement('button');b.innerHTML=`<b>${k+1}.</b>`;b.append(o);b.onclick=()=>pick(b,o);$('ch').append(b)});
+ $('fb').innerHTML='';$('nx').classList.add('hide');
+ $('ch').firstChild.focus();
+}
+function pick(b,o){
+ if(done)return;done=true;const q=list[i],ok=o==q[2];
+ [...$('ch').children].forEach(x=>{x.disabled=true;if(x.textContent.slice(x.textContent.indexOf('.')+1)==q[2])x.classList.add('ok')});
+ if(ok){score++;$('sc').textContent=score}else{b.classList.add('ko');errs.push(q)}
+ const f=$('fb');f.innerHTML='';
+ const v=document.createElement('p');v.className='v '+(ok?'vert':'rouge');v.textContent=ok?'Bonne réponse !':'Raté. La bonne réponse : '+q[2];
+ const e=document.createElement('p');e.className='bleu';e.textContent=q[4];
+ f.append(v,e);
+ $('nx').classList.remove('hide');$('nx').querySelector('b').textContent=i+1<list.length?'Question suivante →':'Voir mon résultat';$('nx').focus();
+}
+function next(){if(!done)return;i++;i<list.length?show():finish()}
+$('nx').onclick=next;
+$('stop').onclick=()=>{list=list.slice(0,i+(done?1:0));list.length?finish():($('play').classList.add('hide'),$('start').classList.remove('hide'))};
+function finish(){
+ $('play').classList.add('hide');$('end').classList.remove('hide');
+ const n=list.length,note=Math.round(score/n*200)/10;
+ $('res').innerHTML=`<span class="${note>=10?'vert':'rouge'}">${score} / ${n}</span> : soit ${String(note).replace('.',',')} / 20`;
+ $('msg').textContent=note>=16?'Excellent, tu es prêt pour le contrôle.':note>=12?'Bien ! Revois les erreurs ci-dessous.':note>=10?'C\'est juste : relis la fiche et refais tes erreurs.':'Relis la fiche puis réessaie, tu vas progresser.';
+ $('redo').classList.toggle('hide',!errs.length);
+ $('errs').innerHTML=errs.length?'<h3>Tes erreurs à revoir</h3><ol>'+errs.map(()=>'<li></li>').join('')+'</ol>':'<p class="vert"><b>Aucune erreur !</b></p>';
+ [...$('errs').querySelectorAll('li')].forEach((li,k)=>{const q=errs[k];const a=document.createElement('div');a.textContent=q[1];const b=document.createElement('div');b.className='vert';b.textContent='→ '+q[2];const c=document.createElement('div');c.className='bleu';c.textContent=q[4];li.append(a,b,c)});
+}
+$('again').onclick=()=>{$('end').classList.add('hide');$('start').classList.remove('hide')};
+$('redo').onclick=()=>begin(mix(errs));
+addEventListener('keydown',e=>{if($('play').classList.contains('hide'))return;const n=+e.key;if(n>=1&&n<=4&&!done){const b=$('ch').children[n-1];if(b)b.click()}else if(e.key=='Enter'&&done&&document.activeElement!=$('nx')){e.preventDefault();next()}});
+}
+</script>
+</body>
+</html>
