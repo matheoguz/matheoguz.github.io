@@ -39,7 +39,7 @@ footer{margin-top:40px;font-size:.85rem;color:#666}
 <main>
 <h1>L'innovation : fiche de révision</h1>
 <p class="intro">Types d'innovation, norme ISO 56000, méthode APCO, séance de créativité et critères pour évaluer une idée.</p>
-<nav><a href="#nature">Nature</a><a href="#intensite">Intensité</a><a href="#iso">ISO 56000</a><a href="#apco">APCO</a><a href="#creativite">Créativité</a><a href="#quiz">Quiz</a></nav>
+<nav><a href="#nature">Nature</a><a href="#intensite">Intensité</a><a href="#iso">ISO 56000</a><a href="#apco">APCO</a><a href="#creativite">Créativité</a><a href="quiz.html"><b>Quiz (169 questions)</b></a></nav>
 
 <h2 id="nature">1. Les 4 types d'innovation selon leur nature</h2>
 <p>Question à se poser : <i>sur quoi</i> porte la nouveauté ?</p>
@@ -92,28 +92,12 @@ footer{margin-top:40px;font-size:.85rem;color:#666}
 <li><span class="vert">Faisabilité</span> : l'idée est-elle réalisable techniquement et organisationnellement ?</li>
 </ul>
 
-<h2 id="quiz">6. Quiz</h2>
-<p>Clique sur une question pour voir la réponse.</p>
-<div id="qz"></div>
+<h2 id="quiz">6. Quiz : entraîne-toi</h2>
+<p><b><a href="quiz.html">→ Lancer le quiz (169 questions)</a></b></p>
+<p>Des questions sur la feuille <span class="bleu">et au-delà</span> (exemples, Schumpeter, Rogers, brevets, méthodes de créativité…). Tu choisis ta réponse, tu as la correction tout de suite, et une note sur 20 à la fin. Mode <span class="vert">contrôle blanc</span> : 20 questions au hasard.</p>
 
 <footer>Fiche faite à partir des notes de cours.</footer>
 </main>
-<script>
-{
-const Q=[
-["Une marque sort une nouvelle version un peu améliorée de son produit. Quel type selon l'intensité ?","Incrémentale."],
-["Le smartphone qui remplace l'appareil photo compact : quel type ?","De rupture : il remplace une technologie dominante."],
-["Une entreprise change son organisation du travail pour mieux servir ses clients : quel type selon la nature ?","Organisationnelle."],
-["Que signifie APCO ?","Plus (avantages), Potentiel, Craintes, Options."],
-["Combien de solutions par crainte dans APCO ?","3 solutions par crainte (étape Options)."],
-["APCO est souvent utilisé en complément de quel outil ?","Le SWOT."],
-["Que dit la norme ISO 56000 ?","L'innovation est une entité nouvelle ou modifiée qui crée ou redistribue de la valeur."],
-["Les 3 critères pour évaluer une idée ?","Efficacité, originalité, faisabilité."],
-["Les 5 items pour cadrer une séance de créativité ?","Rôle, endroit, caractéristiques, acteurs, domaine."],
-["Différence entre innovation adjacente et radicale ?","Adjacente : s'appuie sur les compétences existantes. Radicale : nouveau produit sur un nouveau marché, sans lien avec l'entreprise."]
-];
-document.getElementById('qz').innerHTML=Q.map(([q,a])=>`<details><summary>${q}</summary><p class="bleu">${a}</p></details>`).join('');
-}
-</script>
+
 </body>
 </html>
