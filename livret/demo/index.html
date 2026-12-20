@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Livret d'accueil · La Grange des Tilleuls (démo)</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fond:#f6f2ec; --carte:#fffdf9; --encre:#1f1c18; --doux:#6b645b; --trait:#e6dfd4;
+    --accent:#3f5f4a; --accent-clair:#e4ece5; --rayon:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--fond);color:var(--encre);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+  .page{max-width:560px;margin:0 auto;padding-bottom:96px}
+  h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+  h2{font-size:1.45rem;margin-bottom:14px}
+  h3{font-size:1rem;font-weight:600;margin-bottom:4px}
+  p+p{margin-top:8px}
+  .doux{color:var(--doux)}
+  .petit{font-size:.875rem}
+
+  .bandeau{background:#1f1c18;color:#f6f2ec;font-size:.8rem;text-align:center;padding:7px 12px}
+  .bandeau a{color:#f6f2ec}
+
+  .hero{position:relative;height:340px;overflow:hidden}
+  .hero img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,15,.78),rgba(20,18,15,.05) 60%)}
+  .hero-texte{position:absolute;left:20px;right:20px;bottom:50px;color:#fff;z-index:1}
+  .hero-texte .sur{font-size:.85rem;opacity:.9}
+  .hero-texte h1{font-size:2rem;line-height:1.15;margin:4px 0 6px}
+  .langues{position:absolute;top:14px;right:14px;z-index:2;display:flex;background:rgba(255,255,255,.92);border-radius:999px;padding:3px}
+  .langues button{border:0;background:none;font:600 .8rem Inter,sans-serif;padding:6px 11px;border-radius:999px;color:var(--encre);cursor:pointer}
+  .langues button[aria-pressed="true"]{background:var(--encre);color:#fff}
+
+  section{padding:30px 20px 6px}
+  .carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:18px}
+  .carte+.carte{margin-top:12px}
+
+  .essentiel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-28px;position:relative;z-index:3;padding:0 20px}
+  .essentiel .carte{padding:14px;margin-top:0}
+  .essentiel .etiq{font-size:.75rem;color:var(--doux);text-transform:uppercase;letter-spacing:.06em}
+  .essentiel .val{font-size:1.15rem;font-weight:600;margin-top:2px}
+  .wifi{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .wifi code{font:600 1rem ui-monospace,Menlo,monospace}
+  .bouton{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:10px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer;text-decoration:none;background:var(--accent);color:#fff}
+  .bouton.clair{background:var(--accent-clair);color:var(--accent)}
+
+  ol.etapes{list-style:none;counter-reset:e}
+  ol.etapes li{counter-increment:e;position:relative;padding-left:42px;padding-bottom:16px}
+  ol.etapes li:last-child{padding-bottom:0}
+  ol.etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent-clair);color:var(--accent);font-weight:600;font-size:.85rem;display:grid;place-items:center}
+  .code-boite{display:inline-block;background:var(--encre);color:#fff;font:600 1.05rem ui-monospace,Menlo,monospace;letter-spacing:.2em;padding:4px 10px;border-radius:8px;margin-top:4px}
+
+  .photo{border-radius:var(--rayon);overflow:hidden;margin-bottom:12px}
+  .photo img{width:100%;height:200px;object-fit:cover;display:block}
+
+  details{border-top:1px solid var(--trait)}
+  details:first-of-type{border-top:0}
+  summary{list-style:none;cursor:pointer;padding:14px 0;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.3rem;color:var(--doux);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details>div{padding:0 0 14px;color:var(--doux)}
+
+  ul.regles{list-style:none}
+  ul.regles li{padding:10px 0;border-top:1px solid var(--trait);display:flex;gap:12px}
+  ul.regles li:first-child{border-top:0;padding-top:0}
+  ul.regles b{min-width:84px;font-weight:600}
+
+  .filtres{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
+  .filtres button{flex:none;border:1px solid var(--trait);background:var(--carte);border-radius:999px;padding:7px 14px;font:500 .875rem Inter,sans-serif;cursor:pointer;color:var(--encre)}
+  .filtres button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:#fff}
+  .adresse{display:flex;gap:14px;align-items:flex-start}
+  .adresse img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none}
+  .adresse .mot{font-size:.9rem;color:var(--doux);margin:2px 0 6px}
+  .adresse a{font-size:.85rem;font-weight:600;color:var(--accent)}
+
+  .check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--trait);cursor:pointer}
+  .check:first-child{border-top:0;padding-top:0}
+  .check input{width:20px;height:20px;accent-color:var(--accent);margin-top:2px;flex:none}
+  .check input:checked+span{text-decoration:line-through;color:var(--doux)}
+
+  .direct{background:var(--accent);color:#f3f6f3;border:0}
+  .direct h2{color:#fff}
+  .direct .bouton{background:#fff;color:var(--accent);margin-top:12px}
+
+  .urgence a{color:var(--encre);font-weight:600}
+  .ligne{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--trait)}
+  .ligne:first-child{border-top:0;padding-top:0}
+
+  footer{padding:28px 20px;text-align:center;font-size:.8rem;color:var(--doux)}
+
+  nav.onglets{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,253,249,.96);backdrop-filter:blur(10px);border-top:1px solid var(--trait);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  nav.onglets div{max-width:560px;margin:0 auto;display:flex;justify-content:space-around}
+  nav.onglets a{flex:1;text-align:center;text-decoration:none;color:var(--doux);font-size:.7rem;font-weight:500;padding:6px 2px;border-radius:10px}
+  nav.onglets a svg{display:block;margin:0 auto 2px;width:22px;height:22px}
+  nav.onglets a.actif{color:var(--accent)}
+
+  .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--encre);color:#fff;padding:10px 16px;border-radius:10px;font-size:.875rem;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+  .toast.vu{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="bandeau" data-fr="Démo · logement fictif" data-en="Demo · fictional home">Démo · logement fictif</div>
+
+<div class="page">
+  <header class="hero" id="accueil">
+    <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1200&q=70" alt="La maison vue du jardin">
+    <div class="langues" role="group" aria-label="Langue">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="hero-texte">
+      <div class="sur" data-fr="Bienvenue à" data-en="Welcome to">Bienvenue à</div>
+      <h1>La Grange des Tilleuls</h1>
+      <div class="sur" data-fr="Claire et Antoine, vos hôtes" data-en="Claire &amp; Antoine, your hosts">Claire et Antoine, vos hôtes</div>
+    </div>
+  </header>
+
+  <div class="essentiel">
+    <div class="carte"><div class="etiq" data-fr="Arrivée" data-en="Check-in">Arrivée</div><div class="val" data-fr="dès 16 h" data-en="from 4 pm">dès 16 h</div></div>
+    <div class="carte"><div class="etiq" data-fr="Départ" data-en="Check-out">Départ</div><div class="val" data-fr="avant 10 h" data-en="by 10 am">avant 10 h</div></div>
+    <div class="carte wifi">
+      <div>
+        <div class="etiq">Wi-Fi · Grange-Tilleuls</div>
+        <code id="mdp">tilleuls2026</code>
+      </div>
+      <button class="bouton clair" type="button" id="copier" data-fr="Copier" data-en="Copy">Copier</button>
+    </div>
+  </div>
+
+  <section id="arrivee">
+    <h2 data-fr="Votre arrivée" data-en="Your arrival">Votre arrivée</h2>
+    <div class="carte">
+      <ol class="etapes">
+        <li><h3 data-fr="Se garer" data-en="Parking">Se garer</h3><p class="doux" data-fr="Entrez par le grand portail vert. Deux places vous attendent sous le tilleul." data-en="Drive through the big green gate. Two spaces are waiting for you under the lime tree.">Entrez par le grand portail vert. Deux places vous attendent sous le tilleul.</p></li>
+        <li><h3 data-fr="Récupérer la clé" data-en="Get the key">Récupérer la clé</h3><p class="doux" data-fr="La boîte à clé est à droite de la porte d'entrée. Code :" data-en="The key box is to the right of the front door. Code:">La boîte à clé est à droite de la porte d'entrée. Code :</p><span class="code-boite">4 7 1 9</span></li>
+        <li><h3 data-fr="Entrer" data-en="Come in">Entrer</h3><p class="doux" data-fr="L'interrupteur général est derrière la porte, à gauche. Le chauffage est déjà allumé." data-en="The main light switch is behind the door, on the left. The heating is already on.">L'interrupteur général est derrière la porte, à gauche. Le chauffage est déjà allumé.</p></li>
+      </ol>
+      <p style="margin-top:16px"><a class="bouton" href="https://www.google.com/maps/search/?api=1&query=Le+Creusot" target="_blank" rel="noopener" data-fr="Itinéraire" data-en="Directions">Itinéraire</a></p>
+    </div>
+  </section>
+
+  <section id="maison">
+    <h2 data-fr="La maison" data-en="The house">La maison</h2>
+    <div class="photo"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1000&q=70" alt="La cuisine" loading="lazy"></div>
+    <div class="carte">
+      <details open><summary data-fr="Cuisine" data-en="Kitchen">Cuisine</summary><div data-fr="Plaques à induction : appuyez 3 secondes sur le cadenas pour les déverrouiller. Café, thé et sucre sont offerts. Le lave-vaisselle se lance avec le programme « Eco »." data-en="Induction hob: press the lock for 3 seconds to unlock it. Coffee, tea and sugar are on us. Run the dishwasher on the « Eco » programme.">Plaques à induction : appuyez 3 secondes sur le cadenas pour les déverrouiller. Café, thé et sucre sont offerts. Le lave-vaisselle se lance avec le programme « Eco ».</div></details>
+      <details><summary data-fr="Chauffage et poêle" data-en="Heating &amp; stove">Chauffage et poêle</summary><div data-fr="Le thermostat est dans le couloir (19 °C conseillés). Bois pour le poêle dans l'abri, derrière la maison. Ne jamais laisser le poêle allumé en votre absence." data-en="The thermostat is in the hallway (19 °C recommended). Firewood is in the shed behind the house. Never leave the stove burning while you are out.">Le thermostat est dans le couloir (19 °C conseillés). Bois pour le poêle dans l'abri, derrière la maison. Ne jamais laisser le poêle allumé en votre absence.</div></details>
+      <details><summary data-fr="Télévision" data-en="TV">Télévision</summary><div data-fr="Télécommande noire : allumer. Télécommande grise : choisir « Netflix » ou « TV ». Vous pouvez vous connecter avec votre propre compte." data-en="Black remote: power. Grey remote: pick « Netflix » or « TV ». You can sign in with your own account.">Télécommande noire : allumer. Télécommande grise : choisir « Netflix » ou « TV ». Vous pouvez vous connecter avec votre propre compte.</div></details>
+      <details><summary data-fr="Poubelles et tri" data-en="Bins &amp; recycling">Poubelles et tri</summary><div data-fr="Bac jaune : emballages et papier. Bac gris : le reste. Verre : borne à 200 m, à droite en sortant." data-en="Yellow bin: packaging and paper. Grey bin: everything else. Glass: bottle bank 200 m away, turn right out of the gate.">Bac jaune : emballages et papier. Bac gris : le reste. Verre : borne à 200 m, à droite en sortant.</div></details>
+    </div>
+  </section>
+
+  <section id="regles">
+    <h2 data-fr="Les règles de la maison" data-en="House rules">Les règles de la maison</h2>
+    <div class="carte">
+      <ul class="regles">
+        <li><b data-fr="Calme" data-en="Quiet">Calme</b><span class="doux" data-fr="Merci de baisser le son après 22 h, nos voisins se lèvent tôt." data-en="Please keep the noise down after 10 pm, our neighbours get up early.">Merci de baisser le son après 22 h, nos voisins se lèvent tôt.</span></li>
+        <li><b data-fr="Tabac" data-en="Smoking">Tabac</b><span class="doux" data-fr="Non-fumeur à l'intérieur. Un cendrier est sur la terrasse." data-en="No smoking indoors. There is an ashtray on the terrace.">Non-fumeur à l'intérieur. Un cendrier est sur la terrasse.</span></li>
+        <li><b data-fr="Animaux" data-en="Pets">Animaux</b><span class="doux" data-fr="Les chiens sont les bienvenus, mais pas sur les lits." data-en="Dogs are welcome, just not on the beds.">Les chiens sont les bienvenus, mais pas sur les lits.</span></li>
+        <li><b data-fr="Fêtes" data-en="Parties">Fêtes</b><span class="doux" data-fr="Pas de fêtes ni d'invités en plus sans nous demander." data-en="No parties or extra guests without asking us first.">Pas de fêtes ni d'invités en plus sans nous demander.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="adresses">
+    <h2 data-fr="Nos bonnes adresses" data-en="Our favourite places">Nos bonnes adresses</h2>
+    <div class="filtres" role="group">
+      <button type="button" data-filtre="tout" aria-pressed="true" data-fr="Tout" data-en="All">Tout</button>
+      <button type="button" data-filtre="manger" aria-pressed="false" data-fr="Manger" data-en="Eat">Manger</button>
+      <button type="button" data-filtre="courses" aria-pressed="false" data-fr="Courses" data-en="Shops">Courses</button>
+      <button type="button" data-filtre="balade" aria-pressed="false" data-fr="Se balader" data-en="Walks">Se balader</button>
+    </div>
+    <div class="carte adresse" data-cat="manger">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=300&q=60" alt="" loading="lazy">
+      <div><h3>L'Auberge du Lavoir</h3><p class="mot" data-fr="Cuisine du terroir, à 5 min en voiture. Réservez le week-end." data-en="Local cooking, 5 min by car. Book at weekends.">Cuisine du terroir, à 5 min en voiture. Réservez le week-end.</p><a href="https://www.google.com/maps" target="_blank" rel="noopener" data-fr="Voir sur la carte" data-en="See on map">Voir sur la carte</a></div>
+    </div>
+    <div class="carte adresse" data-cat="courses">
+      <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=300&q=60" alt="" loading="lazy">
+      <div><h3 data-fr="Marché du samedi" data-en="Saturday market">Marché du samedi</h3><p class="mot" data-fr="Fromages, légumes et pain de la ferme, de 8 h à 12 h sur la place." data-en="Farm cheese, vegetables and bread, 8 am to noon on the square.">Fromages, légumes et pain de la ferme, de 8 h à 12 h sur la place.</p><a href="https://www.google.com/maps" target="_blank" rel="noopener" data-fr="Voir sur la carte" data-en="See on map">Voir sur la carte</a></div>
+    </div>
+    <div class="carte adresse" data-cat="balade">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=300&q=60" alt="" loading="lazy">
+      <div><h3 data-fr="Le sentier des étangs" data-en="The ponds trail">Le sentier des étangs</h3><p class="mot" data-fr="Boucle de 6 km au départ de la maison, facile, idéale au coucher du soleil." data-en="6 km easy loop starting from the house, lovely at sunset.">Boucle de 6 km au départ de la maison, facile, idéale au coucher du soleil.</p><a href="https://www.google.com/maps" target="_blank" rel="noopener" data-fr="Voir sur la carte" data-en="See on map">Voir sur la carte</a></div>
+    </div>
+    <div class="carte adresse" data-cat="manger">
+      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300&q=60" alt="" loading="lazy">
+      <div><h3 data-fr="Boulangerie Martin" data-en="Martin bakery">Boulangerie Martin</h3><p class="mot" data-fr="Les meilleurs croissants du coin. Ouverte dès 6 h 30, fermée le lundi." data-en="The best croissants around. Opens at 6:30 am, closed on Mondays.">Les meilleurs croissants du coin. Ouverte dès 6 h 30, fermée le lundi.</p><a href="https://www.google.com/maps" target="_blank" rel="noopener" data-fr="Voir sur la carte" data-en="See on map">Voir sur la carte</a></div>
+    </div>
+  </section>
+
+  <section id="depart">
+    <h2 data-fr="Avant de partir" data-en="Before you leave">Avant de partir</h2>
+    <div class="carte">
+      <label class="check"><input type="checkbox"><span data-fr="Lancer le lave-vaisselle" data-en="Start the dishwasher">Lancer le lave-vaisselle</span></label>
+      <label class="check"><input type="checkbox"><span data-fr="Sortir les poubelles dans les bacs" data-en="Take the rubbish out to the bins">Sortir les poubelles dans les bacs</span></label>
+      <label class="check"><input type="checkbox"><span data-fr="Baisser le thermostat à 15 °C" data-en="Turn the thermostat down to 15 °C">Baisser le thermostat à 15 °C</span></label>
+      <label class="check"><input type="checkbox"><span data-fr="Fermer les fenêtres et la porte à clé" data-en="Close the windows and lock the door">Fermer les fenêtres et la porte à clé</span></label>
+      <label class="check"><input type="checkbox"><span data-fr="Remettre la clé dans la boîte" data-en="Put the key back in the box">Remettre la clé dans la boîte</span></label>
+    </div>
+    <div class="carte direct" style="margin-top:12px">
+      <h2 data-fr="Vous revenez ?" data-en="Coming back?">Vous revenez ?</h2>
+      <p data-fr="Réservez directement chez nous la prochaine fois : −10 % pour nos anciens voyageurs." data-en="Book directly with us next time: 10% off for returning guests.">Réservez directement chez nous la prochaine fois : −10 % pour nos anciens voyageurs.</p>
+      <a class="bouton" href="#contact" data-fr="Nous écrire" data-en="Contact us">Nous écrire</a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2 data-fr="Besoin d'aide ?" data-en="Need help?">Besoin d'aide ?</h2>
+    <div class="carte urgence">
+      <div class="ligne"><span>Claire</span><a href="tel:+33600000000">06 00 00 00 00</a></div>
+      <div class="ligne"><span data-fr="Urgences (Europe)" data-en="Emergency (Europe)">Urgences (Europe)</span><a href="tel:112">112</a></div>
+      <div class="ligne"><span data-fr="Pharmacie de garde" data-en="On-duty pharmacy">Pharmacie de garde</span><a href="tel:3237">3237</a></div>
+    </div>
+  </section>
+
+  <footer data-fr="Bon séjour ! · Exemple de livret d'accueil" data-en="Enjoy your stay! · Sample guest guide">Bon séjour ! · Exemple de livret d'accueil</footer>
+</div>
+
+<nav class="onglets" aria-label="Rubriques">
+  <div>
+    <a href="#arrivee" class="actif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg><span data-fr="Arrivée" data-en="Arrival">Arrivée</span></a>
+    <a href="#maison"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-fr="Maison" data-en="House">Maison</span></a>
+    <a href="#adresses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-fr="Adresses" data-en="Places">Adresses</span></a>
+    <a href="#depart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4L19 6"/></svg><span data-fr="Départ" data-en="Leaving">Départ</span></a>
+    <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-fr="Aide" data-en="Help">Aide</span></a>
+  </div>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const toast = (t) => { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('vu'); setTimeout(() => el.classList.remove('vu'), 1800); };
+  let langue = 'fr';
+
+  document.getElementById('copier').addEventListener('click', async () => {
+    const mdp = document.getElementById('mdp').textContent;
+    try { await navigator.clipboard.writeText(mdp); } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(document.getElementById('mdp'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy');
+    }
+    toast(langue === 'fr' ? 'Mot de passe copié' : 'Password copied');
+  });
+
+  function changerLangue(l) {
+    langue = l; document.documentElement.lang = l;
+    document.querySelectorAll('[data-' + l + ']').forEach(el => { el.innerHTML = el.getAttribute('data-' + l); });
+    document.querySelectorAll('.langues button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    try { localStorage.setItem('livret-langue', l); } catch (e) {}
+  }
+  document.querySelectorAll('.langues button').forEach(b => b.addEventListener('click', () => changerLangue(b.dataset.lang)));
+  try { const l = localStorage.getItem('livret-langue') || (navigator.language || 'fr').slice(0, 2); if (l === 'en') changerLangue('en'); } catch (e) {}
+
+  document.querySelectorAll('.filtres button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filtres button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    document.querySelectorAll('.adresse').forEach(c => { c.style.display = (b.dataset.filtre === 'tout' || c.dataset.cat === b.dataset.filtre) ? '' : 'none'; });
+  }));
+
+  const liens = [...document.querySelectorAll('nav.onglets a')];
+  const obs = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) liens.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  liens.forEach(a => obs.observe(document.querySelector(a.getAttribute('href'))));
+</script>
+</body>
+</html>
