@@ -44,10 +44,35 @@
   .langues button[aria-pressed="true"]{background:var(--encre);color:#fff}
 
   /* haut de page */
-  .hero{position:relative;height:100vh;height:100svh;min-height:560px;max-height:900px;overflow:hidden;color:#fff;background:var(--nuit)}
+  .hero{position:relative;height:100vh;height:100svh;min-height:560px;max-height:900px;overflow:hidden;color:#fff}
   .hero>img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scale(1.08);animation:respire 16s ease-out forwards}
   @keyframes respire{to{transform:scale(1)}}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.5) 0%,rgba(10,9,7,0) 26%,rgba(10,9,7,0) 45%,rgba(10,9,7,.88) 100%)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.45) 0%,rgba(10,9,7,0) 26%,rgba(10,9,7,0) 50%,rgba(10,9,7,.55) 100%)}
+  .fond{position:fixed;inset:0;z-index:-1;background:var(--nuit)}
+  .fond img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scale(1.08);animation:respire 16s ease-out forwards}
+  .fond::after{content:"";position:absolute;inset:0;background:rgba(12,10,8,var(--voile,0));transition:background .2s linear}
+  body{background:var(--nuit)}
+  section .tete-section h2,section>.tete-section h2{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  .tete-section p{color:rgba(255,255,255,.82)!important}
+  .tete-section .surtitre{color:#e3c995}
+  footer,footer a{color:rgba(255,255,255,.72)}
+  footer .logo{color:#fff}
+  .carte-visite{display:flex;align-items:center;gap:16px;padding:20px;border-radius:var(--rayon);background:rgba(20,18,15,.45);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;cursor:pointer;width:100%;text-align:left}
+  .carte-visite b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:600;line-height:1.1}
+  .carte-visite span.sous{font-size:.85rem;opacity:.85}
+  .carte-visite .lecture{margin-left:auto}
+  .album{position:fixed;inset:0;z-index:45;background:var(--fond);display:none;flex-direction:column}
+  .album.ouvert{display:flex}
+  .album-haut{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;border-bottom:1px solid var(--trait)}
+  .album-haut b{font-family:var(--serif);font-size:1.6rem;font-weight:600}
+  .album-haut .rond{background:var(--encre)}
+  .album-liste{flex:1;overflow-y:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch}
+  .album-liste button{flex:none;display:block;width:100%;position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--nuit);color:#fff;text-align:left}
+  .album-liste img{width:100%;aspect-ratio:3/2;object-fit:cover}
+  .album-liste button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.65))}
+  .album-liste .nom{position:absolute;left:16px;bottom:14px;z-index:1;font-family:var(--serif);font-size:1.45rem;font-weight:600;line-height:1.1}
+  .album-liste .nom small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85;font-weight:700}
+  .album-liste .chip360{position:absolute;right:14px;bottom:14px;z-index:1;font-size:.68rem;font-weight:700;letter-spacing:.1em;background:#fff;color:var(--encre);padding:7px 11px;border-radius:999px}
   .hero .haut{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
   .hero .demo{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .hero-texte{position:absolute;left:22px;right:22px;bottom:92px;z-index:1}
@@ -263,9 +288,9 @@
   <div class="langues" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
 </div></div>
 
+<div class="fond" aria-hidden="true"><img src="villa/img/villa.jpg" alt=""></div>
 <div class="page">
   <header class="hero" id="accueil">
-    <img src="villa/img/villa.jpg" alt="La villa et sa piscine">
     <div class="haut">
       <span class="demo" data-fr="Démo · villa fictive" data-en="Demo · fictional villa">Démo · villa fictive</span>
       <div class="langues" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
@@ -275,9 +300,9 @@
       <h1>Villa<br><em>Horizon</em></h1>
       <p class="bienvenue" data-fr="Bienvenue chez vous pour quelques jours. Tout ce qu'il faut savoir est ici." data-en="Welcome home for a few days. Everything you need to know is right here.">Bienvenue chez vous pour quelques jours. Tout ce qu'il faut savoir est ici.</p>
       <div class="hero-actions">
-        <button class="bouton blanc" type="button" data-ouvrir-visite>
+        <button class="bouton blanc" type="button" data-ouvrir-album>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/><path d="M12 3a4 9 0 1 0 0 18a4 9 0 1 0 0-18"/></svg>
-          <span data-fr="Visite 360°" data-en="360° tour">Visite 360°</span>
+          <span data-fr="Visiter" data-en="Tour">Visiter</span>
         </button>
         <a class="bouton verre" href="#arrivee"><span data-fr="Mon arrivée" data-en="My arrival">Mon arrivée</span></a>
       </div>
@@ -304,17 +329,12 @@
     <div class="tete-section">
       <div class="surtitre" data-fr="Visite virtuelle" data-en="Virtual tour">Visite virtuelle</div>
       <h2 data-fr="Entrez, la villa <em>est à vous</em>" data-en="Step inside, the villa <em>is yours</em>">Entrez, la villa <em>est à vous</em></h2>
-      <p data-fr="Regardez tout autour de vous, de la suite au jardin, comme si vous y étiez déjà." data-en="Look all around you, from the suite to the garden, as if you were already there.">Regardez tout autour de vous, de la suite au jardin, comme si vous y étiez déjà.</p>
+      <p data-fr="Les photos de chaque pièce, et la visite en 360° comme si vous y étiez." data-en="Photos of every room, and a 360° tour as if you were there.">Les photos de chaque pièce, et la visite en 360° comme si vous y étiez.</p>
     </div>
-    <div class="visite-apercu" data-ouvrir-visite role="button" tabindex="0" aria-label="Lancer la visite virtuelle">
-      <div class="defile"></div>
-      <span class="badge360"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/></svg>360°</span>
-      <div class="contenu">
-        <div><b data-fr="Lancer la visite" data-en="Start the tour">Lancer la visite</b><span id="nb-lieux"></span></div>
-        <span class="lecture"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-      </div>
-    </div>
-    <div class="grille-pieces" id="grille-pieces"></div>
+    <button class="carte-visite" type="button" data-ouvrir-album>
+      <div><b data-fr="Visiter la villa" data-en="Tour the villa">Visiter la villa</b><span class="sous" id="nb-lieux"></span></div>
+      <span class="lecture"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+    </button>
   </section>
 
   <section id="arrivee" class="apparait">
@@ -381,6 +401,12 @@
   </footer>
 </div>
 
+<div class="album" id="album" role="dialog" aria-modal="true" aria-label="Photos de la villa">
+  <div class="album-haut"><b data-fr="La villa en photos" data-en="The villa in pictures">La villa en photos</b>
+    <button class="rond" type="button" id="fermer-album" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="album-liste" id="album-liste"></div>
+</div>
+
 <div class="visionneuse" id="visionneuse" role="dialog" aria-modal="true" aria-label="Visite virtuelle">
   <div class="vis-haut">
     <div><div class="petit-titre">Villa Horizon · 360°</div><b id="nom-piece"></b></div>
@@ -432,9 +458,9 @@
   const iz = () => langue === 'fr' ? 0 : 1;
 
   function dessinerPieces() {
-    $('#grille-pieces').innerHTML = PIECES.map(p => `<button type="button" data-piece="${p.id}"><img src="${p.vignette}" alt="" loading="lazy"><span><small>${p.zone[iz()]}</small>${nomPiece(p)}</span></button>`).join('');
+    $('#album-liste').innerHTML = PIECES.map(p => `<button type="button" data-piece="${p.id}"><img src="${p.vignette}" alt="" loading="lazy"><span class="nom"><small>${p.zone[iz()]}</small>${nomPiece(p)}</span><span class="chip360">360°</span></button>`).join('');
     $('#vignettes').innerHTML = PIECES.map(p => `<button type="button" data-piece="${p.id}" aria-pressed="${p.id === pieceActive}"><img src="${p.vignette}" alt=""><span>${nomPiece(p)}</span></button>`).join('');
-    $('#nb-lieux').textContent = langue === 'fr' ? `${PIECES.length} lieux, du salon au jardin` : `${PIECES.length} spaces, from lounge to garden`;
+    $('#nb-lieux').textContent = langue === 'fr' ? `${PIECES.length} lieux en photos et en 360°` : `${PIECES.length} spaces in photos and 360°`;
   }
   dessinerPieces();
   function credits() {
@@ -475,18 +501,22 @@
       if (actif) b.scrollIntoView({ inline:'center', block:'nearest', behavior:'smooth' });
     });
   }
-  function fermerVisite() { $('#visionneuse').classList.remove('ouverte'); document.body.style.overflow = ''; }
+  function fermerVisite() { $('#visionneuse').classList.remove('ouverte'); if (!$('#album').classList.contains('ouvert')) document.body.style.overflow = ''; }
 
   document.querySelectorAll('[data-ouvrir-visite]').forEach(el => {
     el.addEventListener('click', () => ouvrirVisite());
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrirVisite(); } });
   });
-  $('#grille-pieces').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ouvrirVisite(b.dataset.piece); });
+  const ouvrirAlbum = () => { $('#album').classList.add('ouvert'); document.body.style.overflow = 'hidden'; };
+  const fermerAlbum = () => { $('#album').classList.remove('ouvert'); document.body.style.overflow = ''; };
+  document.querySelectorAll('[data-ouvrir-album]').forEach(el => el.addEventListener('click', ouvrirAlbum));
+  $('#fermer-album').addEventListener('click', fermerAlbum);
+  $('#album-liste').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ouvrirVisite(b.dataset.piece); });
   $('#vignettes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) allerA(b.dataset.piece); });
   $('#prec').addEventListener('click', () => decaler(-1));
   $('#suiv').addEventListener('click', () => decaler(1));
   $('#fermer-visite').addEventListener('click', fermerVisite);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerVisite(); });
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('#visionneuse').classList.contains('ouverte')) fermerVisite(); else fermerAlbum(); });
 
   // Wi-Fi
   $('#copier').addEventListener('click', async () => {
@@ -532,7 +562,9 @@
 
   // Barre du haut, onglets, apparitions
   const barre = $('#barre');
-  addEventListener('scroll', () => barre.classList.toggle('vue', scrollY > innerHeight * 0.7), { passive:true });
+  const fondEl = document.querySelector('.fond');
+  const majFond = () => { barre.classList.toggle('vue', scrollY > innerHeight * 0.7); fondEl.style.setProperty('--voile', Math.min(scrollY / innerHeight, 1) * 0.55); };
+  addEventListener('scroll', majFond, { passive:true }); majFond();
   const liens = [...document.querySelectorAll('nav.onglets a')];
   const obsSections = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) liens.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + e.target.id));
