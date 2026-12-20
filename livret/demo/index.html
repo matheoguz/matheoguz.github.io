@@ -237,7 +237,7 @@
       <div class="defile" id="apercu-defile"></div>
       <span class="badge360"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/></svg>360°</span>
       <div class="contenu">
-        <div><b data-fr="Entrer dans la maison" data-en="Step inside">Entrer dans la maison</b><span data-fr="5 pièces à visiter" data-en="5 rooms to explore">5 pièces à visiter</span></div>
+        <div><b data-fr="Entrer dans la maison" data-en="Step inside">Entrer dans la maison</b><span data-fr="6 pièces à visiter" data-en="6 rooms to explore">6 pièces à visiter</span></div>
         <span class="bouton blanc" data-fr="Lancer" data-en="Start">Lancer</span>
       </div>
     </div>
@@ -370,24 +370,27 @@
 
 <script src="../lib/pannellum.js"></script>
 <script>
-  // Photos 360° : pour un vrai client, ce sont les siennes. Ici, photos libres de Wikimedia Commons.
+  // Photos 360° : pour un vrai client, ce sont les siennes. Ici : une seule et même maison (Carl Sandburg Home, NPS, domaine public, via Wikimedia Commons).
   const W = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
   const PIECES = [
-    { id:'sejour',  fr:'Séjour',      en:'Living room', yaw:0,
-      img: W+'5/59/360_panorama_-_Initial_room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh.jpg/3840px-360_panorama_-_Initial_room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh.jpg',
-      credit:'Aleksey Chalabyan (Xelgen), CC BY-SA 4.0', source:'https://commons.wikimedia.org/wiki/File:360_panorama_-_Initial_room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh.jpg' },
-    { id:'salon',   fr:'Salon',       en:'Lounge', yaw:0,
-      img: W+'9/9b/360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh.jpg/3840px-360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh.jpg',
-      credit:'Aleksey Chalabyan (Xelgen), CC BY-SA 4.0', source:'https://commons.wikimedia.org/wiki/File:360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh.jpg' },
-    { id:'bureau',  fr:'Bureau',      en:'Study', yaw:0,
-      img: W+'f/fb/360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh_2.jpg/3840px-360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh_2.jpg',
-      credit:'Aleksey Chalabyan (Xelgen), CC BY-SA 4.0', source:'https://commons.wikimedia.org/wiki/File:360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh_2.jpg' },
-    { id:'chambre1',fr:'Chambre 1',   en:'Bedroom 1', yaw:0,
-      img: W+'d/d4/Cerro_Tololo_Hotel_Interior_360_Panorama_%282022_04_08_Pano360_Tololo_Hotel_Room-CC%29.jpg/3840px-Cerro_Tololo_Hotel_Interior_360_Panorama_%282022_04_08_Pano360_Tololo_Hotel_Room-CC%29.jpg',
-      credit:'NOIRLab/NSF/AURA/P. Horálek, CC BY 4.0', source:'https://commons.wikimedia.org/wiki/File:Cerro_Tololo_Hotel_Interior_360_Panorama_(2022_04_08_Pano360_Tololo_Hotel_Room-CC).jpg' },
-    { id:'chambre2',fr:'Chambre 2',   en:'Bedroom 2', yaw:0,
-      img: W+'f/fc/Cerro_Pach%C3%B3n_Dormitory_Room_360_Panorama_%28Pano360_Room_Pachon_Hotel1-CC%29.jpg/3840px-Cerro_Pach%C3%B3n_Dormitory_Room_360_Panorama_%28Pano360_Room_Pachon_Hotel1-CC%29.jpg',
-      credit:'CTIO/NOIRLab/NSF/AURA/P. Horálek, CC BY 4.0', source:'https://commons.wikimedia.org/wiki/File:Cerro_Pach%C3%B3n_Dormitory_Room_360_Panorama_(Pano360_Room_Pachon_Hotel1-CC).jpg' }
+    { id:'sejour', fr:'Séjour', en:'Living room', yaw:0,
+      img: W+'b/be/Sandburg_Home_Living_Room_%28b7a0ca83-a5e6-41b5-bc4b-bd2f97ae97a2%29.jpg/3840px-Sandburg_Home_Living_Room_%28b7a0ca83-a5e6-41b5-bc4b-bd2f97ae97a2%29.jpg',
+      credit:'NPS Photo, Carl Sandburg Home NHS (domaine public)', source:'https://commons.wikimedia.org/wiki/File:Sandburg_Home_Living_Room_(b7a0ca83-a5e6-41b5-bc4b-bd2f97ae97a2).jpg' },
+    { id:'cuisine', fr:'Cuisine', en:'Kitchen', yaw:0,
+      img: W+'1/12/360_view_of_the_Sandburg_Home_Kitchen_%28d0da8053-8da5-4c70-8e49-281c084900ec%29.jpg/3840px-360_view_of_the_Sandburg_Home_Kitchen_%28d0da8053-8da5-4c70-8e49-281c084900ec%29.jpg',
+      credit:'NPS Photo, Carl Sandburg Home NHS (domaine public)', source:'https://commons.wikimedia.org/wiki/File:360_view_of_the_Sandburg_Home_Kitchen_(d0da8053-8da5-4c70-8e49-281c084900ec).jpg' },
+    { id:'chambre1', fr:'Chambre 1', en:'Bedroom 1', yaw:0,
+      img: W+'f/fd/360_view_of_Mrs._Sandburg%27s_Bedroom_%282a47eada-2d4c-4c54-8bce-8fe81c56e617%29.jpg/3840px-360_view_of_Mrs._Sandburg%27s_Bedroom_%282a47eada-2d4c-4c54-8bce-8fe81c56e617%29.jpg',
+      credit:'NPS Photo, Carl Sandburg Home NHS (domaine public)', source:'https://commons.wikimedia.org/wiki/File:360_view_of_Mrs._Sandburg%27s_Bedroom_(2a47eada-2d4c-4c54-8bce-8fe81c56e617).jpg' },
+    { id:'chambre2', fr:'Chambre 2', en:'Bedroom 2', yaw:0,
+      img: W+'2/23/Sandburg_Home_Guest_Room_%287c0014e7-ccbc-40dc-be23-25236f546c2f%29.jpg/3840px-Sandburg_Home_Guest_Room_%287c0014e7-ccbc-40dc-be23-25236f546c2f%29.jpg',
+      credit:'NPS Photo, Carl Sandburg Home NHS (domaine public)', source:'https://commons.wikimedia.org/wiki/File:Sandburg_Home_Guest_Room_(7c0014e7-ccbc-40dc-be23-25236f546c2f).jpg' },
+    { id:'bibliotheque', fr:'Bibliothèque', en:'Library', yaw:0,
+      img: W+'5/50/Carl_Sandburg%27s_Correspondence_Office_%28534e4d1b-041b-414c-947c-8479a7975bb8%29.jpg/3840px-Carl_Sandburg%27s_Correspondence_Office_%28534e4d1b-041b-414c-947c-8479a7975bb8%29.jpg',
+      credit:'NPS Photo, Carl Sandburg Home NHS (domaine public)', source:'https://commons.wikimedia.org/wiki/File:Carl_Sandburg%27s_Correspondence_Office_(534e4d1b-041b-414c-947c-8479a7975bb8).jpg' },
+    { id:'porche', fr:'Le porche', en:'The porch', yaw:0,
+      img: W+'b/b0/360_degree_view_from_the_Sandburg_Home_porch._%28db7fe087-bc69-42c1-9cd3-02aea4c0f7d6%29.jpg/3840px-360_degree_view_from_the_Sandburg_Home_porch._%28db7fe087-bc69-42c1-9cd3-02aea4c0f7d6%29.jpg',
+      credit:'NPS Photo, Carl Sandburg Home NHS (domaine public)', source:'https://commons.wikimedia.org/wiki/File:360_degree_view_from_the_Sandburg_Home_porch._(db7fe087-bc69-42c1-9cd3-02aea4c0f7d6).jpg' }
   ];
   // Pour un test local : ?pano=<url> remplace toutes les photos.
   const test = new URLSearchParams(location.search).get('pano');
@@ -407,7 +410,7 @@
   }
   dessinerPieces();
   $('#credits').innerHTML = (langue === 'fr' ? 'Photos 360° de démonstration : ' : '360° demo photos: ') +
-    [...new Set(PIECES.map(p => p.credit))].join(' · ') + ' (Wikimedia Commons). Visite : Pannellum (MIT).';
+    [...new Set(PIECES.map(p => p.credit))].join(' · ') + ' (Wikimedia Commons), une seule et même maison. Visite : Pannellum (MIT).';
 
   function ouvrirVisite(id) {
     const v = $('#visionneuse');
