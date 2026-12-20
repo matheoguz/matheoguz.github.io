@@ -23,7 +23,8 @@
   body{font-family:var(--sans);background:var(--fond);color:var(--encre);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
   img{display:block;max-width:100%}
   button{font-family:inherit}
-  .page{max-width:620px;margin:0 auto;padding-bottom:110px;overflow-x:clip}
+  .page{max-width:620px;margin:0 auto;padding-bottom:110px}
+  html,body{overflow-x:clip}
   h1,h2,.serif{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
   h2{font-size:2.15rem;line-height:1.05}
   h2 em,h1 em{font-style:italic;font-weight:500}
@@ -39,12 +40,14 @@
   .barre.vue{transform:none}
   .barre>div{max-width:620px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
   .barre strong{font-family:var(--serif);font-size:1.35rem;font-weight:600}
-  .langues{display:flex;background:rgba(255,255,255,.92);border-radius:999px;padding:3px;box-shadow:var(--ombre)}
-  .langues button{border:0;background:none;font-weight:700;font-size:.72rem;letter-spacing:.05em;padding:6px 11px;border-radius:999px;color:var(--encre);cursor:pointer}
-  .langues button[aria-pressed="true"]{background:var(--encre);color:#fff}
+  .langues{position:relative;display:inline-flex;align-items:center;background:rgba(255,255,255,.94);border-radius:999px;box-shadow:var(--ombre);color:var(--encre)}
+  .langues select{appearance:none;-webkit-appearance:none;border:0;background:none;font:700 .78rem var(--sans);letter-spacing:.06em;color:inherit;padding:8px 30px 8px 14px;border-radius:999px;cursor:pointer}
+  .langues svg{position:absolute;right:11px;width:13px;height:13px;pointer-events:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
   /* haut de page */
-  .hero{position:relative;height:100vh;height:100svh;min-height:560px;max-height:900px;overflow:hidden;color:#fff}
+  .hero{position:relative;height:100vh;height:100svh;min-height:560px;max-height:900px;overflow:hidden;color:#fff;width:100vw;margin-left:calc(50% - 50vw)}
+  .hero .haut,.hero-texte{max-width:620px;margin:0 auto}
   .hero>img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform:scale(1.08);animation:respire 16s ease-out forwards}
   @keyframes respire{to{transform:scale(1)}}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,7,.45) 0%,rgba(10,9,7,0) 26%,rgba(10,9,7,0) 50%,rgba(10,9,7,.55) 100%)}
@@ -75,7 +78,7 @@
   .album-liste .chip360{position:absolute;right:14px;bottom:14px;z-index:1;font-size:.68rem;font-weight:700;letter-spacing:.1em;background:#fff;color:var(--encre);padding:7px 11px;border-radius:999px}
   .hero .haut{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
   .hero .demo{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .hero-texte{position:absolute;left:22px;right:22px;bottom:92px;z-index:1}
+  .hero-texte{position:absolute;left:0;right:0;bottom:92px;z-index:1;padding:0 22px}
   .hero-texte .sur{font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;opacity:.9}
   .hero-texte h1{font-size:clamp(3.4rem,15vw,4.6rem);line-height:.92;margin:12px 0 14px;font-weight:500}
   .hero-texte .bienvenue{font-size:1rem;opacity:.92;max-width:330px}
@@ -114,41 +117,13 @@
   .astuce-wifi svg{flex:none;width:18px;height:18px;color:var(--or);margin-top:1px}
 
   /* mot des hôtes */
-  .mot-hotes{text-align:center;padding-top:56px}
-  .mot-hotes blockquote{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.55rem;line-height:1.3;color:var(--encre)}
-  .mot-hotes .signature{display:inline-flex;align-items:center;gap:12px;margin-top:20px}
-  .mot-hotes .signature .mono{width:48px;height:48px;border-radius:50%;border:1px solid var(--or);color:var(--or);display:grid;place-items:center;font-family:var(--serif);font-size:1.05rem;font-weight:600}
-  .mot-hotes .signature div{text-align:left;font-size:.85rem}
-  .mot-hotes .signature b{display:block;font-weight:700}
 
   /* chiffres */
-  .chiffres{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--trait);border-bottom:1px solid var(--trait);margin-top:44px}
-  .chiffres div{text-align:center;padding:16px 4px}
-  .chiffres div+div{border-left:1px solid var(--trait)}
-  .chiffres b{display:block;font-family:var(--serif);font-size:2rem;font-weight:600;line-height:1}
-  .chiffres span{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--doux);font-weight:600}
 
   /* visite */
-  .visite-apercu{position:relative;border-radius:var(--rayon);overflow:hidden;height:300px;cursor:pointer;box-shadow:var(--ombre);background:var(--nuit)}
-  .visite-apercu .defile{position:absolute;inset:0;background:url("villa/img/bandeau.jpg") 0 50%/auto 100% repeat-x;animation:defile 70s linear infinite}
-  @keyframes defile{to{background-position:-1029px 50%}}
-  .visite-apercu::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,0) 40%,rgba(0,0,0,.75))}
-  .visite-apercu .contenu{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-  .visite-apercu .contenu b{display:block;font-family:var(--serif);font-size:1.75rem;font-weight:600;line-height:1.1}
-  .visite-apercu .contenu span{font-size:.85rem;opacity:.9}
-  .badge360{position:absolute;top:16px;left:16px;z-index:1;color:#fff;font-weight:700;font-size:.7rem;letter-spacing:.14em;padding:7px 12px;border-radius:999px;display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(0,0,0,.2)}
-  .badge360 svg{width:15px;height:15px}
   .lecture{width:58px;height:58px;border-radius:50%;background:#fff;color:var(--encre);display:grid;place-items:center;flex:none;box-shadow:0 0 0 8px rgba(255,255,255,.2);animation:pulse 2.4s ease-in-out infinite}
   .lecture svg{width:22px;height:22px;margin-left:3px}
   @keyframes pulse{50%{box-shadow:0 0 0 14px rgba(255,255,255,.08)}}
-  .grille-pieces{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-  .grille-pieces button{position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:var(--nuit);text-align:left;color:#fff}
-  .grille-pieces button img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
-  .grille-pieces button:hover img{transform:scale(1.05)}
-  .grille-pieces button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.7))}
-  .grille-pieces span{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.1}
-  .grille-pieces small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8;font-weight:700;margin-bottom:2px}
-  .grille-pieces button:first-child{grid-column:span 2;aspect-ratio:16/9}
 
   .visionneuse{position:fixed;inset:0;z-index:50;background:#0d0c0a;display:none;flex-direction:column}
   .visionneuse.ouverte{display:flex}
@@ -175,20 +150,7 @@
   .erreur-pano{position:absolute;inset:0;z-index:2;display:none;place-items:center;text-align:center;color:#fff;padding:30px}
   .pnlm-load-box{background:rgba(0,0,0,.55)!important;border-radius:14px!important}
 
-  /* galerie */
-  .galerie{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
-  .galerie::-webkit-scrollbar{display:none}
-  .galerie figure{flex:none;width:82%;scroll-snap-align:center;border-radius:var(--rayon);overflow:hidden;position:relative;background:var(--nuit)}
-  .galerie img{width:100%;height:270px;object-fit:cover}
-  .galerie figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 16px 14px;color:#fff;font-family:var(--serif);font-size:1.25rem;font-weight:600;background:linear-gradient(180deg,transparent,rgba(0,0,0,.6))}
-  .points{display:flex;justify-content:center;gap:6px;margin-top:12px}
-  .points i{width:6px;height:6px;border-radius:999px;background:var(--trait);transition:.3s}
-  .points i.actif{width:20px;background:var(--or)}
 
-  /* équipements */
-  .equip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
-  .equip div{background:var(--carte);border:1px solid var(--trait);border-radius:16px;padding:14px 4px 12px;text-align:center;font-size:.7rem;font-weight:600;color:var(--encre);line-height:1.3}
-  .equip svg{width:24px;height:24px;margin:0 auto 8px;color:var(--or);display:block}
 
   /* arrivée */
   ol.etapes{list-style:none;counter-reset:e}
@@ -217,29 +179,7 @@
   ul.regles b{display:block;font-weight:700;margin-bottom:2px}
   ul.regles span{font-size:.86rem;color:var(--doux)}
 
-  /* conciergerie */
-  .conciergerie{background:var(--nuit);color:#efe9df;border-radius:var(--rayon);padding:26px 20px;position:relative;overflow:hidden}
-  .conciergerie h2{color:#fff}
-  .conciergerie .surtitre{color:#d1b483}
-  .conciergerie p.intro{color:rgba(239,233,223,.72);margin:8px 0 18px;font-size:.94rem}
-  .services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .services div{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px}
-  .services svg{width:22px;height:22px;color:#d1b483;margin-bottom:8px}
-  .services b{display:block;font-size:.9rem;color:#fff}
-  .services span{font-size:.78rem;color:rgba(239,233,223,.6)}
-  .conciergerie .bouton{margin-top:18px}
 
-  .filtres{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px;scrollbar-width:none}
-  .filtres::-webkit-scrollbar{display:none}
-  .filtres button{flex:none;border:1px solid var(--trait);background:var(--carte);border-radius:999px;padding:9px 16px;font-weight:600;font-size:.82rem;cursor:pointer;color:var(--encre)}
-  .filtres button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:#fff}
-  .adresse{display:flex;gap:14px;align-items:center;padding:12px}
-  .adresse img{width:80px;height:80px;border-radius:14px;object-fit:cover;flex:none}
-  .adresse h3{font-family:var(--serif);font-size:1.2rem;font-weight:600;margin:0}
-  .adresse .mot{font-size:.85rem;color:var(--doux);margin:1px 0 4px;line-height:1.4}
-  .adresse .dist{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
-  .adresse a{margin-left:auto;align-self:center;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--trait);color:var(--encre);display:grid;place-items:center}
-  .adresse a svg{width:17px;height:17px}
 
   .progression{height:4px;background:var(--trait);border-radius:999px;overflow:hidden;margin:2px 0 14px}
   .progression i{display:block;height:100%;width:0;background:var(--or);transition:width .3s}
@@ -248,13 +188,6 @@
   .check input{width:22px;height:22px;accent-color:var(--or);flex:none}
   .check input:checked+span{text-decoration:line-through;color:var(--doux)}
 
-  .direct{position:relative;border-radius:var(--rayon);overflow:hidden;color:#fff;min-height:320px;display:flex;align-items:flex-end;margin-top:16px}
-  .direct img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .direct::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.78))}
-  .direct div{position:relative;z-index:1;padding:24px 20px}
-  .direct h2{color:#fff;margin-bottom:6px}
-  .direct p{opacity:.9;font-size:.94rem}
-  .direct .bouton{margin-top:16px}
 
   .ligne{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--trait)}
   .ligne:first-child{border-top:0}
@@ -275,9 +208,8 @@
 
   .apparait{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .apparait.vu{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.apparait{opacity:1;transform:none}.hero>img,.visite-apercu .defile,.lecture,.defiler::after{animation:none}}
-  @media (min-width:700px){.galerie figure{width:70%}}
-
+  @media (prefers-reduced-motion:reduce){.apparait{opacity:1;transform:none}.fond img,.lecture,.defiler::after{animation:none}}
+  
   .toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,16px);background:var(--encre);color:#fff;padding:11px 18px;border-radius:999px;font-size:.85rem;opacity:0;transition:.25s;pointer-events:none;z-index:60}
   .toast.vu{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -285,7 +217,7 @@
 <body>
 
 <div class="barre" id="barre"><div><strong>Villa Horizon</strong>
-  <div class="langues" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+  <label class="langues"><span class="sr">Langue</span><select class="choix-langue" aria-label="Langue / Language"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option><option value="it">IT</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></label>
 </div></div>
 
 <div class="fond" aria-hidden="true"><img src="villa/img/villa.jpg" alt=""></div>
@@ -293,7 +225,7 @@
   <header class="hero" id="accueil">
     <div class="haut">
       <span class="demo" data-fr="Démo · villa fictive" data-en="Demo · fictional villa">Démo · villa fictive</span>
-      <div class="langues" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <label class="langues"><span class="sr">Langue</span><select class="choix-langue" aria-label="Langue / Language"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option><option value="it">IT</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></label>
     </div>
     <div class="hero-texte">
       <div class="sur" data-fr="Livret d'accueil" data-en="Guest guide">Livret d'accueil</div>
@@ -454,19 +386,110 @@
   let langue = 'fr', viewer = null, pieceActive = PIECES[0].id;
   const $ = (s) => document.querySelector(s);
   const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('vu'); setTimeout(() => el.classList.remove('vu'), 1800); };
-  const nomPiece = (p) => p[langue];
-  const iz = () => langue === 'fr' ? 0 : 1;
+  // Traductions ES / DE / IT, rangées par texte français (le français et l'anglais sont dans la page).
+  const TRAD = {
+    'Démo · villa fictive': ['Demo · villa ficticia','Demo · fiktive Villa','Demo · villa fittizia'],
+    "Livret d'accueil": ['Guía de bienvenida','Gästemappe','Guida di benvenuto'],
+    "Bienvenue chez vous pour quelques jours. Tout ce qu'il faut savoir est ici.": ['Bienvenidos a su casa por unos días. Todo lo que necesita saber está aquí.','Willkommen in Ihrem Zuhause auf Zeit. Alles, was Sie wissen müssen, steht hier.','Benvenuti a casa vostra per qualche giorno. Tutto ciò che serve sapere è qui.'],
+    'Visiter': ['Visitar','Rundgang','Visita'],
+    'Mon arrivée': ['Mi llegada','Meine Ankunft','Il mio arrivo'],
+    'Arrivée': ['Llegada','Ankunft','Arrivo'],
+    '16 h': ['16:00','16 Uhr','16:00'],
+    'Départ': ['Salida','Abreise','Partenza'],
+    '11 h': ['11:00','11 Uhr','11:00'],
+    'Piscine': ['Piscina','Pool','Piscina'],
+    'Copier': ['Copiar','Kopieren','Copia'],
+    "Le plus simple : scannez le QR « Wi-Fi » de l'affiche à l'entrée. Votre téléphone se connecte d'un geste, sans taper le mot de passe.": ['Lo más fácil: escanee el QR « Wi-Fi » del cartel de la entrada. Su teléfono se conecta con un toque, sin escribir la contraseña.','Am einfachsten: Scannen Sie den « WLAN »-QR-Code auf der Karte am Eingang. Ihr Handy verbindet sich mit einem Tipp, ohne Passwort.','Il modo più semplice: scansionate il QR « Wi-Fi » del cartello all\'ingresso. Il telefono si connette con un tocco, senza digitare la password.'],
+    'Visite virtuelle': ['Visita virtual','Virtueller Rundgang','Visita virtuale'],
+    'Entrez, la villa <em>est à vous</em>': ['Pase, la villa <em>es suya</em>','Treten Sie ein, die Villa <em>gehört Ihnen</em>','Entrate, la villa <em>è vostra</em>'],
+    'Les photos de chaque pièce, et la visite en 360° comme si vous y étiez.': ['Las fotos de cada estancia y la visita en 360°, como si ya estuviera allí.','Fotos von jedem Raum und ein 360°-Rundgang, als wären Sie schon da.','Le foto di ogni stanza e la visita a 360°, come se foste già lì.'],
+    'Visiter la villa': ['Visitar la villa','Die Villa entdecken','Visita la villa'],
+    'Le jour J': ['El gran día','Am Anreisetag','Il giorno dell\'arrivo'],
+    'Votre <em>arrivée</em>': ['Su <em>llegada</em>','Ihre <em>Ankunft</em>','Il vostro <em>arrivo</em>'],
+    'Le portail': ['La verja','Das Tor','Il cancello'],
+    'Composez le code sur le clavier à gauche du portail. Garez-vous devant le garage, deux places vous sont réservées.': ['Marque el código en el teclado a la izquierda de la verja. Aparque delante del garaje, tiene dos plazas reservadas.','Geben Sie den Code am Tastenfeld links vom Tor ein. Parken Sie vor der Garage, zwei Plätze sind für Sie reserviert.','Digitate il codice sulla tastiera a sinistra del cancello. Parcheggiate davanti al garage, due posti sono riservati a voi.'],
+    'Afficher le code': ['Mostrar el código','Code anzeigen','Mostra il codice'],
+    'Masquer': ['Ocultar','Ausblenden','Nascondi'],
+    'Les clés': ['Las llaves','Die Schlüssel','Le chiavi'],
+    "Elles vous attendent dans la boîte à clé, à droite de la porte d'entrée (même code).": ['Le esperan en la caja de llaves, a la derecha de la puerta de entrada (mismo código).','Sie warten im Schlüsselkasten rechts neben der Haustür (gleicher Code).','Vi aspettano nella cassetta delle chiavi, a destra della porta d\'ingresso (stesso codice).'],
+    'Installez-vous': ['Instálese','Machen Sie es sich bequem','Sistematevi'],
+    'La climatisation est déjà en marche. Un panier de bienvenue vous attend dans la cuisine.': ['El aire acondicionado ya está encendido. Le espera una cesta de bienvenida en la cocina.','Die Klimaanlage läuft bereits. In der Küche wartet ein Willkommenskorb auf Sie.','L\'aria condizionata è già accesa. Un cesto di benvenuto vi aspetta in cucina.'],
+    "Ouvrir l'itinéraire": ['Abrir el itinerario','Route öffnen','Apri il percorso'],
+    "Mode d'emploi": ['Instrucciones','So funktioniert\'s','Istruzioni'],
+    'La villa, <em>simplement</em>': ['La villa, <em>sin complicaciones</em>','Die Villa, <em>ganz einfach</em>','La villa, <em>in semplicità</em>'],
+    "Ouverte de 9 h à 21 h, chauffée à 28 °C. L'alarme de sécurité se coupe avec le boîtier gris près du pool-house. Serviettes de plage dans le coffre en bois. Les enfants restent sous la surveillance d'un adulte.": ['Abierta de 9:00 a 21:00, climatizada a 28 °C. La alarma de seguridad se desactiva con la caja gris junto al pool-house. Toallas de playa en el baúl de madera. Los niños siempre bajo la vigilancia de un adulto.','Geöffnet von 9 bis 21 Uhr, beheizt auf 28 °C. Den Sicherheitsalarm schalten Sie am grauen Kasten beim Poolhaus aus. Strandtücher liegen in der Holztruhe. Kinder bitte nur unter Aufsicht eines Erwachsenen.','Aperta dalle 9 alle 21, riscaldata a 28 °C. L\'allarme di sicurezza si disattiva con la scatola grigia vicino al pool-house. Teli mare nel baule di legno. I bambini sempre sotto la sorveglianza di un adulto.'],
+    'Climatisation': ['Aire acondicionado','Klimaanlage','Aria condizionata'],
+    "Une télécommande blanche par pièce. Mode flocon, 24 °C conseillés. Pensez à l'éteindre quand les baies vitrées sont ouvertes.": ['Un mando blanco en cada estancia. Modo copo de nieve, 24 °C recomendados. Apáguelo cuando las cristaleras estén abiertas.','Eine weiße Fernbedienung pro Raum. Schneeflocken-Modus, 24 °C empfohlen. Bitte ausschalten, wenn die Glastüren offen sind.','Un telecomando bianco per stanza. Modalità fiocco di neve, 24 °C consigliati. Spegnetela quando le vetrate sono aperte.'],
+    'Cuisine': ['Cocina','Küche','Cucina'],
+    "Plaques à induction : appuyez 3 secondes sur le cadenas pour les déverrouiller. Capsules de café, thé et huile d'olive du domaine sont offerts. Lave-vaisselle en programme « Eco ».": ['Placa de inducción: pulse el candado 3 segundos para desbloquearla. Cápsulas de café, té y aceite de oliva de la finca, por cuenta de la casa. Lavavajillas en programa « Eco ».','Induktionskochfeld: 3 Sekunden auf das Schloss drücken zum Entsperren. Kaffeekapseln, Tee und Olivenöl vom Gut gehen aufs Haus. Spülmaschine im « Eco »-Programm.','Piano a induzione: tenete premuto il lucchetto 3 secondi per sbloccarlo. Capsule di caffè, tè e olio d\'oliva della tenuta sono offerti. Lavastoviglie con programma « Eco ».'],
+    'Poubelles et tri': ['Basura y reciclaje','Müll und Recycling','Rifiuti e raccolta differenziata'],
+    'Les bacs sont dans le local à côté du portail. Jaune : emballages et papier. Gris : le reste. Verre : borne au bout du chemin.': ['Los cubos están en el cuarto junto a la verja. Amarillo: envases y papel. Gris: el resto. Vidrio: contenedor al final del camino.','Die Tonnen stehen im Raum neben dem Tor. Gelb: Verpackungen und Papier. Grau: Restmüll. Glas: Container am Ende des Wegs.','I bidoni sono nel locale accanto al cancello. Giallo: imballaggi e carta. Grigio: il resto. Vetro: campana in fondo al vialetto.'],
+    'Savoir-vivre': ['Convivencia','Hausordnung','Buone maniere'],
+    'Les règles <em>de la maison</em>': ['Las normas <em>de la casa</em>','Die Regeln <em>des Hauses</em>','Le regole <em>della casa</em>'],
+    'Calme': ['Silencio','Ruhe','Silenzio'],
+    "Après 23 h, musique à l'intérieur seulement.": ['Después de las 23:00, música solo dentro.','Nach 23 Uhr Musik nur drinnen.','Dopo le 23, musica solo all\'interno.'],
+    'Tabac': ['Tabaco','Rauchen','Fumo'],
+    'Dehors seulement, cendriers sur la terrasse.': ['Solo fuera, ceniceros en la terraza.','Nur draußen, Aschenbecher auf der Terrasse.','Solo all\'esterno, posacenere in terrazza.'],
+    'Animaux': ['Mascotas','Haustiere','Animali'],
+    'Sur demande, jamais dans la piscine.': ['Bajo petición, nunca en la piscina.','Auf Anfrage, nie im Pool.','Su richiesta, mai in piscina.'],
+    'Invités': ['Invitados','Gäste','Ospiti'],
+    'Pas de fête ni de visiteur sans accord.': ['Ni fiestas ni visitas sin permiso.','Keine Partys oder Besucher ohne Absprache.','Niente feste né visitatori senza accordo.'],
+    'Déjà la fin': ['Ya se acaba','Schon vorbei','È già ora'],
+    'Avant de <em>partir</em>': ['Antes de <em>irse</em>','Vor der <em>Abreise</em>','Prima di <em>partire</em>'],
+    'Lancer le lave-vaisselle': ['Poner el lavavajillas','Spülmaschine einschalten','Avviare la lavastoviglie'],
+    'Sortir les poubelles dans les bacs': ['Llevar la basura a los cubos','Müll in die Tonnen bringen','Portare i rifiuti nei bidoni'],
+    'Éteindre la climatisation': ['Apagar el aire acondicionado','Klimaanlage ausschalten','Spegnere l\'aria condizionata'],
+    'Fermer les baies vitrées et la porte': ['Cerrar las cristaleras y la puerta','Glastüren und Haustür schließen','Chiudere le vetrate e la porta'],
+    'Remettre les clés dans la boîte': ['Dejar las llaves en la caja','Schlüssel zurück in den Kasten legen','Rimettere le chiavi nella cassetta'],
+    'À votre écoute': ['A su disposición','Für Sie da','A vostra disposizione'],
+    "Besoin <em>d'aide ?</em>": ['¿Necesita <em>ayuda?</em>','Brauchen Sie <em>Hilfe?</em>','Serve <em>aiuto?</em>'],
+    'votre hôte': ['su anfitriona','Ihre Gastgeberin','la vostra host'],
+    'Écrire': ['Escribir','Schreiben','Scrivi'],
+    'Urgences (Europe)': ['Emergencias (Europa)','Notruf (Europa)','Emergenze (Europa)'],
+    'Pharmacie de garde': ['Farmacia de guardia','Notdienst-Apotheke','Farmacia di turno'],
+    "Bon séjour ! · Exemple de livret d'accueil, villa et hôtes fictifs.": ['¡Feliz estancia! · Ejemplo de guía de bienvenida, villa y anfitriones ficticios.','Schönen Aufenthalt! · Beispiel einer Gästemappe, Villa und Gastgeber sind fiktiv.','Buon soggiorno! · Esempio di guida di benvenuto, villa e host fittizi.'],
+    'Propriétaire ? Créez votre affiche QR (Wi-Fi + livret)': ['¿Propietario? Cree su cartel QR (Wi-Fi + guía)','Vermieter? Erstellen Sie Ihre QR-Karte (WLAN + Mappe)','Proprietario? Create il vostro cartello QR (Wi-Fi + guida)'],
+    'La villa en photos': ['La villa en fotos','Die Villa in Bildern','La villa in foto'],
+    'Faites glisser pour regarder autour': ['Deslice para mirar alrededor','Wischen, um sich umzusehen','Trascinate per guardarvi intorno'],
+    "La visite n'a pas pu se charger. Vérifiez votre connexion et réessayez.": ['La visita no se ha podido cargar. Compruebe su conexión e inténtelo de nuevo.','Der Rundgang konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.','Non è stato possibile caricare la visita. Controllate la connessione e riprovate.'],
+    'Visite': ['Visita','Rundgang','Visita'],
+    'Villa': ['Villa','Villa','Villa'],
+    'Aide': ['Ayuda','Hilfe','Aiuto'],
+    // pièces et zones
+    'Le salon panoramique': ['El salón panorámico','Panorama-Salon','Il salotto panoramico'],
+    'Séjour & salle à manger': ['Salón y comedor','Wohn- und Essbereich','Soggiorno e sala da pranzo'],
+    'La suite parentale': ['La suite principal','Die Master-Suite','La suite padronale'],
+    'Salle de bain': ['Baño','Badezimmer','Bagno'],
+    'La terrasse vue mer': ['La terraza con vistas al mar','Terrasse mit Meerblick','La terrazza vista mare'],
+    'La piscine': ['La piscina','Der Pool','La piscina'],
+    'Le jardin': ['El jardín','Der Garten','Il giardino'],
+    'Intérieur': ['Interior','Innen','Interno'],
+    'Extérieur': ['Exterior','Außen','Esterno']
+  };
+  const LANGUES = ['fr','en','es','de','it'];
+  // Textes écrits par le script : [fr, en, es, de, it]
+  const DYN = {
+    lieux: ['{n} lieux en photos et en 360°','{n} spaces in photos and 360°','{n} espacios en fotos y en 360°','{n} Bereiche in Fotos und 360°','{n} spazi in foto e a 360°'],
+    chargement: ['Chargement…','Loading…','Cargando…','Wird geladen…','Caricamento…'],
+    copie: ['Mot de passe copié','Password copied','Contraseña copiada','Passwort kopiert','Password copiata'],
+    fait: ['{a} sur {b} fait','{a} of {b} done','{a} de {b} hecho','{a} von {b} erledigt','{a} su {b} fatto'],
+    fini: ['Tout est prêt, merci et bon retour !','All done, thank you and safe travels!','¡Todo listo, gracias y buen viaje!','Alles erledigt, danke und gute Heimreise!','Tutto pronto, grazie e buon rientro!'],
+    horsLigne: ['Livret enregistré : il marche même sans internet.','Guide saved: it works even offline.','Guía guardada: funciona incluso sin internet.','Mappe gespeichert: funktioniert auch offline.','Guida salvata: funziona anche senza internet.'],
+    credits: ['Photos 360° de démonstration : {ph} (CC0). Photo de la villa : Unsplash. Visite : Pannellum (MIT).','360° demo photos: {ph} (CC0). Villa photo: Unsplash. Tour: Pannellum (MIT).','Fotos 360° de demostración: {ph} (CC0). Foto de la villa: Unsplash. Visita: Pannellum (MIT).','360°-Demofotos: {ph} (CC0). Villenfoto: Unsplash. Rundgang: Pannellum (MIT).','Foto 360° dimostrative: {ph} (CC0). Foto della villa: Unsplash. Visita: Pannellum (MIT).']
+  };
+  const tr = (fr, en) => langue === 'fr' ? fr : langue === 'en' ? (en ?? fr) : ((TRAD[fr] || [])[LANGUES.indexOf(langue) - 2] ?? en ?? fr);
+  const T = (cle, vars = {}) => DYN[cle][LANGUES.indexOf(langue)].replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  const nomPiece = (p) => tr(p.fr, p.en);
+  const zone = (p) => tr(p.zone[0], p.zone[1]);
 
   function dessinerPieces() {
-    $('#album-liste').innerHTML = PIECES.map(p => `<button type="button" data-piece="${p.id}"><img src="${p.vignette}" alt="" loading="lazy"><span class="nom"><small>${p.zone[iz()]}</small>${nomPiece(p)}</span><span class="chip360">360°</span></button>`).join('');
+    $('#album-liste').innerHTML = PIECES.map(p => `<button type="button" data-piece="${p.id}"><img src="${p.vignette}" alt="" loading="lazy"><span class="nom"><small>${zone(p)}</small>${nomPiece(p)}</span><span class="chip360">360°</span></button>`).join('');
     $('#vignettes').innerHTML = PIECES.map(p => `<button type="button" data-piece="${p.id}" aria-pressed="${p.id === pieceActive}"><img src="${p.vignette}" alt=""><span>${nomPiece(p)}</span></button>`).join('');
-    $('#nb-lieux').textContent = langue === 'fr' ? `${PIECES.length} lieux en photos et en 360°` : `${PIECES.length} spaces in photos and 360°`;
+    $('#nb-lieux').textContent = T('lieux', { n:PIECES.length });
   }
   dessinerPieces();
   function credits() {
-    $('#credits').innerHTML = langue === 'fr'
-      ? 'Photos 360° de démonstration : <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0). Photos de la villa : Unsplash. Visite : Pannellum (MIT).'
-      : '360° demo photos: <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a> (CC0). Villa photos: Unsplash. Tour: Pannellum (MIT).';
+    $('#credits').innerHTML = T('credits', { ph:'<a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>' });
   }
   credits();
 
@@ -480,7 +503,7 @@
       PIECES.forEach(p => scenes[p.id] = { type:'equirectangular', panorama:p.img, yaw:p.yaw, pitch:-4, hfov:100 });
       viewer = pannellum.viewer('pano', {
         default:{ firstScene:id || PIECES[0].id, sceneFadeDuration:800, autoLoad:true, autoRotate:-2.5, autoRotateInactivityDelay:4000, compass:false, showControls:false, keyboardZoom:true, mouseZoom:true, minHfov:55, maxHfov:115 },
-        scenes, strings:{ loadingLabel: langue === 'fr' ? 'Chargement…' : 'Loading…' }
+        scenes, strings:{ loadingLabel: T('chargement') }
       });
       viewer.on('scenechange', s => { pieceActive = s; majVisite(); });
       viewer.on('error', () => { $('#erreur-pano').style.display = 'grid'; });
@@ -524,7 +547,7 @@
     try { await navigator.clipboard.writeText(mdp); } catch (e) {
       const r = document.createRange(); r.selectNodeContents($('#mdp')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy');
     }
-    toast(langue === 'fr' ? 'Mot de passe copié' : 'Password copied');
+    toast(T('copie'));
   });
 
   // Code du portail, caché par défaut
@@ -535,27 +558,29 @@
     const b = $('#voir-code');
     b.dataset.fr = codeVisible ? 'Masquer' : 'Afficher le code';
     b.dataset.en = codeVisible ? 'Hide' : 'Show code';
-    b.textContent = b.dataset[langue];
+    b.textContent = tr(b.dataset.fr, b.dataset.en);
   });
 
   // Langue
   function changerLangue(l) {
+    if (!LANGUES.includes(l)) l = 'fr';
     langue = l; document.documentElement.lang = l;
-    document.querySelectorAll('[data-' + l + ']').forEach(el => { el.innerHTML = el.getAttribute('data-' + l); });
-    document.querySelectorAll('.langues button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    document.querySelectorAll('[data-fr]').forEach(el => { el.innerHTML = tr(el.getAttribute('data-fr'), el.getAttribute('data-en')); });
+    document.querySelectorAll('.choix-langue').forEach(sl => sl.value = l);
     dessinerPieces(); credits(); if (viewer) majVisite(); majCompte();
     try { localStorage.setItem('livret-langue', l); } catch (e) {}
   }
-  document.querySelectorAll('.langues button').forEach(b => b.addEventListener('click', () => changerLangue(b.dataset.lang)));
-  try { const l = localStorage.getItem('livret-langue') || (navigator.language || 'fr').slice(0, 2); if (l === 'en') changerLangue('en'); } catch (e) {}
+  document.querySelectorAll('.choix-langue').forEach(sl => sl.addEventListener('change', () => changerLangue(sl.value)));
+  let majCompte = () => {};
+  try { const l = localStorage.getItem('livret-langue') || (navigator.language || 'fr').slice(0, 2).toLowerCase(); if (l !== 'fr' && LANGUES.includes(l)) setTimeout(() => changerLangue(l)); } catch (e) {}
 
   // Liste de départ, gardée sur le téléphone
   const cases = [...document.querySelectorAll('.check input')];
   try { const s = JSON.parse(localStorage.getItem('livret-depart') || '[]'); cases.forEach((c, i) => c.checked = !!s[i]); } catch (e) {}
-  function majCompte() {
+  majCompte = function () {
     const n = cases.filter(c => c.checked).length;
     $('#barre-prog').style.width = (n / cases.length * 100) + '%';
-    $('#compte').textContent = langue === 'fr' ? (n === cases.length ? 'Tout est prêt, merci et bon retour !' : `${n} sur ${cases.length} fait`) : (n === cases.length ? 'All done, thank you and safe travels!' : `${n} of ${cases.length} done`);
+    $('#compte').textContent = n === cases.length ? T('fini') : T('fait', { a:n, b:cases.length });
   }
   cases.forEach(c => c.addEventListener('change', () => { majCompte(); try { localStorage.setItem('livret-depart', JSON.stringify(cases.map(x => x.checked))); } catch (e) {} }));
   majCompte();
@@ -572,6 +597,16 @@
   liens.forEach(a => obsSections.observe(document.querySelector(a.getAttribute('href'))));
   const obsApparait = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); obsApparait.unobserve(e.target); } }), { rootMargin:'0px 0px -8% 0px' });
   document.querySelectorAll('.apparait').forEach(el => obsApparait.observe(el));
+
+  // Hors ligne : le livret reste sur le téléphone après la première visite.
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      if (!navigator.serviceWorker.controller) {
+        const w = reg.installing || reg.waiting;
+        if (w) w.addEventListener('statechange', () => { if (w.state === 'activated') { try { if (!localStorage.getItem('livret-hors-ligne')) { toast(T('horsLigne')); localStorage.setItem('livret-hors-ligne', '1'); } } catch (e) {} } });
+      }
+    }).catch(() => {});
+  }
 </script>
 </body>
 </html>
