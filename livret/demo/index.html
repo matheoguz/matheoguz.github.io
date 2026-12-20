@@ -3,269 +3,505 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Livret d'accueil · La Grange des Tilleuls (démo)</title>
+<title>La Grange des Tilleuls · Livret d'accueil (démo)</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f6f2ec">
+<meta name="theme-color" content="#f5f1ea">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../lib/pannellum.css">
 <style>
   :root{
-    --fond:#f6f2ec; --carte:#fffdf9; --encre:#1f1c18; --doux:#6b645b; --trait:#e6dfd4;
-    --accent:#3f5f4a; --accent-clair:#e4ece5; --rayon:16px;
+    --fond:#f5f1ea; --carte:#fffdf9; --encre:#1d1a16; --doux:#6d665c; --trait:#e7e0d5;
+    --accent:#3d5c48; --accent-clair:#e3ebe4; --chaud:#b8743c; --rayon:18px;
+    --ombre:0 1px 2px rgba(29,26,22,.04),0 8px 24px rgba(29,26,22,.06);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:64px}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
   body{font-family:Inter,system-ui,sans-serif;background:var(--fond);color:var(--encre);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
-  .page{max-width:560px;margin:0 auto;padding-bottom:96px}
-  h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
-  h2{font-size:1.45rem;margin-bottom:14px}
-  h3{font-size:1rem;font-weight:600;margin-bottom:4px}
-  p+p{margin-top:8px}
+  img{display:block;max-width:100%}
+  .page{max-width:600px;margin:0 auto;padding-bottom:100px}
+  h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.015em}
+  h2{font-size:1.55rem;line-height:1.2}
+  h3{font-size:1rem;font-weight:600;margin-bottom:3px}
   .doux{color:var(--doux)}
-  .petit{font-size:.875rem}
+  .surtitre{font-size:.75rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--chaud);margin-bottom:6px}
+  .tete-section{margin-bottom:16px}
+  .tete-section p{color:var(--doux);margin-top:4px;font-size:.95rem}
 
-  .bandeau{background:#1f1c18;color:#f6f2ec;font-size:.8rem;text-align:center;padding:7px 12px}
-  .bandeau a{color:#f6f2ec}
+  /* barre du haut qui apparaît au défilement */
+  .barre{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(245,241,234,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--trait);transform:translateY(-100%);transition:transform .3s ease}
+  .barre.vue{transform:none}
+  .barre>div{max-width:600px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+  .barre strong{font-family:Fraunces,Georgia,serif;font-size:1.05rem}
 
-  .hero{position:relative;height:340px;overflow:hidden}
-  .hero img{width:100%;height:100%;object-fit:cover;display:block}
-  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,15,.78),rgba(20,18,15,.05) 60%)}
-  .hero-texte{position:absolute;left:20px;right:20px;bottom:50px;color:#fff;z-index:1}
-  .hero-texte .sur{font-size:.85rem;opacity:.9}
-  .hero-texte h1{font-size:2rem;line-height:1.15;margin:4px 0 6px}
-  .langues{position:absolute;top:14px;right:14px;z-index:2;display:flex;background:rgba(255,255,255,.92);border-radius:999px;padding:3px}
-  .langues button{border:0;background:none;font:600 .8rem Inter,sans-serif;padding:6px 11px;border-radius:999px;color:var(--encre);cursor:pointer}
+  .langues{display:flex;background:rgba(255,255,255,.94);border-radius:999px;padding:3px;box-shadow:var(--ombre)}
+  .langues button{border:0;background:none;font:600 .78rem Inter,sans-serif;padding:6px 11px;border-radius:999px;color:var(--encre);cursor:pointer}
   .langues button[aria-pressed="true"]{background:var(--encre);color:#fff}
 
-  section{padding:30px 20px 6px}
-  .carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:18px}
-  .carte+.carte{margin-top:12px}
+  /* haut de page */
+  .hero{position:relative;height:min(78vh,560px);min-height:440px;overflow:hidden;color:#fff}
+  .hero>img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:respire 14s ease-out forwards}
+  @keyframes respire{to{transform:scale(1)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,13,10,.35) 0%,rgba(15,13,10,0) 30%,rgba(15,13,10,.1) 50%,rgba(15,13,10,.82) 100%)}
+  .hero .demo{position:absolute;top:16px;left:16px;z-index:2;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(0,0,0,.45);padding:6px 10px;border-radius:999px}
+  .hero .langues{position:absolute;top:12px;right:14px;z-index:2}
+  .hero-texte{position:absolute;left:20px;right:20px;bottom:76px;z-index:1}
+  .hero-texte .sur{font-size:.9rem;opacity:.92}
+  .hero-texte h1{font-size:2.35rem;line-height:1.08;margin:6px 0 10px}
+  .hero-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 
-  .essentiel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-28px;position:relative;z-index:3;padding:0 20px}
-  .essentiel .carte{padding:14px;margin-top:0}
-  .essentiel .etiq{font-size:.75rem;color:var(--doux);text-transform:uppercase;letter-spacing:.06em}
-  .essentiel .val{font-size:1.15rem;font-weight:600;margin-top:2px}
-  .wifi{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .wifi code{font:600 1rem ui-monospace,Menlo,monospace}
-  .bouton{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:10px 14px;font:600 .9rem Inter,sans-serif;cursor:pointer;text-decoration:none;background:var(--accent);color:#fff}
+  .bouton{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 16px;font:600 .92rem Inter,sans-serif;cursor:pointer;text-decoration:none;background:var(--accent);color:#fff;transition:transform .15s ease,background .2s}
+  .bouton:active{transform:scale(.97)}
+  .bouton svg{width:18px;height:18px}
+  .bouton.blanc{background:#fff;color:var(--encre)}
+  .bouton.verre{background:rgba(255,255,255,.18);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35)}
   .bouton.clair{background:var(--accent-clair);color:var(--accent)}
+  .bouton.large{width:100%}
 
+  section{padding:40px 20px 0}
+  .carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--rayon);padding:18px;box-shadow:var(--ombre)}
+  .pile>*+*{margin-top:12px}
+
+  /* l'essentiel */
+  .essentiel{position:relative;z-index:3;margin-top:-52px;padding:0 20px}
+  .essentiel .carte{padding:0;overflow:hidden}
+  .essentiel .grille{display:grid;grid-template-columns:1fr 1fr}
+  .essentiel .case{padding:16px 18px}
+  .essentiel .case+.case{border-left:1px solid var(--trait)}
+  .essentiel .etiq{font-size:.72rem;color:var(--doux);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+  .essentiel .val{font-size:1.2rem;font-weight:600;margin-top:2px}
+  .wifi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-top:1px solid var(--trait);background:#fbf8f3}
+  .wifi code{font:600 1.02rem ui-monospace,Menlo,monospace}
+
+  /* visite */
+  .visite-apercu{position:relative;border-radius:var(--rayon);overflow:hidden;height:230px;cursor:pointer;box-shadow:var(--ombre);background:#2a2620}
+  .visite-apercu .defile{position:absolute;inset:0;background-size:auto 100%;background-repeat:repeat-x;animation:defile 60s linear infinite}
+  @keyframes defile{to{background-position:-1600px 0}}
+  .visite-apercu::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.65))}
+  .visite-apercu .contenu{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+  .visite-apercu .contenu b{display:block;font-family:Fraunces,Georgia,serif;font-size:1.3rem}
+  .visite-apercu .contenu span{font-size:.85rem;opacity:.9}
+  .badge360{position:absolute;top:14px;left:14px;z-index:1;background:#fff;color:var(--encre);font-weight:700;font-size:.78rem;padding:6px 10px;border-radius:999px;display:flex;align-items:center;gap:6px}
+  .badge360 svg{width:16px;height:16px}
+  .pieces{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px;scrollbar-width:none}
+  .pieces::-webkit-scrollbar{display:none}
+  .pieces button{flex:none;border:1px solid var(--trait);background:var(--carte);border-radius:999px;padding:8px 14px;font:500 .875rem Inter,sans-serif;cursor:pointer;color:var(--encre)}
+
+  .visionneuse{position:fixed;inset:0;z-index:50;background:#0d0c0a;display:none;flex-direction:column}
+  .visionneuse.ouverte{display:flex}
+  #pano{flex:1;width:100%}
+  .vis-haut{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent);color:#fff;pointer-events:none}
+  .vis-haut *{pointer-events:auto}
+  .vis-haut b{font-family:Fraunces,Georgia,serif;font-size:1.15rem;font-weight:600}
+  .rond{width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .rond svg{width:20px;height:20px}
+  .vis-bas{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:14px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(0,0,0,.65),transparent)}
+  .vis-bas .pieces{padding:0 14px;margin:0;justify-content:safe center}
+  .vis-bas .pieces button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.22);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .vis-bas .pieces button[aria-pressed="true"]{background:#fff;color:var(--encre)}
+  .astuce{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:3;color:#fff;background:rgba(0,0,0,.5);padding:12px 16px;border-radius:14px;font-size:.9rem;display:flex;gap:10px;align-items:center;pointer-events:none;transition:opacity .4s}
+  .astuce svg{width:22px;height:22px}
+  .astuce.cache{opacity:0}
+  .erreur-pano{position:absolute;inset:0;z-index:2;display:none;place-items:center;text-align:center;color:#fff;padding:30px}
+  .pnlm-load-box{background:rgba(0,0,0,.55)!important;border-radius:14px!important}
+
+  /* galerie */
+  .galerie{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
+  .galerie::-webkit-scrollbar{display:none}
+  .galerie figure{flex:none;width:78%;scroll-snap-align:center;border-radius:var(--rayon);overflow:hidden;position:relative}
+  .galerie img{width:100%;height:220px;object-fit:cover}
+  .galerie figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,253,249,.94);font-size:.78rem;font-weight:600;padding:5px 10px;border-radius:999px}
+
+  /* équipements */
+  .equip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .equip div{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:12px 8px;text-align:center;font-size:.78rem;font-weight:500;color:var(--doux)}
+  .equip svg{width:24px;height:24px;margin:0 auto 6px;color:var(--accent);display:block}
+
+  /* arrivée */
   ol.etapes{list-style:none;counter-reset:e}
-  ol.etapes li{counter-increment:e;position:relative;padding-left:42px;padding-bottom:16px}
+  ol.etapes li{counter-increment:e;position:relative;padding-left:44px;padding-bottom:18px}
+  ol.etapes li:not(:last-child)::after{content:"";position:absolute;left:14px;top:32px;bottom:4px;width:1px;background:var(--trait)}
   ol.etapes li:last-child{padding-bottom:0}
-  ol.etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--accent-clair);color:var(--accent);font-weight:600;font-size:.85rem;display:grid;place-items:center}
-  .code-boite{display:inline-block;background:var(--encre);color:#fff;font:600 1.05rem ui-monospace,Menlo,monospace;letter-spacing:.2em;padding:4px 10px;border-radius:8px;margin-top:4px}
-
-  .photo{border-radius:var(--rayon);overflow:hidden;margin-bottom:12px}
-  .photo img{width:100%;height:200px;object-fit:cover;display:block}
+  ol.etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:29px;height:29px;border-radius:50%;background:var(--accent);color:#fff;font-weight:600;font-size:.85rem;display:grid;place-items:center}
+  .code-boite{display:inline-flex;align-items:center;gap:10px;margin-top:8px}
+  .code-boite span{background:var(--encre);color:#fff;font:600 1.1rem ui-monospace,Menlo,monospace;letter-spacing:.25em;padding:6px 12px;border-radius:9px;min-width:110px;text-align:center}
+  .code-boite button{border:0;background:none;color:var(--accent);font:600 .85rem Inter,sans-serif;cursor:pointer;padding:6px}
 
   details{border-top:1px solid var(--trait)}
-  details:first-of-type{border-top:0}
-  summary{list-style:none;cursor:pointer;padding:14px 0;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  details:first-child{border-top:0}
+  summary{list-style:none;cursor:pointer;padding:15px 0;font-weight:600;display:flex;gap:12px;align-items:center}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";font-size:1.3rem;color:var(--doux);font-weight:400}
-  details[open] summary::after{content:"–"}
-  details>div{padding:0 0 14px;color:var(--doux)}
+  summary .ico{width:34px;height:34px;border-radius:10px;background:var(--accent-clair);color:var(--accent);display:grid;place-items:center;flex:none}
+  summary .ico svg{width:18px;height:18px}
+  summary .fleche{margin-left:auto;transition:transform .2s;color:var(--doux)}
+  details[open] summary .fleche{transform:rotate(180deg)}
+  details>div{padding:0 0 16px 46px;color:var(--doux);font-size:.95rem}
+  .carte.liste{padding:4px 18px}
 
-  ul.regles{list-style:none}
-  ul.regles li{padding:10px 0;border-top:1px solid var(--trait);display:flex;gap:12px}
-  ul.regles li:first-child{border-top:0;padding-top:0}
-  ul.regles b{min-width:84px;font-weight:600}
+  ul.regles{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  ul.regles li{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:14px}
+  ul.regles b{display:block;font-weight:600;margin-bottom:2px}
+  ul.regles span{font-size:.88rem;color:var(--doux)}
 
-  .filtres{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;scrollbar-width:none}
-  .filtres button{flex:none;border:1px solid var(--trait);background:var(--carte);border-radius:999px;padding:7px 14px;font:500 .875rem Inter,sans-serif;cursor:pointer;color:var(--encre)}
+  .filtres{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+  .filtres::-webkit-scrollbar{display:none}
+  .filtres button{flex:none;border:1px solid var(--trait);background:var(--carte);border-radius:999px;padding:8px 14px;font:500 .875rem Inter,sans-serif;cursor:pointer;color:var(--encre)}
   .filtres button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:#fff}
-  .adresse{display:flex;gap:14px;align-items:flex-start}
-  .adresse img{width:72px;height:72px;border-radius:12px;object-fit:cover;flex:none}
-  .adresse .mot{font-size:.9rem;color:var(--doux);margin:2px 0 6px}
-  .adresse a{font-size:.85rem;font-weight:600;color:var(--accent)}
+  .adresse{display:flex;gap:14px;align-items:center;padding:12px}
+  .adresse img{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none}
+  .adresse .mot{font-size:.88rem;color:var(--doux);margin:1px 0 4px}
+  .adresse .dist{font-size:.75rem;font-weight:600;color:var(--chaud)}
+  .adresse a{margin-left:auto;align-self:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent-clair);color:var(--accent);display:grid;place-items:center}
+  .adresse a svg{width:18px;height:18px}
 
-  .check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--trait);cursor:pointer}
-  .check:first-child{border-top:0;padding-top:0}
-  .check input{width:20px;height:20px;accent-color:var(--accent);margin-top:2px;flex:none}
+  .progression{height:6px;background:var(--trait);border-radius:999px;overflow:hidden;margin:4px 0 14px}
+  .progression i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+  .check{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--trait);cursor:pointer}
+  .check:first-of-type{border-top:0}
+  .check input{width:22px;height:22px;accent-color:var(--accent);flex:none}
   .check input:checked+span{text-decoration:line-through;color:var(--doux)}
 
-  .direct{background:var(--accent);color:#f3f6f3;border:0}
-  .direct h2{color:#fff}
-  .direct .bouton{background:#fff;color:var(--accent);margin-top:12px}
+  .direct{background:var(--accent);color:#e9efe9;border:0;position:relative;overflow:hidden}
+  .direct h2{color:#fff;margin-bottom:6px}
+  .direct .bouton{margin-top:14px}
 
-  .urgence a{color:var(--encre);font-weight:600}
-  .ligne{display:flex;justify-content:space-between;padding:10px 0;border-top:1px solid var(--trait)}
-  .ligne:first-child{border-top:0;padding-top:0}
+  .ligne{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--trait)}
+  .ligne:first-child{border-top:0}
+  .ligne a{color:var(--accent);font-weight:600;text-decoration:none}
 
-  footer{padding:28px 20px;text-align:center;font-size:.8rem;color:var(--doux)}
+  footer{padding:36px 20px 20px;text-align:center;font-size:.78rem;color:var(--doux)}
+  footer p+p{margin-top:8px}
+  footer a{color:var(--doux)}
 
-  nav.onglets{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,253,249,.96);backdrop-filter:blur(10px);border-top:1px solid var(--trait);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-  nav.onglets div{max-width:560px;margin:0 auto;display:flex;justify-content:space-around}
-  nav.onglets a{flex:1;text-align:center;text-decoration:none;color:var(--doux);font-size:.7rem;font-weight:500;padding:6px 2px;border-radius:10px}
+  nav.onglets{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(255,253,249,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--trait);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  nav.onglets div{max-width:600px;margin:0 auto;display:flex;justify-content:space-around}
+  nav.onglets a{flex:1;text-align:center;text-decoration:none;color:var(--doux);font-size:.68rem;font-weight:500;padding:6px 2px}
   nav.onglets a svg{display:block;margin:0 auto 2px;width:22px;height:22px}
   nav.onglets a.actif{color:var(--accent)}
 
-  .toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:var(--encre);color:#fff;padding:10px 16px;border-radius:10px;font-size:.875rem;opacity:0;transition:.25s;pointer-events:none;z-index:20}
+  .apparait{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  .apparait.vu{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.apparait{opacity:1;transform:none}.hero>img,.visite-apercu .defile{animation:none}}
+
+  .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,16px);background:var(--encre);color:#fff;padding:10px 16px;border-radius:12px;font-size:.875rem;opacity:0;transition:.25s;pointer-events:none;z-index:60}
   .toast.vu{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
-<div class="bandeau" data-fr="Démo · logement fictif" data-en="Demo · fictional home">Démo · logement fictif</div>
+
+<div class="barre" id="barre"><div><strong>La Grange des Tilleuls</strong>
+  <div class="langues" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+</div></div>
 
 <div class="page">
   <header class="hero" id="accueil">
-    <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1200&q=70" alt="La maison vue du jardin">
-    <div class="langues" role="group" aria-label="Langue">
-      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    </div>
+    <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?w=1400&q=72" alt="La maison et son jardin">
+    <span class="demo" data-fr="Démo · logement fictif" data-en="Demo · fictional home">Démo · logement fictif</span>
+    <div class="langues" role="group" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true">FR</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
     <div class="hero-texte">
       <div class="sur" data-fr="Bienvenue à" data-en="Welcome to">Bienvenue à</div>
       <h1>La Grange des Tilleuls</h1>
-      <div class="sur" data-fr="Claire et Antoine, vos hôtes" data-en="Claire &amp; Antoine, your hosts">Claire et Antoine, vos hôtes</div>
+      <div class="sur" data-fr="Claire et Antoine sont ravis de vous accueillir" data-en="Claire &amp; Antoine are delighted to have you">Claire et Antoine sont ravis de vous accueillir</div>
+      <div class="hero-actions">
+        <button class="bouton blanc" type="button" data-ouvrir-visite>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/><path d="M12 3a4 9 0 1 0 0 18a4 9 0 1 0 0-18"/></svg>
+          <span data-fr="Visiter la maison" data-en="Tour the house">Visiter la maison</span>
+        </button>
+        <a class="bouton verre" href="#arrivee"><span data-fr="Mon arrivée" data-en="My arrival">Mon arrivée</span></a>
+      </div>
     </div>
   </header>
 
-  <div class="essentiel">
-    <div class="carte"><div class="etiq" data-fr="Arrivée" data-en="Check-in">Arrivée</div><div class="val" data-fr="dès 16 h" data-en="from 4 pm">dès 16 h</div></div>
-    <div class="carte"><div class="etiq" data-fr="Départ" data-en="Check-out">Départ</div><div class="val" data-fr="avant 10 h" data-en="by 10 am">avant 10 h</div></div>
-    <div class="carte wifi">
-      <div>
-        <div class="etiq">Wi-Fi · Grange-Tilleuls</div>
-        <code id="mdp">tilleuls2026</code>
+  <div class="essentiel apparait">
+    <div class="carte">
+      <div class="grille">
+        <div class="case"><div class="etiq" data-fr="Arrivée" data-en="Check-in">Arrivée</div><div class="val" data-fr="dès 16 h" data-en="from 4 pm">dès 16 h</div></div>
+        <div class="case"><div class="etiq" data-fr="Départ" data-en="Check-out">Départ</div><div class="val" data-fr="avant 10 h" data-en="by 10 am">avant 10 h</div></div>
       </div>
-      <button class="bouton clair" type="button" id="copier" data-fr="Copier" data-en="Copy">Copier</button>
+      <div class="wifi">
+        <div><div class="etiq">Wi-Fi · Grange-Tilleuls</div><code id="mdp">tilleuls2026</code></div>
+        <button class="bouton clair" type="button" id="copier" data-fr="Copier" data-en="Copy">Copier</button>
+      </div>
     </div>
   </div>
 
-  <section id="arrivee">
-    <h2 data-fr="Votre arrivée" data-en="Your arrival">Votre arrivée</h2>
+  <section id="visite" class="apparait">
+    <div class="tete-section">
+      <div class="surtitre" data-fr="Avant de venir" data-en="Before you come">Avant de venir</div>
+      <h2 data-fr="Visitez la maison en 360°" data-en="Take a 360° tour of the house">Visitez la maison en 360°</h2>
+      <p data-fr="Promenez-vous de pièce en pièce, comme si vous y étiez déjà." data-en="Walk from room to room, as if you were already there.">Promenez-vous de pièce en pièce, comme si vous y étiez déjà.</p>
+    </div>
+    <div class="visite-apercu" data-ouvrir-visite role="button" tabindex="0" aria-label="Lancer la visite virtuelle">
+      <div class="defile" id="apercu-defile"></div>
+      <span class="badge360"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/></svg>360°</span>
+      <div class="contenu">
+        <div><b data-fr="Entrer dans la maison" data-en="Step inside">Entrer dans la maison</b><span data-fr="5 pièces à visiter" data-en="5 rooms to explore">5 pièces à visiter</span></div>
+        <span class="bouton blanc" data-fr="Lancer" data-en="Start">Lancer</span>
+      </div>
+    </div>
+    <div class="pieces" id="pieces-apercu"></div>
+  </section>
+
+  <section id="photos" class="apparait">
+    <div class="tete-section"><h2 data-fr="En images" data-en="In pictures">En images</h2></div>
+    <div class="galerie">
+      <figure><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=900&q=70" alt="" loading="lazy"><figcaption data-fr="La cuisine" data-en="The kitchen">La cuisine</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900&q=70" alt="" loading="lazy"><figcaption data-fr="La chambre" data-en="The bedroom">La chambre</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&q=70" alt="" loading="lazy"><figcaption data-fr="Le salon" data-en="The living room">Le salon</figcaption></figure>
+      <figure><img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?w=900&q=70" alt="" loading="lazy"><figcaption data-fr="Le jardin" data-en="The garden">Le jardin</figcaption></figure>
+    </div>
+    <div class="equip" style="margin-top:14px">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19" r="1"/></svg><span data-fr="Wi-Fi fibre" data-en="Fibre Wi-Fi">Wi-Fi fibre</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg><span data-fr="Poêle à bois" data-en="Wood stove">Poêle à bois</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M7 17v2M17 17v2M3 12h18"/></svg><span data-fr="2 places parking" data-en="2 parking spaces">2 places parking</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6h.01M11 6h.01"/></svg><span data-fr="Lave-linge" data-en="Washing machine">Lave-linge</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg><span data-fr="TV et Netflix" data-en="TV &amp; Netflix">TV et Netflix</span></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22V12M12 12c0-4 3-7 7-8-1 4-3 7-7 8zM12 14c0-3-2-6-6-7 1 3 3 6 6 7z"/></svg><span data-fr="Jardin clos" data-en="Enclosed garden">Jardin clos</span></div>
+    </div>
+  </section>
+
+  <section id="arrivee" class="apparait">
+    <div class="tete-section"><div class="surtitre" data-fr="Le jour J" data-en="On the day">Le jour J</div><h2 data-fr="Votre arrivée" data-en="Your arrival">Votre arrivée</h2></div>
     <div class="carte">
       <ol class="etapes">
         <li><h3 data-fr="Se garer" data-en="Parking">Se garer</h3><p class="doux" data-fr="Entrez par le grand portail vert. Deux places vous attendent sous le tilleul." data-en="Drive through the big green gate. Two spaces are waiting for you under the lime tree.">Entrez par le grand portail vert. Deux places vous attendent sous le tilleul.</p></li>
-        <li><h3 data-fr="Récupérer la clé" data-en="Get the key">Récupérer la clé</h3><p class="doux" data-fr="La boîte à clé est à droite de la porte d'entrée. Code :" data-en="The key box is to the right of the front door. Code:">La boîte à clé est à droite de la porte d'entrée. Code :</p><span class="code-boite">4 7 1 9</span></li>
+        <li><h3 data-fr="Récupérer la clé" data-en="Get the key">Récupérer la clé</h3><p class="doux" data-fr="La boîte à clé est à droite de la porte d'entrée." data-en="The key box is to the right of the front door.">La boîte à clé est à droite de la porte d'entrée.</p>
+          <div class="code-boite"><span id="code">• • • •</span><button type="button" id="voir-code" data-fr="Afficher le code" data-en="Show code">Afficher le code</button></div></li>
         <li><h3 data-fr="Entrer" data-en="Come in">Entrer</h3><p class="doux" data-fr="L'interrupteur général est derrière la porte, à gauche. Le chauffage est déjà allumé." data-en="The main light switch is behind the door, on the left. The heating is already on.">L'interrupteur général est derrière la porte, à gauche. Le chauffage est déjà allumé.</p></li>
       </ol>
-      <p style="margin-top:16px"><a class="bouton" href="https://www.google.com/maps/search/?api=1&query=Le+Creusot" target="_blank" rel="noopener" data-fr="Itinéraire" data-en="Directions">Itinéraire</a></p>
+      <a class="bouton large" style="margin-top:18px" href="https://www.google.com/maps/search/?api=1&query=Saone-et-Loire" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg><span data-fr="Ouvrir l'itinéraire" data-en="Get directions">Ouvrir l'itinéraire</span></a>
     </div>
   </section>
 
-  <section id="maison">
-    <h2 data-fr="La maison" data-en="The house">La maison</h2>
-    <div class="photo"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=1000&q=70" alt="La cuisine" loading="lazy"></div>
-    <div class="carte">
-      <details open><summary data-fr="Cuisine" data-en="Kitchen">Cuisine</summary><div data-fr="Plaques à induction : appuyez 3 secondes sur le cadenas pour les déverrouiller. Café, thé et sucre sont offerts. Le lave-vaisselle se lance avec le programme « Eco »." data-en="Induction hob: press the lock for 3 seconds to unlock it. Coffee, tea and sugar are on us. Run the dishwasher on the « Eco » programme.">Plaques à induction : appuyez 3 secondes sur le cadenas pour les déverrouiller. Café, thé et sucre sont offerts. Le lave-vaisselle se lance avec le programme « Eco ».</div></details>
-      <details><summary data-fr="Chauffage et poêle" data-en="Heating &amp; stove">Chauffage et poêle</summary><div data-fr="Le thermostat est dans le couloir (19 °C conseillés). Bois pour le poêle dans l'abri, derrière la maison. Ne jamais laisser le poêle allumé en votre absence." data-en="The thermostat is in the hallway (19 °C recommended). Firewood is in the shed behind the house. Never leave the stove burning while you are out.">Le thermostat est dans le couloir (19 °C conseillés). Bois pour le poêle dans l'abri, derrière la maison. Ne jamais laisser le poêle allumé en votre absence.</div></details>
-      <details><summary data-fr="Télévision" data-en="TV">Télévision</summary><div data-fr="Télécommande noire : allumer. Télécommande grise : choisir « Netflix » ou « TV ». Vous pouvez vous connecter avec votre propre compte." data-en="Black remote: power. Grey remote: pick « Netflix » or « TV ». You can sign in with your own account.">Télécommande noire : allumer. Télécommande grise : choisir « Netflix » ou « TV ». Vous pouvez vous connecter avec votre propre compte.</div></details>
-      <details><summary data-fr="Poubelles et tri" data-en="Bins &amp; recycling">Poubelles et tri</summary><div data-fr="Bac jaune : emballages et papier. Bac gris : le reste. Verre : borne à 200 m, à droite en sortant." data-en="Yellow bin: packaging and paper. Grey bin: everything else. Glass: bottle bank 200 m away, turn right out of the gate.">Bac jaune : emballages et papier. Bac gris : le reste. Verre : borne à 200 m, à droite en sortant.</div></details>
+  <section id="maison" class="apparait">
+    <div class="tete-section"><h2 data-fr="Mode d'emploi de la maison" data-en="House manual">Mode d'emploi de la maison</h2></div>
+    <div class="carte liste">
+      <details open><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="8" r="1.5"/><circle cx="15" cy="8" r="1.5"/></svg></span><span data-fr="Cuisine" data-en="Kitchen">Cuisine</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div data-fr="Plaques à induction : appuyez 3 secondes sur le cadenas pour les déverrouiller. Café, thé et sucre sont offerts. Le lave-vaisselle se lance avec le programme « Eco »." data-en="Induction hob: press the lock for 3 seconds to unlock it. Coffee, tea and sugar are on us. Run the dishwasher on the « Eco » programme.">Plaques à induction : appuyez 3 secondes sur le cadenas pour les déverrouiller. Café, thé et sucre sont offerts. Le lave-vaisselle se lance avec le programme « Eco ».</div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg></span><span data-fr="Chauffage et poêle" data-en="Heating &amp; stove">Chauffage et poêle</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div data-fr="Le thermostat est dans le couloir (19 °C conseillés). Bois pour le poêle dans l'abri, derrière la maison. Ne jamais laisser le poêle allumé en votre absence." data-en="The thermostat is in the hallway (19 °C recommended). Firewood is in the shed behind the house. Never leave the stove burning while you are out.">Le thermostat est dans le couloir (19 °C conseillés). Bois pour le poêle dans l'abri, derrière la maison. Ne jamais laisser le poêle allumé en votre absence.</div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg></span><span data-fr="Télévision" data-en="TV">Télévision</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div data-fr="Télécommande noire : allumer. Télécommande grise : choisir « Netflix » ou « TV ». Vous pouvez vous connecter avec votre propre compte." data-en="Black remote: power. Grey remote: pick « Netflix » or « TV ». You can sign in with your own account.">Télécommande noire : allumer. Télécommande grise : choisir « Netflix » ou « TV ». Vous pouvez vous connecter avec votre propre compte.</div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span data-fr="Poubelles et tri" data-en="Bins &amp; recycling">Poubelles et tri</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div data-fr="Bac jaune : emballages et papier. Bac gris : le reste. Verre : borne à 200 m, à droite en sortant." data-en="Yellow bin: packaging and paper. Grey bin: everything else. Glass: bottle bank 200 m away, turn right out of the gate.">Bac jaune : emballages et papier. Bac gris : le reste. Verre : borne à 200 m, à droite en sortant.</div></details>
     </div>
   </section>
 
-  <section id="regles">
-    <h2 data-fr="Les règles de la maison" data-en="House rules">Les règles de la maison</h2>
-    <div class="carte">
-      <ul class="regles">
-        <li><b data-fr="Calme" data-en="Quiet">Calme</b><span class="doux" data-fr="Merci de baisser le son après 22 h, nos voisins se lèvent tôt." data-en="Please keep the noise down after 10 pm, our neighbours get up early.">Merci de baisser le son après 22 h, nos voisins se lèvent tôt.</span></li>
-        <li><b data-fr="Tabac" data-en="Smoking">Tabac</b><span class="doux" data-fr="Non-fumeur à l'intérieur. Un cendrier est sur la terrasse." data-en="No smoking indoors. There is an ashtray on the terrace.">Non-fumeur à l'intérieur. Un cendrier est sur la terrasse.</span></li>
-        <li><b data-fr="Animaux" data-en="Pets">Animaux</b><span class="doux" data-fr="Les chiens sont les bienvenus, mais pas sur les lits." data-en="Dogs are welcome, just not on the beds.">Les chiens sont les bienvenus, mais pas sur les lits.</span></li>
-        <li><b data-fr="Fêtes" data-en="Parties">Fêtes</b><span class="doux" data-fr="Pas de fêtes ni d'invités en plus sans nous demander." data-en="No parties or extra guests without asking us first.">Pas de fêtes ni d'invités en plus sans nous demander.</span></li>
-      </ul>
-    </div>
+  <section id="regles" class="apparait">
+    <div class="tete-section"><h2 data-fr="Les règles de la maison" data-en="House rules">Les règles de la maison</h2></div>
+    <ul class="regles">
+      <li><b data-fr="🌙 Calme" data-en="🌙 Quiet">🌙 Calme</b><span data-fr="Après 22 h, nos voisins se lèvent tôt." data-en="After 10 pm, our neighbours get up early.">Après 22 h, nos voisins se lèvent tôt.</span></li>
+      <li><b data-fr="🚭 Tabac" data-en="🚭 Smoking">🚭 Tabac</b><span data-fr="Dehors seulement, cendrier sur la terrasse." data-en="Outside only, ashtray on the terrace.">Dehors seulement, cendrier sur la terrasse.</span></li>
+      <li><b data-fr="🐕 Animaux" data-en="🐕 Pets">🐕 Animaux</b><span data-fr="Les chiens sont bienvenus, pas sur les lits." data-en="Dogs welcome, just not on the beds.">Les chiens sont bienvenus, pas sur les lits.</span></li>
+      <li><b data-fr="🎉 Fêtes" data-en="🎉 Parties">🎉 Fêtes</b><span data-fr="Pas de fête ni d'invité en plus sans accord." data-en="No parties or extra guests without asking.">Pas de fête ni d'invité en plus sans accord.</span></li>
+    </ul>
   </section>
 
-  <section id="adresses">
-    <h2 data-fr="Nos bonnes adresses" data-en="Our favourite places">Nos bonnes adresses</h2>
+  <section id="adresses" class="apparait">
+    <div class="tete-section"><div class="surtitre" data-fr="Testé par vos hôtes" data-en="Tried by your hosts">Testé par vos hôtes</div><h2 data-fr="Nos bonnes adresses" data-en="Our favourite places">Nos bonnes adresses</h2></div>
     <div class="filtres" role="group">
       <button type="button" data-filtre="tout" aria-pressed="true" data-fr="Tout" data-en="All">Tout</button>
       <button type="button" data-filtre="manger" aria-pressed="false" data-fr="Manger" data-en="Eat">Manger</button>
       <button type="button" data-filtre="courses" aria-pressed="false" data-fr="Courses" data-en="Shops">Courses</button>
       <button type="button" data-filtre="balade" aria-pressed="false" data-fr="Se balader" data-en="Walks">Se balader</button>
     </div>
-    <div class="carte adresse" data-cat="manger">
-      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=300&q=60" alt="" loading="lazy">
-      <div><h3>L'Auberge du Lavoir</h3><p class="mot" data-fr="Cuisine du terroir, à 5 min en voiture. Réservez le week-end." data-en="Local cooking, 5 min by car. Book at weekends.">Cuisine du terroir, à 5 min en voiture. Réservez le week-end.</p><a href="https://www.google.com/maps" target="_blank" rel="noopener" data-fr="Voir sur la carte" data-en="See on map">Voir sur la carte</a></div>
-    </div>
-    <div class="carte adresse" data-cat="courses">
-      <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=300&q=60" alt="" loading="lazy">
-      <div><h3 data-fr="Marché du samedi" data-en="Saturday market">Marché du samedi</h3><p class="mot" data-fr="Fromages, légumes et pain de la ferme, de 8 h à 12 h sur la place." data-en="Farm cheese, vegetables and bread, 8 am to noon on the square.">Fromages, légumes et pain de la ferme, de 8 h à 12 h sur la place.</p><a href="https://www.google.com/maps" target="_blank" rel="noopener" data-fr="Voir sur la carte" data-en="See on map">Voir sur la carte</a></div>
-    </div>
-    <div class="carte adresse" data-cat="balade">
-      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=300&q=60" alt="" loading="lazy">
-      <div><h3 data-fr="Le sentier des étangs" data-en="The ponds trail">Le sentier des étangs</h3><p class="mot" data-fr="Boucle de 6 km au départ de la maison, facile, idéale au coucher du soleil." data-en="6 km easy loop starting from the house, lovely at sunset.">Boucle de 6 km au départ de la maison, facile, idéale au coucher du soleil.</p><a href="https://www.google.com/maps" target="_blank" rel="noopener" data-fr="Voir sur la carte" data-en="See on map">Voir sur la carte</a></div>
-    </div>
-    <div class="carte adresse" data-cat="manger">
-      <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300&q=60" alt="" loading="lazy">
-      <div><h3 data-fr="Boulangerie Martin" data-en="Martin bakery">Boulangerie Martin</h3><p class="mot" data-fr="Les meilleurs croissants du coin. Ouverte dès 6 h 30, fermée le lundi." data-en="The best croissants around. Opens at 6:30 am, closed on Mondays.">Les meilleurs croissants du coin. Ouverte dès 6 h 30, fermée le lundi.</p><a href="https://www.google.com/maps" target="_blank" rel="noopener" data-fr="Voir sur la carte" data-en="See on map">Voir sur la carte</a></div>
+    <div class="pile">
+      <div class="carte adresse" data-cat="manger"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=300&q=60" alt="" loading="lazy"><div><h3>L'Auberge du Lavoir</h3><p class="mot" data-fr="Cuisine du terroir. Réservez le week-end." data-en="Local cooking. Book at weekends.">Cuisine du terroir. Réservez le week-end.</p><span class="dist" data-fr="5 min en voiture" data-en="5 min by car">5 min en voiture</span></div><a href="https://www.google.com/maps" target="_blank" rel="noopener" aria-label="Carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg></a></div>
+      <div class="carte adresse" data-cat="manger"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=300&q=60" alt="" loading="lazy"><div><h3 data-fr="Boulangerie Martin" data-en="Martin bakery">Boulangerie Martin</h3><p class="mot" data-fr="Les meilleurs croissants du coin. Fermée le lundi." data-en="The best croissants around. Closed on Mondays.">Les meilleurs croissants du coin. Fermée le lundi.</p><span class="dist" data-fr="3 min à pied" data-en="3 min walk">3 min à pied</span></div><a href="https://www.google.com/maps" target="_blank" rel="noopener" aria-label="Carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg></a></div>
+      <div class="carte adresse" data-cat="courses"><img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=300&q=60" alt="" loading="lazy"><div><h3 data-fr="Marché du samedi" data-en="Saturday market">Marché du samedi</h3><p class="mot" data-fr="Fromages, légumes et pain de la ferme, 8 h-12 h." data-en="Farm cheese, vegetables and bread, 8 am-noon.">Fromages, légumes et pain de la ferme, 8 h-12 h.</p><span class="dist" data-fr="10 min en voiture" data-en="10 min by car">10 min en voiture</span></div><a href="https://www.google.com/maps" target="_blank" rel="noopener" aria-label="Carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg></a></div>
+      <div class="carte adresse" data-cat="balade"><img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=300&q=60" alt="" loading="lazy"><div><h3 data-fr="Le sentier des étangs" data-en="The ponds trail">Le sentier des étangs</h3><p class="mot" data-fr="Boucle facile de 6 km, superbe au coucher du soleil." data-en="Easy 6 km loop, lovely at sunset.">Boucle facile de 6 km, superbe au coucher du soleil.</p><span class="dist" data-fr="Départ de la maison" data-en="Starts at the house">Départ de la maison</span></div><a href="https://www.google.com/maps" target="_blank" rel="noopener" aria-label="Carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-8-8 18-2-8z"/></svg></a></div>
     </div>
   </section>
 
-  <section id="depart">
-    <h2 data-fr="Avant de partir" data-en="Before you leave">Avant de partir</h2>
+  <section id="depart" class="apparait">
+    <div class="tete-section"><h2 data-fr="Avant de partir" data-en="Before you leave">Avant de partir</h2><p id="compte" data-fr="0 sur 5 fait" data-en="0 of 5 done">0 sur 5 fait</p></div>
     <div class="carte">
+      <div class="progression"><i id="barre-prog"></i></div>
       <label class="check"><input type="checkbox"><span data-fr="Lancer le lave-vaisselle" data-en="Start the dishwasher">Lancer le lave-vaisselle</span></label>
       <label class="check"><input type="checkbox"><span data-fr="Sortir les poubelles dans les bacs" data-en="Take the rubbish out to the bins">Sortir les poubelles dans les bacs</span></label>
       <label class="check"><input type="checkbox"><span data-fr="Baisser le thermostat à 15 °C" data-en="Turn the thermostat down to 15 °C">Baisser le thermostat à 15 °C</span></label>
       <label class="check"><input type="checkbox"><span data-fr="Fermer les fenêtres et la porte à clé" data-en="Close the windows and lock the door">Fermer les fenêtres et la porte à clé</span></label>
       <label class="check"><input type="checkbox"><span data-fr="Remettre la clé dans la boîte" data-en="Put the key back in the box">Remettre la clé dans la boîte</span></label>
     </div>
-    <div class="carte direct" style="margin-top:12px">
+    <div class="carte direct" style="margin-top:14px">
       <h2 data-fr="Vous revenez ?" data-en="Coming back?">Vous revenez ?</h2>
-      <p data-fr="Réservez directement chez nous la prochaine fois : −10 % pour nos anciens voyageurs." data-en="Book directly with us next time: 10% off for returning guests.">Réservez directement chez nous la prochaine fois : −10 % pour nos anciens voyageurs.</p>
-      <a class="bouton" href="#contact" data-fr="Nous écrire" data-en="Contact us">Nous écrire</a>
+      <p data-fr="Réservez directement chez nous la prochaine fois : −10 % pour nos anciens voyageurs, sans frais de plateforme." data-en="Book directly with us next time: 10% off for returning guests, no platform fees.">Réservez directement chez nous la prochaine fois : −10 % pour nos anciens voyageurs, sans frais de plateforme.</p>
+      <a class="bouton blanc" href="#contact" data-fr="Nous écrire" data-en="Contact us">Nous écrire</a>
     </div>
   </section>
 
-  <section id="contact">
-    <h2 data-fr="Besoin d'aide ?" data-en="Need help?">Besoin d'aide ?</h2>
-    <div class="carte urgence">
-      <div class="ligne"><span>Claire</span><a href="tel:+33600000000">06 00 00 00 00</a></div>
+  <section id="contact" class="apparait">
+    <div class="tete-section"><h2 data-fr="Besoin d'aide ?" data-en="Need help?">Besoin d'aide ?</h2></div>
+    <div class="carte">
+      <div class="ligne"><span>Claire · <span class="doux" data-fr="votre hôte" data-en="your host">votre hôte</span></span><a href="tel:+33600000000">06 00 00 00 00</a></div>
       <div class="ligne"><span data-fr="Urgences (Europe)" data-en="Emergency (Europe)">Urgences (Europe)</span><a href="tel:112">112</a></div>
       <div class="ligne"><span data-fr="Pharmacie de garde" data-en="On-duty pharmacy">Pharmacie de garde</span><a href="tel:3237">3237</a></div>
     </div>
   </section>
 
-  <footer data-fr="Bon séjour ! · Exemple de livret d'accueil" data-en="Enjoy your stay! · Sample guest guide">Bon séjour ! · Exemple de livret d'accueil</footer>
+  <footer>
+    <p data-fr="Bon séjour ! · Exemple de livret d'accueil, logement et hôtes fictifs." data-en="Enjoy your stay! · Sample guest guide, fictional home and hosts.">Bon séjour ! · Exemple de livret d'accueil, logement et hôtes fictifs.</p>
+    <p id="credits"></p>
+  </footer>
 </div>
+
+<div class="visionneuse" id="visionneuse" role="dialog" aria-modal="true" aria-label="Visite virtuelle">
+  <div class="vis-haut">
+    <div><div style="font-size:.75rem;opacity:.8" data-fr="Visite virtuelle" data-en="Virtual tour">Visite virtuelle</div><b id="nom-piece"></b></div>
+    <button class="rond" type="button" id="fermer-visite" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div id="pano"></div>
+  <div class="astuce" id="astuce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V5a2 2 0 0 1 4 0v6M12 11V4a2 2 0 0 1 4 0v7M16 11V7a2 2 0 0 1 4 0v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-2.5-4a2 2 0 0 1 3.4-2L8 13"/></svg><span data-fr="Faites glisser pour regarder autour" data-en="Drag to look around">Faites glisser pour regarder autour</span></div>
+  <div class="erreur-pano" id="erreur-pano"><p data-fr="La visite n'a pas pu se charger. Vérifiez votre connexion et réessayez." data-en="The tour could not load. Check your connection and try again.">La visite n'a pas pu se charger. Vérifiez votre connexion et réessayez.</p></div>
+  <div class="vis-bas"><div class="pieces" id="pieces-visite"></div></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
 
 <nav class="onglets" aria-label="Rubriques">
   <div>
-    <a href="#arrivee" class="actif"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg><span data-fr="Arrivée" data-en="Arrival">Arrivée</span></a>
+    <a href="#visite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/><path d="M12 3a4 9 0 1 0 0 18a4 9 0 1 0 0-18"/></svg><span data-fr="Visite" data-en="Tour">Visite</span></a>
+    <a href="#arrivee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg><span data-fr="Arrivée" data-en="Arrival">Arrivée</span></a>
     <a href="#maison"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-fr="Maison" data-en="House">Maison</span></a>
     <a href="#adresses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span data-fr="Adresses" data-en="Places">Adresses</span></a>
     <a href="#depart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4L19 6"/></svg><span data-fr="Départ" data-en="Leaving">Départ</span></a>
-    <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-fr="Aide" data-en="Help">Aide</span></a>
   </div>
 </nav>
-<div class="toast" id="toast" role="status"></div>
 
+<script src="../lib/pannellum.js"></script>
 <script>
-  const toast = (t) => { const el = document.getElementById('toast'); el.textContent = t; el.classList.add('vu'); setTimeout(() => el.classList.remove('vu'), 1800); };
-  let langue = 'fr';
+  // Photos 360° : pour un vrai client, ce sont les siennes. Ici, photos libres de Wikimedia Commons.
+  const W = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
+  const PIECES = [
+    { id:'sejour',  fr:'Séjour',      en:'Living room', yaw:0,
+      img: W+'5/59/360_panorama_-_Initial_room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh.jpg/3840px-360_panorama_-_Initial_room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh.jpg',
+      credit:'Aleksey Chalabyan (Xelgen), CC BY-SA 4.0', source:'https://commons.wikimedia.org/wiki/File:360_panorama_-_Initial_room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh.jpg' },
+    { id:'salon',   fr:'Salon',       en:'Lounge', yaw:0,
+      img: W+'9/9b/360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh.jpg/3840px-360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh.jpg',
+      credit:'Aleksey Chalabyan (Xelgen), CC BY-SA 4.0', source:'https://commons.wikimedia.org/wiki/File:360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh.jpg' },
+    { id:'bureau',  fr:'Bureau',      en:'Study', yaw:0,
+      img: W+'f/fb/360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh_2.jpg/3840px-360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh_2.jpg',
+      credit:'Aleksey Chalabyan (Xelgen), CC BY-SA 4.0', source:'https://commons.wikimedia.org/wiki/File:360_panorama_-_Room_in_Hovhannes_Tumanyan_house_museum_in_Dsegh_2.jpg' },
+    { id:'chambre1',fr:'Chambre 1',   en:'Bedroom 1', yaw:0,
+      img: W+'d/d4/Cerro_Tololo_Hotel_Interior_360_Panorama_%282022_04_08_Pano360_Tololo_Hotel_Room-CC%29.jpg/3840px-Cerro_Tololo_Hotel_Interior_360_Panorama_%282022_04_08_Pano360_Tololo_Hotel_Room-CC%29.jpg',
+      credit:'NOIRLab/NSF/AURA/P. Horálek, CC BY 4.0', source:'https://commons.wikimedia.org/wiki/File:Cerro_Tololo_Hotel_Interior_360_Panorama_(2022_04_08_Pano360_Tololo_Hotel_Room-CC).jpg' },
+    { id:'chambre2',fr:'Chambre 2',   en:'Bedroom 2', yaw:0,
+      img: W+'f/fc/Cerro_Pach%C3%B3n_Dormitory_Room_360_Panorama_%28Pano360_Room_Pachon_Hotel1-CC%29.jpg/3840px-Cerro_Pach%C3%B3n_Dormitory_Room_360_Panorama_%28Pano360_Room_Pachon_Hotel1-CC%29.jpg',
+      credit:'CTIO/NOIRLab/NSF/AURA/P. Horálek, CC BY 4.0', source:'https://commons.wikimedia.org/wiki/File:Cerro_Pach%C3%B3n_Dormitory_Room_360_Panorama_(Pano360_Room_Pachon_Hotel1-CC).jpg' }
+  ];
+  // Pour un test local : ?pano=<url> remplace toutes les photos.
+  const test = new URLSearchParams(location.search).get('pano');
+  if (test) PIECES.forEach(p => p.img = test);
 
-  document.getElementById('copier').addEventListener('click', async () => {
-    const mdp = document.getElementById('mdp').textContent;
+  let langue = 'fr', viewer = null, pieceActive = PIECES[0].id;
+  const $ = (s) => document.querySelector(s);
+  const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('vu'); setTimeout(() => el.classList.remove('vu'), 1800); };
+  const nomPiece = (p) => p[langue];
+
+  // Aperçu qui défile + boutons des pièces
+  $('#apercu-defile').style.backgroundImage = `url("${PIECES[0].img.replace('/3840px-', '/1280px-')}")`;
+  if (test) $('#apercu-defile').style.backgroundImage = `url("${test}")`;
+  function dessinerPieces() {
+    $('#pieces-apercu').innerHTML = PIECES.map(p => `<button type="button" data-piece="${p.id}">${nomPiece(p)}</button>`).join('');
+    $('#pieces-visite').innerHTML = PIECES.map(p => `<button type="button" data-piece="${p.id}" aria-pressed="${p.id === pieceActive}">${nomPiece(p)}</button>`).join('');
+  }
+  dessinerPieces();
+  $('#credits').innerHTML = (langue === 'fr' ? 'Photos 360° de démonstration : ' : '360° demo photos: ') +
+    [...new Set(PIECES.map(p => p.credit))].join(' · ') + ' (Wikimedia Commons). Visite : Pannellum (MIT).';
+
+  function ouvrirVisite(id) {
+    const v = $('#visionneuse');
+    v.classList.add('ouverte'); document.body.style.overflow = 'hidden';
+    $('#erreur-pano').style.display = 'none';
+    setTimeout(() => $('#astuce').classList.add('cache'), 3500);
+    if (!viewer) {
+      const scenes = {};
+      PIECES.forEach(p => scenes[p.id] = { type:'equirectangular', panorama:p.img, yaw:p.yaw, hfov:105, crossOrigin:'anonymous' });
+      viewer = pannellum.viewer('pano', {
+        default:{ firstScene:id || PIECES[0].id, sceneFadeDuration:700, autoLoad:true, autoRotate:-3, autoRotateInactivityDelay:4000, compass:false, showControls:false, keyboardZoom:true, mouseZoom:true, minHfov:60, maxHfov:120 },
+        scenes, strings:{ loadingLabel: langue === 'fr' ? 'Chargement…' : 'Loading…' }
+      });
+      viewer.on('scenechange', s => { pieceActive = s; majVisite(); });
+      viewer.on('error', () => { $('#erreur-pano').style.display = 'grid'; });
+      pieceActive = id || PIECES[0].id;
+    } else if (id && id !== viewer.getScene()) {
+      viewer.loadScene(id);
+    }
+    majVisite();
+  }
+  function majVisite() {
+    const p = PIECES.find(x => x.id === pieceActive);
+    $('#nom-piece').textContent = nomPiece(p);
+    document.querySelectorAll('#pieces-visite button').forEach(b => b.setAttribute('aria-pressed', b.dataset.piece === pieceActive));
+  }
+  function fermerVisite() { $('#visionneuse').classList.remove('ouverte'); document.body.style.overflow = ''; }
+
+  document.querySelectorAll('[data-ouvrir-visite]').forEach(el => {
+    el.addEventListener('click', () => ouvrirVisite());
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrirVisite(); } });
+  });
+  $('#pieces-apercu').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ouvrirVisite(b.dataset.piece); });
+  $('#pieces-visite').addEventListener('click', e => { const b = e.target.closest('button'); if (b && viewer) { viewer.loadScene(b.dataset.piece); pieceActive = b.dataset.piece; majVisite(); } });
+  $('#fermer-visite').addEventListener('click', fermerVisite);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerVisite(); });
+
+  // Wi-Fi
+  $('#copier').addEventListener('click', async () => {
+    const mdp = $('#mdp').textContent;
     try { await navigator.clipboard.writeText(mdp); } catch (e) {
-      const r = document.createRange(); r.selectNodeContents(document.getElementById('mdp'));
-      const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy');
+      const r = document.createRange(); r.selectNodeContents($('#mdp')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy');
     }
     toast(langue === 'fr' ? 'Mot de passe copié' : 'Password copied');
   });
 
+  // Code de la boîte à clé, caché par défaut
+  let codeVisible = false;
+  $('#voir-code').addEventListener('click', () => {
+    codeVisible = !codeVisible;
+    $('#code').textContent = codeVisible ? '4719' : '• • • •';
+    const b = $('#voir-code');
+    b.dataset.fr = codeVisible ? 'Masquer' : 'Afficher le code';
+    b.dataset.en = codeVisible ? 'Hide' : 'Show code';
+    b.textContent = b.dataset[langue];
+  });
+
+  // Langue
   function changerLangue(l) {
     langue = l; document.documentElement.lang = l;
     document.querySelectorAll('[data-' + l + ']').forEach(el => { el.innerHTML = el.getAttribute('data-' + l); });
     document.querySelectorAll('.langues button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+    dessinerPieces(); if (viewer) majVisite(); majCompte();
     try { localStorage.setItem('livret-langue', l); } catch (e) {}
   }
   document.querySelectorAll('.langues button').forEach(b => b.addEventListener('click', () => changerLangue(b.dataset.lang)));
   try { const l = localStorage.getItem('livret-langue') || (navigator.language || 'fr').slice(0, 2); if (l === 'en') changerLangue('en'); } catch (e) {}
 
+  // Filtres des adresses
   document.querySelectorAll('.filtres button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.filtres button').forEach(x => x.setAttribute('aria-pressed', x === b));
     document.querySelectorAll('.adresse').forEach(c => { c.style.display = (b.dataset.filtre === 'tout' || c.dataset.cat === b.dataset.filtre) ? '' : 'none'; });
   }));
 
+  // Liste de départ, gardée sur le téléphone
+  const cases = [...document.querySelectorAll('.check input')];
+  try { const s = JSON.parse(localStorage.getItem('livret-depart') || '[]'); cases.forEach((c, i) => c.checked = !!s[i]); } catch (e) {}
+  function majCompte() {
+    const n = cases.filter(c => c.checked).length;
+    $('#barre-prog').style.width = (n / cases.length * 100) + '%';
+    $('#compte').textContent = langue === 'fr' ? (n === cases.length ? 'Tout est prêt, merci et bon retour !' : `${n} sur ${cases.length} fait`) : (n === cases.length ? 'All done, thank you and safe travels!' : `${n} of ${cases.length} done`);
+  }
+  cases.forEach(c => c.addEventListener('change', () => { majCompte(); try { localStorage.setItem('livret-depart', JSON.stringify(cases.map(x => x.checked))); } catch (e) {} }));
+  majCompte();
+
+  // Barre du haut, onglets, apparitions
+  const barre = $('#barre');
+  addEventListener('scroll', () => barre.classList.toggle('vue', scrollY > innerHeight * 0.55), { passive:true });
   const liens = [...document.querySelectorAll('nav.onglets a')];
-  const obs = new IntersectionObserver(es => es.forEach(e => {
+  const obsSections = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) liens.forEach(a => a.classList.toggle('actif', a.getAttribute('href') === '#' + e.target.id));
-  }), { rootMargin: '-45% 0px -50% 0px' });
-  liens.forEach(a => obs.observe(document.querySelector(a.getAttribute('href'))));
+  }), { rootMargin:'-45% 0px -50% 0px' });
+  liens.forEach(a => obsSections.observe(document.querySelector(a.getAttribute('href'))));
+  const obsApparait = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); obsApparait.unobserve(e.target); } }), { rootMargin:'0px 0px -8% 0px' });
+  document.querySelectorAll('.apparait').forEach(el => obsApparait.observe(el));
 </script>
+
+
 </body>
 </html>
