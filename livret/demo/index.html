@@ -150,6 +150,25 @@
   .erreur-pano{position:absolute;inset:0;z-index:2;display:none;place-items:center;text-align:center;color:#fff;padding:30px}
   .pnlm-load-box{background:rgba(0,0,0,.55)!important;border-radius:14px!important}
 
+  /* visite au défilement */
+  .scrolly{position:relative;margin:0 -20px;height:calc(7 * 115vh + 100vh)}
+  .colle{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--nuit);color:#fff}
+  .calques div{position:absolute;inset:0;background-repeat:repeat-x;background-size:auto 100%;opacity:0;will-change:opacity,background-position}
+  .colle::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,.05) 40%,rgba(0,0,0,.6) 62%,rgba(0,0,0,.9) 100%)}
+  .segments{position:absolute;top:calc(74px + env(safe-area-inset-top));left:16px;right:16px;z-index:2;display:flex;gap:5px}
+  .segments button{flex:1;border:0;padding:8px 0;background:none;cursor:pointer}
+  .segments i{display:block;height:2px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+  .segments i b{display:block;height:100%;width:0;background:#fff}
+  .legende{position:absolute;left:22px;right:22px;bottom:calc(104px + env(safe-area-inset-bottom));z-index:2;transition:opacity .35s ease,transform .35s ease}
+  .legende.change{opacity:0;transform:translateY(10px)}
+  .legende{text-shadow:0 1px 12px rgba(0,0,0,.45)}
+  .legende small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#e3c995}
+  .legende b{display:block;font-family:var(--serif);font-weight:600;font-size:2.5rem;line-height:1;margin:8px 0}
+  .legende p{font-size:.93rem;opacity:.9;max-width:360px;margin-bottom:16px}
+  .indice{position:absolute;top:50%;left:50%;z-index:2;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.35);padding:12px 16px;border-radius:14px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .4s;white-space:nowrap}
+  .indice svg{width:20px;height:20px;animation:descend 1.6s ease-in-out infinite}
+  .indice.cache{opacity:0}
+  @keyframes descend{50%{transform:translateY(5px)}}
   /* galerie */
   .galerie{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scrollbar-width:none}
   .galerie::-webkit-scrollbar{display:none}
@@ -314,21 +333,26 @@
     </div>
   </section>
 
-  <section id="visite" class="apparait">
-    <div class="tete-section">
+  <section id="visite">
+    <div class="tete-section apparait">
       <div class="surtitre" data-fr="Visite virtuelle" data-en="Virtual tour">Visite virtuelle</div>
       <h2 data-fr="Entrez, la villa <em>est à vous</em>" data-en="Step inside, the villa <em>is yours</em>">Entrez, la villa <em>est à vous</em></h2>
-      <p data-fr="Regardez tout autour de vous, de la suite au jardin, comme si vous y étiez déjà." data-en="Look all around you, from the suite to the garden, as if you were already there.">Regardez tout autour de vous, de la suite au jardin, comme si vous y étiez déjà.</p>
+      <p data-fr="Faites défiler : la caméra avance de pièce en pièce, du salon jusqu’au jardin." data-en="Keep scrolling: the camera moves from room to room, from the lounge to the garden.">Faites défiler : la caméra avance de pièce en pièce, du salon jusqu’au jardin.</p>
     </div>
-    <div class="visite-apercu" data-ouvrir-visite role="button" tabindex="0" aria-label="Lancer la visite virtuelle">
-      <div class="defile"></div>
-      <span class="badge360"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/></svg>360°</span>
-      <div class="contenu">
-        <div><b data-fr="Lancer la visite" data-en="Start the tour">Lancer la visite</b><span id="nb-lieux"></span></div>
-        <span class="lecture"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+    <div class="scrolly" id="scrolly">
+      <div class="colle">
+        <div class="calques" id="calques"></div>
+        <div class="segments" id="segments"></div>
+        <div class="legende" id="legende">
+          <small id="sc-zone"></small>
+          <b id="sc-nom"></b>
+          <p id="sc-texte"></p>
+          <button class="bouton blanc petit" type="button" id="sc-360"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/><path d="M12 3a4 9 0 1 0 0 18a4 9 0 1 0 0-18"/></svg><span data-fr="Regarder en 360°" data-en="View in 360°">Regarder en 360°</span></button>
+        </div>
+        <div class="indice" id="indice"><span data-fr="Faites défiler pour visiter" data-en="Scroll to explore">Faites défiler pour visiter</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
       </div>
     </div>
-    <div class="grille-pieces" id="grille-pieces"></div>
+    <button class="bouton contour large" type="button" data-ouvrir-visite style="margin-top:18px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/><path d="M12 3a4 9 0 1 0 0 18a4 9 0 1 0 0-18"/></svg><span data-fr="Explorer librement en 360°" data-en="Explore freely in 360°">Explorer librement en 360°</span></button>
   </section>
 
   <section id="photos" class="apparait">
@@ -490,13 +514,13 @@
 <script>
   // Photos 360° : pour un vrai client, ce sont les siennes. Démo : photos CC0 de Poly Haven (polyhaven.com), réduites à 4096 px pour les téléphones.
   const PIECES = [
-    { id:'salon',    fr:'Le salon panoramique', en:'Panoramic lounge',  zone:['Intérieur','Inside'],  yaw:-10,  src:'salon' },
-    { id:'sejour',   fr:'Séjour & salle à manger', en:'Living & dining', zone:['Intérieur','Inside'], yaw:-90,  src:'sejour' },
-    { id:'suite',    fr:'La suite parentale',   en:'Master suite',      zone:['Intérieur','Inside'],  yaw:85,   src:'suite' },
-    { id:'bain',     fr:'Salle de bain',        en:'Bathroom',          zone:['Intérieur','Inside'],  yaw:-145, src:'bain' },
-    { id:'terrasse', fr:'La terrasse vue mer',  en:'Ocean-view deck',   zone:['Extérieur','Outside'], yaw:-25,  src:'terrasse' },
-    { id:'piscine',  fr:'La piscine',           en:'The pool',          zone:['Extérieur','Outside'], yaw:10,   src:'piscine' },
-    { id:'jardin',   fr:'Le jardin',            en:'The garden',        zone:['Extérieur','Outside'], yaw:40,   src:'jardin' }
+    { id:'salon',    fr:'Le salon panoramique', en:'Panoramic lounge',  zone:['Intérieur','Inside'],  yaw:-10,  src:'salon', txt:['Baies vitrées sur trois côtés, un grand lit de jour et la vallée à perte de vue.','Glass on three sides, a large daybed and the valley as far as the eye can see.'] },
+    { id:'sejour',   fr:'Séjour & salle à manger', en:'Living & dining', zone:['Intérieur','Inside'], yaw:-90,  src:'sejour', txt:['Grande table pour huit, cuisine ouverte et balcon face à la mer.','A table for eight, open kitchen and a balcony facing the sea.'] },
+    { id:'suite',    fr:'La suite parentale',   en:'Master suite',      zone:['Intérieur','Inside'],  yaw:85,   src:'suite', txt:["Lit king size, dressing et baie vitrée qui s'ouvre sur la terrasse.",'King-size bed, walk-in wardrobe and a sliding door onto the terrace.'] },
+    { id:'bain',     fr:'Salle de bain',        en:'Bathroom',          zone:['Intérieur','Inside'],  yaw:-145, src:'bain', txt:["Douche à l'italienne, baignoire sous le velux et serviettes moelleuses.",'Walk-in shower, bathtub under the skylight and fluffy towels.'] },
+    { id:'terrasse', fr:'La terrasse vue mer',  en:'Ocean-view deck',   zone:['Extérieur','Outside'], yaw:-25,  src:'terrasse', txt:['Le meilleur endroit pour le petit-déjeuner et le coucher de soleil.','The best spot for breakfast and sunset.'] },
+    { id:'piscine',  fr:'La piscine',           en:'The pool',          zone:['Extérieur','Outside'], yaw:10,   src:'piscine', txt:['Chauffée à 28 °C, entourée de palmiers. Ouverte de 9 h à 21 h.','Heated to 28 °C, surrounded by palm trees. Open 9 am to 9 pm.'] },
+    { id:'jardin',   fr:'Le jardin',            en:'The garden',        zone:['Extérieur','Outside'], yaw:40,   src:'jardin', txt:["Un jardin à la française et sa pergola, idéal pour une sieste à l'ombre.",'A formal garden and its pergola, perfect for a nap in the shade.'] }
   ];
   PIECES.forEach(p => { p.img = 'villa/360/' + p.src + '.jpg'; p.vignette = 'villa/img/' + p.src + '.jpg'; });
   // Pour un test local : ?pano=<url> remplace toutes les photos.
@@ -510,9 +534,8 @@
   const iz = () => langue === 'fr' ? 0 : 1;
 
   function dessinerPieces() {
-    $('#grille-pieces').innerHTML = PIECES.map(p => `<button type="button" data-piece="${p.id}"><img src="${p.vignette}" alt="" loading="lazy"><span><small>${p.zone[iz()]}</small>${nomPiece(p)}</span></button>`).join('');
     $('#vignettes').innerHTML = PIECES.map(p => `<button type="button" data-piece="${p.id}" aria-pressed="${p.id === pieceActive}"><img src="${p.vignette}" alt=""><span>${nomPiece(p)}</span></button>`).join('');
-    $('#nb-lieux').textContent = langue === 'fr' ? `${PIECES.length} lieux, du salon au jardin` : `${PIECES.length} spaces, from lounge to garden`;
+    if (window.scLegende) scLegende(true);
   }
   dessinerPieces();
   function credits() {
@@ -559,12 +582,59 @@
     el.addEventListener('click', () => ouvrirVisite());
     el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrirVisite(); } });
   });
-  $('#grille-pieces').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ouvrirVisite(b.dataset.piece); });
   $('#vignettes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) allerA(b.dataset.piece); });
   $('#prec').addEventListener('click', () => decaler(-1));
   $('#suiv').addEventListener('click', () => decaler(1));
   $('#fermer-visite').addEventListener('click', fermerVisite);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerVisite(); });
+
+  // Visite au défilement : chaque lieu est un panorama à plat qui tourne quand on fait défiler.
+  const SC = { el:$('#scrolly'), n:PIECES.length, larg:3600, haut:895, pan:110, actif:-1 };
+  $('#calques').innerHTML = PIECES.map(() => '<div></div>').join('');
+  $('#segments').innerHTML = PIECES.map((p, i) => `<button type="button" data-i="${i}" aria-label="${p.fr}"><i><b></b></i></button>`).join('');
+  const calques = [...document.querySelectorAll('#calques div')];
+  const barres = [...document.querySelectorAll('#segments b')];
+  window.scLegende = function (force) {
+    const p = PIECES[SC.actif < 0 ? 0 : SC.actif];
+    const maj = () => { $('#sc-zone').textContent = p.zone[iz()]; $('#sc-nom').textContent = nomPiece(p); $('#sc-texte').textContent = p.txt[iz()]; };
+    if (force) return maj();
+    const l = $('#legende'); l.classList.add('change');
+    setTimeout(() => { maj(); l.classList.remove('change'); }, 220);
+  };
+  function scDessiner() {
+    const r = SC.el.getBoundingClientRect(), h = innerHeight, total = r.height - h;
+    if (r.bottom < -h || r.top > 2 * h) return;
+    const pos = Math.min(Math.max(-r.top / total, 0), 0.9999) * SC.n;
+    const i = Math.floor(pos), t = pos - i;
+    const w = SC.el.querySelector('.colle').clientWidth, hc = SC.el.querySelector('.colle').clientHeight;
+    const largAff = SC.larg * hc / SC.haut;
+    calques.forEach((c, k) => {
+      const tk = pos - k;
+      let op = k <= i ? 1 : (k === i + 1 ? Math.min(Math.max((t - 0.82) / 0.18, 0), 1) : 0);
+      if (k < i - 1) op = 0;
+      c.style.opacity = op;
+      if (Math.abs(tk) < 1.6 && !c.dataset.charge) { c.style.backgroundImage = `url("villa/cyl/${PIECES[k].src}.jpg")`; c.dataset.charge = 1; }
+      if (op > 0 || Math.abs(tk) < 1.2) {
+        const yaw = PIECES[k].yaw - SC.pan / 2 + Math.min(Math.max(tk, -0.2), 1.2) * SC.pan;
+        const x = (yaw + 180) / 360 * largAff;
+        c.style.backgroundPosition = `${(-(x - w / 2)).toFixed(1)}px 0`;
+      }
+    });
+    barres.forEach((b, k) => b.style.width = (k < i ? 100 : k === i ? t * 100 : 0) + '%');
+    $('#indice').classList.toggle('cache', pos > 0.12);
+    if (i !== SC.actif) { const premier = SC.actif < 0; SC.actif = i; scLegende(premier); }
+  }
+  let scAttente = false;
+  addEventListener('scroll', () => { if (!scAttente) { scAttente = true; requestAnimationFrame(() => { scDessiner(); scAttente = false; }); } }, { passive:true });
+  addEventListener('resize', scDessiner);
+  scDessiner();
+  $('#segments').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const total = SC.el.offsetHeight - innerHeight;
+    const haut = SC.el.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: haut + total * (+b.dataset.i + 0.05) / SC.n, behavior:'smooth' });
+  });
+  $('#sc-360').addEventListener('click', () => ouvrirVisite(PIECES[Math.max(SC.actif, 0)].id));
 
   // Galerie : points
   const figs = [...document.querySelectorAll('#galerie figure')];
