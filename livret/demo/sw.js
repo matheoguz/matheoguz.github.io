@@ -1,5 +1,5 @@
 // Livret d'accueil : garde la page sur le téléphone pour qu'elle marche sans internet.
-const VERSION = 'livret-v1';
+const VERSION = 'livret-v2';
 const ESSENTIEL = [
   './', 'index.html', 'affiche.html',
   '../lib/pannellum.js', '../lib/pannellum.css',

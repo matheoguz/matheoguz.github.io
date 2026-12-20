@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Créer mon livret d'accueil</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f2eb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fond:#f6f2eb; --carte:#fffdf9; --encre:#171512; --doux:#6f685e; --trait:#e6dfd3;
+    --or:#a88452; --or-clair:#f1e9dc; --nuit:#1b1915;
+    --ombre:0 1px 2px rgba(23,21,18,.04),0 12px 32px rgba(23,21,18,.07);
+    --serif:"Cormorant Garamond",Georgia,serif; --sans:Manrope,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);background:var(--fond);color:var(--encre);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+  .page{max-width:1080px;margin:0 auto;padding:28px 18px 80px}
+  header{max-width:640px;margin-bottom:28px}
+  .sur{font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--or)}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,8vw,3.4rem);line-height:1;margin:10px 0 12px}
+  h1 em{color:var(--or)}
+  header p{color:var(--doux)}
+  .etapes-intro{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .etapes-intro span{background:var(--carte);border:1px solid var(--trait);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600}
+  .grille{display:grid;gap:24px}
+  @media(min-width:900px){.grille{grid-template-columns:1fr 340px;align-items:start}.apercu{position:sticky;top:20px}}
+  form{display:flex;flex-direction:column;gap:16px}
+  fieldset{border:0;background:var(--carte);border-radius:20px;padding:20px 18px;box-shadow:var(--ombre);display:grid;gap:14px}
+  legend{float:left;width:100%;font-family:var(--serif);font-size:1.5rem;font-weight:600;display:flex;align-items:center;gap:10px}
+  legend i{font-style:normal;font-family:var(--sans);font-size:.72rem;font-weight:700;width:24px;height:24px;border-radius:50%;background:var(--encre);color:#fff;display:grid;place-items:center}
+  .deux{display:grid;gap:14px}
+  @media(min-width:560px){.deux{grid-template-columns:1fr 1fr}}
+  label{display:grid;gap:6px;font-size:.82rem;font-weight:600}
+  label small,.aide{font-weight:400;color:var(--doux);font-size:.78rem}
+  input,select,textarea{font:inherit;font-size:1rem;color:var(--encre);background:var(--fond);border:1px solid var(--trait);border-radius:12px;padding:12px 13px;width:100%}
+  textarea{min-height:92px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--or);outline-offset:1px;border-color:transparent}
+  .puces{display:flex;flex-wrap:wrap;gap:8px}
+  .puces label{display:inline-flex;align-items:center;gap:8px;background:var(--fond);border:1px solid var(--trait);border-radius:999px;padding:8px 13px;font-weight:600;cursor:pointer}
+  .puces input{width:auto;accent-color:var(--encre)}
+  .puces label:has(input:checked){background:var(--encre);color:#fff;border-color:var(--encre)}
+  .formules{display:grid;gap:10px}
+  .formules label{display:flex;gap:12px;align-items:flex-start;background:var(--fond);border:1px solid var(--trait);border-radius:16px;padding:14px;cursor:pointer;font-weight:400}
+  .formules label:has(input:checked){border-color:var(--encre);box-shadow:0 0 0 1px var(--encre)}
+  .formules input{width:auto;margin-top:4px;accent-color:var(--encre)}
+  .formules b{display:block;font-size:.95rem}
+  .formules span{font-size:.82rem;color:var(--doux)}
+  .note{background:var(--or-clair);border-radius:14px;padding:12px 14px;font-size:.82rem;color:#5d4a2c}
+  .bouton{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:15px 22px;font:inherit;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;background:var(--encre);color:#fff}
+  .bouton.contour{background:none;color:var(--encre);border:1px solid var(--encre)}
+  .bouton:active{transform:scale(.97)}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  /* aperçu */
+  .apercu{display:grid;gap:14px}
+  .tel{background:var(--nuit);border-radius:34px;padding:10px;box-shadow:var(--ombre)}
+  .ecran{border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#3a3227,#1b1915);color:#fff;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 18px}
+  .ecran .petit{font-size:.62rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+  .ecran h2{font-family:var(--serif);font-weight:500;font-size:2.4rem;line-height:.95;margin:8px 0 10px;word-break:break-word}
+  .ecran p{font-size:.82rem;opacity:.9}
+  .mini{background:var(--carte);color:var(--encre);border-radius:18px;padding:14px;margin-top:16px;display:grid;gap:10px}
+  .mini .cases{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mini .etiq{font-size:.6rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--doux)}
+  .mini .val{font-family:var(--serif);font-size:1.5rem;line-height:1}
+  .mini code{font-family:var(--sans);font-weight:700;font-size:1rem;word-break:break-all}
+  .apercu .legende{font-size:.78rem;color:var(--doux);text-align:center}
+  /* résultat */
+  .resultat{display:none;background:var(--carte);border-radius:20px;padding:20px 18px;box-shadow:var(--ombre);gap:12px}
+  .resultat.vu{display:grid}
+  .resultat h2{font-family:var(--serif);font-size:1.7rem;font-weight:600}
+  .resultat textarea{min-height:260px;font-family:ui-monospace,Menlo,monospace;font-size:.8rem;background:var(--fond)}
+  .resultat ol{padding-left:20px;font-size:.9rem;display:grid;gap:4px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--encre);color:#fff;padding:11px 18px;border-radius:999px;font-size:.85rem;opacity:0;transition:.25s;pointer-events:none;z-index:9}
+  .toast.vu{opacity:1;transform:translate(-50%,0)}
+  .retour{display:inline-block;margin-bottom:16px;color:var(--doux);font-size:.85rem}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="retour" href="../demo/">← Voir la démo (Villa Horizon)</a>
+  <header>
+    <div class="sur">Livret d'accueil · pour les loueurs</div>
+    <h1>Créez votre <em>livret</em> en 5 minutes</h1>
+    <p>Remplissez ce que vous savez, laissez vide le reste. À la fin, vous copiez votre brief et vous le collez dans notre conversation. On s'occupe de la mise en page, des traductions et de l'affiche QR.</p>
+    <div class="etapes-intro"><span>1 · Vous remplissez</span><span>2 · Vous copiez le brief</span><span>3 · On livre livret + affiche</span></div>
+  </header>
+
+  <div class="grille">
+    <form id="form" autocomplete="off">
+      <fieldset>
+        <legend><i>1</i>Le logement</legend>
+        <div class="deux">
+          <label>Nom du logement<input name="nom" placeholder="Ex. Villa Horizon, Le Gîte des Pins" required></label>
+          <label>Type<select name="type"><option>Appartement</option><option>Maison</option><option selected>Villa</option><option>Gîte</option><option>Chambre d'hôtes</option><option>Chalet</option><option>Autre</option></select></label>
+        </div>
+        <label>Adresse <small>(sert au bouton « Itinéraire »)</small><input name="adresse" placeholder="N°, rue, code postal, ville"></label>
+        <label>Un mot d'accueil <small>(facultatif, on peut l'écrire pour vous)</small><textarea name="accueil" placeholder="Ex. Bienvenue ! La maison est à vous, profitez du jardin."></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>2</i>Arrivée et départ</legend>
+        <div class="deux">
+          <label>Heure d'arrivée<input name="arrivee" type="time" value="16:00"></label>
+          <label>Heure de départ<input name="depart" type="time" value="11:00"></label>
+        </div>
+        <label>Comment les voyageurs entrent ?<select name="acces"><option>Boîte à clé</option><option>Code du portail + boîte à clé</option><option>Serrure connectée</option><option>Je les accueille</option><option>Clés chez un voisin / gardien</option><option>Autre</option></select></label>
+        <label>Code(s) <small>(il sera caché derrière un bouton « Afficher le code »)</small><input name="code" placeholder="Ex. 4719"></label>
+        <label>Les étapes d'arrivée <small>(une par ligne)</small><textarea name="etapes" placeholder="Garez-vous devant le garage&#10;La boîte à clé est à droite de la porte&#10;Le chauffage est déjà allumé"></textarea></label>
+        <label>Avant de partir <small>(la liste à cocher, une ligne par chose)</small><textarea name="liste_depart" placeholder="Lancer le lave-vaisselle&#10;Sortir les poubelles&#10;Remettre les clés dans la boîte"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>3</i>Wi-Fi</legend>
+        <div class="deux">
+          <label>Nom du réseau<input name="ssid" placeholder="Ex. Livebox-1234"></label>
+          <label>Mot de passe<input name="mdp" placeholder="Ex. maison2026"></label>
+        </div>
+        <label>Type de sécurité <small>(si vous ne savez pas, laissez « le plus courant »)</small><select name="secu"><option value="WPA">WPA / WPA2 / WPA3 (le plus courant)</option><option value="WEP">WEP (ancien)</option><option value="nopass">Sans mot de passe</option></select></label>
+        <p class="aide">Ces infos servent aussi au QR « Wi-Fi » de l'affiche : vos voyageurs se connectent d'un geste.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>4</i>Mode d'emploi</legend>
+        <p class="aide">Cochez ce qu'il y a chez vous, puis expliquez ce qui pose souvent des questions.</p>
+        <div class="puces" id="equipements">
+          <label><input type="checkbox" name="equip" value="Piscine">Piscine</label>
+          <label><input type="checkbox" name="equip" value="Jacuzzi / spa">Jacuzzi / spa</label>
+          <label><input type="checkbox" name="equip" value="Climatisation">Climatisation</label>
+          <label><input type="checkbox" name="equip" value="Chauffage">Chauffage</label>
+          <label><input type="checkbox" name="equip" value="Cheminée / poêle">Cheminée / poêle</label>
+          <label><input type="checkbox" name="equip" value="Cuisine">Cuisine</label>
+          <label><input type="checkbox" name="equip" value="Lave-linge">Lave-linge</label>
+          <label><input type="checkbox" name="equip" value="Télévision">Télévision</label>
+          <label><input type="checkbox" name="equip" value="Barbecue">Barbecue</label>
+          <label><input type="checkbox" name="equip" value="Poubelles et tri">Poubelles et tri</label>
+          <label><input type="checkbox" name="equip" value="Parking">Parking</label>
+        </div>
+        <label>Vos explications <small>(ex. « Plaques : appuyer 3 s sur le cadenas »)</small><textarea name="explications"></textarea></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>5</i>Règles</legend>
+        <div class="puces">
+          <label><input type="checkbox" name="regle" value="Non-fumeur à l'intérieur" checked>Non-fumeur à l'intérieur</label>
+          <label><input type="checkbox" name="regle" value="Pas de fête" checked>Pas de fête</label>
+          <label><input type="checkbox" name="regle" value="Calme après 22 h">Calme après 22 h</label>
+          <label><input type="checkbox" name="regle" value="Animaux acceptés">Animaux acceptés</label>
+          <label><input type="checkbox" name="regle" value="Pas d'animaux">Pas d'animaux</label>
+        </div>
+        <label>Autre règle<input name="regle_autre" placeholder="Ex. chaussures retirées à l'entrée"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>6</i>Contact</legend>
+        <div class="deux">
+          <label>Prénom de l'hôte<input name="hote" placeholder="Ex. Claire"></label>
+          <label>Téléphone<input name="tel" type="tel" placeholder="06 …"></label>
+        </div>
+        <div class="puces"><label><input type="checkbox" name="whatsapp" value="oui" checked>Joignable sur WhatsApp</label></div>
+        <p class="aide">Les numéros d'urgence (112) et de la pharmacie de garde (3237) sont ajoutés tout seuls.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend><i>7</i>Votre formule</legend>
+        <div class="formules">
+          <label><input type="radio" name="formule" value="Essentiel"><div><b>Essentiel</b><span>Le livret (arrivée, Wi-Fi, mode d'emploi, règles, départ, contacts) en français et en anglais + l'affiche QR à imprimer.</span></div></label>
+          <label><input type="radio" name="formule" value="Confort" checked><div><b>Confort</b><span>Tout l'Essentiel, en 5 langues (FR, EN, ES, DE, IT), avec l'album photos du logement et le mode hors ligne.</span></div></label>
+          <label><input type="radio" name="formule" value="Premium"><div><b>Premium</b><span>Tout le Confort + la visite 360° avec vos photos 360°, et vos retouches pendant 30 jours.</span></div></label>
+        </div>
+        <div class="deux">
+          <label>Photos <small>(combien pouvez-vous en envoyer ?)</small><select name="photos"><option>Aucune pour l'instant</option><option>1 à 5</option><option selected>6 à 15</option><option>Plus de 15</option></select></label>
+          <label>Photos 360° <small>(pour la visite)</small><select name="photos360"><option>Je n'en ai pas</option><option>J'en ai déjà</option><option>Je peux en prendre</option></select></label>
+        </div>
+      </fieldset>
+
+      <p class="note">Le livret est une page web : toute personne qui a le lien ou le QR peut la voir. N'y mettez que ce que vous donneriez à un voyageur. Rien n'est envoyé tant que vous ne collez pas votre brief.</p>
+
+      <div class="actions">
+        <button class="bouton" type="submit">Préparer mon brief</button>
+        <a class="bouton contour" id="lien-affiche" href="../demo/affiche.html" target="_blank" rel="noopener">Voir mon affiche QR</a>
+      </div>
+
+      <div class="resultat" id="resultat" aria-live="polite">
+        <h2>Votre brief est prêt</h2>
+        <ol>
+          <li>Touchez « Copier le brief ».</li>
+          <li>Collez-le dans notre conversation (ComeUp, Fiverr ou e-mail).</li>
+          <li>Envoyez vos photos dans la même conversation.</li>
+        </ol>
+        <label><span class="sr">Brief</span><textarea id="brief" readonly></textarea></label>
+        <div class="actions"><button class="bouton" type="button" id="copier">Copier le brief</button></div>
+      </div>
+    </form>
+
+    <aside class="apercu" aria-label="Aperçu">
+      <div class="tel"><div class="ecran">
+        <div class="petit">Livret d'accueil</div>
+        <h2 id="a-nom">Votre logement</h2>
+        <p id="a-accueil">Bienvenue chez vous pour quelques jours. Tout ce qu'il faut savoir est ici.</p>
+        <div class="mini">
+          <div class="cases">
+            <div><div class="etiq">Arrivée</div><div class="val" id="a-arr">16 h</div></div>
+            <div><div class="etiq">Départ</div><div class="val" id="a-dep">11 h</div></div>
+          </div>
+          <div><div class="etiq" id="a-ssid">Wi-Fi</div><code id="a-mdp">—</code></div>
+        </div>
+      </div></div>
+      <p class="legende">Aperçu du haut de votre livret. Le vrai est comme la <a href="../demo/">démo</a>.</p>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+  const form = document.getElementById('form');
+  const $ = (id) => document.getElementById(id);
+  const CLE = 'livret-creer';
+  const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('vu'); setTimeout(() => el.classList.remove('vu'), 1800); };
+  const heure = (v) => { if (!v) return '—'; const [h, m] = v.split(':'); return +h + ' h' + (m && m !== '00' ? ' ' + m : ''); };
+
+  function donnees() {
+    const f = new FormData(form), d = {};
+    for (const [k, v] of f.entries()) { if (d[k] === undefined) d[k] = v; else d[k] = [].concat(d[k], v); }
+    ['equip', 'regle'].forEach(k => d[k] = d[k] === undefined ? [] : [].concat(d[k]));
+    return d;
+  }
+  function remplir(d) {
+    for (const el of form.elements) {
+      if (!el.name || !(el.name in d)) continue;
+      const v = d[el.name];
+      if (el.type === 'checkbox') el.checked = [].concat(v).includes(el.value);
+      else if (el.type === 'radio') el.checked = v === el.value;
+      else el.value = v;
+    }
+  }
+  function apercu() {
+    const d = donnees();
+    $('a-nom').textContent = d.nom || 'Votre logement';
+    $('a-accueil').textContent = d.accueil || "Bienvenue chez vous pour quelques jours. Tout ce qu'il faut savoir est ici.";
+    $('a-arr').textContent = heure(d.arrivee);
+    $('a-dep').textContent = heure(d.depart);
+    $('a-ssid').textContent = 'Wi-Fi' + (d.ssid ? ' · ' + d.ssid : '');
+    $('a-mdp').textContent = d.secu === 'nopass' ? 'sans mot de passe' : (d.mdp || '—');
+    const p = new URLSearchParams({ nom: d.nom || 'Votre logement', ssid: d.ssid || '', mdp: d.mdp || '', secu: d.secu, langue: 'frEn' });
+    $('lien-affiche').href = '../demo/affiche.html?' + p.toString();
+    try { localStorage.setItem(CLE, JSON.stringify(d)); } catch (e) {}
+  }
+  const lignes = (t) => (t || '').split('\n').map(s => s.trim()).filter(Boolean);
+  function brief(d) {
+    const L = [];
+    L.push('=== BRIEF LIVRET ===');
+    L.push('Formule : ' + (d.formule || '?'));
+    L.push('Logement : ' + (d.nom || '?') + ' (' + d.type + ')');
+    L.push('Adresse : ' + (d.adresse || '—'));
+    if (d.accueil) L.push("Mot d'accueil : " + d.accueil);
+    L.push('Arrivée : ' + heure(d.arrivee) + ' · Départ : ' + heure(d.depart));
+    L.push('Accès : ' + d.acces + (d.code ? ' · code : ' + d.code : ''));
+    lignes(d.etapes).forEach((s, i) => L.push('  Étape ' + (i + 1) + ' : ' + s));
+    L.push('Wi-Fi : ' + (d.ssid || '—') + ' · ' + (d.secu === 'nopass' ? 'sans mot de passe' : 'mot de passe : ' + (d.mdp || '—')) + ' · ' + d.secu);
+    L.push('Équipements : ' + (d.equip.length ? d.equip.join(', ') : '—'));
+    if (d.explications) L.push('Explications : ' + d.explications.replace(/\n+/g, ' / '));
+    const regles = d.regle.concat(d.regle_autre ? [d.regle_autre] : []);
+    L.push('Règles : ' + (regles.length ? regles.join(', ') : '—'));
+    const dep = lignes(d.liste_depart);
+    L.push('Avant de partir : ' + (dep.length ? dep.join(' / ') : '—'));
+    L.push('Hôte : ' + (d.hote || '—') + ' · ' + (d.tel || '—') + (d.whatsapp ? ' · WhatsApp' : ''));
+    L.push('Photos : ' + d.photos + ' · Photos 360° : ' + d.photos360);
+    L.push('=== FIN DU BRIEF ===');
+    return L.join('\n');
+  }
+
+  try { const s = JSON.parse(localStorage.getItem(CLE) || 'null'); if (s) remplir(s); } catch (e) {}
+  form.addEventListener('input', apercu);
+  form.addEventListener('change', apercu);
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    $('brief').value = brief(donnees());
+    $('resultat').classList.add('vu');
+    $('resultat').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('copier').addEventListener('click', async () => {
+    const t = $('brief').value;
+    try { await navigator.clipboard.writeText(t); } catch (e) { $('brief').select(); document.execCommand('copy'); }
+    toast('Brief copié. Collez-le dans notre conversation.');
+  });
+  apercu();
+</script>
+</body>
+</html>

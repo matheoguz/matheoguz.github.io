@@ -109,16 +109,19 @@
     fr: { sur:'Bienvenue', intro:'Deux scans et vous êtes chez vous.',
           wifiT:'Connectez-vous au Wi-Fi', wifiP:'Ouvrez l\'appareil photo, visez le code et touchez « Rejoindre ». Pas besoin de taper le mot de passe.',
           reseau:'Réseau', mdp:'Mot de passe', libre:'Réseau ouvert, sans mot de passe',
-          livT:'Ouvrez votre livret d\'accueil', livP:'Arrivée, visite 360° de la maison, mode d\'emploi, bonnes adresses et contacts.',
+          livT:'Ouvrez votre livret d\'accueil', livP:'Arrivée, visite 360° de la maison, mode d\'emploi, règles et contacts.',
           pied:'Bon séjour ! <b>Vos hôtes</b>' },
     en: { sur:'Welcome', intro:'Two scans and you\'re home.',
           wifiT:'Join the Wi-Fi', wifiP:'Open your camera, point it at the code and tap « Join ». No need to type the password.',
           reseau:'Network', mdp:'Password', libre:'Open network, no password',
-          livT:'Open your guest guide', livP:'Arrival, 360° tour of the house, house manual, local tips and contacts.',
+          livT:'Open your guest guide', livP:'Arrival, 360° tour of the house, house manual, rules and contacts.',
           pied:'Enjoy your stay! <b>Your hosts</b>' }
   };
   const $ = (id) => document.getElementById(id);
   $('f-url').value = new URL('./', location.href).href;
+  // Pré-remplissage depuis le formulaire propriétaire (?nom=&ssid=&mdp=&secu=&url=&langue=)
+  const P = new URLSearchParams(location.search);
+  [['nom','f-nom'],['ssid','f-ssid'],['mdp','f-mdp'],['secu','f-secu'],['url','f-url'],['langue','f-langue']].forEach(([k,id]) => { if (P.has(k)) $(id).value = P.get(k); });
 
   // Texte du QR Wi-Fi (format reconnu par l'appareil photo d'iPhone et d'Android)
   const echapper = (s) => s.replace(/([\\;,:"])/g, '\\$1');
