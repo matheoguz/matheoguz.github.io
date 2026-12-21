@@ -1,10 +1,12 @@
 # Livret d'accueil : l'offre et les prix
 
-Version du 20/12/2026. **Les prix ci-dessous sont une proposition : c'est Matheo qui décide.**
+Version du 21/12/2026. **Prix à définir avec Matheo** (la première proposition 39/79/149 € ne lui plaît pas).
+
+Le livret sert **sur place** : le QR est dans la maison, le voyageur le scanne en arrivant pour avoir le Wi-Fi, les règles, le mode d'emploi et la liste du départ. Il est déjà dans la maison, donc **pas de visite 360°** (retirée le 21/12).
 
 ## Ce qu'on vend
 Pas un logiciel : un **service clé en main**. Le loueur remplit le formulaire (`livret/creer/`) ou nous envoie ses infos, et on lui livre :
-- son livret en ligne (une page mobile, comme la démo `livret/demo/`) ;
+- son livret en ligne (une page mobile, comme la démo `livret/demo/`), avec **la photo de son logement en fond**, **ses photos qui défilent toutes seules** (un appui pour les faire défiler soi-même) et **ses bons plans** (restaurants, plages, activités, courses) rangés dans un menu qui s'ouvre au toucher ;
 - l'affiche A5 à imprimer, avec 2 QR : un qui connecte au Wi-Fi d'un geste, un qui ouvre le livret.
 
 Ce qui nous distingue des applis : **on fait tout à sa place**, le design est soigné (pas un modèle), il n'y a **pas d'abonnement**, et le livret marche même sans internet.
@@ -20,29 +22,25 @@ Freelances sur ComeUp (livret fait pour le loueur, souvent en PDF) :
 - de 17 $ (2 pages, FR) à 196 $ (12 pages, FR/EN/ES), livré en PDF ou PNG ([source](https://comeup.com/fr/service/210385/creer-votre-magnifique-livret-daccueil-airbnb-de-votre-logement)) ;
 - traduction anglais ou espagnol en option, environ 23 $ ([source](https://comeup.com/fr/service/505600/creer-le-livret-d-accueil-de-votre-logement-airbnb)).
 
-À retenir : sur un an, une appli coûte au loueur environ 50 à 100 €, et il doit tout remplir lui-même. Les freelances livrent surtout des PDF, sans QR Wi-Fi ni visite 360°.
+À retenir : sur un an, une appli coûte au loueur environ 50 à 100 €, et il doit tout remplir lui-même. Les freelances livrent surtout des PDF, sans QR Wi-Fi, sans mode hors ligne et sans traduction automatique en 5 langues.
 
-## Les 3 formules (proposition)
+## Les 3 formules (prix à définir)
 | | Essentiel | Confort | Premium |
 |---|---|---|---|
-| Prix proposé | 39 € | 79 € | 149 € |
+| Prix | à définir | à définir | à définir |
 | Livret en ligne + affiche QR (Wi-Fi + livret) | ✅ | ✅ | ✅ |
 | Langues | FR + EN | FR, EN, ES, DE, IT | FR, EN, ES, DE, IT |
 | Marche sans internet | ✅ | ✅ | ✅ |
-| Album photos du logement | — | ✅ | ✅ |
-| Visite 360° (avec les photos 360° du loueur) | — | — | ✅ |
-| Délai | 2 jours | 3 jours | 5 jours |
+| Photos du logement qui défilent | — | ✅ | ✅ |
+| Bons plans (menu déroulant) | — | ✅ | ✅ |
+| Délai | 2 jours | 3 jours | 3 jours |
 | Retouches | 1 série | 2 séries | Illimitées pendant 30 jours |
 
-Pourquoi ces prix :
-- l'Essentiel est au niveau d'un an d'appli (environ 50 €) mais en paiement unique, pour être facile à acheter ;
-- le Confort coûte moins que le gros PDF à 196 $ d'un concurrent, avec 5 langues en plus ;
-- le Premium paie le travail de la visite 360°, que les concurrents ComeUp n'ont pas.
+Repères pour choisir les prix : un an d'appli coûte au loueur environ 50 à 100 € (et il remplit tout lui-même) ; les livrets PDF des freelances ComeUp vont de 17 $ à 196 $. Le Premium se distingue maintenant par les retouches pendant 30 jours (changement de code, de Wi-Fi, bons plans de saison).
 
-Options possibles : logement en plus (même propriétaire) −30 %, petites mises à jour après livraison (idée : 10 € la modification).
+Options possibles : logement en plus (même propriétaire) −30 %, petites mises à jour après livraison.
 
 ## À décider par Matheo
-1. **Les prix** (ceux du tableau sont une proposition).
+1. **Les prix** (à définir ensemble).
 2. **Où on héberge les livrets des clients.** Le dépôt `matheoguz.github.io` est public : on ne doit pas y mettre le téléphone de l'hôte ni ses codes. Pistes : un dépôt privé + Netlify ou Cloudflare Pages (gratuits), ou chez le client s'il a déjà un site.
-3. **La visite 360°** : le loueur doit fournir des photos 360° (caméra 360 ou appli de téléphone). Sans elles, on fait l'album photos seulement.
-4. Faut-il proposer la conciergerie / les bonnes adresses en option ? (retiré de la démo pour garder l'essentiel).
+3. Les bons plans dans l'Essentiel aussi, ou seulement à partir du Confort ?

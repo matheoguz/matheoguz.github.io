@@ -9,8 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="villa/img/villa.jpg">
-<link rel="stylesheet" href="../lib/pannellum.css">
+<link rel="preload" as="image" href="villa/photos/fond.jpg">
 <style>
   :root{
     --fond:#f6f2eb; --carte:#fffdf9; --encre:#171512; --doux:#6f685e; --trait:#e6dfd3;
@@ -60,22 +59,6 @@
   .tete-section .surtitre{color:#e3c995}
   footer,footer a{color:rgba(255,255,255,.72)}
   footer .logo{color:#fff}
-  .carte-visite{display:flex;align-items:center;gap:16px;padding:20px;border-radius:var(--rayon);background:rgba(20,18,15,.45);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;cursor:pointer;width:100%;text-align:left}
-  .carte-visite b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:600;line-height:1.1}
-  .carte-visite span.sous{font-size:.85rem;opacity:.85}
-  .carte-visite .lecture{margin-left:auto}
-  .album{position:fixed;inset:0;z-index:45;background:var(--fond);display:none;flex-direction:column}
-  .album.ouvert{display:flex}
-  .album-haut{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 14px;border-bottom:1px solid var(--trait)}
-  .album-haut b{font-family:var(--serif);font-size:1.6rem;font-weight:600}
-  .album-haut .rond{background:var(--encre)}
-  .album-liste{flex:1;overflow-y:auto;padding:16px 16px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;-webkit-overflow-scrolling:touch}
-  .album-liste button{flex:none;display:block;width:100%;position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--nuit);color:#fff;text-align:left}
-  .album-liste img{width:100%;aspect-ratio:3/2;object-fit:cover}
-  .album-liste button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.65))}
-  .album-liste .nom{position:absolute;left:16px;bottom:14px;z-index:1;font-family:var(--serif);font-size:1.45rem;font-weight:600;line-height:1.1}
-  .album-liste .nom small{display:block;font-family:var(--sans);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;opacity:.85;font-weight:700}
-  .album-liste .chip360{position:absolute;right:14px;bottom:14px;z-index:1;font-size:.68rem;font-weight:700;letter-spacing:.1em;background:#fff;color:var(--encre);padding:7px 11px;border-radius:999px}
   .hero .haut{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
   .hero .demo{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .hero-texte{position:absolute;left:0;right:0;bottom:92px;z-index:1;padding:0 22px}
@@ -116,41 +99,41 @@
   .astuce-wifi{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:rgba(255,255,255,.72);padding:0 18px 16px;background:var(--nuit);line-height:1.45}
   .astuce-wifi svg{flex:none;width:18px;height:18px;color:var(--or);margin-top:1px}
 
-  /* mot des hôtes */
+  /* photos : diaporama qui tourne tout seul */
+  .diapo{display:block;position:relative;width:100%;aspect-ratio:4/3;border:0;padding:0;border-radius:var(--rayon);overflow:hidden;cursor:pointer;background:var(--nuit);box-shadow:var(--ombre)}
+  .diapo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.1s ease,transform 6s ease-out}
+  .diapo img.actif{opacity:1;transform:scale(1)}
+  .diapo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.6))}
+  .diapo-bas{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;color:#fff;text-align:left}
+  .diapo-nom{font-family:var(--serif);font-size:1.5rem;font-weight:600;line-height:1.1}
+  .diapo-voir{display:inline-flex;align-items:center;gap:6px;flex:none;background:rgba(255,255,255,.92);color:var(--encre);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
+  .diapo-voir svg{width:14px;height:14px}
+  .diapo-points{position:absolute;top:14px;left:16px;right:16px;z-index:1;display:flex;gap:5px}
+  .diapo-points i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+  .diapo-points i.actif{background:#fff}
 
-  /* chiffres */
-
-  /* visite */
-  .lecture{width:58px;height:58px;border-radius:50%;background:#fff;color:var(--encre);display:grid;place-items:center;flex:none;box-shadow:0 0 0 8px rgba(255,255,255,.2);animation:pulse 2.4s ease-in-out infinite}
-  .lecture svg{width:22px;height:22px;margin-left:3px}
-  @keyframes pulse{50%{box-shadow:0 0 0 14px rgba(255,255,255,.08)}}
-
-  .visionneuse{position:fixed;inset:0;z-index:50;background:#0d0c0a;display:none;flex-direction:column}
-  .visionneuse.ouverte{display:flex}
-  #pano{flex:1;width:100%}
-  .vis-haut{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 14px 14px;background:linear-gradient(180deg,rgba(0,0,0,.65),transparent);color:#fff;pointer-events:none}
-  .vis-haut *{pointer-events:auto}
-  .vis-haut .petit-titre{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;opacity:.75;font-weight:700}
-  .vis-haut b{font-family:var(--serif);font-size:1.5rem;font-weight:600;line-height:1.1}
-  .rond{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .galerie{position:fixed;inset:0;z-index:50;background:#0d0c0a;display:none;flex-direction:column;color:#fff}
+  .galerie.ouverte{display:flex}
+  .gal-haut{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px}
+  .gal-haut b{font-family:var(--serif);font-size:1.4rem;font-weight:600;flex:1;line-height:1.1}
+  .gal-haut .compte{font-size:.78rem;font-weight:700;opacity:.7;min-width:44px}
+  .gal-piste{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .gal-piste::-webkit-scrollbar{display:none}
+  .gal-piste figure{flex:none;width:100%;height:100%;scroll-snap-align:center;display:grid;place-items:center;padding:0 6px}
+  .gal-piste img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+  .gal-fleches{position:absolute;top:50%;left:0;right:0;display:flex;justify-content:space-between;padding:0 10px;pointer-events:none}
+  .gal-fleches .rond{pointer-events:auto;background:rgba(0,0,0,.35)}
+  .gal-bas{padding:10px 18px calc(16px + env(safe-area-inset-bottom));text-align:center;font-size:.78rem;opacity:.65}
+  .rond{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
   .rond svg{width:20px;height:20px}
-  .vis-fleches{position:absolute;top:50%;left:0;right:0;z-index:3;display:flex;justify-content:space-between;padding:0 10px;pointer-events:none;transform:translateY(-50%)}
-  .vis-fleches .rond{pointer-events:auto;background:rgba(0,0,0,.3)}
-  .vis-bas{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:30px 0 calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(0,0,0,.75),transparent)}
-  .vignettes{display:flex;gap:8px;overflow-x:auto;padding:0 14px;scrollbar-width:none;justify-content:safe center}
-  .vignettes::-webkit-scrollbar{display:none}
-  .vignettes button{flex:none;width:92px;overflow:hidden;border:0;background:none;color:#fff;cursor:pointer;opacity:.7;transition:opacity .2s}
-  .vignettes button img{width:92px;height:60px;object-fit:cover;border-radius:10px;border:2px solid transparent}
-  .vignettes button span{display:block;font-size:.68rem;font-weight:600;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .vignettes button[aria-pressed="true"]{opacity:1}
-  .vignettes button[aria-pressed="true"] img{border-color:#fff}
-  .astuce{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;color:#fff;background:rgba(0,0,0,.55);padding:12px 16px;border-radius:14px;font-size:.9rem;display:flex;gap:10px;align-items:center;pointer-events:none;transition:opacity .4s}
-  .astuce svg{width:22px;height:22px}
-  .astuce.cache{opacity:0}
-  .erreur-pano{position:absolute;inset:0;z-index:2;display:none;place-items:center;text-align:center;color:#fff;padding:30px}
-  .pnlm-load-box{background:rgba(0,0,0,.55)!important;border-radius:14px!important}
+  @media(hover:none){.gal-fleches{display:none}}
 
-
+  /* bons plans : fermés par défaut */
+  ul.adresses{list-style:none;display:grid;gap:12px;padding-bottom:4px}
+  ul.adresses li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+  ul.adresses b{color:var(--encre);font-weight:700}
+  ul.adresses span{grid-column:1;font-size:.86rem}
+  ul.adresses a{grid-row:1/3;grid-column:2;color:var(--or);font-weight:700;font-size:.78rem;text-decoration:none;border:1px solid var(--or);border-radius:999px;padding:6px 11px;white-space:nowrap}
 
   /* arrivée */
   ol.etapes{list-style:none;counter-reset:e}
@@ -199,7 +182,6 @@
   footer a{color:var(--doux)}
   .adresse-ligne{display:flex;gap:8px;align-items:center;margin:18px 0 0;font-size:.9rem;font-weight:600}
   .adresse-ligne svg{width:18px;height:18px;flex:none;color:var(--or,#b08a4a)}
-  .album-note{margin:0;padding:10px 18px;font-size:.8rem;color:var(--doux);border-bottom:1px solid var(--trait)}
   footer .pro{background:var(--carte);color:var(--encre);border-radius:22px;padding:22px 20px;margin:0 0 18px;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
   footer .pro b{font-family:var(--serif);font-size:1.35rem;font-weight:600}
   footer .pro span{color:var(--doux)}
@@ -227,7 +209,7 @@
   <label class="langues"><span class="sr">Langue</span><select class="choix-langue" aria-label="Langue / Language"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option><option value="it">IT</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></label>
 </div></div>
 
-<div class="fond" aria-hidden="true"><img src="villa/img/villa.jpg" alt=""></div>
+<div class="fond" aria-hidden="true"><img src="villa/photos/fond.jpg" alt=""></div>
 <div class="page">
   <header class="hero" id="accueil">
     <div class="haut">
@@ -239,9 +221,9 @@
       <h1>Villa<br><em>Horizon</em></h1>
       <p class="bienvenue" data-fr="Bienvenue chez vous pour quelques jours. Tout ce qu'il faut savoir est ici." data-en="Welcome home for a few days. Everything you need to know is right here.">Bienvenue chez vous pour quelques jours. Tout ce qu'il faut savoir est ici.</p>
       <div class="hero-actions">
-        <button class="bouton blanc" type="button" data-ouvrir-album>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/><path d="M12 3a4 9 0 1 0 0 18a4 9 0 1 0 0-18"/></svg>
-          <span data-fr="Visiter" data-en="Tour">Visiter</span>
+        <button class="bouton blanc" type="button" data-ouvrir-galerie>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>
+          <span data-fr="Les photos" data-en="Photos">Les photos</span>
         </button>
         <a class="bouton verre" href="#arrivee"><span data-fr="Mon arrivée" data-en="My arrival">Mon arrivée</span></a>
       </div>
@@ -264,15 +246,15 @@
     </div>
   </div>
 
-  <section id="visite" class="apparait">
+  <section id="photos" class="apparait">
     <div class="tete-section">
-      <div class="surtitre" data-fr="Visite virtuelle" data-en="Virtual tour">Visite virtuelle</div>
-      <h2 data-fr="Entrez, la villa <em>est à vous</em>" data-en="Step inside, the villa <em>is yours</em>">Entrez, la villa <em>est à vous</em></h2>
-      <p data-fr="Les photos de chaque pièce, et la visite en 360° comme si vous y étiez." data-en="Photos of every room, and a 360° tour as if you were there.">Les photos de chaque pièce, et la visite en 360° comme si vous y étiez.</p>
+      <div class="surtitre" data-fr="La maison" data-en="The house">La maison</div>
+      <h2 data-fr="La villa <em>en photos</em>" data-en="The villa <em>in pictures</em>">La villa <em>en photos</em></h2>
     </div>
-    <button class="carte-visite" type="button" data-ouvrir-album>
-      <div><b data-fr="Visiter la villa" data-en="Tour the villa">Visiter la villa</b><span class="sous" id="nb-lieux"></span></div>
-      <span class="lecture"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
+    <button class="diapo" type="button" id="diapo" data-ouvrir-galerie aria-label="Voir les photos">
+      <div class="diapo-points" id="diapo-points"></div>
+      <div id="diapo-images"></div>
+      <div class="diapo-bas"><span class="diapo-nom" id="diapo-nom"></span><span class="diapo-voir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span id="nb-photos"></span></span></div>
     </button>
   </section>
 
@@ -311,6 +293,31 @@
     </ul>
   </section>
 
+  <section id="coins" class="apparait">
+    <div class="tete-section"><div class="surtitre" data-fr="Autour de la villa" data-en="Around the villa">Autour de la villa</div><h2 data-fr="Nos <em>bons plans</em>" data-en="Our <em>favourite spots</em>">Nos <em>bons plans</em></h2><p data-fr="Touchez une rubrique pour l'ouvrir." data-en="Tap a topic to open it.">Touchez une rubrique pour l'ouvrir.</p></div>
+    <div class="carte liste">
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 2v8a2 2 0 0 0 4 0V2M9 10v12M17 2c-2 2-2 6 0 8v12"/></svg></span><span data-fr="Restaurants" data-en="Restaurants">Restaurants</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div><ul class="adresses">
+        <li><b>L'Esquinade</b><span data-fr="Ouvert presque toute l'année" data-en="Open almost all year">Ouvert presque toute l'année</span><a href="https://www.google.com/maps/search/?api=1&amp;query=L%27Esquinade%20Ramatuelle" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+        <li><b>Tamaris Plage</b><span data-fr="Les pieds dans le sable, à Pampelonne" data-en="Feet in the sand, on Pampelonne beach">Les pieds dans le sable, à Pampelonne</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Tamaris%20Plage%20Pampelonne%20Ramatuelle" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+        <li><b>Jardin Tropézina</b><span data-fr="Pour une grande occasion" data-en="For a special occasion">Pour une grande occasion</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Jardin%20Tropezina%20Ramatuelle" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+      </ul></div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M2 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/></svg></span><span data-fr="Plages" data-en="Beaches">Plages</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div><ul class="adresses">
+        <li><b>Pampelonne</b><span data-fr="La grande plage de sable fin" data-en="The long fine-sand beach">La grande plage de sable fin</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Plage%20de%20Pampelonne" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+        <li><b>L'Escalet</b><span data-fr="Une crique plus sauvage" data-en="A wilder cove">Une crique plus sauvage</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Plage%20de%20l%27Escalet%20Ramatuelle" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+        <li><b>Gigaro</b><span data-fr="Calme, idéale avec des enfants" data-en="Quiet, great with children">Calme, idéale avec des enfants</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Plage%20de%20Gigaro%20La%20Croix-Valmer" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+      </ul></div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20l6-12 4 7 3-4 5 9z"/></svg></span><span data-fr="À faire" data-en="Things to do">À faire</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div><ul class="adresses">
+        <li><b data-fr="Le sentier du littoral" data-en="The coastal path">Le sentier du littoral</b><span data-fr="Balade entre les criques" data-en="A walk between the coves">Balade entre les criques</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Cap%20Taillat" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+        <li><b data-fr="Le village de Ramatuelle" data-en="Ramatuelle village">Le village de Ramatuelle</b><span data-fr="Ruelles et vue sur la mer" data-en="Narrow streets and sea views">Ruelles et vue sur la mer</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Ramatuelle%20village" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+        <li><b data-fr="La citadelle de Saint-Tropez" data-en="Saint-Tropez citadel">La citadelle de Saint-Tropez</b><span data-fr="Le port et la vue sur le golfe" data-en="The harbour and the view over the bay">Le port et la vue sur le golfe</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Citadelle%20de%20Saint-Tropez" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+      </ul></div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span data-fr="Courses et marché" data-en="Shops &amp; market">Courses et marché</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div><ul class="adresses">
+        <li><b data-fr="Marché de la place des Lices" data-en="Place des Lices market">Marché de la place des Lices</b><span data-fr="Saint-Tropez, mardi et samedi matin" data-en="Saint-Tropez, Tuesday and Saturday mornings">Saint-Tropez, mardi et samedi matin</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Place%20des%20Lices%20Saint-Tropez" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+        <li><b data-fr="Supermarché le plus proche" data-en="Nearest supermarket">Supermarché le plus proche</b><span data-fr="Ouvert tous les jours en saison" data-en="Open daily in season">Ouvert tous les jours en saison</span><a href="https://www.google.com/maps/search/?api=1&amp;query=supermarch%C3%A9%20Ramatuelle" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+      </ul></div></details>
+    </div>
+  </section>
+
   <section id="depart" class="apparait">
     <div class="tete-section"><div class="surtitre" data-fr="Déjà la fin" data-en="Time to go">Déjà la fin</div><h2 data-fr="Avant de <em>partir</em>" data-en="Before you <em>leave</em>">Avant de <em>partir</em></h2><p id="compte">0 sur 5 fait</p></div>
     <div class="carte">
@@ -346,66 +353,48 @@
   </footer>
 </div>
 
-<div class="album" id="album" role="dialog" aria-modal="true" aria-label="Photos de la villa">
-  <div class="album-haut"><b data-fr="La villa en photos" data-en="The villa in pictures">La villa en photos</b>
-    <button class="rond" type="button" id="fermer-album" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <p class="album-note" data-fr="Démo : photos d'illustration. Votre livret montre votre logement, avec vos propres photos." data-en="Demo: sample photos. Your guide shows your own place, with your own pictures.">Démo : photos d'illustration. Votre livret montre votre logement, avec vos propres photos.</p>
-  <div class="album-liste" id="album-liste"></div>
-</div>
-
-<div class="visionneuse" id="visionneuse" role="dialog" aria-modal="true" aria-label="Visite virtuelle">
-  <div class="vis-haut">
-    <div><div class="petit-titre">Villa Horizon · 360°</div><b id="nom-piece"></b></div>
-    <button class="rond" type="button" id="fermer-visite" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<div class="galerie" id="galerie" role="dialog" aria-modal="true" aria-label="Photos">
+  <div class="gal-haut"><span class="compte" id="gal-compte"></span><b id="gal-nom"></b>
+    <button class="rond" type="button" id="fermer-galerie" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="gal-piste" id="gal-piste"></div>
+  <div class="gal-fleches">
+    <button class="rond" type="button" id="gal-prec" aria-label="Photo précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="rond" type="button" id="gal-suiv" aria-label="Photo suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button>
   </div>
-  <div id="pano"></div>
-  <div class="vis-fleches">
-    <button class="rond" type="button" id="prec" aria-label="Lieu précédent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <button class="rond" type="button" id="suiv" aria-label="Lieu suivant"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button>
-  </div>
-  <div class="astuce" id="astuce"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 13V5a2 2 0 0 1 4 0v6M12 11V4a2 2 0 0 1 4 0v7M16 11V7a2 2 0 0 1 4 0v7a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-2.5-4a2 2 0 0 1 3.4-2L8 13"/></svg><span data-fr="Faites glisser pour regarder autour" data-en="Drag to look around">Faites glisser pour regarder autour</span></div>
-  <div class="erreur-pano" id="erreur-pano"><p data-fr="La visite n'a pas pu se charger. Vérifiez votre connexion et réessayez." data-en="The tour could not load. Check your connection and try again.">La visite n'a pas pu se charger. Vérifiez votre connexion et réessayez.</p></div>
-  <div class="vis-bas"><div class="vignettes" id="vignettes"></div></div>
+  <p class="gal-bas" data-fr="Faites glisser pour passer d'une photo à l'autre." data-en="Swipe to move from one photo to the next.">Faites glisser pour passer d'une photo à l'autre.</p>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
 
 <nav class="onglets" aria-label="Rubriques">
   <div>
-    <a href="#visite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 4 0 1 0 18 0a9 4 0 1 0-18 0"/><path d="M12 3a4 9 0 1 0 0 18a4 9 0 1 0 0-18"/></svg><span data-fr="Visite" data-en="Tour">Visite</span></a>
     <a href="#arrivee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg><span data-fr="Arrivée" data-en="Arrival">Arrivée</span></a>
     <a href="#maison"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-fr="Villa" data-en="Villa">Villa</span></a>
+    <a href="#coins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-fr="Bons plans" data-en="Spots">Bons plans</span></a>
     <a href="#depart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4L19 6"/></svg><span data-fr="Départ" data-en="Leaving">Départ</span></a>
     <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-fr="Aide" data-en="Help">Aide</span></a>
   </div>
 </nav>
 
-<script src="../lib/pannellum.js"></script>
 <script>
-  // Photos 360° : pour un vrai client, ce sont les siennes. Démo : photos CC0 de Poly Haven (polyhaven.com), réduites à 4096 px pour les téléphones.
-  const PIECES = [
-    { id:'salon',    fr:'Le salon panoramique', en:'Panoramic lounge',  zone:['Intérieur','Inside'],  yaw:-10,  src:'salon' },
-    { id:'sejour',   fr:'Séjour & salle à manger', en:'Living & dining', zone:['Intérieur','Inside'], yaw:-90,  src:'sejour' },
-    { id:'suite',    fr:'La suite parentale',   en:'Master suite',      zone:['Intérieur','Inside'],  yaw:85,   src:'suite' },
-    { id:'bain',     fr:'Salle de bain',        en:'Bathroom',          zone:['Intérieur','Inside'],  yaw:-145, src:'bain' },
-    { id:'terrasse', fr:'La terrasse vue mer',  en:'Ocean-view deck',   zone:['Extérieur','Outside'], yaw:-25,  src:'terrasse' },
-    { id:'piscine',  fr:'La piscine',           en:'The pool',          zone:['Extérieur','Outside'], yaw:10,   src:'piscine' },
-    { id:'jardin',   fr:'Le jardin',            en:'The garden',        zone:['Extérieur','Outside'], yaw:40,   src:'jardin' }
+  // Photos du logement : pour un vrai client, ce sont les siennes. Démo : photos de Marvin Meyer (Unsplash).
+  const PHOTOS = [
+    { src:'piscine', fr:'La piscine', en:'The pool' },
+    { src:'cuisine', fr:'La cuisine ouverte', en:'The open kitchen' },
+    { src:'salon',   fr:'Le salon', en:'The living room' },
+    { src:'chambre', fr:'La chambre', en:'The bedroom' },
+    { src:'repas',   fr:'Le coin bureau', en:'The desk corner' },
+    { src:'soiree',  fr:"Le soir, au bord de l'eau", en:'Evenings by the pool' }
   ];
-  PIECES.forEach(p => { p.img = 'villa/360/' + p.src + '.jpg'; p.vignette = 'villa/img/' + p.src + '.jpg'; });
-  // Pour un test local : ?pano=<url> remplace toutes les photos.
-  const test = new URLSearchParams(location.search).get('pano');
-  if (test) PIECES.forEach(p => p.img = test);
+  PHOTOS.forEach(p => p.img = 'villa/photos/' + p.src + '.jpg');
 
-  let langue = 'fr', viewer = null, pieceActive = PIECES[0].id;
+  let langue = 'fr', photo = 0;
   const $ = (s) => document.querySelector(s);
   const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('vu'); setTimeout(() => el.classList.remove('vu'), 1800); };
   // Traductions ES / DE / IT, rangées par texte français (le français et l'anglais sont dans la page).
   const TRAD = {
-    'Démo · villa fictive': ['Demo · villa ficticia','Demo · fiktive Villa','Demo · villa fittizia'],
     "Livret d'accueil": ['Guía de bienvenida','Gästemappe','Guida di benvenuto'],
     "Bienvenue chez vous pour quelques jours. Tout ce qu'il faut savoir est ici.": ['Bienvenidos a su casa por unos días. Todo lo que necesita saber está aquí.','Willkommen in Ihrem Zuhause auf Zeit. Alles, was Sie wissen müssen, steht hier.','Benvenuti a casa vostra per qualche giorno. Tutto ciò che serve sapere è qui.'],
-    'Visiter': ['Visitar','Rundgang','Visita'],
     'Mon arrivée': ['Mi llegada','Meine Ankunft','Il mio arrivo'],
     'Arrivée': ['Llegada','Ankunft','Arrivo'],
     '16 h': ['16:00','16 Uhr','16:00'],
@@ -414,10 +403,6 @@
     'Piscine': ['Piscina','Pool','Piscina'],
     'Copier': ['Copiar','Kopieren','Copia'],
     "Le plus simple : scannez le QR « Wi-Fi » de l'affiche à l'entrée. Votre téléphone se connecte d'un geste, sans taper le mot de passe.": ['Lo más fácil: escanee el QR « Wi-Fi » del cartel de la entrada. Su teléfono se conecta con un toque, sin escribir la contraseña.','Am einfachsten: Scannen Sie den « WLAN »-QR-Code auf der Karte am Eingang. Ihr Handy verbindet sich mit einem Tipp, ohne Passwort.','Il modo più semplice: scansionate il QR « Wi-Fi » del cartello all\'ingresso. Il telefono si connette con un tocco, senza digitare la password.'],
-    'Visite virtuelle': ['Visita virtual','Virtueller Rundgang','Visita virtuale'],
-    'Entrez, la villa <em>est à vous</em>': ['Pase, la villa <em>es suya</em>','Treten Sie ein, die Villa <em>gehört Ihnen</em>','Entrate, la villa <em>è vostra</em>'],
-    'Les photos de chaque pièce, et la visite en 360° comme si vous y étiez.': ['Las fotos de cada estancia y la visita en 360°, como si ya estuviera allí.','Fotos von jedem Raum und ein 360°-Rundgang, als wären Sie schon da.','Le foto di ogni stanza e la visita a 360°, come se foste già lì.'],
-    'Visiter la villa': ['Visitar la villa','Die Villa entdecken','Visita la villa'],
     'Le jour J': ['El gran día','Am Anreisetag','Il giorno dell\'arrivo'],
     'Votre <em>arrivée</em>': ['Su <em>llegada</em>','Ihre <em>Ankunft</em>','Il vostro <em>arrivo</em>'],
     'Le portail': ['La verja','Das Tor','Il cancello'],
@@ -463,102 +448,112 @@
     'Pharmacie de garde': ['Farmacia de guardia','Notdienst-Apotheke','Farmacia di turno'],
     "Bon séjour ! · Exemple de livret d'accueil, villa et hôtes fictifs.": ['¡Feliz estancia! · Ejemplo de guía de bienvenida, villa y anfitriones ficticios.','Schönen Aufenthalt! · Beispiel einer Gästemappe, Villa und Gastgeber sind fiktiv.','Buon soggiorno! · Esempio di guida di benvenuto, villa e host fittizi.'],
     "Démo · infos fictives": ['Demo · datos ficticios','Demo · Beispieldaten','Demo · dati fittizi'],
-    "Démo : photos d'illustration. Votre livret montre votre logement, avec vos propres photos.": ['Demo: fotos ilustrativas. Su guía muestra su alojamiento, con sus propias fotos.','Demo: Beispielfotos. Ihre Gästemappe zeigt Ihre Unterkunft, mit Ihren eigenen Fotos.','Demo: foto illustrative. La vostra guida mostra il vostro alloggio, con le vostre foto.'],
     'Vous louez un logement ?': ['¿Alquila un alojamiento?','Vermieten Sie eine Unterkunft?','Affittate un alloggio?'],
     "Ici, codes, numéros et adresse sont des exemples. On fait le même livret avec vos infos, en 5 langues, avec l'affiche QR à imprimer.": ['Aquí, códigos, números y dirección son ejemplos. Hacemos la misma guía con sus datos, en 5 idiomas, con el cartel QR para imprimir.','Codes, Nummern und Adresse sind hier Beispiele. Wir erstellen dieselbe Mappe mit Ihren Angaben, in 5 Sprachen, mit QR-Karte zum Ausdrucken.','Qui codici, numeri e indirizzo sono esempi. Realizziamo la stessa guida con i vostri dati, in 5 lingue, con il cartello QR da stampare.'],
     'Créer mon livret': ['Crear mi guía','Meine Mappe erstellen','Crea la mia guida'],
     'Propriétaire ? Créez votre affiche QR (Wi-Fi + livret)': ['¿Propietario? Cree su cartel QR (Wi-Fi + guía)','Vermieter? Erstellen Sie Ihre QR-Karte (WLAN + Mappe)','Proprietario? Create il vostro cartello QR (Wi-Fi + guida)'],
-    'La villa en photos': ['La villa en fotos','Die Villa in Bildern','La villa in foto'],
-    'Faites glisser pour regarder autour': ['Deslice para mirar alrededor','Wischen, um sich umzusehen','Trascinate per guardarvi intorno'],
-    "La visite n'a pas pu se charger. Vérifiez votre connexion et réessayez.": ['La visita no se ha podido cargar. Compruebe su conexión e inténtelo de nuevo.','Der Rundgang konnte nicht geladen werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.','Non è stato possibile caricare la visita. Controllate la connessione e riprovate.'],
-    'Visite': ['Visita','Rundgang','Visita'],
     'Villa': ['Villa','Villa','Villa'],
+    'Les photos': ['Las fotos','Die Fotos','Le foto'],
+    'La maison': ['La casa','Das Haus','La casa'],
+    'La villa <em>en photos</em>': ['La villa <em>en fotos</em>','Die Villa <em>in Bildern</em>','La villa <em>in foto</em>'],
+    "Faites glisser pour passer d'une photo à l'autre.": ['Deslice para pasar de una foto a otra.','Wischen Sie, um zum nächsten Foto zu wechseln.','Scorrete per passare da una foto all\'altra.'],
+    'La piscine': ['La piscina','Der Pool','La piscina'],
+    'La cuisine ouverte': ['La cocina abierta','Die offene Küche','La cucina a vista'],
+    'Le salon': ['El salón','Das Wohnzimmer','Il soggiorno'],
+    'La chambre': ['El dormitorio','Das Schlafzimmer','La camera'],
+    'Le coin bureau': ['El rincón de trabajo','Die Arbeitsecke','L\'angolo studio'],
+    "Le soir, au bord de l'eau": ['Al atardecer, junto al agua','Abends am Wasser','La sera, a bordo piscina'],
+    'Autour de la villa': ['Alrededor de la villa','Rund um die Villa','Intorno alla villa'],
+    'Nos <em>bons plans</em>': ['Nuestros <em>lugares favoritos</em>','Unsere <em>Lieblingsorte</em>','I nostri <em>posti preferiti</em>'],
+    "Touchez une rubrique pour l'ouvrir.": ['Toque una sección para abrirla.','Tippen Sie auf eine Rubrik, um sie zu öffnen.','Toccate una voce per aprirla.'],
+    'Restaurants': ['Restaurantes','Restaurants','Ristoranti'],
+    'Plages': ['Playas','Strände','Spiagge'],
+    'À faire': ['Qué hacer','Unternehmungen','Da fare'],
+    'Courses et marché': ['Compras y mercado','Einkaufen und Markt','Spesa e mercato'],
+    'Bons plans': ['Lugares','Tipps','Consigli'],
+    'Y aller': ['Ir','Hinfahren','Andare'],
+    "Ouvert presque toute l'année": ['Abierto casi todo el año','Fast das ganze Jahr geöffnet','Aperto quasi tutto l\'anno'],
+    'Les pieds dans le sable, à Pampelonne': ['Con los pies en la arena, en Pampelonne','Mit den Füßen im Sand, in Pampelonne','Con i piedi nella sabbia, a Pampelonne'],
+    'Pour une grande occasion': ['Para una ocasión especial','Für besondere Anlässe','Per un\'occasione speciale'],
+    'La grande plage de sable fin': ['La gran playa de arena fina','Der lange Sandstrand','La grande spiaggia di sabbia fine'],
+    'Une crique plus sauvage': ['Una cala más salvaje','Eine wildere Bucht','Una caletta più selvaggia'],
+    'Calme, idéale avec des enfants': ['Tranquila, ideal con niños','Ruhig, ideal mit Kindern','Tranquilla, ideale con i bambini'],
+    'Le sentier du littoral': ['El sendero del litoral','Der Küstenpfad','Il sentiero costiero'],
+    'Balade entre les criques': ['Paseo entre calas','Spaziergang zwischen den Buchten','Passeggiata tra le calette'],
+    'Le village de Ramatuelle': ['El pueblo de Ramatuelle','Das Dorf Ramatuelle','Il borgo di Ramatuelle'],
+    'Ruelles et vue sur la mer': ['Callejuelas y vistas al mar','Gassen und Meerblick','Vicoli e vista mare'],
+    'La citadelle de Saint-Tropez': ['La ciudadela de Saint-Tropez','Die Zitadelle von Saint-Tropez','La cittadella di Saint-Tropez'],
+    'Le port et la vue sur le golfe': ['El puerto y la vista del golfo','Der Hafen und der Blick auf den Golf','Il porto e la vista sul golfo'],
+    'Marché de la place des Lices': ['Mercado de la place des Lices','Markt auf der Place des Lices','Mercato di place des Lices'],
+    'Saint-Tropez, mardi et samedi matin': ['Saint-Tropez, martes y sábado por la mañana','Saint-Tropez, dienstag- und samstagvormittags','Saint-Tropez, martedì e sabato mattina'],
+    'Supermarché le plus proche': ['Supermercado más cercano','Nächster Supermarkt','Supermercato più vicino'],
+    'Ouvert tous les jours en saison': ['Abierto todos los días en temporada','In der Saison täglich geöffnet','Aperto tutti i giorni in stagione'],
     'Aide': ['Ayuda','Hilfe','Aiuto'],
     // pièces et zones
-    'Le salon panoramique': ['El salón panorámico','Panorama-Salon','Il salotto panoramico'],
-    'Séjour & salle à manger': ['Salón y comedor','Wohn- und Essbereich','Soggiorno e sala da pranzo'],
-    'La suite parentale': ['La suite principal','Die Master-Suite','La suite padronale'],
-    'Salle de bain': ['Baño','Badezimmer','Bagno'],
-    'La terrasse vue mer': ['La terraza con vistas al mar','Terrasse mit Meerblick','La terrazza vista mare'],
-    'La piscine': ['La piscina','Der Pool','La piscina'],
-    'Le jardin': ['El jardín','Der Garten','Il giardino'],
-    'Intérieur': ['Interior','Innen','Interno'],
-    'Extérieur': ['Exterior','Außen','Esterno']
   };
   const LANGUES = ['fr','en','es','de','it'];
   // Textes écrits par le script : [fr, en, es, de, it]
   const DYN = {
-    lieux: ['{n} lieux en photos et en 360°','{n} spaces in photos and 360°','{n} espacios en fotos y en 360°','{n} Bereiche in Fotos und 360°','{n} spazi in foto e a 360°'],
-    chargement: ['Chargement…','Loading…','Cargando…','Wird geladen…','Caricamento…'],
+    photos: ['{n} photos','{n} photos','{n} fotos','{n} Fotos','{n} foto'],
     copie: ['Mot de passe copié','Password copied','Contraseña copiada','Passwort kopiert','Password copiata'],
     fait: ['{a} sur {b} fait','{a} of {b} done','{a} de {b} hecho','{a} von {b} erledigt','{a} su {b} fatto'],
     fini: ['Tout est prêt, merci et bon retour !','All done, thank you and safe travels!','¡Todo listo, gracias y buen viaje!','Alles erledigt, danke und gute Heimreise!','Tutto pronto, grazie e buon rientro!'],
     horsLigne: ['Livret enregistré : il marche même sans internet.','Guide saved: it works even offline.','Guía guardada: funciona incluso sin internet.','Mappe gespeichert: funktioniert auch offline.','Guida salvata: funziona anche senza internet.'],
-    credits: ['Photos 360° de démonstration : {ph} (CC0). Photo de la villa : Unsplash. Visite : Pannellum (MIT).','360° demo photos: {ph} (CC0). Villa photo: Unsplash. Tour: Pannellum (MIT).','Fotos 360° de demostración: {ph} (CC0). Foto de la villa: Unsplash. Visita: Pannellum (MIT).','360°-Demofotos: {ph} (CC0). Villenfoto: Unsplash. Rundgang: Pannellum (MIT).','Foto 360° dimostrative: {ph} (CC0). Foto della villa: Unsplash. Visita: Pannellum (MIT).']
+    credits: ['Photos de démonstration : Marvin Meyer (Unsplash).','Demo photos: Marvin Meyer (Unsplash).','Fotos de demostración: Marvin Meyer (Unsplash).','Demo-Fotos: Marvin Meyer (Unsplash).','Foto dimostrative: Marvin Meyer (Unsplash).']
   };
   const tr = (fr, en) => langue === 'fr' ? fr : langue === 'en' ? (en ?? fr) : ((TRAD[fr] || [])[LANGUES.indexOf(langue) - 2] ?? en ?? fr);
   const T = (cle, vars = {}) => DYN[cle][LANGUES.indexOf(langue)].replace(/\{(\w+)\}/g, (_, k) => vars[k]);
-  const nomPiece = (p) => tr(p.fr, p.en);
-  const zone = (p) => tr(p.zone[0], p.zone[1]);
+  const nomPhoto = (p) => tr(p.fr, p.en);
 
-  function dessinerPieces() {
-    $('#album-liste').innerHTML = PIECES.map(p => `<button type="button" data-piece="${p.id}"><img src="${p.vignette}" alt="" loading="lazy"><span class="nom"><small>${zone(p)}</small>${nomPiece(p)}</span><span class="chip360">360°</span></button>`).join('');
-    $('#vignettes').innerHTML = PIECES.map(p => `<button type="button" data-piece="${p.id}" aria-pressed="${p.id === pieceActive}"><img src="${p.vignette}" alt=""><span>${nomPiece(p)}</span></button>`).join('');
-    $('#nb-lieux').textContent = T('lieux', { n:PIECES.length });
+  // Diaporama : tourne tout seul, un appui ouvre la galerie
+  const diapoImgs = $('#diapo-images'), points = $('#diapo-points');
+  diapoImgs.innerHTML = PHOTOS.map((p, k) => `<img src="${p.img}" alt="" ${k ? 'loading="lazy"' : ''}${k ? '' : ' class="actif"'}>`).join('');
+  points.innerHTML = PHOTOS.map((p, k) => `<i${k ? '' : ' class="actif"'}></i>`).join('');
+  function montrer(k) {
+    photo = (k + PHOTOS.length) % PHOTOS.length;
+    [...diapoImgs.children].forEach((im, n) => im.classList.toggle('actif', n === photo));
+    [...points.children].forEach((pt, n) => pt.classList.toggle('actif', n === photo));
+    $('#diapo-nom').textContent = nomPhoto(PHOTOS[photo]);
   }
-  dessinerPieces();
-  function credits() {
-    $('#credits').innerHTML = T('credits', { ph:'<a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven</a>' });
-  }
-  credits();
+  let minuteur = null, diapoVisible = false;
+  const lancer = () => { clearInterval(minuteur); if (diapoVisible && !$('#galerie').classList.contains('ouverte')) minuteur = setInterval(() => montrer(photo + 1), 3500); };
+  new IntersectionObserver(es => { diapoVisible = es[0].isIntersecting; lancer(); }).observe($('#diapo'));
 
-  function ouvrirVisite(id) {
-    $('#visionneuse').classList.add('ouverte'); document.body.style.overflow = 'hidden';
-    $('#erreur-pano').style.display = 'none';
-    $('#astuce').classList.remove('cache');
-    setTimeout(() => $('#astuce').classList.add('cache'), 3500);
-    if (!viewer) {
-      const scenes = {};
-      PIECES.forEach(p => scenes[p.id] = { type:'equirectangular', panorama:p.img, yaw:p.yaw, pitch:-4, hfov:100 });
-      viewer = pannellum.viewer('pano', {
-        default:{ firstScene:id || PIECES[0].id, sceneFadeDuration:800, autoLoad:true, autoRotate:-2.5, autoRotateInactivityDelay:4000, compass:false, showControls:false, keyboardZoom:true, mouseZoom:true, minHfov:55, maxHfov:115 },
-        scenes, strings:{ loadingLabel: T('chargement') }
-      });
-      viewer.on('scenechange', s => { pieceActive = s; majVisite(); });
-      viewer.on('error', () => { $('#erreur-pano').style.display = 'grid'; });
-      pieceActive = id || PIECES[0].id;
-    } else if (id && id !== viewer.getScene()) {
-      allerA(id);
-    }
-    majVisite();
+  // Galerie plein écran : on fait défiler soi-même
+  const piste = $('#gal-piste');
+  piste.innerHTML = PHOTOS.map(p => `<figure><img src="${p.img}" alt="" loading="lazy"></figure>`).join('');
+  const indexGalerie = () => Math.round(piste.scrollLeft / piste.clientWidth);
+  function majGalerie() {
+    const k = Math.min(Math.max(indexGalerie(), 0), PHOTOS.length - 1);
+    $('#gal-compte').textContent = (k + 1) + ' / ' + PHOTOS.length;
+    $('#gal-nom').textContent = nomPhoto(PHOTOS[k]);
   }
-  function allerA(id) { if (!viewer) return; viewer.loadScene(id); pieceActive = id; majVisite(); }
-  function decaler(n) { const i = PIECES.findIndex(p => p.id === pieceActive); allerA(PIECES[(i + n + PIECES.length) % PIECES.length].id); }
-  function majVisite() {
-    const p = PIECES.find(x => x.id === pieceActive);
-    $('#nom-piece').textContent = nomPiece(p);
-    document.querySelectorAll('#vignettes button').forEach(b => {
-      const actif = b.dataset.piece === pieceActive;
-      b.setAttribute('aria-pressed', actif);
-      if (actif) b.scrollIntoView({ inline:'center', block:'nearest', behavior:'smooth' });
-    });
+  piste.addEventListener('scroll', majGalerie, { passive:true });
+  const allerPhoto = (k, doux = true) => piste.scrollTo({ left:k * piste.clientWidth, behavior:doux ? 'smooth' : 'auto' });
+  function ouvrirGalerie() {
+    $('#galerie').classList.add('ouverte'); document.body.style.overflow = 'hidden'; clearInterval(minuteur);
+    allerPhoto(photo, false); majGalerie();
   }
-  function fermerVisite() { $('#visionneuse').classList.remove('ouverte'); if (!$('#album').classList.contains('ouvert')) document.body.style.overflow = ''; }
-
-  document.querySelectorAll('[data-ouvrir-visite]').forEach(el => {
-    el.addEventListener('click', () => ouvrirVisite());
-    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ouvrirVisite(); } });
+  function fermerGalerie() {
+    montrer(indexGalerie()); $('#galerie').classList.remove('ouverte'); document.body.style.overflow = ''; lancer();
+  }
+  document.querySelectorAll('[data-ouvrir-galerie]').forEach(el => el.addEventListener('click', ouvrirGalerie));
+  $('#fermer-galerie').addEventListener('click', fermerGalerie);
+  $('#gal-prec').addEventListener('click', () => allerPhoto(Math.max(indexGalerie() - 1, 0)));
+  $('#gal-suiv').addEventListener('click', () => allerPhoto(Math.min(indexGalerie() + 1, PHOTOS.length - 1)));
+  document.addEventListener('keydown', e => {
+    if (!$('#galerie').classList.contains('ouverte')) return;
+    if (e.key === 'Escape') fermerGalerie();
+    if (e.key === 'ArrowRight') $('#gal-suiv').click();
+    if (e.key === 'ArrowLeft') $('#gal-prec').click();
   });
-  const ouvrirAlbum = () => { $('#album').classList.add('ouvert'); document.body.style.overflow = 'hidden'; };
-  const fermerAlbum = () => { $('#album').classList.remove('ouvert'); document.body.style.overflow = ''; };
-  document.querySelectorAll('[data-ouvrir-album]').forEach(el => el.addEventListener('click', ouvrirAlbum));
-  $('#fermer-album').addEventListener('click', fermerAlbum);
-  $('#album-liste').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ouvrirVisite(b.dataset.piece); });
-  $('#vignettes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) allerA(b.dataset.piece); });
-  $('#prec').addEventListener('click', () => decaler(-1));
-  $('#suiv').addEventListener('click', () => decaler(1));
-  $('#fermer-visite').addEventListener('click', fermerVisite);
-  document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('#visionneuse').classList.contains('ouverte')) fermerVisite(); else fermerAlbum(); });
+  function textesPhotos() {
+    $('#diapo-nom').textContent = nomPhoto(PHOTOS[photo]);
+    $('#nb-photos').textContent = T('photos', { n:PHOTOS.length });
+    $('#credits').textContent = T('credits');
+    if ($('#galerie').classList.contains('ouverte')) majGalerie();
+  }
+  textesPhotos();
 
   // Wi-Fi
   $('#copier').addEventListener('click', async () => {
@@ -586,7 +581,7 @@
     langue = l; document.documentElement.lang = l;
     document.querySelectorAll('[data-fr]').forEach(el => { el.innerHTML = tr(el.getAttribute('data-fr'), el.getAttribute('data-en')); });
     document.querySelectorAll('.choix-langue').forEach(sl => sl.value = l);
-    dessinerPieces(); credits(); if (viewer) majVisite(); majCompte();
+    textesPhotos(); majCompte();
     try { localStorage.setItem('livret-langue', l); } catch (e) {}
   }
   document.querySelectorAll('.choix-langue').forEach(sl => sl.addEventListener('change', () => changerLangue(sl.value)));

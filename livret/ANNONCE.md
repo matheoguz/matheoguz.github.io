@@ -1,6 +1,6 @@
 # Annonce ComeUp / Fiverr : livret d'accueil, à copier-coller
 
-Version du 20/12/2026. Les prix viennent de `livret/OFFRE.md` et **sont à valider par Matheo** avant de publier. Messages et publication : toujours par Matheo.
+Version du 21/12/2026. **Prix à définir avec Matheo** avant de publier (voir `livret/OFFRE.md`). Messages et publication : toujours par Matheo.
 
 Liens à mettre dans l'annonce (une fois la branche publiée sur `main`) :
 - la démo : **https://matheoguz.github.io/livret/demo/**
@@ -32,7 +32,7 @@ livret d'accueil, airbnb, gîte, location saisonnière, QR code, welcome book, g
 > ✅ **5 langues** : français, anglais, espagnol, allemand, italien (formules Confort et Premium)
 > ✅ **Marche même sans internet** une fois ouvert
 > ✅ **Affiche A5 prête à imprimer** avec les 2 QR (Wi-Fi + livret)
-> ✅ Visite 360° de votre logement (formule Premium)
+> ✅ **Les photos de votre logement** qui défilent, et vos **bons plans** (restaurants, plages, activités) dans un menu qui s'ouvre au toucher
 > ✅ **Pas d'abonnement** : vous payez une seule fois
 >
 > 👉 Voir la démo sur votre téléphone : https://matheoguz.github.io/livret/demo/
@@ -44,15 +44,15 @@ livret d'accueil, airbnb, gîte, location saisonnière, QR code, welcome book, g
 ## Les 3 formules
 | | Essentiel | Confort | Premium |
 |---|---|---|---|
-| Prix | 39 € | 79 € | 149 € |
-| Contenu | Livret FR + EN + affiche QR | Livret en 5 langues + album photos + affiche QR | Tout le Confort + visite 360° |
-| Délai | 2 jours | 3 jours | 5 jours |
+| Prix | à définir | à définir | à définir |
+| Contenu | Livret FR + EN + affiche QR | Livret en 5 langues + photos qui défilent + bons plans + affiche QR | Tout le Confort + retouches 30 jours |
+| Délai | 2 jours | 3 jours | 3 jours |
 | Retouches | 1 série | 2 séries | Illimitées 30 jours |
 
 Textes courts par formule :
 - **Essentiel** : > Votre livret en français et en anglais, avec l'affiche QR Wi-Fi + livret à imprimer.
-- **Confort** : > Le livret en 5 langues, avec l'album photos du logement. Le plus choisi pour les locations touristiques.
-- **Premium** : > Tout le Confort + la visite 360° de votre logement (avec vos photos 360°). Retouches illimitées 30 jours.
+- **Confort** : > Le livret en 5 langues, avec les photos de votre logement et vos bons plans. Le plus choisi pour les locations touristiques.
+- **Premium** : > Tout le Confort + retouches illimitées pendant 30 jours (nouveau code, nouveau Wi-Fi, bons plans de saison).
 
 ## FAQ
 **Je dois installer une appli ?** Non. Vos voyageurs scannent le QR avec l'appareil photo de leur téléphone.
@@ -61,7 +61,7 @@ Textes courts par formule :
 
 **Il y a un abonnement ?** Non, vous payez une seule fois.
 
-**Vous avez besoin de quoi ?** Le formulaire rempli (ou vos infos par message) et vos photos. Pour la visite 360°, des photos 360° (caméra 360 ou appli de votre téléphone).
+**Vous avez besoin de quoi ?** Le formulaire rempli (ou vos infos par message) et vos photos (dont une belle photo de la façade ou de la vue, mise en fond du livret).
 
 **Mes codes sont visibles par tout le monde ?** Le livret s'ouvre avec le lien ou le QR. Le code d'entrée est caché derrière un bouton. Si vous préférez, on ne le met pas et vous l'envoyez par message.
 
@@ -69,6 +69,6 @@ Textes courts par formule :
 > Merci ! J'ai bien reçu votre brief. Je vous envoie un aperçu de votre livret sous [délai]. Pensez à m'envoyer vos photos ici si ce n'est pas déjà fait.
 
 ## À confirmer par Matheo avant de publier
-- Les prix (proposition dans `livret/OFFRE.md`).
+- Les prix (à définir).
 - Où on héberge les livrets des clients (voir `livret/OFFRE.md`, point 2).
 - Publier la branche sur `main` pour que les liens `matheoguz.github.io/livret/...` marchent.

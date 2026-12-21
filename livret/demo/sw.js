@@ -1,9 +1,8 @@
 // Livret d'accueil : garde la page sur le téléphone pour qu'elle marche sans internet.
-const VERSION = 'livret-v2';
+const VERSION = 'livret-v3';
 const ESSENTIEL = [
   './', 'index.html', 'affiche.html',
-  '../lib/pannellum.js', '../lib/pannellum.css',
-  'villa/img/villa.jpg'
+  'villa/photos/fond.jpg'
 ];
 
 self.addEventListener('install', e => {
@@ -26,7 +25,7 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match(req).then(r => r || caches.match('index.html'))));
     return;
   }
-  // Le reste (photos, polices, visite) : la copie gardée tout de suite, mise à jour en arrière-plan.
+  // Le reste (photos, polices) : la copie gardée tout de suite, mise à jour en arrière-plan.
   e.respondWith(caches.open(VERSION).then(c => c.match(req).then(gardee => {
     const reseau = fetch(req).then(r => {
       if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone());
