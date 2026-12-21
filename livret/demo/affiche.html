@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affiche QR · Villa Horizon (démo)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--fond:#ece7de;--papier:#fffdf9;--encre:#1d1a16;--doux:#6d665c;--trait:#e7e0d5;--accent:#3d5c48;--chaud:#b8743c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--fond);color:var(--encre);-webkit-font-smoothing:antialiased}
+  .atelier{display:grid;grid-template-columns:340px 1fr;gap:32px;max-width:1100px;margin:0 auto;padding:32px 20px 60px;align-items:start}
+  @media (max-width:860px){.atelier{grid-template-columns:1fr}}
+
+  .reglages{background:var(--papier);border:1px solid var(--trait);border-radius:18px;padding:22px;position:sticky;top:20px}
+  .reglages h1{font-family:Fraunces,Georgia,serif;font-size:1.4rem;margin-bottom:4px}
+  .reglages>p{color:var(--doux);font-size:.9rem;margin-bottom:18px;line-height:1.5}
+  label{display:block;font-size:.78rem;font-weight:600;color:var(--doux);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--trait);border-radius:10px;font:500 .95rem Inter,sans-serif;background:#fff;color:var(--encre)}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .bouton{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:20px;border:0;border-radius:12px;padding:13px 16px;font:600 .95rem Inter,sans-serif;cursor:pointer;background:var(--accent);color:#fff;text-decoration:none}
+  .bouton.clair{background:#e3ebe4;color:var(--accent);margin-top:10px}
+  .note{margin-top:16px;font-size:.8rem;color:var(--doux);line-height:1.5;background:#f6f2ea;border-radius:10px;padding:12px}
+
+  /* l'affiche, format A5 */
+  .feuille{width:148mm;height:210mm;background:var(--papier);margin:0 auto;box-shadow:0 2px 6px rgba(0,0,0,.06),0 20px 50px rgba(0,0,0,.12);display:flex;flex-direction:column;padding:16mm 14mm 12mm;position:relative;overflow:hidden}
+  .feuille::before{content:"";position:absolute;inset:6mm;border:1px solid var(--trait);border-radius:4mm;pointer-events:none}
+  .en-tete{text-align:center}
+  .en-tete .sur{font-size:9pt;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--chaud)}
+  .en-tete h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:25pt;line-height:1.1;margin:3mm 0 2mm;letter-spacing:-.01em}
+  .en-tete p{font-size:10pt;color:var(--doux)}
+  .codes{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7mm;margin-top:6mm}
+  .code{display:flex;align-items:center;gap:6mm}
+  .code .qr{width:44mm;height:44mm;flex:none;background:#fff;border:1px solid var(--trait);border-radius:3mm;padding:2mm}
+  .code .qr svg{width:100%;height:100%;display:block}
+  .code .num{display:inline-grid;place-items:center;width:7mm;height:7mm;border-radius:50%;background:var(--accent);color:#fff;font-size:9pt;font-weight:700;margin-bottom:2mm}
+  .code h3{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:15pt;line-height:1.15}
+  .code p{font-size:9.5pt;color:var(--doux);margin-top:1.5mm;line-height:1.45}
+  .code .clair{margin-top:2.5mm;font-size:9pt;line-height:1.55}
+  .code .clair b{font-family:ui-monospace,Menlo,monospace;font-size:9.5pt;color:var(--encre)}
+  .separateur{height:1px;background:var(--trait);margin:0 4mm}
+  .pied{text-align:center;font-size:8.5pt;color:var(--doux);margin-top:6mm}
+  .pied b{color:var(--encre);font-weight:600}
+
+  @media print{
+    @page{size:A5;margin:0}
+    body{background:#fff}
+    .reglages{display:none}
+    .atelier{display:block;padding:0;max-width:none}
+    .feuille{box-shadow:none;margin:0}
+  }
+</style>
+</head>
+<body>
+<div class="atelier">
+  <aside class="reglages">
+    <h1>Votre affiche QR</h1>
+    <p>À poser à l'entrée du logement. Le voyageur scanne avec l'appareil photo de son téléphone : un QR le connecte au Wi-Fi, l'autre ouvre le livret.</p>
+
+    <label for="f-nom">Nom du logement</label>
+    <input id="f-nom" value="Villa Horizon">
+    <label for="f-ssid">Nom du Wi-Fi</label>
+    <input id="f-ssid" value="Horizon-Guest" autocomplete="off">
+    <label for="f-mdp">Mot de passe du Wi-Fi</label>
+    <input id="f-mdp" value="horizon2026" autocomplete="off">
+    <label for="f-secu">Sécurité</label>
+    <select id="f-secu"><option value="WPA" selected>WPA / WPA2 / WPA3 (le plus courant)</option><option value="WEP">WEP (ancien)</option><option value="nopass">Sans mot de passe</option></select>
+    <label for="f-url">Lien du livret</label>
+    <input id="f-url">
+    <label for="f-langue">Langue de l'affiche</label>
+    <select id="f-langue"><option value="fr">Français</option><option value="en">English</option><option value="frEn">Français + English</option></select>
+
+    <button class="bouton" type="button" onclick="print()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg>
+      Imprimer (A5)
+    </button>
+    <a class="bouton clair" href="./">Voir le livret</a>
+    <p class="note">Rien n'est envoyé sur internet : l'affiche est créée dans votre navigateur. Astuce : imprimez sur papier épais, ou glissez l'affiche dans un cadre ou un porte-menu.</p>
+  </aside>
+
+  <main>
+    <div class="feuille" id="feuille">
+      <div class="en-tete">
+        <div class="sur" id="t-sur"></div>
+        <h2 id="t-nom"></h2>
+        <p id="t-intro"></p>
+      </div>
+      <div class="codes">
+        <div class="code">
+          <div class="qr" id="qr-wifi"></div>
+          <div><span class="num">1</span><h3 id="t-wifi-titre"></h3><p id="t-wifi-texte"></p><p class="clair" id="t-wifi-clair"></p></div>
+        </div>
+        <div class="separateur"></div>
+        <div class="code">
+          <div class="qr" id="qr-livret"></div>
+          <div><span class="num">2</span><h3 id="t-livret-titre"></h3><p id="t-livret-texte"></p></div>
+        </div>
+      </div>
+      <div class="pied" id="t-pied"></div>
+    </div>
+  </main>
+</div>
+
+<script src="../lib/qrcode.js"></script>
+<script>
+  const T = {
+    fr: { sur:'Bienvenue', intro:'Deux scans et vous êtes chez vous.',
+          wifiT:'Connectez-vous au Wi-Fi', wifiP:'Ouvrez l\'appareil photo, visez le code et touchez « Rejoindre ». Pas besoin de taper le mot de passe.',
+          reseau:'Réseau', mdp:'Mot de passe', libre:'Réseau ouvert, sans mot de passe',
+          livT:'Ouvrez votre livret d\'accueil', livP:'Arrivée, Wi-Fi, mode d\'emploi, bons plans, règles et contacts.',
+          pied:'Bon séjour ! <b>Vos hôtes</b>' },
+    en: { sur:'Welcome', intro:'Two scans and you\'re home.',
+          wifiT:'Join the Wi-Fi', wifiP:'Open your camera, point it at the code and tap « Join ». No need to type the password.',
+          reseau:'Network', mdp:'Password', libre:'Open network, no password',
+          livT:'Open your guest guide', livP:'Arrival, Wi-Fi, house manual, local tips, rules and contacts.',
+          pied:'Enjoy your stay! <b>Your hosts</b>' }
+  };
+  const $ = (id) => document.getElementById(id);
+  $('f-url').value = new URL('./', location.href).href;
+  // Pré-remplissage depuis le formulaire propriétaire (?nom=&ssid=&mdp=&secu=&url=&langue=)
+  const P = new URLSearchParams(location.search);
+  [['nom','f-nom'],['ssid','f-ssid'],['mdp','f-mdp'],['secu','f-secu'],['url','f-url'],['langue','f-langue']].forEach(([k,id]) => { if (P.has(k)) $(id).value = P.get(k); });
+
+  // Texte du QR Wi-Fi (format reconnu par l'appareil photo d'iPhone et d'Android)
+  const echapper = (s) => s.replace(/([\\;,:"])/g, '\\$1');
+  function texteWifi(ssid, mdp, secu) {
+    return secu === 'nopass' ? `WIFI:T:nopass;S:${echapper(ssid)};;` : `WIFI:T:${secu};S:${echapper(ssid)};P:${echapper(mdp)};;`;
+  }
+  function qrSvg(texte) {
+    if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    const q = qrcode(0, 'M'); q.addData(texte); q.make();
+    return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  }
+  const esc = (s) => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function dessiner() {
+    const nom = $('f-nom').value.trim() || 'Votre logement';
+    const ssid = $('f-ssid').value, mdp = $('f-mdp').value, secu = $('f-secu').value, url = $('f-url').value.trim();
+    const l = $('f-langue').value, a = T[l === 'en' ? 'en' : 'fr'], b = l === 'frEn' ? T.en : null;
+    const deux = (x, y) => b ? `${x}<br><span style="opacity:.75">${y}</span>` : x;
+    $('t-sur').innerHTML = b ? 'Bienvenue · Welcome' : a.sur;
+    $('t-nom').textContent = nom;
+    $('t-intro').innerHTML = deux(a.intro, b && b.intro);
+    $('t-wifi-titre').innerHTML = deux(a.wifiT, b && b.wifiT);
+    $('t-wifi-texte').innerHTML = b ? a.wifiP : a.wifiP;
+    $('t-wifi-clair').innerHTML = secu === 'nopass' ? a.libre :
+      `${a.reseau}${b ? ' / ' + b.reseau : ''} : <b>${esc(ssid)}</b><br>${a.mdp}${b ? ' / ' + b.mdp : ''} : <b>${esc(mdp)}</b>`;
+    $('t-livret-titre').innerHTML = deux(a.livT, b && b.livT);
+    $('t-livret-texte').innerHTML = a.livP;
+    $('t-pied').innerHTML = deux(a.pied, b && b.pied);
+    $('qr-wifi').innerHTML = ssid ? qrSvg(texteWifi(ssid, mdp, secu)) : '';
+    $('qr-livret').innerHTML = url ? qrSvg(url) : '';
+    $('f-mdp').disabled = secu === 'nopass';
+  }
+  document.querySelectorAll('.reglages input, .reglages select').forEach(el => el.addEventListener('input', dessiner));
+  dessiner();
+</script>
+</body>
+</html>
