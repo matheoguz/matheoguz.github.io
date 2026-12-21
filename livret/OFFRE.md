@@ -44,5 +44,5 @@ Options : logement en plus (même propriétaire) −30 % ; mise à jour après l
 
 ## À décider par Matheo
 1. ~~Les prix~~ : validés le 21/12 (29 / 59 / 99 €).
-2. **Où on héberge les livrets des clients.** Le dépôt `matheoguz.github.io` est public : on ne doit pas y mettre le téléphone de l'hôte ni ses codes. Pistes : un dépôt privé + Netlify ou Cloudflare Pages (gratuits), ou chez le client s'il a déjà un site.
+2. ~~Où on héberge les livrets des clients~~ : décidé le 21/12. Dépôt **privé** `livrets-clients`, publié sur **Cloudflare Pages** (gratuit), un dossier au nom difficile à deviner par client, rien d'indexé par Google, **jamais de code de porte dans un livret** (envoyé par message par l'hôte).
 3. Les bons plans dans l'Essentiel aussi, ou seulement à partir du Confort ?

@@ -65,11 +65,10 @@ Options : 2e logement du même propriétaire −30 % ; mise à jour après livra
 
 **Vous avez besoin de quoi ?** Le formulaire rempli (ou vos infos par message) et vos photos (dont une belle photo de la façade ou de la vue, mise en fond du livret).
 
-**Mes codes sont visibles par tout le monde ?** Le livret s'ouvre avec le lien ou le QR. Le code d'entrée est caché derrière un bouton. Si vous préférez, on ne le met pas et vous l'envoyez par message.
+**Mes codes sont visibles par tout le monde ?** Non : le code d'entrée n'est jamais dans le livret, vous l'envoyez par message comme d'habitude. Le livret s'ouvre seulement avec le lien ou le QR, et il n'apparaît pas sur Google.
 
 ## Message type quand un client colle son brief
 > Merci ! J'ai bien reçu votre brief. Je vous envoie un aperçu de votre livret sous [délai]. Pensez à m'envoyer vos photos ici si ce n'est pas déjà fait.
 
 ## À confirmer par Matheo avant de publier
-- Où on héberge les livrets des clients (voir `livret/OFFRE.md`, point 2).
 - Publier la branche sur `main` pour que les liens `matheoguz.github.io/livret/...` marchent.
