@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Affiche QR · Villa Horizon (démo)</title>
+<title>Affiche QR · Villa Horizon</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -66,7 +66,7 @@
     <label for="f-mdp">Mot de passe du Wi-Fi</label>
     <input id="f-mdp" value="horizon2026" autocomplete="off">
     <label for="f-secu">Sécurité</label>
-    <select id="f-secu"><option value="WPA" selected>WPA / WPA2 / WPA3 (le plus courant)</option><option value="WEP">WEP (ancien)</option><option value="nopass">Sans mot de passe</option></select>
+    <select id="f-secu" data-defaut="WPA"><option value="WPA">WPA / WPA2 / WPA3 (le plus courant)</option><option value="WEP">WEP (ancien)</option><option value="nopass">Sans mot de passe</option></select>
     <label for="f-url">Lien du livret</label>
     <input id="f-url">
     <label for="f-langue">Langue de l'affiche</label>
@@ -120,6 +120,7 @@
   const $ = (id) => document.getElementById(id);
   $('f-url').value = new URL('./', location.href).href;
   // Pré-remplissage depuis le formulaire propriétaire (?nom=&ssid=&mdp=&secu=&url=&langue=)
+  { const s = document.getElementById("f-secu"); s.value = s.dataset.defaut || "WPA"; }
   const P = new URLSearchParams(location.search);
   [['nom','f-nom'],['ssid','f-ssid'],['mdp','f-mdp'],['secu','f-secu'],['url','f-url'],['langue','f-langue']].forEach(([k,id]) => { if (P.has(k)) $(id).value = P.get(k); });
 

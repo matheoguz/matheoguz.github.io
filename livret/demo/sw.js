@@ -1,8 +1,8 @@
 // Livret d'accueil : garde la page sur le téléphone pour qu'elle marche sans internet.
-const VERSION = 'livret-v3';
+const VERSION = 'livret-abc9ea1a';
 const ESSENTIEL = [
   './', 'index.html', 'affiche.html',
-  'villa/photos/fond.jpg'
+  'photos/fond.jpg'
 ];
 
 self.addEventListener('install', e => {

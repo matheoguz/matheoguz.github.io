@@ -3,20 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Villa Horizon · Livret d'accueil (démo)</title>
+<title>Villa Horizon · Livret d'accueil</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#171512">
+<meta name="theme-color" content="#1b1915">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="villa/photos/fond.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Outfit:wght@400;500;600;700&family=Fraunces:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="photos/fond.jpg">
+<script>
+  // Démo : ?theme=mer (ou un autre) montre le livret dans un autre style.
+  (function(){ var t = new URLSearchParams(location.search).get('theme'); if (t && ["prestige","mer","montagne","campagne","ville"].indexOf(t) > -1) document.documentElement.setAttribute('data-theme', t); })();
+</script>
 <style>
   :root{
-    --fond:#f6f2eb; --carte:#fffdf9; --encre:#171512; --doux:#6f685e; --trait:#e6dfd3;
-    --or:#a88452; --or-clair:#f1e9dc; --nuit:#1b1915; --rayon:20px;
-    --ombre:0 1px 2px rgba(23,21,18,.04),0 12px 32px rgba(23,21,18,.07);
-    --serif:"Cormorant Garamond",Georgia,serif; --sans:Manrope,system-ui,sans-serif;
+    --fond:#f6f2eb; --carte:#fffdf9; --encre:#171512; --doux:#6f685e; --trait:#e6dfd3; --or:#a88452; --or-clair:#f1e9dc; --nuit:#1b1915; --sur-photo:#e3c995; --serif:"Cormorant Garamond",Georgia,serif; --sans:Manrope,system-ui,sans-serif; --poids:600; --poids-h1:500;
+    --rayon:20px; --ombre:0 1px 2px rgba(23,21,18,.04),0 12px 32px rgba(23,21,18,.07);
   }
+  html[data-theme="prestige"]{ --fond:#f6f2eb; --carte:#fffdf9; --encre:#171512; --doux:#6f685e; --trait:#e6dfd3; --or:#a88452; --or-clair:#f1e9dc; --nuit:#1b1915; --sur-photo:#e3c995; --serif:"Cormorant Garamond",Georgia,serif; --sans:Manrope,system-ui,sans-serif; --poids:600; --poids-h1:500; }
+  html[data-theme="mer"]{ --fond:#eef3f4; --carte:#fbfdfd; --encre:#0f2330; --doux:#587080; --trait:#d5e2e7; --or:#2d7b98; --or-clair:#deedf2; --nuit:#0b1c25; --sur-photo:#9fd6e8; --serif:"DM Serif Display",Georgia,serif; --sans:Outfit,system-ui,sans-serif; --poids:400; --poids-h1:400; }
+  html[data-theme="montagne"]{ --fond:#f0eee8; --carte:#fcfbf8; --encre:#1d221c; --doux:#646a5e; --trait:#dbd8cd; --or:#4e6b47; --or-clair:#e3eadc; --nuit:#141913; --sur-photo:#c8dbb4; --serif:Fraunces,Georgia,serif; --sans:"Work Sans",system-ui,sans-serif; --poids:600; --poids-h1:500; }
+  html[data-theme="campagne"]{ --fond:#f7f0e6; --carte:#fffcf6; --encre:#2a2018; --doux:#73665a; --trait:#e7dac8; --or:#b0603a; --or-clair:#f4e2d6; --nuit:#201812; --sur-photo:#f0c3a3; --serif:Lora,Georgia,serif; --sans:"Nunito Sans",system-ui,sans-serif; --poids:600; --poids-h1:500; }
+  html[data-theme="ville"]{ --fond:#f2f2f0; --carte:#ffffff; --encre:#121212; --doux:#64645f; --trait:#e1e1dd; --or:#c4472f; --or-clair:#f6e3de; --nuit:#121212; --sur-photo:#f2b4a6; --serif:"Instrument Serif",Georgia,serif; --sans:Inter,system-ui,sans-serif; --poids:400; --poids-h1:400; }
+
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:72px}
   body{font-family:var(--sans);background:var(--fond);color:var(--encre);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
@@ -24,9 +32,9 @@
   button{font-family:inherit}
   .page{max-width:620px;margin:0 auto;padding-bottom:110px}
   html,body{overflow-x:clip}
-  h1,h2,.serif{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}
+  h1,h2,.serif{font-family:var(--serif);font-weight:var(--poids);letter-spacing:-.01em}
   h2{font-size:2.15rem;line-height:1.05}
-  h2 em,h1 em{font-style:italic;font-weight:500}
+  h2 em,h1 em{font-style:italic;font-weight:var(--poids-h1)}
   h3{font-size:1rem;font-weight:600;margin-bottom:3px}
   .doux{color:var(--doux)}
   .surtitre{display:flex;align-items:center;gap:10px;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--or);margin-bottom:10px}
@@ -35,10 +43,10 @@
   .tete-section p{color:var(--doux);margin-top:8px;font-size:.95rem}
 
   /* barre du haut */
-  .barre{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(246,242,235,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--trait);transform:translateY(-100%);transition:transform .35s ease}
+  .barre{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(246,242,235,.9);background:color-mix(in srgb,var(--fond) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--trait);transform:translateY(-100%);transition:transform .35s ease}
   .barre.vue{transform:none}
   .barre>div{max-width:620px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
-  .barre strong{font-family:var(--serif);font-size:1.35rem;font-weight:600}
+  .barre strong{font-family:var(--serif);font-size:1.35rem;font-weight:var(--poids)}
   .langues{position:relative;display:inline-flex;align-items:center;background:rgba(255,255,255,.94);border-radius:999px;box-shadow:var(--ombre);color:var(--encre)}
   .langues select{appearance:none;-webkit-appearance:none;border:0;background:none;font:700 .78rem var(--sans);letter-spacing:.06em;color:inherit;padding:8px 30px 8px 14px;border-radius:999px;cursor:pointer}
   .langues svg{position:absolute;right:11px;width:13px;height:13px;pointer-events:none}
@@ -56,14 +64,14 @@
   body{background:var(--nuit)}
   section .tete-section h2,section>.tete-section h2{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35)}
   .tete-section p{color:rgba(255,255,255,.82)!important}
-  .tete-section .surtitre{color:#e3c995}
+  .tete-section .surtitre{color:var(--sur-photo)}
   footer,footer a{color:rgba(255,255,255,.72)}
   footer .logo{color:#fff}
   .hero .haut{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0}
   .hero .demo{font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.45);padding:6px 11px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
   .hero-texte{position:absolute;left:0;right:0;bottom:92px;z-index:1;padding:0 22px}
   .hero-texte .sur{font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;opacity:.9}
-  .hero-texte h1{font-size:clamp(3.4rem,15vw,4.6rem);line-height:.92;margin:12px 0 14px;font-weight:500}
+  .hero-texte h1{font-size:clamp(3.4rem,15vw,4.6rem);line-height:.92;margin:12px 0 14px;font-weight:var(--poids-h1)}
   .hero-texte .bienvenue{font-size:1rem;opacity:.92;max-width:330px}
   .hero-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
   .defiler{position:absolute;left:50%;bottom:22px;z-index:1;transform:translateX(-50%);width:22px;height:36px;border:1.5px solid rgba(255,255,255,.6);border-radius:12px}
@@ -91,7 +99,7 @@
   .essentiel .case{padding:16px 14px;text-align:center}
   .essentiel .case+.case{border-left:1px solid var(--trait)}
   .etiq{font-size:.64rem;color:var(--doux);text-transform:uppercase;letter-spacing:.14em;font-weight:700}
-  .essentiel .val{font-family:var(--serif);font-size:1.6rem;font-weight:600;line-height:1.1;margin-top:4px}
+  .essentiel .val{font-family:var(--serif);font-size:1.6rem;font-weight:var(--poids);line-height:1.1;margin-top:4px}
   .wifi{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-top:1px solid var(--trait);background:var(--nuit);color:#fff}
   .wifi .etiq{color:rgba(255,255,255,.6)}
   .wifi code{font:600 1.08rem ui-monospace,Menlo,monospace;letter-spacing:.04em}
@@ -105,7 +113,7 @@
   .diapo img.actif{opacity:1;transform:scale(1)}
   .diapo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.6))}
   .diapo-bas{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;color:#fff;text-align:left}
-  .diapo-nom{font-family:var(--serif);font-size:1.5rem;font-weight:600;line-height:1.1}
+  .diapo-nom{font-family:var(--serif);font-size:1.5rem;font-weight:var(--poids);line-height:1.1}
   .diapo-voir{display:inline-flex;align-items:center;gap:6px;flex:none;background:rgba(255,255,255,.92);color:var(--encre);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border-radius:999px}
   .diapo-voir svg{width:14px;height:14px}
   .diapo-points{position:absolute;top:14px;left:16px;right:16px;z-index:1;display:flex;gap:5px}
@@ -115,7 +123,7 @@
   .galerie{position:fixed;inset:0;z-index:50;background:#0d0c0a;display:none;flex-direction:column;color:#fff}
   .galerie.ouverte{display:flex}
   .gal-haut{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 14px 12px}
-  .gal-haut b{font-family:var(--serif);font-size:1.4rem;font-weight:600;flex:1;line-height:1.1}
+  .gal-haut b{font-family:var(--serif);font-size:1.4rem;font-weight:var(--poids);flex:1;line-height:1.1}
   .gal-haut .compte{font-size:.78rem;font-weight:700;opacity:.7;min-width:44px}
   .gal-piste{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .gal-piste::-webkit-scrollbar{display:none}
@@ -140,7 +148,7 @@
   ol.etapes li{counter-increment:e;position:relative;padding-left:48px;padding-bottom:20px}
   ol.etapes li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:4px;width:1px;background:var(--trait)}
   ol.etapes li:last-child{padding-bottom:0}
-  ol.etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:31px;height:31px;border-radius:50%;border:1px solid var(--or);color:var(--or);font-family:var(--serif);font-weight:600;font-size:1.05rem;display:grid;place-items:center}
+  ol.etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:31px;height:31px;border-radius:50%;border:1px solid var(--or);color:var(--or);font-family:var(--serif);font-weight:var(--poids);font-size:1.05rem;display:grid;place-items:center}
   .code-message{margin-top:10px;font-weight:600;color:var(--or)}
   .code-boite{display:inline-flex;align-items:center;gap:10px;margin-top:10px}
   .code-boite span{background:var(--nuit);color:#fff;font:600 1.1rem ui-monospace,Menlo,monospace;letter-spacing:.28em;padding:8px 14px;border-radius:10px;min-width:120px;text-align:center}
@@ -178,23 +186,23 @@
   .ligne a{color:var(--encre);font-weight:700;text-decoration:none;border-bottom:1px solid var(--or)}
 
   footer{padding:48px 22px 24px;text-align:center;font-size:.76rem;color:var(--doux)}
-  footer .logo{font-family:var(--serif);font-size:1.7rem;color:var(--encre);font-weight:600;margin-bottom:6px}
+  footer .logo{font-family:var(--serif);font-size:1.7rem;color:var(--encre);font-weight:var(--poids);margin-bottom:6px}
   footer p+p{margin-top:8px}
   footer a{color:var(--doux)}
   .adresse-ligne{display:flex;gap:8px;align-items:center;margin:18px 0 0;font-size:.9rem;font-weight:600}
-  .adresse-ligne svg{width:18px;height:18px;flex:none;color:var(--or,#b08a4a)}
+  .adresse-ligne svg{width:18px;height:18px;flex:none;color:var(--or)}
   footer .pro{background:var(--carte);color:var(--encre);border-radius:22px;padding:22px 20px;margin:0 0 18px;text-align:left;display:flex;flex-direction:column;gap:8px;font-size:.9rem}
-  footer .pro b{font-family:var(--serif);font-size:1.35rem;font-weight:600}
+  footer .pro b{font-family:var(--serif);font-size:1.35rem;font-weight:var(--poids)}
   footer .pro span{color:var(--doux)}
   footer .pro .bouton{align-self:flex-start;margin-top:6px;color:#fff}
   footer .affiche{display:inline-block;margin:14px 0 6px;padding:10px 16px;border:1px solid var(--trait);border-radius:999px;color:var(--encre);text-decoration:none;font-weight:600;background:var(--carte)}
 
-  nav.onglets{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10;max-width:520px;margin:0 auto;background:rgba(23,21,18,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  nav.onglets{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:10;max-width:520px;margin:0 auto;background:rgba(23,21,18,.9);background:color-mix(in srgb,var(--nuit) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
   nav.onglets div{display:flex;justify-content:space-around}
   nav.onglets a{flex:1;text-align:center;text-decoration:none;color:rgba(255,255,255,.6);font-size:.62rem;font-weight:600;padding:6px 2px;border-radius:999px;transition:.2s}
   nav.onglets a svg{display:block;margin:0 auto 2px;width:20px;height:20px}
   nav.onglets a.actif{color:#fff;background:rgba(255,255,255,.1)}
-  nav.onglets a.actif svg{color:#d1b483}
+  nav.onglets a.actif svg{color:var(--sur-photo)}
 
   .apparait{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
   .apparait.vu{opacity:1;transform:none}
@@ -202,15 +210,18 @@
   
   .toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,16px);background:var(--encre);color:#fff;padding:11px 18px;border-radius:999px;font-size:.85rem;opacity:0;transition:.25s;pointer-events:none;z-index:60}
   .toast.vu{opacity:1;transform:translate(-50%,0)}
+  .styles{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;align-items:center}
+  .styles small{width:100%;font:600 .7rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--doux)}
+  .styles button{border:1px solid var(--trait);background:var(--fond);color:var(--encre);border-radius:999px;padding:7px 12px;font:600 .74rem var(--sans);cursor:pointer}
+  .styles button[aria-pressed="true"]{background:var(--encre);color:var(--carte);border-color:var(--encre)}
 </style>
 </head>
 <body>
-
 <div class="barre" id="barre"><div><strong>Villa Horizon</strong>
   <label class="langues"><span class="sr">Langue</span><select class="choix-langue" aria-label="Langue / Language"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="de">DE</option><option value="it">IT</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></label>
 </div></div>
 
-<div class="fond" aria-hidden="true"><img src="villa/photos/fond.jpg" alt=""></div>
+<div class="fond" aria-hidden="true"><img src="photos/fond.jpg" alt=""></div>
 <div class="page">
   <header class="hero" id="accueil">
     <div class="haut">
@@ -252,7 +263,7 @@
       <div class="surtitre" data-fr="La maison" data-en="The house">La maison</div>
       <h2 data-fr="La villa <em>en photos</em>" data-en="The villa <em>in pictures</em>">La villa <em>en photos</em></h2>
     </div>
-    <button class="diapo" type="button" id="diapo" data-ouvrir-galerie aria-label="Voir les photos">
+    <button class="diapo" type="button" id="diapo" data-ouvrir-galerie aria-label="Photos">
       <div class="diapo-points" id="diapo-points"></div>
       <div id="diapo-images"></div>
       <div class="diapo-bas"><span class="diapo-nom" id="diapo-nom"></span><span class="diapo-voir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span id="nb-photos"></span></span></div>
@@ -280,7 +291,7 @@
       <details open><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 18c2 0 2-1.5 4-1.5S8 18 10 18s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 0-4 0M8 9h8"/></svg></span><span data-fr="Piscine" data-en="Pool">Piscine</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div data-fr="Ouverte de 9 h à 21 h, chauffée à 28 °C. L'alarme de sécurité se coupe avec le boîtier gris près du pool-house. Serviettes de plage dans le coffre en bois. Les enfants restent sous la surveillance d'un adulte." data-en="Open 9 am to 9 pm, heated to 28 °C. Switch off the safety alarm with the grey box by the pool house. Beach towels are in the wooden chest. Children must be supervised by an adult.">Ouverte de 9 h à 21 h, chauffée à 28 °C. L'alarme de sécurité se coupe avec le boîtier gris près du pool-house. Serviettes de plage dans le coffre en bois. Les enfants restent sous la surveillance d'un adulte.</div></details>
       <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M4.9 4.9l14.2 14.2M2 12h20M4.9 19.1L19.1 4.9"/></svg></span><span data-fr="Climatisation" data-en="Air conditioning">Climatisation</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div data-fr="Une télécommande blanche par pièce. Mode flocon, 24 °C conseillés. Pensez à l'éteindre quand les baies vitrées sont ouvertes." data-en="One white remote per room. Snowflake mode, 24 °C recommended. Please switch it off when the glass doors are open.">Une télécommande blanche par pièce. Mode flocon, 24 °C conseillés. Pensez à l'éteindre quand les baies vitrées sont ouvertes.</div></details>
       <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="8" r="1.5"/><circle cx="15" cy="8" r="1.5"/></svg></span><span data-fr="Cuisine" data-en="Kitchen">Cuisine</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div data-fr="Plaques à induction : appuyez 3 secondes sur le cadenas pour les déverrouiller. Capsules de café, thé et huile d'olive du domaine sont offerts. Lave-vaisselle en programme « Eco »." data-en="Induction hob: press the lock for 3 seconds to unlock it. Coffee pods, tea and the estate's olive oil are on us. Run the dishwasher on « Eco ».">Plaques à induction : appuyez 3 secondes sur le cadenas pour les déverrouiller. Capsules de café, thé et huile d'olive du domaine sont offerts. Lave-vaisselle en programme « Eco ».</div></details>
-      <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span data-fr="Poubelles et tri" data-en="Bins &amp; recycling">Poubelles et tri</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div data-fr="Les bacs sont dans le local à côté du portail. Jaune : emballages et papier. Gris : le reste. Verre : borne au bout du chemin." data-en="Bins are in the shed by the gate. Yellow: packaging and paper. Grey: everything else. Glass: bottle bank at the end of the lane.">Les bacs sont dans le local à côté du portail. Jaune : emballages et papier. Gris : le reste. Verre : borne au bout du chemin.</div></details>
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span data-fr="Poubelles et tri" data-en="Bins &amp;amp; recycling">Poubelles et tri</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div data-fr="Les bacs sont dans le local à côté du portail. Jaune : emballages et papier. Gris : le reste. Verre : borne au bout du chemin." data-en="Bins are in the shed by the gate. Yellow: packaging and paper. Grey: everything else. Glass: bottle bank at the end of the lane.">Les bacs sont dans le local à côté du portail. Jaune : emballages et papier. Gris : le reste. Verre : borne au bout du chemin.</div></details>
     </div>
   </section>
 
@@ -298,13 +309,13 @@
     <div class="tete-section"><div class="surtitre" data-fr="Autour de la villa" data-en="Around the villa">Autour de la villa</div><h2 data-fr="Nos <em>bons plans</em>" data-en="Our <em>favourite spots</em>">Nos <em>bons plans</em></h2><p data-fr="Touchez une rubrique pour l'ouvrir." data-en="Tap a topic to open it.">Touchez une rubrique pour l'ouvrir.</p></div>
     <div class="carte liste">
       <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 2v8a2 2 0 0 0 4 0V2M9 10v12M17 2c-2 2-2 6 0 8v12"/></svg></span><span data-fr="Restaurants" data-en="Restaurants">Restaurants</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div><ul class="adresses">
-        <li><b>L'Esquinade</b><span data-fr="Ouvert presque toute l'année" data-en="Open almost all year">Ouvert presque toute l'année</span><a href="https://www.google.com/maps/search/?api=1&amp;query=L%27Esquinade%20Ramatuelle" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+        <li><b>L'Esquinade</b><span data-fr="Ouvert presque toute l'année" data-en="Open almost all year">Ouvert presque toute l'année</span><a href="https://www.google.com/maps/search/?api=1&amp;query=L'Esquinade%20Ramatuelle" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
         <li><b>Tamaris Plage</b><span data-fr="Les pieds dans le sable, à Pampelonne" data-en="Feet in the sand, on Pampelonne beach">Les pieds dans le sable, à Pampelonne</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Tamaris%20Plage%20Pampelonne%20Ramatuelle" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
         <li><b>Jardin Tropézina</b><span data-fr="Pour une grande occasion" data-en="For a special occasion">Pour une grande occasion</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Jardin%20Tropezina%20Ramatuelle" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
       </ul></div></details>
       <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M2 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/></svg></span><span data-fr="Plages" data-en="Beaches">Plages</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div><ul class="adresses">
         <li><b>Pampelonne</b><span data-fr="La grande plage de sable fin" data-en="The long fine-sand beach">La grande plage de sable fin</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Plage%20de%20Pampelonne" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
-        <li><b>L'Escalet</b><span data-fr="Une crique plus sauvage" data-en="A wilder cove">Une crique plus sauvage</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Plage%20de%20l%27Escalet%20Ramatuelle" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
+        <li><b>L'Escalet</b><span data-fr="Une crique plus sauvage" data-en="A wilder cove">Une crique plus sauvage</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Plage%20de%20l'Escalet%20Ramatuelle" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
         <li><b>Gigaro</b><span data-fr="Calme, idéale avec des enfants" data-en="Quiet, great with children">Calme, idéale avec des enfants</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Plage%20de%20Gigaro%20La%20Croix-Valmer" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
       </ul></div></details>
       <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20l6-12 4 7 3-4 5 9z"/></svg></span><span data-fr="À faire" data-en="Things to do">À faire</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div><ul class="adresses">
@@ -312,7 +323,7 @@
         <li><b data-fr="Le village de Ramatuelle" data-en="Ramatuelle village">Le village de Ramatuelle</b><span data-fr="Ruelles et vue sur la mer" data-en="Narrow streets and sea views">Ruelles et vue sur la mer</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Ramatuelle%20village" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
         <li><b data-fr="La citadelle de Saint-Tropez" data-en="Saint-Tropez citadel">La citadelle de Saint-Tropez</b><span data-fr="Le port et la vue sur le golfe" data-en="The harbour and the view over the bay">Le port et la vue sur le golfe</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Citadelle%20de%20Saint-Tropez" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
       </ul></div></details>
-      <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span data-fr="Courses et marché" data-en="Shops &amp; market">Courses et marché</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div><ul class="adresses">
+      <details><summary><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span data-fr="Courses et marché" data-en="Shops &amp;amp; market">Courses et marché</span><svg class="fleche" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></summary><div><ul class="adresses">
         <li><b data-fr="Marché de la place des Lices" data-en="Place des Lices market">Marché de la place des Lices</b><span data-fr="Saint-Tropez, mardi et samedi matin" data-en="Saint-Tropez, Tuesday and Saturday mornings">Saint-Tropez, mardi et samedi matin</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Place%20des%20Lices%20Saint-Tropez" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
         <li><b data-fr="Supermarché le plus proche" data-en="Nearest supermarket">Supermarché le plus proche</b><span data-fr="Ouvert tous les jours en saison" data-en="Open daily in season">Ouvert tous les jours en saison</span><a href="https://www.google.com/maps/search/?api=1&amp;query=supermarch%C3%A9%20Ramatuelle" target="_blank" rel="noopener" data-fr="Y aller" data-en="Go">Y aller</a></li>
       </ul></div></details>
@@ -320,7 +331,7 @@
   </section>
 
   <section id="depart" class="apparait">
-    <div class="tete-section"><div class="surtitre" data-fr="Déjà la fin" data-en="Time to go">Déjà la fin</div><h2 data-fr="Avant de <em>partir</em>" data-en="Before you <em>leave</em>">Avant de <em>partir</em></h2><p id="compte">0 sur 5 fait</p></div>
+    <div class="tete-section"><div class="surtitre" data-fr="Déjà la fin" data-en="Time to go">Déjà la fin</div><h2 data-fr="Avant de <em>partir</em>" data-en="Before you <em>leave</em>">Avant de <em>partir</em></h2><p id="compte"></p></div>
     <div class="carte">
       <div class="progression"><i id="barre-prog"></i></div>
       <label class="check"><input type="checkbox"><span data-fr="Lancer le lave-vaisselle" data-en="Start the dishwasher">Lancer le lave-vaisselle</span></label>
@@ -347,6 +358,7 @@
     <div class="pro">
       <b data-fr="Vous louez un logement ?" data-en="Do you rent out a property?">Vous louez un logement ?</b>
       <span data-fr="Ici, codes, numéros et adresse sont des exemples. On fait le même livret avec vos infos, en 5 langues, avec l'affiche QR à imprimer." data-en="Codes, numbers and address here are examples. We build the same guide with your details, in 5 languages, with a printable QR card.">Ici, codes, numéros et adresse sont des exemples. On fait le même livret avec vos infos, en 5 langues, avec l'affiche QR à imprimer.</span>
+      <div class="styles" role="group" aria-label="Style"><small data-fr="Style du livret" data-en="Guide style">Style du livret</small><button type="button" data-theme-choix="prestige" aria-pressed="true">Prestige</button><button type="button" data-theme-choix="mer" aria-pressed="false">Mer</button><button type="button" data-theme-choix="montagne" aria-pressed="false">Montagne</button><button type="button" data-theme-choix="campagne" aria-pressed="false">Campagne</button><button type="button" data-theme-choix="ville" aria-pressed="false">Ville</button></div>
       <a class="bouton" href="../creer/" data-fr="Créer mon livret" data-en="Create my guide">Créer mon livret</a>
     </div>
     <a class="affiche" href="affiche.html" data-fr="Propriétaire ? Créez votre affiche QR (Wi-Fi + livret)" data-en="Host? Create your QR card (Wi-Fi + guide)">Propriétaire ? Créez votre affiche QR (Wi-Fi + livret)</a>
@@ -370,7 +382,7 @@
 <nav class="onglets" aria-label="Rubriques">
   <div>
     <a href="#arrivee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg><span data-fr="Arrivée" data-en="Arrival">Arrivée</span></a>
-    <a href="#maison"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-fr="Villa" data-en="Villa">Villa</span></a>
+    <a href="#maison"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span>Villa</span></a>
     <a href="#coins"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-fr="Bons plans" data-en="Spots">Bons plans</span></a>
     <a href="#depart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12l4 4L19 6"/></svg><span data-fr="Départ" data-en="Leaving">Départ</span></a>
     <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span data-fr="Aide" data-en="Help">Aide</span></a>
@@ -378,120 +390,16 @@
 </nav>
 
 <script>
-  // Photos du logement : pour un vrai client, ce sont les siennes. Démo : photos de Marvin Meyer (Unsplash).
-  const PHOTOS = [
-    { src:'piscine', fr:'La piscine', en:'The pool' },
-    { src:'cuisine', fr:'La cuisine ouverte', en:'The open kitchen' },
-    { src:'salon',   fr:'Le salon', en:'The living room' },
-    { src:'chambre', fr:'La chambre', en:'The bedroom' },
-    { src:'repas',   fr:'Le coin bureau', en:'The desk corner' },
-    { src:'soiree',  fr:"Le soir, au bord de l'eau", en:'Evenings by the pool' }
-  ];
-  PHOTOS.forEach(p => p.img = 'villa/photos/' + p.src + '.jpg');
+  const PHOTOS = [{"src":"piscine.jpg","fr":"La piscine","en":"The pool"},{"src":"cuisine.jpg","fr":"La cuisine ouverte","en":"The open kitchen"},{"src":"salon.jpg","fr":"Le salon","en":"The living room"},{"src":"chambre.jpg","fr":"La chambre","en":"The bedroom"},{"src":"repas.jpg","fr":"Le coin bureau","en":"The desk corner"},{"src":"soiree.jpg","fr":"Le soir, au bord de l'eau","en":"Evenings by the pool"}];
+  PHOTOS.forEach(p => p.img = 'photos/' + p.src);
 
   let langue = 'fr', photo = 0;
   const $ = (s) => document.querySelector(s);
   const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('vu'); setTimeout(() => el.classList.remove('vu'), 1800); };
   // Traductions ES / DE / IT, rangées par texte français (le français et l'anglais sont dans la page).
-  const TRAD = {
-    "Livret d'accueil": ['Guía de bienvenida','Gästemappe','Guida di benvenuto'],
-    "Bienvenue chez vous pour quelques jours. Tout ce qu'il faut savoir est ici.": ['Bienvenidos a su casa por unos días. Todo lo que necesita saber está aquí.','Willkommen in Ihrem Zuhause auf Zeit. Alles, was Sie wissen müssen, steht hier.','Benvenuti a casa vostra per qualche giorno. Tutto ciò che serve sapere è qui.'],
-    'Mon arrivée': ['Mi llegada','Meine Ankunft','Il mio arrivo'],
-    'Arrivée': ['Llegada','Ankunft','Arrivo'],
-    '16 h': ['16:00','16 Uhr','16:00'],
-    'Départ': ['Salida','Abreise','Partenza'],
-    '11 h': ['11:00','11 Uhr','11:00'],
-    'Piscine': ['Piscina','Pool','Piscina'],
-    'Copier': ['Copiar','Kopieren','Copia'],
-    "Le plus simple : scannez le QR « Wi-Fi » de l'affiche à l'entrée. Votre téléphone se connecte d'un geste, sans taper le mot de passe.": ['Lo más fácil: escanee el QR « Wi-Fi » del cartel de la entrada. Su teléfono se conecta con un toque, sin escribir la contraseña.','Am einfachsten: Scannen Sie den « WLAN »-QR-Code auf der Karte am Eingang. Ihr Handy verbindet sich mit einem Tipp, ohne Passwort.','Il modo più semplice: scansionate il QR « Wi-Fi » del cartello all\'ingresso. Il telefono si connette con un tocco, senza digitare la password.'],
-    'Le jour J': ['El gran día','Am Anreisetag','Il giorno dell\'arrivo'],
-    'Votre <em>arrivée</em>': ['Su <em>llegada</em>','Ihre <em>Ankunft</em>','Il vostro <em>arrivo</em>'],
-    'Le portail': ['La verja','Das Tor','Il cancello'],
-    'Composez le code sur le clavier à gauche du portail. Garez-vous devant le garage, deux places vous sont réservées.': ['Marque el código en el teclado a la izquierda de la verja. Aparque delante del garaje, tiene dos plazas reservadas.','Geben Sie den Code am Tastenfeld links vom Tor ein. Parken Sie vor der Garage, zwei Plätze sind für Sie reserviert.','Digitate il codice sulla tastiera a sinistra del cancello. Parcheggiate davanti al garage, due posti sono riservati a voi.'],
-    'Les clés': ['Las llaves','Die Schlüssel','Le chiavi'],
-    "Elles vous attendent dans la boîte à clé, à droite de la porte d'entrée (même code).": ['Le esperan en la caja de llaves, a la derecha de la puerta de entrada (mismo código).','Sie warten im Schlüsselkasten rechts neben der Haustür (gleicher Code).','Vi aspettano nella cassetta delle chiavi, a destra della porta d\'ingresso (stesso codice).'],
-    'Installez-vous': ['Instálese','Machen Sie es sich bequem','Sistematevi'],
-    'La climatisation est déjà en marche. Un panier de bienvenue vous attend dans la cuisine.': ['El aire acondicionado ya está encendido. Le espera una cesta de bienvenida en la cocina.','Die Klimaanlage läuft bereits. In der Küche wartet ein Willkommenskorb auf Sie.','L\'aria condizionata è già accesa. Un cesto di benvenuto vi aspetta in cucina.'],
-    "Ouvrir l'itinéraire": ['Abrir el itinerario','Route öffnen','Apri il percorso'],
-    "Mode d'emploi": ['Instrucciones','So funktioniert\'s','Istruzioni'],
-    'La villa, <em>simplement</em>': ['La villa, <em>sin complicaciones</em>','Die Villa, <em>ganz einfach</em>','La villa, <em>in semplicità</em>'],
-    "Ouverte de 9 h à 21 h, chauffée à 28 °C. L'alarme de sécurité se coupe avec le boîtier gris près du pool-house. Serviettes de plage dans le coffre en bois. Les enfants restent sous la surveillance d'un adulte.": ['Abierta de 9:00 a 21:00, climatizada a 28 °C. La alarma de seguridad se desactiva con la caja gris junto al pool-house. Toallas de playa en el baúl de madera. Los niños siempre bajo la vigilancia de un adulto.','Geöffnet von 9 bis 21 Uhr, beheizt auf 28 °C. Den Sicherheitsalarm schalten Sie am grauen Kasten beim Poolhaus aus. Strandtücher liegen in der Holztruhe. Kinder bitte nur unter Aufsicht eines Erwachsenen.','Aperta dalle 9 alle 21, riscaldata a 28 °C. L\'allarme di sicurezza si disattiva con la scatola grigia vicino al pool-house. Teli mare nel baule di legno. I bambini sempre sotto la sorveglianza di un adulto.'],
-    'Climatisation': ['Aire acondicionado','Klimaanlage','Aria condizionata'],
-    "Une télécommande blanche par pièce. Mode flocon, 24 °C conseillés. Pensez à l'éteindre quand les baies vitrées sont ouvertes.": ['Un mando blanco en cada estancia. Modo copo de nieve, 24 °C recomendados. Apáguelo cuando las cristaleras estén abiertas.','Eine weiße Fernbedienung pro Raum. Schneeflocken-Modus, 24 °C empfohlen. Bitte ausschalten, wenn die Glastüren offen sind.','Un telecomando bianco per stanza. Modalità fiocco di neve, 24 °C consigliati. Spegnetela quando le vetrate sono aperte.'],
-    'Cuisine': ['Cocina','Küche','Cucina'],
-    "Plaques à induction : appuyez 3 secondes sur le cadenas pour les déverrouiller. Capsules de café, thé et huile d'olive du domaine sont offerts. Lave-vaisselle en programme « Eco ».": ['Placa de inducción: pulse el candado 3 segundos para desbloquearla. Cápsulas de café, té y aceite de oliva de la finca, por cuenta de la casa. Lavavajillas en programa « Eco ».','Induktionskochfeld: 3 Sekunden auf das Schloss drücken zum Entsperren. Kaffeekapseln, Tee und Olivenöl vom Gut gehen aufs Haus. Spülmaschine im « Eco »-Programm.','Piano a induzione: tenete premuto il lucchetto 3 secondi per sbloccarlo. Capsule di caffè, tè e olio d\'oliva della tenuta sono offerti. Lavastoviglie con programma « Eco ».'],
-    'Poubelles et tri': ['Basura y reciclaje','Müll und Recycling','Rifiuti e raccolta differenziata'],
-    'Les bacs sont dans le local à côté du portail. Jaune : emballages et papier. Gris : le reste. Verre : borne au bout du chemin.': ['Los cubos están en el cuarto junto a la verja. Amarillo: envases y papel. Gris: el resto. Vidrio: contenedor al final del camino.','Die Tonnen stehen im Raum neben dem Tor. Gelb: Verpackungen und Papier. Grau: Restmüll. Glas: Container am Ende des Wegs.','I bidoni sono nel locale accanto al cancello. Giallo: imballaggi e carta. Grigio: il resto. Vetro: campana in fondo al vialetto.'],
-    'Savoir-vivre': ['Convivencia','Hausordnung','Buone maniere'],
-    'Les règles <em>de la maison</em>': ['Las normas <em>de la casa</em>','Die Regeln <em>des Hauses</em>','Le regole <em>della casa</em>'],
-    'Calme': ['Silencio','Ruhe','Silenzio'],
-    "Après 23 h, musique à l'intérieur seulement.": ['Después de las 23:00, música solo dentro.','Nach 23 Uhr Musik nur drinnen.','Dopo le 23, musica solo all\'interno.'],
-    'Tabac': ['Tabaco','Rauchen','Fumo'],
-    'Dehors seulement, cendriers sur la terrasse.': ['Solo fuera, ceniceros en la terraza.','Nur draußen, Aschenbecher auf der Terrasse.','Solo all\'esterno, posacenere in terrazza.'],
-    'Animaux': ['Mascotas','Haustiere','Animali'],
-    'Sur demande, jamais dans la piscine.': ['Bajo petición, nunca en la piscina.','Auf Anfrage, nie im Pool.','Su richiesta, mai in piscina.'],
-    'Invités': ['Invitados','Gäste','Ospiti'],
-    'Pas de fête ni de visiteur sans accord.': ['Ni fiestas ni visitas sin permiso.','Keine Partys oder Besucher ohne Absprache.','Niente feste né visitatori senza accordo.'],
-    'Déjà la fin': ['Ya se acaba','Schon vorbei','È già ora'],
-    'Avant de <em>partir</em>': ['Antes de <em>irse</em>','Vor der <em>Abreise</em>','Prima di <em>partire</em>'],
-    'Lancer le lave-vaisselle': ['Poner el lavavajillas','Spülmaschine einschalten','Avviare la lavastoviglie'],
-    'Sortir les poubelles dans les bacs': ['Llevar la basura a los cubos','Müll in die Tonnen bringen','Portare i rifiuti nei bidoni'],
-    'Éteindre la climatisation': ['Apagar el aire acondicionado','Klimaanlage ausschalten','Spegnere l\'aria condizionata'],
-    'Fermer les baies vitrées et la porte': ['Cerrar las cristaleras y la puerta','Glastüren und Haustür schließen','Chiudere le vetrate e la porta'],
-    'Remettre les clés dans la boîte': ['Dejar las llaves en la caja','Schlüssel zurück in den Kasten legen','Rimettere le chiavi nella cassetta'],
-    'À votre écoute': ['A su disposición','Für Sie da','A vostra disposizione'],
-    "Besoin <em>d'aide ?</em>": ['¿Necesita <em>ayuda?</em>','Brauchen Sie <em>Hilfe?</em>','Serve <em>aiuto?</em>'],
-    'votre hôte': ['su anfitriona','Ihre Gastgeberin','la vostra host'],
-    'Écrire': ['Escribir','Schreiben','Scrivi'],
-    'Urgences (Europe)': ['Emergencias (Europa)','Notruf (Europa)','Emergenze (Europa)'],
-    'Pharmacie de garde': ['Farmacia de guardia','Notdienst-Apotheke','Farmacia di turno'],
-    "Bon séjour ! · Exemple de livret d'accueil, villa et hôtes fictifs.": ['¡Feliz estancia! · Ejemplo de guía de bienvenida, villa y anfitriones ficticios.','Schönen Aufenthalt! · Beispiel einer Gästemappe, Villa und Gastgeber sind fiktiv.','Buon soggiorno! · Esempio di guida di benvenuto, villa e host fittizi.'],
-    "Le code vous est envoyé par message par votre hôte, avant votre arrivée.": ['Su anfitrión le envía el código por mensaje antes de su llegada.','Ihr Gastgeber schickt Ihnen den Code vor Ihrer Ankunft per Nachricht.','Il vostro host vi invia il codice per messaggio prima del vostro arrivo.'],
-    "Démo · infos fictives": ['Demo · datos ficticios','Demo · Beispieldaten','Demo · dati fittizi'],
-    'Vous louez un logement ?': ['¿Alquila un alojamiento?','Vermieten Sie eine Unterkunft?','Affittate un alloggio?'],
-    "Ici, codes, numéros et adresse sont des exemples. On fait le même livret avec vos infos, en 5 langues, avec l'affiche QR à imprimer.": ['Aquí, códigos, números y dirección son ejemplos. Hacemos la misma guía con sus datos, en 5 idiomas, con el cartel QR para imprimir.','Codes, Nummern und Adresse sind hier Beispiele. Wir erstellen dieselbe Mappe mit Ihren Angaben, in 5 Sprachen, mit QR-Karte zum Ausdrucken.','Qui codici, numeri e indirizzo sono esempi. Realizziamo la stessa guida con i vostri dati, in 5 lingue, con il cartello QR da stampare.'],
-    'Créer mon livret': ['Crear mi guía','Meine Mappe erstellen','Crea la mia guida'],
-    'Propriétaire ? Créez votre affiche QR (Wi-Fi + livret)': ['¿Propietario? Cree su cartel QR (Wi-Fi + guía)','Vermieter? Erstellen Sie Ihre QR-Karte (WLAN + Mappe)','Proprietario? Create il vostro cartello QR (Wi-Fi + guida)'],
-    'Villa': ['Villa','Villa','Villa'],
-    'Les photos': ['Las fotos','Die Fotos','Le foto'],
-    'La maison': ['La casa','Das Haus','La casa'],
-    'La villa <em>en photos</em>': ['La villa <em>en fotos</em>','Die Villa <em>in Bildern</em>','La villa <em>in foto</em>'],
-    "Faites glisser pour passer d'une photo à l'autre.": ['Deslice para pasar de una foto a otra.','Wischen Sie, um zum nächsten Foto zu wechseln.','Scorrete per passare da una foto all\'altra.'],
-    'La piscine': ['La piscina','Der Pool','La piscina'],
-    'La cuisine ouverte': ['La cocina abierta','Die offene Küche','La cucina a vista'],
-    'Le salon': ['El salón','Das Wohnzimmer','Il soggiorno'],
-    'La chambre': ['El dormitorio','Das Schlafzimmer','La camera'],
-    'Le coin bureau': ['El rincón de trabajo','Die Arbeitsecke','L\'angolo studio'],
-    "Le soir, au bord de l'eau": ['Al atardecer, junto al agua','Abends am Wasser','La sera, a bordo piscina'],
-    'Autour de la villa': ['Alrededor de la villa','Rund um die Villa','Intorno alla villa'],
-    'Nos <em>bons plans</em>': ['Nuestros <em>lugares favoritos</em>','Unsere <em>Lieblingsorte</em>','I nostri <em>posti preferiti</em>'],
-    "Touchez une rubrique pour l'ouvrir.": ['Toque una sección para abrirla.','Tippen Sie auf eine Rubrik, um sie zu öffnen.','Toccate una voce per aprirla.'],
-    'Restaurants': ['Restaurantes','Restaurants','Ristoranti'],
-    'Plages': ['Playas','Strände','Spiagge'],
-    'À faire': ['Qué hacer','Unternehmungen','Da fare'],
-    'Courses et marché': ['Compras y mercado','Einkaufen und Markt','Spesa e mercato'],
-    'Bons plans': ['Lugares','Tipps','Consigli'],
-    'Y aller': ['Ir','Hinfahren','Andare'],
-    "Ouvert presque toute l'année": ['Abierto casi todo el año','Fast das ganze Jahr geöffnet','Aperto quasi tutto l\'anno'],
-    'Les pieds dans le sable, à Pampelonne': ['Con los pies en la arena, en Pampelonne','Mit den Füßen im Sand, in Pampelonne','Con i piedi nella sabbia, a Pampelonne'],
-    'Pour une grande occasion': ['Para una ocasión especial','Für besondere Anlässe','Per un\'occasione speciale'],
-    'La grande plage de sable fin': ['La gran playa de arena fina','Der lange Sandstrand','La grande spiaggia di sabbia fine'],
-    'Une crique plus sauvage': ['Una cala más salvaje','Eine wildere Bucht','Una caletta più selvaggia'],
-    'Calme, idéale avec des enfants': ['Tranquila, ideal con niños','Ruhig, ideal mit Kindern','Tranquilla, ideale con i bambini'],
-    'Le sentier du littoral': ['El sendero del litoral','Der Küstenpfad','Il sentiero costiero'],
-    'Balade entre les criques': ['Paseo entre calas','Spaziergang zwischen den Buchten','Passeggiata tra le calette'],
-    'Le village de Ramatuelle': ['El pueblo de Ramatuelle','Das Dorf Ramatuelle','Il borgo di Ramatuelle'],
-    'Ruelles et vue sur la mer': ['Callejuelas y vistas al mar','Gassen und Meerblick','Vicoli e vista mare'],
-    'La citadelle de Saint-Tropez': ['La ciudadela de Saint-Tropez','Die Zitadelle von Saint-Tropez','La cittadella di Saint-Tropez'],
-    'Le port et la vue sur le golfe': ['El puerto y la vista del golfo','Der Hafen und der Blick auf den Golf','Il porto e la vista sul golfo'],
-    'Marché de la place des Lices': ['Mercado de la place des Lices','Markt auf der Place des Lices','Mercato di place des Lices'],
-    'Saint-Tropez, mardi et samedi matin': ['Saint-Tropez, martes y sábado por la mañana','Saint-Tropez, dienstag- und samstagvormittags','Saint-Tropez, martedì e sabato mattina'],
-    'Supermarché le plus proche': ['Supermercado más cercano','Nächster Supermarkt','Supermercato più vicino'],
-    'Ouvert tous les jours en saison': ['Abierto todos los días en temporada','In der Saison täglich geöffnet','Aperto tutti i giorni in stagione'],
-    'Aide': ['Ayuda','Hilfe','Aiuto'],
-    // pièces et zones
-  };
-  const LANGUES = ['fr','en','es','de','it'];
+  const TRAD = {"La piscine":["La piscina","Der Pool","La piscina"],"La cuisine ouverte":["La cocina abierta","Die offene Küche","La cucina a vista"],"Le salon":["El salón","Das Wohnzimmer","Il soggiorno"],"La chambre":["El dormitorio","Das Schlafzimmer","La camera"],"Le coin bureau":["El rincón de trabajo","Die Arbeitsecke","L'angolo studio"],"Le soir, au bord de l'eau":["Al atardecer, junto al agua","Abends am Wasser","La sera, a bordo piscina"],"Piscine":["Piscina","Pool","Piscina"],"Le portail":["La verja","Das Tor","Il cancello"],"Composez le code sur le clavier à gauche du portail. Garez-vous devant le garage, deux places vous sont réservées.":["Marque el código en el teclado a la izquierda de la verja. Aparque delante del garaje, tiene dos plazas reservadas.","Geben Sie den Code am Tastenfeld links vom Tor ein. Parken Sie vor der Garage, zwei Plätze sind für Sie reserviert.","Digitate il codice sulla tastiera a sinistra del cancello. Parcheggiate davanti al garage, due posti sono riservati a voi."],"Le code vous est envoyé par message par votre hôte, avant votre arrivée.":["Su anfitrión le envía el código por mensaje antes de su llegada.","Ihr Gastgeber schickt Ihnen den Code vor Ihrer Ankunft per Nachricht.","Il vostro host vi invia il codice per messaggio prima del vostro arrivo."],"Les clés":["Las llaves","Die Schlüssel","Le chiavi"],"Elles vous attendent dans la boîte à clé, à droite de la porte d'entrée (même code).":["Le esperan en la caja de llaves, a la derecha de la puerta de entrada (mismo código).","Sie warten im Schlüsselkasten rechts neben der Haustür (gleicher Code).","Vi aspettano nella cassetta delle chiavi, a destra della porta d'ingresso (stesso codice)."],"Installez-vous":["Instálese","Machen Sie es sich bequem","Sistematevi"],"La climatisation est déjà en marche. Un panier de bienvenue vous attend dans la cuisine.":["El aire acondicionado ya está encendido. Le espera una cesta de bienvenida en la cocina.","Die Klimaanlage läuft bereits. In der Küche wartet ein Willkommenskorb auf Sie.","L'aria condizionata è già accesa. Un cesto di benvenuto vi aspetta in cucina."],"Ouvrir l'itinéraire":["Abrir el itinerario","Route öffnen","Apri il percorso"],"Ouverte de 9 h à 21 h, chauffée à 28 °C. L'alarme de sécurité se coupe avec le boîtier gris près du pool-house. Serviettes de plage dans le coffre en bois. Les enfants restent sous la surveillance d'un adulte.":["Abierta de 9:00 a 21:00, climatizada a 28 °C. La alarma de seguridad se desactiva con la caja gris junto al pool-house. Toallas de playa en el baúl de madera. Los niños siempre bajo la vigilancia de un adulto.","Geöffnet von 9 bis 21 Uhr, beheizt auf 28 °C. Den Sicherheitsalarm schalten Sie am grauen Kasten beim Poolhaus aus. Strandtücher liegen in der Holztruhe. Kinder bitte nur unter Aufsicht eines Erwachsenen.","Aperta dalle 9 alle 21, riscaldata a 28 °C. L'allarme di sicurezza si disattiva con la scatola grigia vicino al pool-house. Teli mare nel baule di legno. I bambini sempre sotto la sorveglianza di un adulto."],"Climatisation":["Aire acondicionado","Klimaanlage","Aria condizionata"],"Une télécommande blanche par pièce. Mode flocon, 24 °C conseillés. Pensez à l'éteindre quand les baies vitrées sont ouvertes.":["Un mando blanco en cada estancia. Modo copo de nieve, 24 °C recomendados. Apáguelo cuando las cristaleras estén abiertas.","Eine weiße Fernbedienung pro Raum. Schneeflocken-Modus, 24 °C empfohlen. Bitte ausschalten, wenn die Glastüren offen sind.","Un telecomando bianco per stanza. Modalità fiocco di neve, 24 °C consigliati. Spegnetela quando le vetrate sono aperte."],"Cuisine":["Cocina","Küche","Cucina"],"Plaques à induction : appuyez 3 secondes sur le cadenas pour les déverrouiller. Capsules de café, thé et huile d'olive du domaine sont offerts. Lave-vaisselle en programme « Eco ».":["Placa de inducción: pulse el candado 3 segundos para desbloquearla. Cápsulas de café, té y aceite de oliva de la finca, por cuenta de la casa. Lavavajillas en programa « Eco ».","Induktionskochfeld: 3 Sekunden auf das Schloss drücken zum Entsperren. Kaffeekapseln, Tee und Olivenöl vom Gut gehen aufs Haus. Spülmaschine im « Eco »-Programm.","Piano a induzione: tenete premuto il lucchetto 3 secondi per sbloccarlo. Capsule di caffè, tè e olio d'oliva della tenuta sono offerti. Lavastoviglie con programma « Eco »."],"Poubelles et tri":["Basura y reciclaje","Müll und Recycling","Rifiuti e raccolta differenziata"],"Les bacs sont dans le local à côté du portail. Jaune : emballages et papier. Gris : le reste. Verre : borne au bout du chemin.":["Los cubos están en el cuarto junto a la verja. Amarillo: envases y papel. Gris: el resto. Vidrio: contenedor al final del camino.","Die Tonnen stehen im Raum neben dem Tor. Gelb: Verpackungen und Papier. Grau: Restmüll. Glas: Container am Ende des Wegs.","I bidoni sono nel locale accanto al cancello. Giallo: imballaggi e carta. Grigio: il resto. Vetro: campana in fondo al vialetto."],"Calme":["Silencio","Ruhe","Silenzio"],"Après 23 h, musique à l'intérieur seulement.":["Después de las 23:00, música solo dentro.","Nach 23 Uhr Musik nur drinnen.","Dopo le 23, musica solo all'interno."],"Tabac":["Tabaco","Rauchen","Fumo"],"Dehors seulement, cendriers sur la terrasse.":["Solo fuera, ceniceros en la terraza.","Nur draußen, Aschenbecher auf der Terrasse.","Solo all'esterno, posacenere in terrazza."],"Animaux":["Mascotas","Haustiere","Animali"],"Sur demande, jamais dans la piscine.":["Bajo petición, nunca en la piscina.","Auf Anfrage, nie im Pool.","Su richiesta, mai in piscina."],"Invités":["Invitados","Gäste","Ospiti"],"Pas de fête ni de visiteur sans accord.":["Ni fiestas ni visitas sin permiso.","Keine Partys oder Besucher ohne Absprache.","Niente feste né visitatori senza accordo."],"Ouvert presque toute l'année":["Abierto casi todo el año","Fast das ganze Jahr geöffnet","Aperto quasi tutto l'anno"],"Y aller":["Ir","Hinfahren","Andare"],"Les pieds dans le sable, à Pampelonne":["Con los pies en la arena, en Pampelonne","Mit den Füßen im Sand, in Pampelonne","Con i piedi nella sabbia, a Pampelonne"],"Pour une grande occasion":["Para una ocasión especial","Für besondere Anlässe","Per un'occasione speciale"],"Restaurants":["Restaurantes","Restaurants","Ristoranti"],"La grande plage de sable fin":["La gran playa de arena fina","Der lange Sandstrand","La grande spiaggia di sabbia fine"],"Une crique plus sauvage":["Una cala más salvaje","Eine wildere Bucht","Una caletta più selvaggia"],"Calme, idéale avec des enfants":["Tranquila, ideal con niños","Ruhig, ideal mit Kindern","Tranquilla, ideale con i bambini"],"Plages":["Playas","Strände","Spiagge"],"Le sentier du littoral":["El sendero del litoral","Der Küstenpfad","Il sentiero costiero"],"Balade entre les criques":["Paseo entre calas","Spaziergang zwischen den Buchten","Passeggiata tra le calette"],"Le village de Ramatuelle":["El pueblo de Ramatuelle","Das Dorf Ramatuelle","Il borgo di Ramatuelle"],"Ruelles et vue sur la mer":["Callejuelas y vistas al mar","Gassen und Meerblick","Vicoli e vista mare"],"La citadelle de Saint-Tropez":["La ciudadela de Saint-Tropez","Die Zitadelle von Saint-Tropez","La cittadella di Saint-Tropez"],"Le port et la vue sur le golfe":["El puerto y la vista del golfo","Der Hafen und der Blick auf den Golf","Il porto e la vista sul golfo"],"À faire":["Qué hacer","Unternehmungen","Da fare"],"Marché de la place des Lices":["Mercado de la place des Lices","Markt auf der Place des Lices","Mercato di place des Lices"],"Saint-Tropez, mardi et samedi matin":["Saint-Tropez, martes y sábado por la mañana","Saint-Tropez, dienstag- und samstagvormittags","Saint-Tropez, martedì e sabato mattina"],"Supermarché le plus proche":["Supermercado más cercano","Nächster Supermarkt","Supermercato più vicino"],"Ouvert tous les jours en saison":["Abierto todos los días en temporada","In der Saison täglich geöffnet","Aperto tutti i giorni in stagione"],"Courses et marché":["Compras y mercado","Einkaufen und Markt","Spesa e mercato"],"Lancer le lave-vaisselle":["Poner el lavavajillas","Spülmaschine einschalten","Avviare la lavastoviglie"],"Sortir les poubelles dans les bacs":["Llevar la basura a los cubos","Müll in die Tonnen bringen","Portare i rifiuti nei bidoni"],"Éteindre la climatisation":["Apagar el aire acondicionado","Klimaanlage ausschalten","Spegnere l'aria condizionata"],"Fermer les baies vitrées et la porte":["Cerrar las cristaleras y la puerta","Glastüren und Haustür schließen","Chiudere le vetrate e la porta"],"Remettre les clés dans la boîte":["Dejar las llaves en la caja","Schlüssel zurück in den Kasten legen","Rimettere le chiavi nella cassetta"],"votre hôte":["su anfitriona","Ihre Gastgeberin","la vostra host"],"Écrire":["Escribir","Schreiben","Scrivi"],"Urgences (Europe)":["Emergencias (Europa)","Notruf (Europa)","Emergenze (Europa)"],"Pharmacie de garde":["Farmacia de guardia","Notdienst-Apotheke","Farmacia di turno"],"Style du livret":["Estilo de la guía","Stil der Mappe","Stile della guida"],"Bon séjour ! · Exemple de livret d'accueil, villa et hôtes fictifs.":["¡Feliz estancia! · Ejemplo de guía de bienvenida, villa y anfitriones ficticios.","Schönen Aufenthalt! · Beispiel einer Gästemappe, Villa und Gastgeber sind fiktiv.","Buon soggiorno! · Esempio di guida di benvenuto, villa e host fittizi."],"Vous louez un logement ?":["¿Alquila un alojamiento?","Vermieten Sie eine Unterkunft?","Affittate un alloggio?"],"Ici, codes, numéros et adresse sont des exemples. On fait le même livret avec vos infos, en 5 langues, avec l'affiche QR à imprimer.":["Aquí, códigos, números y dirección son ejemplos. Hacemos la misma guía con sus datos, en 5 idiomas, con el cartel QR para imprimir.","Codes, Nummern und Adresse sind hier Beispiele. Wir erstellen dieselbe Mappe mit Ihren Angaben, in 5 Sprachen, mit QR-Karte zum Ausdrucken.","Qui codici, numeri e indirizzo sono esempi. Realizziamo la stessa guida con i vostri dati, in 5 lingue, con il cartello QR da stampare."],"Créer mon livret":["Crear mi guía","Meine Mappe erstellen","Crea la mia guida"],"Propriétaire ? Créez votre affiche QR (Wi-Fi + livret)":["¿Propietario? Cree su cartel QR (Wi-Fi + guía)","Vermieter? Erstellen Sie Ihre QR-Karte (WLAN + Mappe)","Proprietario? Create il vostro cartello QR (Wi-Fi + guida)"],"Démo · infos fictives":["Demo · datos ficticios","Demo · Beispieldaten","Demo · dati fittizi"],"Livret d'accueil":["Guía de bienvenida","Gästemappe","Guida di benvenuto"],"Bienvenue chez vous pour quelques jours. Tout ce qu'il faut savoir est ici.":["Bienvenidos a su casa por unos días. Todo lo que necesita saber está aquí.","Willkommen in Ihrem Zuhause auf Zeit. Alles, was Sie wissen müssen, steht hier.","Benvenuti a casa vostra per qualche giorno. Tutto ciò che serve sapere è qui."],"Les photos":["Las fotos","Die Fotos","Le foto"],"Mon arrivée":["Mi llegada","Meine Ankunft","Il mio arrivo"],"Arrivée":["Llegada","Ankunft","Arrivo"],"16 h":["16:00","16 Uhr","16:00"],"Départ":["Salida","Abreise","Partenza"],"11 h":["11:00","11 Uhr","11:00"],"Copier":["Copiar","Kopieren","Copia"],"Le plus simple : scannez le QR « Wi-Fi » de l'affiche à l'entrée. Votre téléphone se connecte d'un geste, sans taper le mot de passe.":["Lo más fácil: escanee el QR « Wi-Fi » del cartel de la entrada. Su teléfono se conecta con un toque, sin escribir la contraseña.","Am einfachsten: Scannen Sie den « WLAN »-QR-Code auf der Karte am Eingang. Ihr Handy verbindet sich mit einem Tipp, ohne Passwort.","Il modo più semplice: scansionate il QR « Wi-Fi » del cartello all'ingresso. Il telefono si connette con un tocco, senza digitare la password."],"La maison":["La casa","Das Haus","La casa"],"La villa <em>en photos</em>":["La villa <em>en fotos</em>","Die Villa <em>in Bildern</em>","La villa <em>in foto</em>"],"Le jour J":["El gran día","Am Anreisetag","Il giorno dell'arrivo"],"Votre <em>arrivée</em>":["Su <em>llegada</em>","Ihre <em>Ankunft</em>","Il vostro <em>arrivo</em>"],"Mode d'emploi":["Instrucciones","So funktioniert's","Istruzioni"],"La villa, <em>simplement</em>":["La villa, <em>sin complicaciones</em>","Die Villa, <em>ganz einfach</em>","La villa, <em>in semplicità</em>"],"Savoir-vivre":["Convivencia","Hausordnung","Buone maniere"],"Les règles <em>de la maison</em>":["Las normas <em>de la casa</em>","Die Regeln <em>des Hauses</em>","Le regole <em>della casa</em>"],"Autour de la villa":["Alrededor de la villa","Rund um die Villa","Intorno alla villa"],"Nos <em>bons plans</em>":["Nuestros <em>lugares favoritos</em>","Unsere <em>Lieblingsorte</em>","I nostri <em>posti preferiti</em>"],"Touchez une rubrique pour l'ouvrir.":["Toque una sección para abrirla.","Tippen Sie auf eine Rubrik, um sie zu öffnen.","Toccate una voce per aprirla."],"Déjà la fin":["Ya se acaba","Schon vorbei","È già ora"],"Avant de <em>partir</em>":["Antes de <em>irse</em>","Vor der <em>Abreise</em>","Prima di <em>partire</em>"],"À votre écoute":["A su disposición","Für Sie da","A vostra disposizione"],"Besoin <em>d'aide ?</em>":["¿Necesita <em>ayuda?</em>","Brauchen Sie <em>Hilfe?</em>","Serve <em>aiuto?</em>"],"Bons plans":["Lugares","Tipps","Consigli"],"Aide":["Ayuda","Hilfe","Aiuto"],"Faites glisser pour passer d'une photo à l'autre.":["Deslice para pasar de una foto a otra.","Wischen Sie, um zum nächsten Foto zu wechseln.","Scorrete per passare da una foto all'altra."]};
+
+  const LANGUES = ['fr','en','es','de','it'], DISPO = ["fr","en","es","de","it"];
   // Textes écrits par le script : [fr, en, es, de, it]
   const DYN = {
     photos: ['{n} photos','{n} photos','{n} fotos','{n} Fotos','{n} foto'],
@@ -499,7 +407,7 @@
     fait: ['{a} sur {b} fait','{a} of {b} done','{a} de {b} hecho','{a} von {b} erledigt','{a} su {b} fatto'],
     fini: ['Tout est prêt, merci et bon retour !','All done, thank you and safe travels!','¡Todo listo, gracias y buen viaje!','Alles erledigt, danke und gute Heimreise!','Tutto pronto, grazie e buon rientro!'],
     horsLigne: ['Livret enregistré : il marche même sans internet.','Guide saved: it works even offline.','Guía guardada: funciona incluso sin internet.','Mappe gespeichert: funktioniert auch offline.','Guida salvata: funziona anche senza internet.'],
-    credits: ['Photos de démonstration : Marvin Meyer (Unsplash).','Demo photos: Marvin Meyer (Unsplash).','Fotos de demostración: Marvin Meyer (Unsplash).','Demo-Fotos: Marvin Meyer (Unsplash).','Foto dimostrative: Marvin Meyer (Unsplash).']
+    credits: ["Photos de démonstration : Marvin Meyer (Unsplash).","Demo photos: Marvin Meyer (Unsplash).","Fotos de demostración: Marvin Meyer (Unsplash).","Demo-Fotos: Marvin Meyer (Unsplash).","Foto dimostrative: Marvin Meyer (Unsplash)."]
   };
   const tr = (fr, en) => langue === 'fr' ? fr : langue === 'en' ? (en ?? fr) : ((TRAD[fr] || [])[LANGUES.indexOf(langue) - 2] ?? en ?? fr);
   const T = (cle, vars = {}) => DYN[cle][LANGUES.indexOf(langue)].replace(/\{(\w+)\}/g, (_, k) => vars[k]);
@@ -564,11 +472,10 @@
     toast(T('copie'));
   });
 
-  // Code du portail, caché par défaut
 
   // Langue
   function changerLangue(l) {
-    if (!LANGUES.includes(l)) l = 'fr';
+    if (!DISPO.includes(l)) l = 'fr';
     langue = l; document.documentElement.lang = l;
     document.querySelectorAll('[data-fr]').forEach(el => { el.innerHTML = tr(el.getAttribute('data-fr'), el.getAttribute('data-en')); });
     document.querySelectorAll('.choix-langue').forEach(sl => sl.value = l);
@@ -577,7 +484,7 @@
   }
   document.querySelectorAll('.choix-langue').forEach(sl => sl.addEventListener('change', () => changerLangue(sl.value)));
   let majCompte = () => {};
-  try { const l = localStorage.getItem('livret-langue') || (navigator.language || 'fr').slice(0, 2).toLowerCase(); if (l !== 'fr' && LANGUES.includes(l)) setTimeout(() => changerLangue(l)); } catch (e) {}
+  try { const l = localStorage.getItem('livret-langue') || (navigator.language || 'fr').slice(0, 2).toLowerCase(); if (l !== 'fr' && DISPO.includes(l)) setTimeout(() => changerLangue(l)); } catch (e) {}
 
   // Liste de départ, gardée sur le téléphone
   const cases = [...document.querySelectorAll('.check input')];
@@ -604,6 +511,17 @@
   document.querySelectorAll('.apparait').forEach(el => obsApparait.observe(el));
 
   // Hors ligne : le livret reste sur le téléphone après la première visite.
+  // Démo : changer de style sans recharger
+  const NUITS = {"prestige":"#1b1915","mer":"#0b1c25","montagne":"#141913","campagne":"#201812","ville":"#121212"};
+  function choisirTheme(id) {
+    document.documentElement.setAttribute('data-theme', id);
+    document.querySelector('meta[name="theme-color"]').content = NUITS[id];
+    document.querySelectorAll('[data-theme-choix]').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeChoix === id));
+    const u = new URL(location.href); u.searchParams.set('theme', id); history.replaceState(null, '', u);
+  }
+  document.querySelectorAll('[data-theme-choix]').forEach(b => b.addEventListener('click', () => choisirTheme(b.dataset.themeChoix)));
+  { const t = document.documentElement.getAttribute('data-theme'); if (t) choisirTheme(t); }
+
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     navigator.serviceWorker.register('sw.js').then(reg => {
       if (!navigator.serviceWorker.controller) {
