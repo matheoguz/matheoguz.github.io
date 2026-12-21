@@ -1,6 +1,6 @@
 # Livret d'accueil : l'offre et les prix
 
-Version du 21/12/2026. **Prix à définir avec Matheo** (la première proposition 39/79/149 € ne lui plaît pas).
+Version du 21/12/2026. **Prix validés par Matheo le 21/12/2026 : 29 € / 59 € / 99 €** (prix de lancement).
 
 Le livret sert **sur place** : le QR est dans la maison, le voyageur le scanne en arrivant pour avoir le Wi-Fi, les règles, le mode d'emploi et la liste du départ. Il est déjà dans la maison, donc **pas de visite 360°** (retirée le 21/12).
 
@@ -24,10 +24,10 @@ Freelances sur ComeUp (livret fait pour le loueur, souvent en PDF) :
 
 À retenir : sur un an, une appli coûte au loueur environ 50 à 100 €, et il doit tout remplir lui-même. Les freelances livrent surtout des PDF, sans QR Wi-Fi, sans mode hors ligne et sans traduction automatique en 5 langues.
 
-## Les 3 formules (prix à définir)
+## Les 3 formules
 | | Essentiel | Confort | Premium |
 |---|---|---|---|
-| Prix | à définir | à définir | à définir |
+| Prix | **29 €** | **59 €** | **99 €** |
 | Livret en ligne + affiche QR (Wi-Fi + livret) | ✅ | ✅ | ✅ |
 | Langues | FR + EN | FR, EN, ES, DE, IT | FR, EN, ES, DE, IT |
 | Marche sans internet | ✅ | ✅ | ✅ |
@@ -36,11 +36,13 @@ Freelances sur ComeUp (livret fait pour le loueur, souvent en PDF) :
 | Délai | 2 jours | 3 jours | 3 jours |
 | Retouches | 1 série | 2 séries | Illimitées pendant 30 jours |
 
-Repères pour choisir les prix : un an d'appli coûte au loueur environ 50 à 100 € (et il remplit tout lui-même) ; les livrets PDF des freelances ComeUp vont de 17 $ à 196 $. Le Premium se distingue maintenant par les retouches pendant 30 jours (changement de code, de Wi-Fi, bons plans de saison).
+Pourquoi ces prix : on n'a encore aucun avis, donc un prix d'entrée bas (29 €) pour avoir les premières commandes. Le Confort (59 €, celui qu'on veut vendre) coûte moins qu'un an d'appli, en paiement unique et sans rien remplir soi-même. Après 5 à 10 avis, on pourra monter (idée : 39 / 79 / 129 €).
 
-Options possibles : logement en plus (même propriétaire) −30 %, petites mises à jour après livraison.
+Repères : un an d'appli coûte au loueur environ 50 à 100 € (et il remplit tout lui-même) ; les livrets PDF des freelances ComeUp vont de 17 $ à 196 $. Le Premium se distingue maintenant par les retouches pendant 30 jours (changement de code, de Wi-Fi, bons plans de saison).
+
+Options : logement en plus (même propriétaire) −30 % ; mise à jour après livraison (nouveau code, nouveau Wi-Fi) 10 €.
 
 ## À décider par Matheo
-1. **Les prix** (à définir ensemble).
+1. ~~Les prix~~ : validés le 21/12 (29 / 59 / 99 €).
 2. **Où on héberge les livrets des clients.** Le dépôt `matheoguz.github.io` est public : on ne doit pas y mettre le téléphone de l'hôte ni ses codes. Pistes : un dépôt privé + Netlify ou Cloudflare Pages (gratuits), ou chez le client s'il a déjà un site.
 3. Les bons plans dans l'Essentiel aussi, ou seulement à partir du Confort ?

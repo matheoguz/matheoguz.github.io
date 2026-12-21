@@ -1,6 +1,6 @@
 # Annonce ComeUp / Fiverr : livret d'accueil, à copier-coller
 
-Version du 21/12/2026. **Prix à définir avec Matheo** avant de publier (voir `livret/OFFRE.md`). Messages et publication : toujours par Matheo.
+Version du 21/12/2026. Prix validés par Matheo le 21/12/2026 : 29 / 59 / 99 € (voir `livret/OFFRE.md`). Messages et publication : toujours par Matheo.
 
 Liens à mettre dans l'annonce (une fois la branche publiée sur `main`) :
 - la démo : **https://matheoguz.github.io/livret/demo/**
@@ -44,7 +44,7 @@ livret d'accueil, airbnb, gîte, location saisonnière, QR code, welcome book, g
 ## Les 3 formules
 | | Essentiel | Confort | Premium |
 |---|---|---|---|
-| Prix | à définir | à définir | à définir |
+| Prix | 29 € | 59 € | 99 € |
 | Contenu | Livret FR + EN + affiche QR | Livret en 5 langues + photos qui défilent + bons plans + affiche QR | Tout le Confort + retouches 30 jours |
 | Délai | 2 jours | 3 jours | 3 jours |
 | Retouches | 1 série | 2 séries | Illimitées 30 jours |
@@ -54,10 +54,12 @@ Textes courts par formule :
 - **Confort** : > Le livret en 5 langues, avec les photos de votre logement et vos bons plans. Le plus choisi pour les locations touristiques.
 - **Premium** : > Tout le Confort + retouches illimitées pendant 30 jours (nouveau code, nouveau Wi-Fi, bons plans de saison).
 
+Options : 2e logement du même propriétaire −30 % ; mise à jour après livraison (nouveau code, nouveau Wi-Fi) 10 €.
+
 ## FAQ
 **Je dois installer une appli ?** Non. Vos voyageurs scannent le QR avec l'appareil photo de leur téléphone.
 
-**Et si je change de mot de passe Wi-Fi ?** Je mets à jour le livret et l'affiche (petite modification après livraison, voir l'option).
+**Et si je change de mot de passe Wi-Fi ?** Je mets à jour le livret et l'affiche (10 € la mise à jour après livraison).
 
 **Il y a un abonnement ?** Non, vous payez une seule fois.
 
@@ -69,6 +71,5 @@ Textes courts par formule :
 > Merci ! J'ai bien reçu votre brief. Je vous envoie un aperçu de votre livret sous [délai]. Pensez à m'envoyer vos photos ici si ce n'est pas déjà fait.
 
 ## À confirmer par Matheo avant de publier
-- Les prix (à définir).
 - Où on héberge les livrets des clients (voir `livret/OFFRE.md`, point 2).
 - Publier la branche sur `main` pour que les liens `matheoguz.github.io/livret/...` marchent.
