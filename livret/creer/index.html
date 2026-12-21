@@ -108,7 +108,7 @@
           <label>Heure de départ<input name="depart" type="time" value="11:00"></label>
         </div>
         <label>Comment les voyageurs entrent ?<select name="acces"><option>Boîte à clé</option><option>Code du portail + boîte à clé</option><option>Serrure connectée</option><option>Je les accueille</option><option>Clés chez un voisin / gardien</option><option>Autre</option></select></label>
-        <label>Code(s) <small>(il sera caché derrière un bouton « Afficher le code »)</small><input name="code" placeholder="Ex. 4719"></label>
+        <p class="aide">Ne nous donnez pas votre code d'entrée : il n'est jamais écrit dans le livret. Le livret dit à vos voyageurs que vous leur envoyez le code par message.</p>
         <label>Les étapes d'arrivée <small>(une par ligne)</small><textarea name="etapes" placeholder="Garez-vous devant le garage&#10;La boîte à clé est à droite de la porte&#10;Le chauffage est déjà allumé"></textarea></label>
         <label>Avant de partir <small>(la liste à cocher, une ligne par chose)</small><textarea name="liste_depart" placeholder="Lancer le lave-vaisselle&#10;Sortir les poubelles&#10;Remettre les clés dans la boîte"></textarea></label>
       </fieldset>
@@ -264,7 +264,7 @@
     L.push('Adresse : ' + (d.adresse || '—'));
     if (d.accueil) L.push("Mot d'accueil : " + d.accueil);
     L.push('Arrivée : ' + heure(d.arrivee) + ' · Départ : ' + heure(d.depart));
-    L.push('Accès : ' + d.acces + (d.code ? ' · code : ' + d.code : ''));
+    L.push('Accès : ' + d.acces + ' (code envoyé par message par l\'hôte)');
     lignes(d.etapes).forEach((s, i) => L.push('  Étape ' + (i + 1) + ' : ' + s));
     L.push('Wi-Fi : ' + (d.ssid || '—') + ' · ' + (d.secu === 'nopass' ? 'sans mot de passe' : 'mot de passe : ' + (d.mdp || '—')) + ' · ' + d.secu);
     L.push('Équipements : ' + (d.equip.length ? d.equip.join(', ') : '—'));

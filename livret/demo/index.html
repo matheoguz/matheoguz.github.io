@@ -141,6 +141,7 @@
   ol.etapes li:not(:last-child)::after{content:"";position:absolute;left:15px;top:34px;bottom:4px;width:1px;background:var(--trait)}
   ol.etapes li:last-child{padding-bottom:0}
   ol.etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:31px;height:31px;border-radius:50%;border:1px solid var(--or);color:var(--or);font-family:var(--serif);font-weight:600;font-size:1.05rem;display:grid;place-items:center}
+  .code-message{margin-top:10px;font-weight:600;color:var(--or)}
   .code-boite{display:inline-flex;align-items:center;gap:10px;margin-top:10px}
   .code-boite span{background:var(--nuit);color:#fff;font:600 1.1rem ui-monospace,Menlo,monospace;letter-spacing:.28em;padding:8px 14px;border-radius:10px;min-width:120px;text-align:center}
   .code-boite button{border:0;background:none;color:var(--or);font-weight:700;font-size:.8rem;cursor:pointer;padding:6px}
@@ -263,7 +264,7 @@
     <div class="carte">
       <ol class="etapes">
         <li><h3 data-fr="Le portail" data-en="The gate">Le portail</h3><p class="doux" data-fr="Composez le code sur le clavier à gauche du portail. Garez-vous devant le garage, deux places vous sont réservées." data-en="Enter the code on the keypad left of the gate. Park in front of the garage, two spaces are yours.">Composez le code sur le clavier à gauche du portail. Garez-vous devant le garage, deux places vous sont réservées.</p>
-          <div class="code-boite"><span id="code">• • • •</span><button type="button" id="voir-code" data-fr="Afficher le code" data-en="Show code">Afficher le code</button></div></li>
+          <p class="code-message" data-fr="Le code vous est envoyé par message par votre hôte, avant votre arrivée." data-en="Your host sends you the code by message before you arrive.">Le code vous est envoyé par message par votre hôte, avant votre arrivée.</p></li>
         <li><h3 data-fr="Les clés" data-en="The keys">Les clés</h3><p class="doux" data-fr="Elles vous attendent dans la boîte à clé, à droite de la porte d'entrée (même code)." data-en="They are waiting in the key box, right of the front door (same code).">Elles vous attendent dans la boîte à clé, à droite de la porte d'entrée (même code).</p></li>
         <li><h3 data-fr="Installez-vous" data-en="Settle in">Installez-vous</h3><p class="doux" data-fr="La climatisation est déjà en marche. Un panier de bienvenue vous attend dans la cuisine." data-en="The air con is already on. A welcome basket is waiting in the kitchen.">La climatisation est déjà en marche. Un panier de bienvenue vous attend dans la cuisine.</p></li>
       </ol>
@@ -407,8 +408,6 @@
     'Votre <em>arrivée</em>': ['Su <em>llegada</em>','Ihre <em>Ankunft</em>','Il vostro <em>arrivo</em>'],
     'Le portail': ['La verja','Das Tor','Il cancello'],
     'Composez le code sur le clavier à gauche du portail. Garez-vous devant le garage, deux places vous sont réservées.': ['Marque el código en el teclado a la izquierda de la verja. Aparque delante del garaje, tiene dos plazas reservadas.','Geben Sie den Code am Tastenfeld links vom Tor ein. Parken Sie vor der Garage, zwei Plätze sind für Sie reserviert.','Digitate il codice sulla tastiera a sinistra del cancello. Parcheggiate davanti al garage, due posti sono riservati a voi.'],
-    'Afficher le code': ['Mostrar el código','Code anzeigen','Mostra il codice'],
-    'Masquer': ['Ocultar','Ausblenden','Nascondi'],
     'Les clés': ['Las llaves','Die Schlüssel','Le chiavi'],
     "Elles vous attendent dans la boîte à clé, à droite de la porte d'entrée (même code).": ['Le esperan en la caja de llaves, a la derecha de la puerta de entrada (mismo código).','Sie warten im Schlüsselkasten rechts neben der Haustür (gleicher Code).','Vi aspettano nella cassetta delle chiavi, a destra della porta d\'ingresso (stesso codice).'],
     'Installez-vous': ['Instálese','Machen Sie es sich bequem','Sistematevi'],
@@ -447,6 +446,7 @@
     'Urgences (Europe)': ['Emergencias (Europa)','Notruf (Europa)','Emergenze (Europa)'],
     'Pharmacie de garde': ['Farmacia de guardia','Notdienst-Apotheke','Farmacia di turno'],
     "Bon séjour ! · Exemple de livret d'accueil, villa et hôtes fictifs.": ['¡Feliz estancia! · Ejemplo de guía de bienvenida, villa y anfitriones ficticios.','Schönen Aufenthalt! · Beispiel einer Gästemappe, Villa und Gastgeber sind fiktiv.','Buon soggiorno! · Esempio di guida di benvenuto, villa e host fittizi.'],
+    "Le code vous est envoyé par message par votre hôte, avant votre arrivée.": ['Su anfitrión le envía el código por mensaje antes de su llegada.','Ihr Gastgeber schickt Ihnen den Code vor Ihrer Ankunft per Nachricht.','Il vostro host vi invia il codice per messaggio prima del vostro arrivo.'],
     "Démo · infos fictives": ['Demo · datos ficticios','Demo · Beispieldaten','Demo · dati fittizi'],
     'Vous louez un logement ?': ['¿Alquila un alojamiento?','Vermieten Sie eine Unterkunft?','Affittate un alloggio?'],
     "Ici, codes, numéros et adresse sont des exemples. On fait le même livret avec vos infos, en 5 langues, avec l'affiche QR à imprimer.": ['Aquí, códigos, números y dirección son ejemplos. Hacemos la misma guía con sus datos, en 5 idiomas, con el cartel QR para imprimir.','Codes, Nummern und Adresse sind hier Beispiele. Wir erstellen dieselbe Mappe mit Ihren Angaben, in 5 Sprachen, mit QR-Karte zum Ausdrucken.','Qui codici, numeri e indirizzo sono esempi. Realizziamo la stessa guida con i vostri dati, in 5 lingue, con il cartello QR da stampare.'],
@@ -565,15 +565,6 @@
   });
 
   // Code du portail, caché par défaut
-  let codeVisible = false;
-  $('#voir-code').addEventListener('click', () => {
-    codeVisible = !codeVisible;
-    $('#code').textContent = codeVisible ? '4719' : '• • • •';
-    const b = $('#voir-code');
-    b.dataset.fr = codeVisible ? 'Masquer' : 'Afficher le code';
-    b.dataset.en = codeVisible ? 'Hide' : 'Show code';
-    b.textContent = tr(b.dataset.fr, b.dataset.en);
-  });
 
   // Langue
   function changerLangue(l) {
