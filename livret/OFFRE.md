@@ -11,6 +11,12 @@ Pas un logiciel : un **service clé en main**. Le loueur remplit le formulaire (
 
 Ce qui nous distingue des applis : **on fait tout à sa place**, le design est soigné (pas un modèle), il n'y a **pas d'abonnement**, et le livret marche même sans internet.
 
+## Ce qui existe en ligne (21/12/2026)
+- Page de présentation : `livret/` (prix, démo, 5 styles, questions). C'est le lien à mettre dans l'annonce.
+- Démo : `livret/demo/`, avec `?theme=mer` (ou `montagne`, `campagne`, `ville`) pour la voir dans un autre style.
+- Formulaire : `livret/creer/`, le client y choisit aussi son style.
+- La démo est fabriquée par le générateur du dépôt privé `livrets-clients` (fiche `exemples/villa-horizon/livret.json`) : ne pas éditer `livret/demo/` à la main.
+
 ## Le marché (relevé du 20/12/2026)
 Applis à abonnement (le loueur remplit tout lui-même) :
 - Livret Accueil Digital : 7 €/mois par logement, ou 4 €/mois en annuel ([source](https://www.lafabriquedunet.fr/logiciels/gestion/logiciel-location-saisonniere/livret-accueil-digital)).

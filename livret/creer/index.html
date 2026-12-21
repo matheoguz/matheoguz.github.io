@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f6f2eb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=DM+Serif+Display&family=Fraunces:wght@500&family=Lora:wght@500&family=Instrument+Serif&display=swap" rel="stylesheet">
 <style>
   :root{
     --fond:#f6f2eb; --carte:#fffdf9; --encre:#171512; --doux:#6f685e; --trait:#e6dfd3;
@@ -49,6 +49,15 @@
   .formules input{width:auto;margin-top:4px;accent-color:var(--encre)}
   .formules b{display:block;font-size:.95rem}
   .formules span{font-size:.82rem;color:var(--doux)}
+  .styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .styles label{display:grid;gap:8px;background:var(--fond);border:1px solid var(--trait);border-radius:16px;padding:12px;cursor:pointer;font-weight:400;position:relative}
+  .styles label:has(input:checked){border-color:var(--encre);box-shadow:0 0 0 1px var(--encre)}
+  .styles input{position:absolute;opacity:0}
+  .styles .pastilles{display:flex;gap:4px}
+  .styles .pastilles i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
+  .styles b{font-size:1.15rem;font-weight:500;line-height:1}
+  .styles span{font-size:.75rem;color:var(--doux)}
+  .styles a{font-size:.75rem;color:var(--encre)}
   .note{background:var(--or-clair);border-radius:14px;padding:12px 14px;font-size:.82rem;color:#5d4a2c}
   .bouton{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:15px 22px;font:inherit;font-weight:700;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;background:var(--encre);color:#fff}
   .bouton.contour{background:none;color:var(--encre);border:1px solid var(--encre)}
@@ -177,6 +186,14 @@
           <label><input type="radio" name="formule" value="Confort" checked><div><b>Confort</b><span>Tout l'Essentiel, en 5 langues (FR, EN, ES, DE, IT), avec vos photos qui défilent, vos bons plans et le mode hors ligne.</span></div></label>
           <label><input type="radio" name="formule" value="Premium"><div><b>Premium</b><span>Tout le Confort + vos retouches pendant 30 jours (règles, codes, bons plans de saison).</span></div></label>
         </div>
+        <p class="aide" style="margin:6px 0 0"><b>Le style de votre livret</b> (couleurs et écriture, vous pourrez en changer)</p>
+        <div class="styles">
+          <label><input type="radio" name="theme" value="prestige" checked><span class="pastilles"><i style="background:#1b1915"></i><i style="background:#a88452"></i><i style="background:#f6f2eb"></i></span><b style='font-family:&quot;Cormorant Garamond&quot;,Georgia,serif'>Prestige</b><span>Villa, maison de caractère</span><a href="../demo/?theme=prestige" target="_blank" rel="noopener">Voir en vrai</a></label>
+          <label><input type="radio" name="theme" value="mer"><span class="pastilles"><i style="background:#0b1c25"></i><i style="background:#2d7b98"></i><i style="background:#eef3f4"></i></span><b style='font-family:&quot;DM Serif Display&quot;,Georgia,serif'>Mer</b><span>Bord de mer, plage, île</span><a href="../demo/?theme=mer" target="_blank" rel="noopener">Voir en vrai</a></label>
+          <label><input type="radio" name="theme" value="montagne"><span class="pastilles"><i style="background:#141913"></i><i style="background:#4e6b47"></i><i style="background:#f0eee8"></i></span><b style='font-family:Fraunces,Georgia,serif'>Montagne</b><span>Chalet, montagne, forêt</span><a href="../demo/?theme=montagne" target="_blank" rel="noopener">Voir en vrai</a></label>
+          <label><input type="radio" name="theme" value="campagne"><span class="pastilles"><i style="background:#201812"></i><i style="background:#b0603a"></i><i style="background:#f7f0e6"></i></span><b style='font-family:Lora,Georgia,serif'>Campagne</b><span>Gîte, ferme, village</span><a href="../demo/?theme=campagne" target="_blank" rel="noopener">Voir en vrai</a></label>
+          <label><input type="radio" name="theme" value="ville"><span class="pastilles"><i style="background:#121212"></i><i style="background:#c4472f"></i><i style="background:#f2f2f0"></i></span><b style='font-family:&quot;Instrument Serif&quot;,Georgia,serif'>Ville</b><span>Appartement, studio, loft</span><a href="../demo/?theme=ville" target="_blank" rel="noopener">Voir en vrai</a></label>
+        </div>
         <div class="deux">
           <label>Photos <small>(combien pouvez-vous en envoyer ?)</small><select name="photos"><option>Aucune pour l'instant</option><option>1 à 5</option><option selected>6 à 15</option><option>Plus de 15</option></select></label>
           <label>Photo principale <small>(mise en fond du livret)</small><select name="photo_fond"><option>La façade</option><option>La vue / le jardin</option><option>La piscine</option><option>Je vous laisse choisir</option></select></label>
@@ -276,6 +293,7 @@
     L.push('Hôte : ' + (d.hote || '—') + ' · ' + (d.tel || '—') + (d.whatsapp ? ' · WhatsApp' : ''));
     const adr = lignes(d.adresses);
     L.push('Bonnes adresses : ' + (adr.length ? adr.join(' / ') : '—'));
+    L.push('Style : ' + ({ prestige: 'Prestige', mer: 'Mer', montagne: 'Montagne', campagne: 'Campagne', ville: 'Ville' }[d.theme] || 'Prestige') + ' (' + (d.theme || 'prestige') + ')');
     L.push('Photos : ' + d.photos + ' · Photo de fond : ' + d.photo_fond);
     L.push('=== FIN DU BRIEF ===');
     return L.join('\n');

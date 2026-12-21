@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Livret d'accueil numérique pour Airbnb, Booking et gîtes · QR code, Wi-Fi, 5 langues</title>
+<meta name="description" content="Un livret d'accueil sur le téléphone de vos voyageurs, ouvert d'un QR code posé dans le logement : arrivée, Wi-Fi en un geste, mode d'emploi, règles, bons plans, départ. En 5 langues, sans abonnement, dès 29 €.">
+<link rel="canonical" href="https://matheoguz.github.io/livret/">
+<meta property="og:title" content="Livret d'accueil numérique · QR code, Wi-Fi, 5 langues">
+<meta property="og:description" content="On fabrique votre livret d'accueil à votre place. Paiement unique, dès 29 €.">
+<meta property="og:image" content="https://matheoguz.github.io/livret/img/vue-wifi.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#171512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --fond:#f6f2eb; --carte:#fffdf9; --encre:#171512; --doux:#6f685e; --trait:#e6dfd3;
+    --or:#a88452; --or-clair:#f1e9dc; --nuit:#1b1915; --clair-nuit:#e3c995;
+    --ombre:0 1px 2px rgba(23,21,18,.04),0 16px 40px rgba(23,21,18,.08);
+    --serif:"Cormorant Garamond",Georgia,serif; --sans:Manrope,system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{font-family:var(--sans);background:var(--fond);color:var(--encre);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .bloc{max-width:1080px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;letter-spacing:-.01em}
+  h1 em,h2 em{font-weight:500}
+  .surtitre{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--or);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .surtitre::before{content:"";width:22px;height:1px;background:currentColor}
+  .bouton{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:14px 24px;font:700 .82rem var(--sans);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--encre);color:var(--carte);border:1px solid var(--encre);transition:transform .2s}
+  .bouton:hover{transform:translateY(-1px)}
+  .bouton.contour{background:transparent;color:var(--encre)}
+  .bouton.clair{background:var(--carte);color:var(--encre);border-color:var(--carte)}
+  .doux{color:var(--doux)}
+
+  /* En-tête */
+  .haut{position:sticky;top:0;z-index:10;background:rgba(246,242,235,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--trait)}
+  .haut .bloc{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .haut strong{font-family:var(--serif);font-size:1.35rem;font-weight:600}
+  .haut nav{display:flex;gap:20px;align-items:center;font-size:.86rem;font-weight:600}
+  .haut nav a{text-decoration:none}
+  .haut nav .bouton{padding:10px 16px;font-size:.72rem}
+  @media (max-width:720px){ .haut nav a:not(.bouton){display:none} }
+
+  /* Accroche */
+  .accroche{padding:64px 0 40px}
+  .accroche .bloc{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .accroche h1{font-size:clamp(2.8rem,6.4vw,4.6rem)}
+  .accroche p.chapo{font-size:1.12rem;color:var(--doux);margin:20px 0 28px;max-width:34em}
+  .actions{display:flex;flex-wrap:wrap;gap:10px}
+  .points{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:.86rem;font-weight:600}
+  .points span::before{content:"✓";color:var(--or);margin-right:6px}
+  .telephone{display:block;justify-self:center;width:min(300px,78vw);border-radius:40px;padding:10px;background:var(--nuit);box-shadow:0 30px 70px rgba(23,21,18,.25)}
+  .telephone img{border-radius:31px;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+  @media (max-width:820px){ .accroche .bloc{grid-template-columns:1fr} .accroche{padding-top:40px} }
+
+  section{padding:72px 0}
+  .tete{max-width:640px;margin-bottom:36px}
+  .tete h2{font-size:clamp(2.2rem,4.6vw,3.2rem)}
+  .tete p{margin-top:12px;color:var(--doux);font-size:1.02rem}
+
+  /* Étapes */
+  .etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:n}
+  .etapes li{list-style:none;background:var(--carte);border-radius:22px;padding:26px;box-shadow:var(--ombre);counter-increment:n}
+  .etapes li::before{content:counter(n);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--or-clair);color:var(--or);font:600 1.3rem var(--serif);margin-bottom:16px}
+  .etapes h3{font-size:1.5rem;margin-bottom:6px}
+  .etapes p{color:var(--doux);font-size:.95rem}
+  .etapes{padding:0}
+  @media (max-width:820px){ .etapes{grid-template-columns:1fr} }
+
+  /* Ce que voient les voyageurs */
+  .ecrans{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .ecrans figure{display:grid;gap:12px}
+  .ecrans img{border-radius:24px;box-shadow:var(--ombre);aspect-ratio:390/600;object-fit:cover;object-position:top;border:6px solid var(--nuit)}
+  .ecrans b{font-family:var(--serif);font-size:1.3rem;font-weight:600;display:block}
+  .ecrans figcaption span{color:var(--doux);font-size:.9rem}
+  @media (max-width:900px){ .ecrans{grid-template-columns:repeat(4,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -22px;padding-left:22px;padding-right:22px} .ecrans figure{scroll-snap-align:start} }
+
+  /* Styles */
+  .sombre{background:var(--nuit);color:#f3ede3}
+  .sombre .tete p{color:#b9b0a2}
+  .sombre .surtitre{color:var(--clair-nuit)}
+  .styles{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .styles a{text-decoration:none;display:grid;gap:10px}
+  .styles img{border-radius:20px;aspect-ratio:390/560;object-fit:cover;object-position:top;transition:transform .25s}
+  .styles a:hover img{transform:translateY(-4px)}
+  .styles b{font-family:var(--serif);font-size:1.4rem;font-weight:600}
+  .styles span{color:#b9b0a2;font-size:.85rem;display:block}
+  @media (max-width:900px){ .styles{grid-template-columns:repeat(5,60%);overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -22px;padding:0 22px 8px} .styles a{scroll-snap-align:start} }
+
+  /* Prix */
+  .prix{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+  .formule{background:var(--carte);border-radius:24px;padding:28px;box-shadow:var(--ombre);display:flex;flex-direction:column;gap:16px;border:1px solid transparent}
+  .formule.vedette{border-color:var(--encre);position:relative}
+  .formule.vedette::before{content:"Le plus choisi";position:absolute;top:-12px;left:28px;background:var(--encre);color:var(--carte);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+  .formule h3{font-size:1.7rem}
+  .formule .montant{font:600 3rem var(--serif);line-height:1}
+  .formule .montant small{font:600 .85rem var(--sans);color:var(--doux);margin-left:6px}
+  .formule ul{padding:0;display:grid;gap:9px;font-size:.92rem;flex:1}
+  .formule li{list-style:none;padding-left:24px;position:relative}
+  .formule li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:700}
+  .formule li.non{color:#a59d91}
+  .formule li.non::before{content:"–";color:#b9b0a2}
+  .options{margin-top:18px;font-size:.92rem;color:var(--doux)}
+  @media (max-width:900px){ .prix{grid-template-columns:1fr} }
+
+  /* FAQ */
+  .faq{display:grid;gap:10px;max-width:760px}
+  .faq details{background:var(--carte);border-radius:18px;padding:18px 22px;box-shadow:var(--ombre)}
+  .faq summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font:500 1.5rem/1 var(--serif);color:var(--or);transition:transform .2s}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{margin-top:10px;color:var(--doux)}
+
+  .final{text-align:center}
+  .final h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+  .final p{color:#b9b0a2;margin:14px auto 26px;max-width:32em}
+  .final .actions{justify-content:center}
+  footer{padding:30px 0 40px;font-size:.85rem;color:var(--doux)}
+  footer .bloc{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+
+<header class="haut">
+  <div class="bloc">
+    <strong>Livret d'accueil</strong>
+    <nav aria-label="Menu">
+      <a href="#comment">Comment ça marche</a>
+      <a href="#styles">Les styles</a>
+      <a href="#prix">Prix</a>
+      <a class="bouton" href="creer/">Créer mon livret</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="accroche">
+    <div class="bloc">
+      <div>
+        <div class="surtitre">Airbnb · Booking · gîtes</div>
+        <h1>Le livret d'accueil qui répond <em>à votre place</em></h1>
+        <p class="chapo">Vos voyageurs scannent un QR code posé dans le logement et ont tout sur leur téléphone : l'arrivée, le Wi-Fi en un geste, le mode d'emploi, les règles, vos bons plans et la liste du départ. En 5 langues. Et on le fabrique pour vous.</p>
+        <div class="actions">
+          <a class="bouton" href="demo/">Voir la démo</a>
+          <a class="bouton contour" href="creer/">Créer mon livret</a>
+        </div>
+        <div class="points"><span>Sans appli à installer</span><span>Sans abonnement</span><span>Marche sans internet</span></div>
+      </div>
+      <a class="telephone" href="demo/" aria-label="Ouvrir la démo"><img src="img/vue-wifi.jpg" alt="Le livret de démonstration sur un téléphone : heures d'arrivée et de départ, Wi-Fi et bouton Copier" width="600" height="1299"></a>
+    </div>
+  </div>
+
+  <section id="comment">
+    <div class="bloc">
+      <div class="tete">
+        <div class="surtitre">Comment ça marche</div>
+        <h2>Prêt en <em>3 étapes</em></h2>
+        <p>Vous n'avez rien à construire. Vous nous donnez vos infos, on s'occupe du reste.</p>
+      </div>
+      <ol class="etapes">
+        <li><h3>Vous remplissez le formulaire</h3><p>Le Wi-Fi, l'arrivée, vos équipements, vos règles et vos bonnes adresses. Environ 10 minutes, puis vous nous envoyez vos photos.</p></li>
+        <li><h3>On fabrique votre livret</h3><p>Avec la photo de votre logement en fond, vos photos qui défilent, dans le style de votre choix, traduit dans les langues de votre formule.</p></li>
+        <li><h3>Vous posez l'affiche QR</h3><p>On vous envoie une affiche à imprimer avec 2 QR : un qui connecte au Wi-Fi d'un geste, un qui ouvre le livret.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="voyageurs" style="padding-top:0">
+    <div class="bloc">
+      <div class="tete">
+        <div class="surtitre">Ce que voient vos voyageurs</div>
+        <h2>Moins de questions, <em>un séjour plus simple</em></h2>
+        <p>Tout ce qu'on vous demande d'habitude par message est déjà sur leur téléphone, dans leur langue.</p>
+      </div>
+      <div class="ecrans">
+        <figure><img src="img/vue-wifi.jpg" alt="Heures d'arrivée et de départ, Wi-Fi avec bouton Copier" loading="lazy" width="600" height="1299"><figcaption><b>Le Wi-Fi en un geste</b><span>Mot de passe à copier, ou QR de l'affiche qui connecte tout seul.</span></figcaption></figure>
+        <figure><img src="img/vue-arrivee.jpg" alt="Les étapes de l'arrivée" loading="lazy" width="600" height="1299"><figcaption><b>L'arrivée pas à pas</b><span>Le portail, les clés, l'itinéraire. Le code d'entrée, lui, reste dans vos messages.</span></figcaption></figure>
+        <figure><img src="img/vue-bons-plans.jpg" alt="Les bons plans rangés par rubrique" loading="lazy" width="600" height="1299"><figcaption><b>Vos bons plans</b><span>Restaurants, plages, activités, courses, avec le bouton « Y aller ».</span></figcaption></figure>
+        <figure><img src="img/vue-depart.jpg" alt="La liste à cocher avant de partir" loading="lazy" width="600" height="1299"><figcaption><b>Un départ sans oubli</b><span>Une liste à cocher : lave-vaisselle, poubelles, clés.</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="styles" class="sombre">
+    <div class="bloc">
+      <div class="tete">
+        <div class="surtitre">5 styles au choix</div>
+        <h2>Un livret qui ressemble <em>à votre logement</em></h2>
+        <p>Choisissez le style dans le formulaire. Touchez un style pour ouvrir la démo avec.</p>
+      </div>
+      <div class="styles">
+        <a href="demo/?theme=prestige"><img src="img/style-prestige.jpg" alt="Style Prestige" loading="lazy" width="600" height="1299"><div><b>Prestige</b><span>Villa, maison de caractère</span></div></a>
+        <a href="demo/?theme=mer"><img src="img/style-mer.jpg" alt="Style Mer" loading="lazy" width="600" height="1299"><div><b>Mer</b><span>Bord de mer, plage, île</span></div></a>
+        <a href="demo/?theme=montagne"><img src="img/style-montagne.jpg" alt="Style Montagne" loading="lazy" width="600" height="1299"><div><b>Montagne</b><span>Chalet, montagne, forêt</span></div></a>
+        <a href="demo/?theme=campagne"><img src="img/style-campagne.jpg" alt="Style Campagne" loading="lazy" width="600" height="1299"><div><b>Campagne</b><span>Gîte, ferme, village</span></div></a>
+        <a href="demo/?theme=ville"><img src="img/style-ville.jpg" alt="Style Ville" loading="lazy" width="600" height="1299"><div><b>Ville</b><span>Appartement, studio, loft</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="prix">
+    <div class="bloc">
+      <div class="tete">
+        <div class="surtitre">Prix de lancement</div>
+        <h2>Un seul paiement, <em>pas d'abonnement</em></h2>
+        <p>Une appli de livret coûte autour de 50 à 100 € par an, et c'est vous qui remplissez tout. Ici, on le fait pour vous, une fois pour toutes.</p>
+      </div>
+      <div class="prix">
+        <div class="formule">
+          <h3>Essentiel</h3>
+          <div class="montant">29 €</div>
+          <ul>
+            <li>Le livret en ligne + l'affiche QR (Wi-Fi + livret)</li>
+            <li>Français et anglais</li>
+            <li>Marche sans internet</li>
+            <li class="non">Photos qui défilent</li>
+            <li class="non">Bons plans</li>
+            <li>Livré en 2 jours, 1 série de retouches</li>
+          </ul>
+          <a class="bouton contour" href="creer/">Choisir</a>
+        </div>
+        <div class="formule vedette">
+          <h3>Confort</h3>
+          <div class="montant">59 €</div>
+          <ul>
+            <li>Le livret en ligne + l'affiche QR (Wi-Fi + livret)</li>
+            <li>5 langues : FR, EN, ES, DE, IT</li>
+            <li>Marche sans internet</li>
+            <li>Vos photos qui défilent</li>
+            <li>Vos bons plans</li>
+            <li>Livré en 3 jours, 2 séries de retouches</li>
+          </ul>
+          <a class="bouton" href="creer/">Choisir</a>
+        </div>
+        <div class="formule">
+          <h3>Premium</h3>
+          <div class="montant">99 €</div>
+          <ul>
+            <li>Tout le Confort</li>
+            <li>Retouches illimitées pendant 30 jours : nouveau Wi-Fi, règles, bons plans de saison</li>
+            <li>Livré en 3 jours</li>
+          </ul>
+          <a class="bouton contour" href="creer/">Choisir</a>
+        </div>
+      </div>
+      <p class="options">Options : un logement en plus (même propriétaire) −30 %. Mise à jour après la livraison (nouveau Wi-Fi par exemple) : 10 €.</p>
+    </div>
+  </section>
+
+  <section id="questions" style="padding-top:0">
+    <div class="bloc">
+      <div class="tete">
+        <div class="surtitre">Questions</div>
+        <h2>Vous vous <em>demandez</em></h2>
+      </div>
+      <div class="faq">
+        <details><summary>Mes voyageurs doivent installer une appli ?</summary><p>Non. Ils scannent le QR avec l'appareil photo de leur téléphone, le livret s'ouvre comme une page web.</p></details>
+        <details><summary>Mon code d'entrée est visible par tout le monde ?</summary><p>Non. Le code n'est jamais écrit dans le livret : vous l'envoyez par message, comme d'habitude. Le livret s'ouvre seulement avec le lien ou le QR, et il n'apparaît pas sur Google.</p></details>
+        <details><summary>Et s'il n'y a pas de réseau dans le logement ?</summary><p>Une fois ouvert, le livret reste sur le téléphone et marche même sans internet.</p></details>
+        <details><summary>Il y a un abonnement ?</summary><p>Non, vous payez une seule fois.</p></details>
+        <details><summary>Et si je change de mot de passe Wi-Fi ?</summary><p>On met à jour le livret et l'affiche : 10 € la mise à jour après la livraison, comprises pendant 30 jours avec le Premium.</p></details>
+        <details><summary>De quoi avez-vous besoin ?</summary><p>Le formulaire rempli (ou vos infos par message) et vos photos, dont une belle photo de la façade ou de la vue, mise en fond du livret.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sombre final">
+    <div class="bloc">
+      <div class="surtitre" style="justify-content:center">On s'occupe de tout</div>
+      <h2>Votre livret, <em>prêt en 3 jours</em></h2>
+      <p>Remplissez le formulaire, copiez votre brief et envoyez-le nous avec vos photos.</p>
+      <div class="actions">
+        <a class="bouton clair" href="creer/">Créer mon livret</a>
+        <a class="bouton contour" style="color:#f3ede3;border-color:#f3ede3" href="demo/">Voir la démo</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="bloc">
+    <span>Livret d'accueil numérique · par <a href="../">Matheo Guzzi</a></span>
+    <span>Photos de la démo : Marvin Meyer (Unsplash)</span>
+  </div>
+</footer>
+
+</body>
+</html>
