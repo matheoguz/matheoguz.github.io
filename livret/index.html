@@ -123,6 +123,12 @@
   .final .actions{justify-content:center}
   footer{padding:30px 0 40px;font-size:.85rem;color:var(--doux)}
   footer .bloc{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+  .qrpose{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  .qrpose img{border-radius:24px;box-shadow:var(--ombre);width:100%}
+  .qrpose ul{padding:0;display:grid;gap:10px;margin-top:18px}
+  .qrpose li{list-style:none;padding-left:24px;position:relative}
+  .qrpose li::before{content:"✓";position:absolute;left:0;color:var(--or);font-weight:700}
+  @media (max-width:820px){ .qrpose{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -171,7 +177,14 @@
     </div>
   </section>
 
-  <section id="voyageurs" style="padding-top:0">
+  <section id="qr" style="padding-top:24px"><div class="bloc qrpose">
+<figure><img src="img/support-qr.jpg" alt="L'affiche QR du livret posée dans un support en bois sur une table : un QR pour le Wi-Fi, un QR pour le livret" loading="lazy" width="1800" height="1350"></figure>
+<div class="tete" style="margin:0"><div class="surtitre">Le QR code, on vous le donne</div><h2>Vous n'avez <em>qu'à le poser</em></h2>
+<p>Avec les 2 QR de votre logement. On vous l'envoie prête à imprimer : vous la glissez dans un support de table ou un cadre, sur la table de l'entrée ou de la chambre.</p>
+<ul><li>QR 1 : le voyageur se connecte au Wi-Fi sans rien taper</li><li>QR 2 : le livret s'ouvre sur son téléphone</li><li>Le nom de votre logement en haut de l'affiche</li><li>Rien à créer, rien à paramétrer de votre côté</li></ul></div>
+</div></section>
+
+<section id="voyageurs" style="padding-top:0">
     <div class="bloc">
       <div class="tete">
         <div class="surtitre">Ce que voient vos voyageurs</div>
