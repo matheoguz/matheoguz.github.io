@@ -35,7 +35,7 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 .c::before{content:"";position:absolute;inset:0;border-radius:1.8rem;box-shadow:0 0 0 .4rem #0c1119,0 0 0 .85rem #fff;transform:scale(1.09);opacity:0;transition:opacity .14s}.c.f::before{opacity:1}
 #rang .c::before{border-radius:1.6rem;transform:scale(1.055);will-change:opacity}#rang .c .v{will-change:transform}
 .c .v img{width:100%;height:100%;object-fit:cover}
-.c .v img.ic{width:9rem;height:9rem;object-fit:contain}
+.c .v img.ic{width:11rem;height:11rem;border-radius:2.2rem;object-fit:contain}
 .c .v.l0{position:relative}
 .c .v.l0::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 .14rem 0 rgba(255,255,255,.22),inset 0 0 0 .1rem rgba(255,255,255,.09)}
 .c .v.l0 img{object-fit:contain;height:auto}
@@ -193,12 +193,27 @@ function range(){
   return neuves;
 }
 const favs=()=>(S.fav||[]).map(id=>apps.find(a=>a.id===id)).filter(Boolean);
+/* La vraie bannière de l'appli, sinon son icône sur une tuile de sa couleur. Image pas encore prête : on réessaie, puis on écrit le nom. */
+function vraie(a,v){
+  const im=new Image(),u='https://salon.local/image/'+a.id;let n=0;if(!a.banniere)im.className='ic';
+  im.onload=()=>{im.style.visibility='';if(!a.banniere)teinte(im,v)};
+  im.onerror=()=>{im.style.visibility='hidden';if(n++<3)return setTimeout(()=>im.src=u+'?'+n,700*n);const m=document.createElement('div');m.className='m';m.textContent=a.nom;im.replaceWith(m)};
+  im.src=u;return im;
+}
+function teinte(im,v){
+  try{
+    const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.drawImage(im,0,0,16,16);
+    const d=x.getImageData(0,0,16,16).data;let r=0,g=0,b=0,t=0;
+    for(let k=0;k<d.length;k+=4){const p=d[k+3]/255*(12+Math.max(d[k],d[k+1],d[k+2])-Math.min(d[k],d[k+1],d[k+2]));r+=d[k]*p;g+=d[k+1]*p;b+=d[k+2]*p;t+=p}
+    if(t)v.style.background=`linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.42)),rgb(${r/t|0},${g/t|0},${b/t|0})`;
+  }catch(e){}
+}
 function carte(a,clic){
   const d=document.createElement('div');d.className='c';
   const v=document.createElement('div');v.className='v';
   const mien=MIENNES.find(([n,id])=>a.id===id||n.test(a.nom));
   if(mien){v.classList.add('l0',mien[2]);v.innerHTML=(mien[2]==='netflix'?'<i class="raies">'+RAIES.map((c,k)=>`<b style="--c:${c};--k:${k}"></b>`).join('')+'</i>':'')+LOGOS[mien[2]]}
-  else if(N){const im=new Image();im.src='https://salon.local/image/'+a.id;if(!a.banniere)im.className='ic';v.append(im)}
+  else if(N)v.append(vraie(a,v));
   else{v.style.background=a.f;const m=document.createElement('div');m.className='m';m.style.color=a.c;m.textContent=a.nom;v.append(m)}
   const n=document.createElement('div');n.className='n';n.textContent=a.nom;d.append(v,n);d.onclick=clic;return d;
 }
