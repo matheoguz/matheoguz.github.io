@@ -16,7 +16,7 @@ body{font-family:HK,sans-serif;color:#fff;height:100vh;display:grid;place-items:
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}video.vu{opacity:1}
 html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 /* Sur la télé : même cadrage que la version 4K (pas de saut), et retour immédiat de l'image quand la 4K s'arrête (pas de noir). */
-html.tv .fond{inset:0}#ecran.sec .fond{transition:none}
+html.tv *{outline:none!important;cursor:default!important}html.tv .fond{inset:0}#ecran.sec .fond{transition:none}
 #flou{position:absolute;inset:0;background-size:cover;opacity:0;transition:opacity .4s}
 #flou::after{content:"";position:absolute;inset:0;background:rgba(6,9,15,.62)}
 #voile{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,14,.86) 0,rgba(5,8,14,.5) 26%,transparent 54%),linear-gradient(100deg,rgba(5,8,14,.5),transparent 46%);transition:opacity .8s}
@@ -63,7 +63,7 @@ html.tv .fond{inset:0}#ecran.sec .fond{transition:none}
 @keyframes canal{0%{clip-path:inset(0 50% 0 50%);transform:scale(1.35)}16%,100%{clip-path:inset(0);transform:scale(1)}}
 .netflix .let{transform-box:fill-box;transform-origin:50% 100%}
 .a .netflix .let{animation:lettre 4.4s calc(var(--k)*.07s) cubic-bezier(.2,.9,.25,1) 1 both}
-@keyframes lettre{0%,6%{transform:scaleY(0)}20%,100%{transform:scaleY(1)}}
+@keyframes lettre{0%,100%{transform:none}7%{transform:scaleY(.62)}14%{transform:scaleY(1.1)}20%{transform:none}}
 .raies{inset:0;z-index:2;display:flex;opacity:0}.raies b{flex:1;transform:scaleY(0);background:var(--c)}
 .a .raies{animation:raies 4.4s 1}.a .raies b{animation:raie 4.4s calc(var(--k)*.035s) cubic-bezier(.3,.7,.2,1) 1}
 @keyframes raies{0%{opacity:0}3%,8%{opacity:.95}20%,100%{opacity:0}}
@@ -73,7 +73,7 @@ html.tv .fond{inset:0}#ecran.sec .fond{transition:none}
 .prime .fleche{transform-box:fill-box;transform-origin:20% 90%}.a .prime .fleche{animation:fleche 3.8s 1}
 @keyframes fleche{0%,18%{transform:scale(0)}27%{transform:scale(1.45)}33%,100%{transform:scale(1)}}
 .a .prime .mots{animation:mots 3.8s ease-in-out 1}@keyframes mots{0%,18%,46%,100%{transform:none}30%{transform:translateY(-1.6px)}}
-.a .disney .ld{animation:ld 3s calc(var(--k)*.07s) cubic-bezier(.2,.8,.2,1) 1 both}@keyframes ld{0%{opacity:0;transform:translateY(34px)}22%,100%{opacity:1;transform:none}}
+.a .disney .ld{animation:ld 3s calc(var(--k)*.07s) cubic-bezier(.2,.8,.2,1) 1 both}@keyframes ld{0%,24%,100%{transform:none}10%{transform:translateY(-15px)}}.arc0{opacity:0}.a .disney .arc0{animation:arc0 3s linear 1}@keyframes arc0{0%{opacity:1}18%,58%{opacity:.28}66%,100%{opacity:0}}
 .a .disney .arc{animation:arc 3s linear 1}
 @keyframes arc{0%{clip-path:inset(-20% 100% -20% 0)}22.00%{clip-path:inset(-20% 99.5% -20% 0)}24.25%{clip-path:inset(-20% 96.1% -20% 0)}26.50%{clip-path:inset(-20% 91.7% -20% 0)}28.75%{clip-path:inset(-20% 86.3% -20% 0)}31.00%{clip-path:inset(-20% 80.1% -20% 0)}33.25%{clip-path:inset(-20% 73.3% -20% 0)}35.50%{clip-path:inset(-20% 66.0% -20% 0)}37.75%{clip-path:inset(-20% 58.4% -20% 0)}40.00%{clip-path:inset(-20% 50.7% -20% 0)}42.25%{clip-path:inset(-20% 42.9% -20% 0)}44.50%{clip-path:inset(-20% 35.3% -20% 0)}46.75%{clip-path:inset(-20% 28.1% -20% 0)}49.00%{clip-path:inset(-20% 21.3% -20% 0)}51.25%{clip-path:inset(-20% 15.1% -20% 0)}53.50%{clip-path:inset(-20% 9.7% -20% 0)}55.75%{clip-path:inset(-20% 5.2% -20% 0)}58%,100%{clip-path:inset(-20% -5% -20% 0)}}
 .comete,.plusd,.ec{opacity:0}.a .comete{animation:comete 3s linear 1,comvue 3s linear 1}
@@ -126,10 +126,10 @@ html.tv .fond{inset:0}#ecran.sec .fond{transition:none}
 #ecran.repos #voile{opacity:.55}
 #mot{position:absolute;left:50%;bottom:4rem;transform:translate(-50%,12rem);background:#fff;color:#0c1119;font-size:2.5rem;font-weight:600;padding:1.8rem 3.4rem;border-radius:5rem;transition:transform .35s;white-space:nowrap}
 #mot.o{transform:translate(-50%,0)}
-#noir{position:absolute;inset:0;background:#07090c;opacity:0;pointer-events:none;transition:opacity .16s;display:grid;place-items:center}
+#noir{position:absolute;inset:0;background:#07090c;opacity:0;pointer-events:none;display:grid;place-items:center}
 #noir .v{width:46rem;height:26.1rem;border-radius:3rem;overflow:hidden;display:grid;place-items:center;background:#1b222d;font-size:1.5em}#noir .v img{width:100%;height:100%;object-fit:cover}#noir .v img.ic{width:16rem;height:16rem;border-radius:3.2rem;object-fit:contain}#noir .m{font-size:3.7rem;font-weight:700}
 #noir.o .v{animation:arrive .5s cubic-bezier(.2,.8,.2,1) both}@keyframes arrive{from{transform:scale(.72);opacity:.4}}
-#noir.o{opacity:1}
+#noir.o{opacity:1;transition:opacity .16s}
 #tel{display:none}
 @media (pointer:coarse){
  body.demo #tel{display:grid;grid-template-columns:repeat(3,64px);grid-auto-rows:58px;gap:8px;justify-content:center;margin-top:24px}
@@ -227,10 +227,10 @@ function carte(a,clic){
   if(mien){d.classList.add('h-'+mien[2]);v.classList.add('l0',mien[2]);v.innerHTML=(mien[2]==='netflix'?'<i class="raies">'+RAIES.map((c,k)=>`<b style="--c:${c};--k:${k}"></b>`).join('')+'</i>':'')+LOGOS[mien[2]]}
   else if(N)v.append(vraie(a,v));
   else{v.style.background=a.f;d.style.setProperty('--h',a.f);const m=document.createElement('div');m.className='m';m.style.color=a.c;m.textContent=a.nom;v.append(m)}
-  const n=document.createElement('div');n.className='n';n.textContent=a.nom;d.append(v,n);d.onclick=clic;return d;
+  const n=document.createElement('div');n.className='n';n.textContent=a.nom;d.append(v,n);if(!N)d.onclick=clic;return d;
 }
 const BT=[['Sources',sources],['Ma télé',matele],['Ambiance',ambiance],['Réglages',reglages]];
-BT.forEach(([t],k)=>{const d=document.createElement('div');d.className='bt';d.textContent=t;d.onclick=()=>{zone='haut';b=k;peint();BT[k][1]()};$('boutons').append(d)});
+BT.forEach(([t],k)=>{const d=document.createElement('div');d.className='bt';d.textContent=t;if(!N)d.onclick=()=>{zone='haut';b=k;peint();BT[k][1]()};$('boutons').append(d)});
 function dessine(){
   $('rang').replaceChildren(...favs().map((a,k)=>carte(a,()=>{const deja=zone==='rang'&&i===k;zone='rang';i=k;peint();if(deja)ouvre(a)})));
   $('grille').replaceChildren(...apps.map(a=>carte(a,()=>{const k=apps.indexOf(a),deja=g===k;g=k;peint();if(deja)ouvre(a)})));
@@ -254,7 +254,7 @@ function peint(){
   ecrit('bas',bouge?'Gauche et droite : déplacer. OK : poser ici.':'');
   ecrit('titre',bouge?'Déplace avec les flèches, puis OK':'Toutes les applis');
   if(p){$('panneau').querySelector('h3').textContent=p.titre;
-    $('liste').replaceChildren(...p.l.map((x,k)=>{const d=document.createElement('div');d.className='l'+(k===p.k?' f':'');const s=document.createElement('span');s.textContent=x[0];d.append(s);if(x[2]){const m=document.createElement('small');m.textContent=x[2];d.append(m)}d.onclick=()=>{p.k=k;x[1]()};return d}));
+    $('liste').replaceChildren(...p.l.map((x,k)=>{const d=document.createElement('div');d.className='l'+(k===p.k?' f':'');const s=document.createElement('span');s.textContent=x[0];d.append(s);if(x[2]){const m=document.createElement('small');m.textContent=x[2];d.append(m)}if(!N)d.onclick=()=>{p.k=k;x[1]()};return d}));
     $('liste').style.transform=`translateY(${-Math.max(0,Math.min(p.l.length-10,p.k-5))*7.6}rem)`}
   $('panneau').classList.toggle('o',!!p);
   anime();
@@ -297,7 +297,7 @@ function sources(){
 }
 /* Tout ce que la télé sait faire, y compris l'accueil Google TV d'origine */
 function matele(){
-  let l=[];try{l=N?JSON.parse(N.fonctions()):['Image et écran','Son','Diffusion (Cast)','Écran de veille','Bluetooth et télécommande','Wi-Fi'].map(nom=>({nom,id:nom}))}catch(e){}
+  let l=[];try{l=N?JSON.parse(N.fonctions()):['Image et écran','Son','Diffusion (Cast)','Écran de veille','Bluetooth (casque, manette)','Wi-Fi'].map(nom=>({nom,id:nom}))}catch(e){}
   const rate=()=>{film();mot('Cet écran ne s’ouvre pas sur cette télé')};
   panneau('Ma télé',[['Google TV complet',()=>{ferme();if(!N)return mot('Sur la télé, l’accueil Google TV s’ouvre');coupe();if(!N.google())rate()}],
     ...l.map(f=>[f.nom,()=>{if(f.appli&&!f.ouvre)return mot(f.nom+' marche en arrière-plan');ferme();if(!N)return mot('Sur la télé, « '+f.nom+' » s’ouvre');if(f.appli){coupe();if(!N.ouvrir(f.id))rate()}else if(!N.fonction(f.id))rate()},f.appli&&!f.ouvre?'Active':'']),
@@ -338,7 +338,7 @@ async function film(){
 document.addEventListener('visibilitychange',()=>document.hidden?coupe():reprend());
 function fond(){
   const n=S.amb==='jn'?jourNuit():S.amb==='auto'?moment():S.amb==='tourne'?TOUR[Math.floor(Date.now()/600000)%TOUR.length]:S.amb;if(n===dernier)return;dernier=n;
-  const im=new Image();im.onload=()=>{if(dernier!==n)return;E.classList.remove('natif','sec');const v=$('f1').classList.contains('vu'),x=$(v?'f2':'f1');x.style.backgroundImage=`url(img/${n}.jpg)`;x.dataset.n=n;x.classList.add('vu');$(v?'f1':'f2').classList.remove('vu');setTimeout(()=>{document.querySelectorAll('.fond:not(.vu) video').forEach(o=>o.remove());film()},1400);$('flou').style.backgroundImage=`url(img/${n}-flou.jpg)`};im.src=`img/${n}.jpg`;
+  const im=new Image();im.onload=()=>{if(dernier!==n)return;const neuf=!document.querySelector('.fond.vu');E.classList.remove('natif','sec');if(N&&neuf)E.classList.add('sec');if(N&&N.fond)N.fond(n);const v=$('f1').classList.contains('vu'),x=$(v?'f2':'f1');x.style.backgroundImage=`url(img/${n}.jpg)`;x.dataset.n=n;x.classList.add('vu');$(v?'f1':'f2').classList.remove('vu');setTimeout(()=>{document.querySelectorAll('.fond:not(.vu) video').forEach(o=>o.remove());film()},1400);$('flou').style.backgroundImage=`url(img/${n}-flou.jpg)`;if(neuf&&N&&N.pret)requestAnimationFrame(()=>N.pret())};im.src=`img/${n}.jpg`;
 }
 function horloge(){const d=new Date();ecrit('heure',d.getHours()+':'+String(d.getMinutes()).padStart(2,'0'));const j=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});ecrit('date',j[0].toUpperCase()+j.slice(1));fond()}
 const ciel=c=>c===0?'ciel dégagé':c<3?'quelques nuages':c===3?'couvert':c<50?'brouillard':c<58?'bruine':c<68?'pluie':c<78?'neige':c<83?'averses':c<87?'averses de neige':'orage';

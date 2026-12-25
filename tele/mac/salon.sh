@@ -34,6 +34,10 @@ connecte() {
   done
   echo "Pas de connexion. Avec « Débogage sans fil », associe d'abord : $ADB pair <ip:port> <code>, puis relance avec <ip:port>."; exit 1
 }
+lie() { # vrai seulement si la télé a relié le service ET que Salon tourne (être « activé » ne suffit pas)
+  tv shell dumpsys accessibility | tr -d '\r' | awk '/Bound services:/{n=1} /(Enabled|Binding|Crashed) services:/{n=0} n' | grep -E "Bouton Accueil|$PK" >/dev/null || return 1
+  [ -n "$(tv shell pidof "$PK" 2>/dev/null | tr -d '\r' || true)" ]
+}
 actif() { tv shell pm list packages -e | tr -d '\r' | grep -x "package:$1" >/dev/null; }
 desactive() {
   case "$1" in "$PK"|android|com.android.systemui|com.android.tv.settings|com.android.settings|com.google.android.gms|com.android.vending|com.google.android.webview|com.android.webview|com.google.android.trichromelibrary*|com.google.android.inputmethod.latin|com.google.android.packageinstaller|com.android.packageinstaller)
@@ -98,10 +102,11 @@ accueil)
   actif "$PK" || { echo "Installe d'abord Salon."; exit 1; }
   V="$(services)"
   case ":$V:" in *":$SV:"*) ;; *) tv shell settings put secure enabled_accessibility_services "${V:+$V:}$SV";; esac
-  tv shell settings put secure accessibility_enabled 1; sleep 3
-  if tv shell dumpsys accessibility | tr -d '\r' | grep -A40 -i 'bound services' | grep -E "Bouton|$PK" >/dev/null; then
+  tv shell settings put secure accessibility_enabled 1
+  OK=0; for _ in 1 2 3 4 5; do sleep 2; if lie; then OK=1; break; fi; done
+  if [ $OK = 1 ]; then
     echo "C'est actif. Appuie sur le bouton Accueil de la télécommande : Salon s'ouvre. Le volume maintenu doit marcher normalement."
-  else echo "Le service est demandé mais la télé ne l'a pas démarré. Regarde Réglages > Accessibilité > Bouton Accueil de Salon."; exit 1; fi;;
+  else echo "Le service est activé dans les réglages mais il ne tourne pas : la touche Accueil ne ramènera pas à Salon. Souvent, c'est Safety Guard (TCL) qui empêche Salon de démarrer tout seul."; exit 1; fi;;
 inventaire)
   F="$D/inventaire-${IP%%:*}.txt"
   { echo "## Fonctions"; tv shell pm list features; echo "## Applis système et ajoutées"; tv shell pm list packages -f; echo "## Applis désactivées"; tv shell pm list packages -d

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.salon.accueil" android:versionCode="22" android:versionName="1.21">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="fr.salon.accueil" android:versionCode="23" android:versionName="1.22">
   <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-feature android:name="android.software.leanback" android:required="false"/>
@@ -10,7 +10,7 @@
     <intent><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent>
   </queries>
   <application android:label="Salon" android:icon="@drawable/icone" android:banner="@drawable/banniere" android:allowBackup="false" android:hardwareAccelerated="true" android:theme="@style/Plein">
-    <activity android:name=".Accueil" android:exported="true" android:launchMode="singleTask" android:stateNotNeeded="true" android:screenOrientation="landscape" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode">
+    <activity android:name=".Accueil" android:icon="@drawable/vide" android:exported="true" android:launchMode="singleTask" android:stateNotNeeded="true" android:screenOrientation="landscape" android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode">
       <intent-filter>
         <action android:name="android.intent.action.MAIN"/>
         <category android:name="android.intent.category.LEANBACK_LAUNCHER"/>

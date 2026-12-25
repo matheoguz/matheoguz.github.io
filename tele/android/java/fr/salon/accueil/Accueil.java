@@ -11,6 +11,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.AssetFileDescriptor;
 import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
 import android.media.MediaCodecList;
@@ -25,6 +26,7 @@ import android.provider.Settings;
 import android.view.KeyEvent;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
+import android.view.View;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
@@ -32,6 +34,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -85,20 +88,71 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     FrameLayout pile = new FrameLayout(this);
     pile.addView(ecran4k, new FrameLayout.LayoutParams(-1, -1));
     pile.addView(web, new FrameLayout.LayoutParams(-1, -1));
+    couverture = new ImageView(this);
+    couverture.setScaleType(ImageView.ScaleType.CENTER_CROP);
+    couverture.setBackgroundColor(NUIT);
+    couverture.setFocusable(false);
+    pile.addView(couverture, new FrameLayout.LayoutParams(-1, -1));
     setContentView(pile);
+    sansAnneau(web); sansAnneau(ecran4k);
+    photo(getPreferences(MODE_PRIVATE).getString("fond", "londres"));
+    attente.postDelayed(new Runnable() { public void run() { pagePrete(); } }, 8000); // la page n'a rien dit : on la montre quand même
     web.setFocusable(true);
     web.requestFocus();
     web.loadUrl(BASE + "index.html");
     ecoute();
   }
 
+  /* Photo du fond, posée par Android devant la page quand on quitte Salon : au retour, elle est là dès la première image.
+     Sans elle, la télé montrait d'abord la dernière image de la page (le logo de l'appli ouverte, sur fond noir). */
+  static final int NUIT = 0xff10132b;
+  ImageView couverture;
+  boolean prete;
+  int tour;
+  String photo;
+  void photo(final String nom) {
+    if (nom == null || !nom.matches("[a-z]+") || nom.equals(photo)) return;
+    photo = nom;
+    new Thread(new Runnable() {
+      public void run() {
+        Bitmap b = null;
+        try {
+          InputStream s = getAssets().open("img/" + nom + ".jpg");
+          try { b = BitmapFactory.decodeStream(s); } finally { s.close(); }
+          if (b != null && b.getWidth() > 1920) { Bitmap g = b; b = Bitmap.createScaledBitmap(g, 1920, g.getHeight() * 1920 / g.getWidth(), true); g.recycle(); }
+        } catch (Exception e) { /* la couleur de nuit suffit */ } catch (OutOfMemoryError e) { b = null; }
+        final Bitmap image = b;
+        runOnUiThread(new Runnable() { public void run() { if (nom.equals(photo)) couverture.setImageBitmap(image); } });
+      }
+    }).start();
+  }
+  void couvre() { tour++; couverture.animate().cancel(); couverture.setAlpha(1f); couverture.setVisibility(View.VISIBLE); }
+  /** Enlève la photo quand la page a vraiment dessiné son état actuel (au pire après 2,5 s). */
+  void decouvre() {
+    if (web == null || couverture.getVisibility() != View.VISIBLE) return;
+    final int t = tour;
+    final Runnable enleve = new Runnable() {
+      boolean fait;
+      public void run() {
+        if (fait || t != tour) return;
+        fait = true;
+        couverture.animate().alpha(0f).setDuration(220).withEndAction(new Runnable() { public void run() { if (t == tour) couverture.setVisibility(View.GONE); } });
+      }
+    };
+    web.postVisualStateCallback(t, new WebView.VisualStateCallback() { public void onComplete(long n) { attente.postDelayed(enleve, 120); } });
+    attente.postDelayed(enleve, 2500);
+  }
+  void pagePrete() { if (prete) return; prete = true; if (visible) decouvre(); }
+  /** Anneau de sélection ajouté par Android (8 et plus) : Salon a le sien. */
+  static void sansAnneau(View v) { try { View.class.getMethod("setDefaultFocusHighlightEnabled", boolean.class).invoke(v, false); } catch (Exception e) { /* Android plus ancien : pas d'anneau */ } }
+
   void js(String nom) { if (web != null) web.evaluateJavascript("window." + nom + "&&" + nom + "()", null); }
 
   @Override protected void onPause() { if (devant == this) devant = null; super.onPause(); }
-  @Override protected void onResume() { super.onResume(); visible = true; devant = this; Bouton.retours = 0; if (web != null) { web.onResume(); web.requestFocus(); } js("revient"); }
+  @Override protected void onResume() { super.onResume(); visible = true; devant = this; Bouton.retours = 0; if (web != null) { web.onResume(); web.requestFocus(); web.evaluateJavascript("window.revient&&revient()", new android.webkit.ValueCallback<String>() { public void onReceiveValue(String s) { if (prete && visible) decouvre(); } }); } }
   /* Tout s'arrête quand Salon n'est plus visible du tout. Simple pause (réglages affichés par-dessus) : le fond continue. */
   @Override protected void onStart() { super.onStart(); visible = true; Bouton.google = false; if (web != null) web.onResume(); }
-  @Override protected void onStop() { visible = false; voulu = null; ferme(); if (web != null) { js("parti"); attente.removeCallbacks(pause); attente.postDelayed(pause, 500); } super.onStop(); }
+  @Override protected void onStop() { visible = false; voulu = null; ferme(); couvre(); if (web != null) { js("parti"); attente.removeCallbacks(pause); attente.postDelayed(pause, 500); } super.onStop(); }
   /** La page a le temps de se remettre en ordre avant de s'arrêter : au retour, on ne voit pas son ancien état. */
   final Runnable pause = new Runnable() { public void run() { if (!visible && web != null) web.onPause(); } };
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); js("accueil"); }
@@ -246,9 +300,8 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     {"Son", "android.settings.SOUND_SETTINGS"},
     {"Diffusion (Cast)", "android.settings.CAST_SETTINGS"},
     {"Notifications", "com.android.tv.action.OPEN_NOTIFICATIONS_PANEL"},
-    {"Lancer l'écran de veille", "com.android.systemui/com.android.systemui.Somnambulator"},
-    {"Régler l'écran de veille", "android.settings.DREAM_SETTINGS"},
-    {"Bluetooth et télécommande", "android.settings.BLUETOOTH_SETTINGS"},
+    {"Écran de veille", "android.settings.DREAM_SETTINGS"},
+    {"Bluetooth (casque, manette)", "com.google.android.intent.action.CONNECT_INPUT|com.android.tv.settings/com.android.tv.settings.accessories.AddAccessoryActivity|android.settings.BLUETOOTH_SETTINGS"},
     {"Wi-Fi", "android.settings.WIFI_SETTINGS"},
     {"Comptes", "android.settings.SYNC_SETTINGS"},
     {"Applis installées", "android.settings.MANAGE_APPLICATIONS_SETTINGS"},
@@ -256,8 +309,19 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     {"Accessibilité", "android.settings.ACCESSIBILITY_SETTINGS"},
     {"À propos de la télé", "android.settings.DEVICE_INFO_SETTINGS"},
   };
-  static Intent intentFonction(String id) {
-    return id.indexOf('/') > 0 ? new Intent(Intent.ACTION_MAIN).setComponent(ComponentName.unflattenFromString(id)) : new Intent(id);
+  static final String REGLAGES = "com.android.tv.settings";
+  /** L'écran à ouvrir : le premier qui existe dans « a|b|c ». Si deux écrans répondent, celui de la télé, sans demander. */
+  Intent intentFonction(String ids) {
+    for (String id : ids.split("\\|")) {
+      Intent i = id.indexOf('/') > 0 ? new Intent(Intent.ACTION_MAIN).setComponent(ComponentName.unflattenFromString(id)) : new Intent(id);
+      ResolveInfo choix = null;
+      for (ResolveInfo r : getPackageManager().queryIntentActivities(i, 0)) {
+        if (!r.activityInfo.exported) continue;
+        if (choix == null || (r.activityInfo.packageName.equals(REGLAGES) && !choix.activityInfo.packageName.equals(REGLAGES))) choix = r;
+      }
+      if (choix != null) return i.setComponent(new ComponentName(choix.activityInfo.packageName, choix.activityInfo.name));
+    }
+    return null;
   }
 
   /** Ouvre un écran de réglages dans la pile de Salon : on voit Salon derrière, et Retour y revient. */
@@ -295,6 +359,13 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
       });
       return new JSONArray(l).toString();
     }
+
+    /** Le fond affiché : gardé pour la photo du retour et du prochain démarrage. */
+    @JavascriptInterface public void fond(final String nom) {
+      runOnUiThread(new Runnable() { public void run() { photo(nom); getPreferences(MODE_PRIVATE).edit().putString("fond", nom).apply(); } });
+    }
+    /** La page est affichée avec son fond. */
+    @JavascriptInterface public void pret() { runOnUiThread(new Runnable() { public void run() { pagePrete(); } }); }
 
     /** Demande un fond 4K ("" pour arrêter). Faux : la page garde sa version normale. */
     @JavascriptInterface public boolean film(final String nom) {
@@ -335,19 +406,19 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
       JSONArray l = new JSONArray();
       PackageManager pm = getPackageManager();
       for (String[] f : FONCTIONS) {
-        try { if (pm.resolveActivity(intentFonction(f[1]), 0) != null) l.put(new JSONObject().put("nom", f[0]).put("id", f[1])); } catch (Exception e) { /* absente */ }
+        try { if (intentFonction(f[1]) != null) l.put(new JSONObject().put("nom", f[0]).put("id", f[1])); } catch (Exception e) { /* absente */ }
       }
       try {
         for (ApplicationInfo a : pm.getInstalledApplications(0)) {
           String nom = String.valueOf(a.loadLabel(pm));
-          if (!(a.packageName + " " + nom).toLowerCase().matches(".*(alexa|airplay|homekit).*")) continue;
-          l.put(new JSONObject().put("nom", nom).put("id", a.packageName).put("appli", true).put("ouvre", intentDe(a.packageName) != null));
+          if (!(a.packageName + " " + nom).toLowerCase().contains("alexa") || intentDe(a.packageName) == null) continue; // AirPlay et HomeKit marchent seuls : rien à ouvrir
+          l.put(new JSONObject().put("nom", nom).put("id", a.packageName).put("appli", true).put("ouvre", true));
         }
       } catch (Exception e) { /* liste illisible */ }
       return l.toString();
     }
     @JavascriptInterface public boolean fonction(String id) {
-      for (String[] f : FONCTIONS) if (f[1].equals(id)) return pose(intentFonction(id));
+      for (String[] f : FONCTIONS) if (f[1].equals(id)) { Intent i = intentFonction(id); return i != null && pose(i); }
       return false;
     }
 
