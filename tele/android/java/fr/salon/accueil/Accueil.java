@@ -88,8 +88,13 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     FrameLayout pile = new FrameLayout(this);
     pile.addView(ecran4k, new FrameLayout.LayoutParams(-1, -1));
     pile.addView(web, new FrameLayout.LayoutParams(-1, -1));
-    couverture = new ImageView(this);
-    couverture.setScaleType(ImageView.ScaleType.CENTER_CROP);
+    couverture = new FrameLayout(this);
+    paysage = new ImageView(this);
+    paysage.setScaleType(ImageView.ScaleType.CENTER_CROP);
+    icones = new ImageView(this);
+    icones.setScaleType(ImageView.ScaleType.FIT_XY);
+    couverture.addView(paysage, new FrameLayout.LayoutParams(-1, -1));
+    couverture.addView(icones, new FrameLayout.LayoutParams(-1, -1));
     couverture.setBackgroundColor(NUIT);
     couverture.setFocusable(false);
     pile.addView(couverture, new FrameLayout.LayoutParams(-1, -1));
@@ -106,7 +111,8 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   /* Photo du fond, posée par Android devant la page quand on quitte Salon : au retour, elle est là dès la première image.
      Sans elle, la télé montrait d'abord la dernière image de la page (le logo de l'appli ouverte, sur fond noir). */
   static final int NUIT = 0xff10132b;
-  ImageView couverture;
+  FrameLayout couverture;
+  ImageView paysage, icones;
   boolean prete;
   int tour;
   String photo;
@@ -122,9 +128,44 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
           if (b != null && b.getWidth() > 1920) { Bitmap g = b; b = Bitmap.createScaledBitmap(g, 1920, g.getHeight() * 1920 / g.getWidth(), true); g.recycle(); }
         } catch (Exception e) { /* la couleur de nuit suffit */ } catch (OutOfMemoryError e) { b = null; }
         final Bitmap image = b;
-        runOnUiThread(new Runnable() { public void run() { if (nom.equals(photo)) couverture.setImageBitmap(image); } });
+        runOnUiThread(new Runnable() { public void run() { if (nom.equals(photo)) paysage.setImageBitmap(image); } });
       }
     }).start();
+  }
+  /** Garde l'image des icônes (sur fond transparent : le 4K est dessous), juste avant d'ouvrir une appli. L'heure est effacée, elle ne serait plus bonne au retour. */
+  void capture(final int x, final int y, final int l, final int h) {
+    final View v = getWindow().getDecorView();
+    if (android.os.Build.VERSION.SDK_INT < 26 || v.getWidth() == 0 || !visible) { js("captureFinie"); return; }
+    final long debut = android.os.SystemClock.elapsedRealtime();
+    try {
+      final Bitmap b = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888);
+      android.view.PixelCopy.request(getWindow(), b, new android.view.PixelCopy.OnPixelCopyFinishedListener() {
+        public void onPixelCopyFinished(int r) {
+          long duree = android.os.SystemClock.elapsedRealtime() - debut;
+          js("captureFinie");
+          boolean bonne = r == 0 && duree < 140 && (l == 0 || transparente(b)); // trop tard : le logo de l'appli serait dessus
+          if (bonne) { efface(b, x, y, l, h); icones.setImageBitmap(b); }
+          android.util.Log.i("Salon", "image des icônes : " + (bonne ? "gardée" : "refusée") + " en " + duree + " ms");
+        }
+      }, attente);
+    } catch (Throwable e) { js("captureFinie"); }
+  }
+  /** Le milieu droit de l'écran n'a ni texte ni icône : il doit être vide, sinon le fond n'était pas en 4K. */
+  static boolean transparente(Bitmap b) { return (b.getPixel(b.getWidth() - 8, b.getHeight() * 2 / 5) >>> 24) < 40; }
+  /** Remplace un rectangle par le dégradé de ses deux bords, ligne par ligne. */
+  static void efface(Bitmap b, int x, int y, int l, int h) {
+    int x1 = Math.max(0, x), x2 = Math.min(b.getWidth() - 1, x + l), y2 = Math.min(b.getHeight(), y + h);
+    if (l <= 0 || x2 - x1 < 2) return;
+    int[] ligne = new int[x2 - x1 + 1];
+    for (int j = Math.max(0, y); j < y2; j++) {
+      int g = b.getPixel(x1, j), d = b.getPixel(x2, j), n = ligne.length - 1;
+      for (int k = 0; k <= n; k++) {
+        int c = 0;
+        for (int o = 0; o < 32; o += 8) c |= ((((g >>> o) & 255) * (n - k) + ((d >>> o) & 255) * k) / n) << o;
+        ligne[k] = c;
+      }
+      b.setPixels(ligne, 0, ligne.length, x1, j, ligne.length, 1);
+    }
   }
   void couvre() { tour++; couverture.animate().cancel(); couverture.setAlpha(1f); couverture.setVisibility(View.VISIBLE); }
   /** Enlève la photo quand la page a vraiment dessiné son état actuel (au pire après 2,5 s). */
@@ -139,7 +180,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
         couverture.animate().alpha(0f).setDuration(220).withEndAction(new Runnable() { public void run() { if (t == tour) couverture.setVisibility(View.GONE); } });
       }
     };
-    web.postVisualStateCallback(t, new WebView.VisualStateCallback() { public void onComplete(long n) { attente.postDelayed(enleve, 120); } });
+    web.postVisualStateCallback(t, new WebView.VisualStateCallback() { public void onComplete(long n) { attente.postDelayed(enleve, 60); } });
     attente.postDelayed(enleve, 2500);
   }
   void pagePrete() { if (prete) return; prete = true; if (visible) decouvre(); }
@@ -300,28 +341,29 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     {"Son", "android.settings.SOUND_SETTINGS"},
     {"Diffusion (Cast)", "android.settings.CAST_SETTINGS"},
     {"Notifications", "com.android.tv.action.OPEN_NOTIFICATIONS_PANEL"},
-    {"Écran de veille", "android.settings.DREAM_SETTINGS"},
-    {"Bluetooth (casque, manette)", "com.google.android.intent.action.CONNECT_INPUT|com.android.tv.settings/com.android.tv.settings.accessories.AddAccessoryActivity|android.settings.BLUETOOTH_SETTINGS"},
+    {"Écran de veille", "com.android.tv.settings/com.tcl.settings.device.DevicePrefActivity|android.settings.DREAM_SETTINGS"},
+    {"Bluetooth (casque, manette)", "com.android.tv.settings/com.tcl.settings.accessories.AccessoriesActivity|com.google.android.intent.action.CONNECT_INPUT|com.android.tv.settings/com.android.tv.settings.accessories.AddAccessoryActivity|android.settings.BLUETOOTH_SETTINGS"},
     {"Wi-Fi", "android.settings.WIFI_SETTINGS"},
-    {"Comptes", "android.settings.SYNC_SETTINGS"},
+    {"Comptes", "android.settings.USER_SETTINGS|android.settings.SYNC_SETTINGS"},
     {"Applis installées", "android.settings.MANAGE_APPLICATIONS_SETTINGS"},
     {"Stockage", "android.settings.INTERNAL_STORAGE_SETTINGS"},
     {"Accessibilité", "android.settings.ACCESSIBILITY_SETTINGS"},
     {"À propos de la télé", "android.settings.DEVICE_INFO_SETTINGS"},
   };
   static final String REGLAGES = "com.android.tv.settings";
-  /** L'écran à ouvrir : le premier qui existe dans « a|b|c ». Si deux écrans répondent, celui de la télé, sans demander. */
-  Intent intentFonction(String ids) {
+  /** Les écrans possibles pour « a|b|c », dans l'ordre, seulement ceux qui existent. Si deux applis répondent, celle de la télé, sans demander. */
+  List<Intent> intentsFonction(String ids) {
+    List<Intent> l = new ArrayList<Intent>();
     for (String id : ids.split("\\|")) {
-      Intent i = id.indexOf('/') > 0 ? new Intent(Intent.ACTION_MAIN).setComponent(ComponentName.unflattenFromString(id)) : new Intent(id);
+      Intent i = id.indexOf('/') > 0 ? new Intent().setComponent(ComponentName.unflattenFromString(id)) : new Intent(id);
       ResolveInfo choix = null;
       for (ResolveInfo r : getPackageManager().queryIntentActivities(i, 0)) {
         if (!r.activityInfo.exported) continue;
         if (choix == null || (r.activityInfo.packageName.equals(REGLAGES) && !choix.activityInfo.packageName.equals(REGLAGES))) choix = r;
       }
-      if (choix != null) return i.setComponent(new ComponentName(choix.activityInfo.packageName, choix.activityInfo.name));
+      if (choix != null) l.add(i.setComponent(new ComponentName(choix.activityInfo.packageName, choix.activityInfo.name)));
     }
-    return null;
+    return l;
   }
 
   /** Ouvre un écran de réglages dans la pile de Salon : on voit Salon derrière, et Retour y revient. */
@@ -364,6 +406,9 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     @JavascriptInterface public void fond(final String nom) {
       runOnUiThread(new Runnable() { public void run() { photo(nom); getPreferences(MODE_PRIVATE).edit().putString("fond", nom).apply(); } });
     }
+    @JavascriptInterface public void capture(final int x, final int y, final int l, final int h) { runOnUiThread(new Runnable() { public void run() { Accueil.this.capture(x, y, l, h); } }); }
+    /** L'écran quitté n'est plus celui de l'image : la photo du fond suffira. */
+    @JavascriptInterface public void oublie() { runOnUiThread(new Runnable() { public void run() { icones.setImageDrawable(null); } }); }
     /** La page est affichée avec son fond. */
     @JavascriptInterface public void pret() { runOnUiThread(new Runnable() { public void run() { pagePrete(); } }); }
 
@@ -406,7 +451,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
       JSONArray l = new JSONArray();
       PackageManager pm = getPackageManager();
       for (String[] f : FONCTIONS) {
-        try { if (intentFonction(f[1]) != null) l.put(new JSONObject().put("nom", f[0]).put("id", f[1])); } catch (Exception e) { /* absente */ }
+        try { if (!intentsFonction(f[1]).isEmpty()) l.put(new JSONObject().put("nom", f[0]).put("id", f[1])); } catch (Exception e) { /* absente */ }
       }
       try {
         for (ApplicationInfo a : pm.getInstalledApplications(0)) {
@@ -418,7 +463,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
       return l.toString();
     }
     @JavascriptInterface public boolean fonction(String id) {
-      for (String[] f : FONCTIONS) if (f[1].equals(id)) { Intent i = intentFonction(id); return i != null && pose(i); }
+      for (String[] f : FONCTIONS) if (f[1].equals(id)) for (Intent i : intentsFonction(id)) if (pose(i)) return true;
       return false;
     }
 

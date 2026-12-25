@@ -266,20 +266,29 @@ let lancee=null,tl;
 function attend(ms){clearTimeout(tl);tl=setTimeout(()=>{if(!lancee)return;if(!document.hasFocus())return attend(3000);annonceFinie();film()},ms)}
 function annonceFinie(){lancee=null;clearTimeout(tl);$('noir').classList.remove('o')}
 /* Salon n'est plus du tout visible : l'appli est là. */
-window.parti=()=>{coupe();annonceFinie();$('noir').replaceChildren()};
+window.parti=()=>{if(N&&N.oublie&&basGarde!==(zone==='tout'))N.oublie();coupe();annonceFinie();$('noir').replaceChildren()};
+/* Android garde une image des icônes avant que le logo de l'appli s'affiche : au retour, elles sont là tout de suite. 150 ms au plus. */
+let apres=null,basGarde=false;window.captureFinie=()=>{const s=apres;apres=null;if(s)s()};
+function capture(suite){
+  if(!N.capture||!E.classList.contains('natif')||getComputedStyle($('panneau')).visibility==='visible')return suite();
+  const r=$('heure').parentNode.getBoundingClientRect(),d=devicePixelRatio,m=40,h=zone==='tout'?0:1;
+  apres=suite;basGarde=!h;N.capture(Math.round((r.left-m)*d),Math.round((r.top-m)*d),h*Math.round((r.width+2*m)*d),Math.round((r.height+2*m)*d));
+  setTimeout(()=>{if(apres===suite)captureFinie()},150);
+}
 function ouvre(a){
   if(!N)return mot('Sur la télé, '+a.nom+' s’ouvre ici');
   if(a.absente&&a.nom!=='Apple Music')return panneau(a.nom,[['Installer '+a.nom,()=>{ferme();coupe();if(!(N.fiche&&N.fiche(a.id))&&!N.magasin(a.nom)){film();mot('Le Play Store ne s’ouvre pas')}}],['Pas maintenant',ferme]]);
   if(a.absente)return panneau('Apple Music',[['Diffuser depuis ton téléphone',()=>panneau('Depuis ton téléphone',[['1. Ouvre Apple Music sur le téléphone',ferme],['2. Touche AirPlay ou Diffuser',ferme],['3. Choisis la télé',ferme],['OK, compris',ferme]],3)],['Chercher dans le Play Store',()=>{ferme();if(!N.magasin('Apple Music'))mot('Le Play Store ne s’ouvre pas')}]]);
   /* L'appli reste annoncée à l'écran jusqu'à ce qu'elle soit vraiment affichée : ni écran noir, ni retour à l'accueil. */
   if(lancee)return;lancee=a;clearTimeout(tl);
+  capture(()=>{if(lancee!==a)return;
   const v=carte(a).querySelector('.v');$('noir').replaceChildren(v);$('noir').classList.add('o');
   requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{
     if(lancee!==a)return;
     if(!N.ouvrir(a.vers||a.id)&&!(magasin(a)&&N.magasin('TV'))){annonceFinie();film();return mot(a.nom+' ne s’ouvre pas')}
     image();
     attend(15000);
-  },120)));
+  },120)))});
 }
 function menu(){
   const a=zone==='rang'?favs()[i]:zone==='tout'?apps[g]:null;if(!a)return;
