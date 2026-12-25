@@ -95,6 +95,9 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     icones.setScaleType(ImageView.ScaleType.FIT_XY);
     couverture.addView(paysage, new FrameLayout.LayoutParams(-1, -1));
     couverture.addView(icones, new FrameLayout.LayoutParams(-1, -1));
+    heure = new Heure(this);
+    heure.setVisibility(View.GONE);
+    couverture.addView(heure, new FrameLayout.LayoutParams(-1, -1));
     couverture.setBackgroundColor(NUIT);
     couverture.setFocusable(false);
     pile.addView(couverture, new FrameLayout.LayoutParams(-1, -1));
@@ -132,23 +135,80 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
       }
     }).start();
   }
-  /** Garde l'image des icônes (sur fond transparent : le 4K est dessous), juste avant d'ouvrir une appli. L'heure est effacée, elle ne serait plus bonne au retour. */
-  void capture(final int x, final int y, final int l, final int h) {
-    final View v = getWindow().getDecorView();
-    if (android.os.Build.VERSION.SDK_INT < 26 || v.getWidth() == 0 || !visible) { js("captureFinie"); return; }
+  /* Images de l'accueil, sur fond transparent (le 4K est dessous) : une pour la barre, une pour l'autre endroit quitté (boutons du haut ou « Toutes les applis »).
+     La page dit laquelle est encore juste : voir place(). */
+  Bitmap barre, autre;
+  Heure heure;
+  boolean cache, enBas, barreBonne;
+  int ici;
+  /** Photographie l'écran une fois que la page a dessiné son état au repos. L'heure est effacée : Android la dessine lui-même au retour. */
+  void capture(final int n, final boolean b, final String horloge, final int x, final int y, final int l, final int h) {
+    if (android.os.Build.VERSION.SDK_INT < 26 || web == null || !visible) { fini(n, false); return; }
     final long debut = android.os.SystemClock.elapsedRealtime();
+    web.postVisualStateCallback(n, new WebView.VisualStateCallback() {
+      public void onComplete(long k) {
+        couverture.postOnAnimation(new Runnable() { public void run() { couverture.postOnAnimation(new Runnable() { public void run() { copie(n, b, horloge, x, y, l, h, debut); } }); } });
+        web.invalidate();
+      }
+    });
+  }
+  void copie(final int n, final boolean dansBarre, final String horloge, final int x, final int y, final int l, final int h, final long debut) {
+    final View v = getWindow().getDecorView();
+    if (!visible || v.getWidth() == 0) { fini(n, false); return; }
     try {
       final Bitmap b = Bitmap.createBitmap(v.getWidth(), v.getHeight(), Bitmap.Config.ARGB_8888);
       android.view.PixelCopy.request(getWindow(), b, new android.view.PixelCopy.OnPixelCopyFinishedListener() {
         public void onPixelCopyFinished(int r) {
-          long duree = android.os.SystemClock.elapsedRealtime() - debut;
-          js("captureFinie");
-          boolean bonne = r == 0 && duree < 140 && (l == 0 || transparente(b)); // trop tard : le logo de l'appli serait dessus
-          if (bonne) { efface(b, x, y, l, h); icones.setImageBitmap(b); }
-          android.util.Log.i("Salon", "image des icônes : " + (bonne ? "gardée" : "refusée") + " en " + duree + " ms");
+          boolean bonne = r == 0 && (l == 0 || transparente(b));
+          if (bonne) {
+            efface(b, x, y, l, h);
+            if (dansBarre) barre = b; else autre = b;
+            if (l > 0) heure.regle(horloge);
+          }
+          fini(n, bonne);
+          android.util.Log.i("Salon", "image " + (dansBarre ? "de la barre" : "de l'autre écran") + " : " + (bonne ? "gardée" : "refusée") + " en " + (android.os.SystemClock.elapsedRealtime() - debut) + " ms");
         }
       }, attente);
-    } catch (Throwable e) { js("captureFinie"); }
+    } catch (Throwable e) { fini(n, false); }
+  }
+  void fini(int n, boolean bonne) { if (web != null) web.evaluateJavascript("window.captureFinie&&captureFinie(" + n + "," + bonne + ")", null); }
+  /** Choisit ce qu'on verra au retour : l'endroit où Salon revient, et pas forcément celui qu'on a quitté. */
+  void prepare(boolean maison) {
+    boolean b = maison ? barreBonne : ici == 1;
+    icones.setImageBitmap(b ? barre : !maison && ici == 2 ? autre : null);
+    heure.setVisibility(maison || !enBas ? View.VISIBLE : View.GONE);
+  }
+  /** L'heure et la date, dessinées par Android au même endroit et avec la même police que la page. */
+  static class Heure extends View {
+    final android.graphics.Paint grand = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG | android.graphics.Paint.SUBPIXEL_TEXT_FLAG), petit = new android.graphics.Paint(grand);
+    float[] m;
+    Heure(Context c) {
+      super(c);
+      try {
+        grand.setTypeface(android.graphics.Typeface.createFromAsset(c.getAssets(), "heure.ttf"));
+        petit.setTypeface(android.graphics.Typeface.createFromAsset(c.getAssets(), "date.ttf"));
+      } catch (Exception e) { /* police de la télé */ }
+      grand.setColor(-1); petit.setColor(-1);
+      grand.setLetterSpacing(-.045f); grand.setFontFeatureSettings("'tnum'");
+    }
+    /** x, ligne de base et taille de l'heure, puis de la date, en points de l'écran. */
+    void regle(String t) {
+      try {
+        String[] p = t.split(",");
+        float[] f = new float[6];
+        for (int k = 0; k < 6; k++) f[k] = Float.parseFloat(p[k]);
+        m = f; grand.setTextSize(f[2]); petit.setTextSize(f[5]);
+      } catch (Exception e) { m = null; }
+      invalidate();
+    }
+    @Override protected void onDraw(Canvas c) {
+      if (m == null) return;
+      java.util.Date d = new java.util.Date();
+      String j = new java.text.SimpleDateFormat("EEEE d MMMM", java.util.Locale.FRENCH).format(d);
+      // Android met la moitié de l'espacement avant la première lettre, la page non.
+      c.drawText(new java.text.SimpleDateFormat("H:mm", java.util.Locale.FRENCH).format(d), m[0] + .0225f * m[2], m[1], grand);
+      c.drawText(j.substring(0, 1).toUpperCase(java.util.Locale.FRENCH) + j.substring(1), m[3], m[4], petit);
+    }
   }
   /** Le milieu droit de l'écran n'a ni texte ni icône : il doit être vide, sinon le fond n'était pas en 4K. */
   static boolean transparente(Bitmap b) { return (b.getPixel(b.getWidth() - 8, b.getHeight() * 2 / 5) >>> 24) < 40; }
@@ -190,13 +250,13 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   void js(String nom) { if (web != null) web.evaluateJavascript("window." + nom + "&&" + nom + "()", null); }
 
   @Override protected void onPause() { if (devant == this) devant = null; super.onPause(); }
-  @Override protected void onResume() { super.onResume(); visible = true; devant = this; Bouton.retours = 0; if (web != null) { web.onResume(); web.requestFocus(); web.evaluateJavascript("window.revient&&revient()", new android.webkit.ValueCallback<String>() { public void onReceiveValue(String s) { if (prete && visible) decouvre(); } }); } }
+  @Override protected void onResume() { super.onResume(); visible = true; devant = this; cache = false; Bouton.retours = 0; if (web != null) { web.onResume(); web.requestFocus(); web.evaluateJavascript("window.revient&&revient()", new android.webkit.ValueCallback<String>() { public void onReceiveValue(String s) { if (prete && visible) decouvre(); } }); } }
   /* Tout s'arrête quand Salon n'est plus visible du tout. Simple pause (réglages affichés par-dessus) : le fond continue. */
-  @Override protected void onStart() { super.onStart(); visible = true; Bouton.google = false; if (web != null) web.onResume(); }
-  @Override protected void onStop() { visible = false; voulu = null; ferme(); couvre(); if (web != null) { js("parti"); attente.removeCallbacks(pause); attente.postDelayed(pause, 500); } super.onStop(); }
+  @Override protected void onStart() { super.onStart(); visible = true; Bouton.google = false; heure.invalidate(); if (web != null) web.onResume(); }
+  @Override protected void onStop() { visible = false; cache = true; voulu = null; ferme(); couvre(); if (web != null) { js("parti"); attente.removeCallbacks(pause); attente.postDelayed(pause, 500); } super.onStop(); }
   /** La page a le temps de se remettre en ordre avant de s'arrêter : au retour, on ne voit pas son ancien état. */
   final Runnable pause = new Runnable() { public void run() { if (!visible && web != null) web.onPause(); } };
-  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); js("accueil"); }
+  @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); if (cache) prepare(true); if (web != null) web.evaluateJavascript("window.accueil&&accueil(" + cache + ")", null); }
   @Override public void onBackPressed() { js("retour"); }
   /** Ce que fait chaque touche spéciale quand Salon est à l'écran. null : la touche suit son chemin normal. */
   static String action(KeyEvent e) {
@@ -406,9 +466,11 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     @JavascriptInterface public void fond(final String nom) {
       runOnUiThread(new Runnable() { public void run() { photo(nom); getPreferences(MODE_PRIVATE).edit().putString("fond", nom).apply(); } });
     }
-    @JavascriptInterface public void capture(final int x, final int y, final int l, final int h) { runOnUiThread(new Runnable() { public void run() { Accueil.this.capture(x, y, l, h); } }); }
-    /** L'écran quitté n'est plus celui de l'image : la photo du fond suffira. */
-    @JavascriptInterface public void oublie() { runOnUiThread(new Runnable() { public void run() { icones.setImageDrawable(null); } }); }
+    @JavascriptInterface public void capture(final int n, final boolean dansBarre, final String horloge, final int x, final int y, final int l, final int h) { runOnUiThread(new Runnable() { public void run() { Accueil.this.capture(n, dansBarre, horloge, x, y, l, h); } }); }
+    /** En quittant Salon : est-on dans « Toutes les applis », quelle image montre cet endroit (0 aucune, 1 barre, 2 autre), et celle de la barre est-elle juste ? */
+    @JavascriptInterface public void place(final boolean bas, final int quelle, final boolean bonne) {
+      runOnUiThread(new Runnable() { public void run() { if (!cache) return; enBas = bas; ici = quelle; barreBonne = bonne; prepare(false); } });
+    }
     /** La page est affichée avec son fond. */
     @JavascriptInterface public void pret() { runOnUiThread(new Runnable() { public void run() { pagePrete(); } }); }
 

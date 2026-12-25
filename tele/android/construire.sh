@@ -8,6 +8,7 @@ CLE="${CLE:?indiquer CLE=/chemin/debug.keystore}"
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 mkdir -p "$T/assets" "$T/cls" "$T/stub/android/webkit"
 cp -r ../index.html ../police.woff2 ../img ../logos.js "$T/assets/"
+cp heure.ttf date.ttf "$T/assets/" # la police de la page, pour l'heure dessinée par Android
 cp -r ../fonds/4k "$T/assets/4k"
 # Classes apparues avec Android 8, absentes du SDK 23 : compilées comme modèles, jamais mises dans l'appli.
 echo 'package android.webkit; public abstract class RenderProcessGoneDetail {}' > "$T/stub/android/webkit/RenderProcessGoneDetail.java"

@@ -17,6 +17,7 @@ video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:
 html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 /* Sur la télé : même cadrage que la version 4K (pas de saut), et retour immédiat de l'image quand la 4K s'arrête (pas de noir). */
 html.tv *{outline:none!important;cursor:default!important}html.tv .fond{inset:0}#ecran.sec .fond{transition:none}
+#ecran.pose *,#ecran.pose *::before,#ecran.pose *::after{transition:none!important;animation:none!important}
 #flou{position:absolute;inset:0;background-size:cover;opacity:0;transition:opacity .4s}
 #flou::after{content:"";position:absolute;inset:0;background:rgba(6,9,15,.62)}
 #voile{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,14,.86) 0,rgba(5,8,14,.5) 26%,transparent 54%),linear-gradient(100deg,rgba(5,8,14,.5),transparent 46%);transition:opacity .8s}
@@ -257,7 +258,7 @@ function peint(){
     $('liste').replaceChildren(...p.l.map((x,k)=>{const d=document.createElement('div');d.className='l'+(k===p.k?' f':'');const s=document.createElement('span');s.textContent=x[0];d.append(s);if(x[2]){const m=document.createElement('small');m.textContent=x[2];d.append(m)}if(!N)d.onclick=()=>{p.k=k;x[1]()};return d}));
     $('liste').style.transform=`translateY(${-Math.max(0,Math.min(p.l.length-10,p.k-5))*7.6}rem)`}
   $('panneau').classList.toggle('o',!!p);
-  anime();
+  anime();calme();
 }
 const panneau=(titre,l,k=0)=>{p={titre,l,k};peint()}, ferme=()=>{p=null;peint()};
 let tm;function mot(t){$('mot').textContent=t;$('mot').classList.add('o');clearTimeout(tm);tm=setTimeout(()=>$('mot').classList.remove('o'),2600)}
@@ -266,15 +267,28 @@ let lancee=null,tl;
 function attend(ms){clearTimeout(tl);tl=setTimeout(()=>{if(!lancee)return;if(!document.hasFocus())return attend(3000);annonceFinie();film()},ms)}
 function annonceFinie(){lancee=null;clearTimeout(tl);$('noir').classList.remove('o')}
 /* Salon n'est plus du tout visible : l'appli est là. */
-window.parti=()=>{if(N&&N.oublie&&basGarde!==(zone==='tout'))N.oublie();coupe();annonceFinie();$('noir').replaceChildren()};
-/* Android garde une image des icônes avant que le logo de l'appli s'affiche : au retour, elles sont là tout de suite. 150 ms au plus. */
-let apres=null,basGarde=false;window.captureFinie=()=>{const s=apres;apres=null;if(s)s()};
+window.parti=()=>{clearTimeout(tc);if(prise)captureFinie(prise.n,false);place();coupe();annonceFinie();$('noir').replaceChildren()};
+/* Android garde une image de l'accueil au repos : au retour d'une appli, les icônes sont là tout de suite.
+   Une image par endroit (barre, et l'autre endroit quitté), avec une clé qui dit exactement ce qu'elle montre. Faite pendant un moment calme, sinon juste avant d'ouvrir (250 ms au plus). */
+const gardee={};let prise=null,np=0,tc,essais=0;
+const cle=z=>z+(z==='rang'?i:z==='haut'?b:g+S.amb)+'|'+S.fav+'|'+apps.map(a=>a.id+!!a.absente);
+window.captureFinie=(n,ok)=>{const s=prise;if(!s||s.n!==n)return;prise=null;clearTimeout(s.t);E.classList.remove('pose');if(ok)gardee[s.ou]=s.cle;s.suite()};
 function capture(suite){
-  if(!N.capture||!E.classList.contains('natif')||getComputedStyle($('panneau')).visibility==='visible')return suite();
-  const r=$('heure').parentNode.getBoundingClientRect(),d=devicePixelRatio,m=40,h=zone==='tout'?0:1;
-  apres=suite;basGarde=!h;N.capture(Math.round((r.left-m)*d),Math.round((r.top-m)*d),h*Math.round((r.width+2*m)*d),Math.round((r.height+2*m)*d));
-  setTimeout(()=>{if(apres===suite)captureFinie()},150);
+  if(!N.capture||!E.classList.contains('natif')||p||bouge)return suite();
+  const ou=zone==='rang'?'barre':'autre',c=cle(zone),n=++np;
+  if(prise)captureFinie(prise.n,false);
+  if(gardee[ou]===c)return suite();
+  gardee[ou]=null;clearTimeout(ta);document.querySelectorAll('.c.a').forEach(x=>x.classList.remove('a'));E.classList.add('pose');
+  const d=devicePixelRatio,m=40,r=$('heure').parentNode.getBoundingClientRect(),q=v=>Math.round(v*d),mes=id=>{const o=$(id),s=document.createElement('span');s.style.cssText='display:inline-block;width:0;height:0';o.append(s);const l=s.getBoundingClientRect().bottom;s.remove();return[o.getBoundingClientRect().left*d,l*d,parseFloat(getComputedStyle(o).fontSize)*d]};
+  prise={n,ou,cle:c,suite,t:setTimeout(()=>captureFinie(n,false),250)};
+  N.capture(n,ou==='barre',[...mes('heure'),...mes('date')].join(),q(r.left-m),q(r.top-m),zone==='tout'?0:q(r.width+2*m),q(r.height+2*m));
 }
+/* Moment calme : 5 s sans bouger dans la barre, l'animation de l'icône est finie. */
+function calme(){clearTimeout(tc);if(N&&N.capture)tc=setTimeout(()=>{
+  if(p||bouge||lancee||prise||zone!=='rang'||document.hidden)return;
+  if(!E.classList.contains('natif')){if(essais++<6)calme();return}
+  essais=0;capture(()=>{})},5000)}
+function place(){if(N&&N.place)N.place(zone==='tout',p||bouge?0:zone==='rang'?+(gardee.barre===cle('rang')):gardee.autre===cle(zone)?2:0,gardee.barre===cle('rang'))}
 function ouvre(a){
   if(!N)return mot('Sur la télé, '+a.nom+' s’ouvre ici');
   if(a.absente&&a.nom!=='Apple Music')return panneau(a.nom,[['Installer '+a.nom,()=>{ferme();coupe();if(!(N.fiche&&N.fiche(a.id))&&!N.magasin(a.nom)){film();mot('Le Play Store ne s’ouvre pas')}}],['Pas maintenant',ferme]]);
@@ -302,19 +316,19 @@ function menu(){
 function sources(){
   let l=[];try{l=N?JSON.parse(N.sources()):[{id:'1',nom:'HDMI 1'},{id:'2',nom:'HDMI 2'},{id:'3',nom:'HDMI 3'},{id:'4',nom:'TNT'}]}catch(e){}
   if(!l.length)return mot('Utilise la touche Source de la télécommande');
-  panneau('Sources',l.map(s=>[s.nom,()=>{ferme();if(!N)mot('Sur la télé, '+s.nom+' s’affiche');else if(coupe(),!N.source(s.id))mot('Utilise la touche Source de la télécommande')}]));
+  panneau('Sources',l.map(s=>[s.nom,()=>{ferme();if(!N)mot('Sur la télé, '+s.nom+' s’affiche');else capture(()=>{coupe();if(!N.source(s.id))mot('Utilise la touche Source de la télécommande')})}]));
 }
 /* Tout ce que la télé sait faire, y compris l'accueil Google TV d'origine */
 function matele(){
   let l=[];try{l=N?JSON.parse(N.fonctions()):['Image et écran','Son','Diffusion (Cast)','Écran de veille','Bluetooth (casque, manette)','Wi-Fi'].map(nom=>({nom,id:nom}))}catch(e){}
   const rate=()=>{film();mot('Cet écran ne s’ouvre pas sur cette télé')};
   panneau('Ma télé',[['Google TV complet',()=>{ferme();if(!N)return mot('Sur la télé, l’accueil Google TV s’ouvre');coupe();if(!N.google())rate()}],
-    ...l.map(f=>[f.nom,()=>{if(f.appli&&!f.ouvre)return mot(f.nom+' marche en arrière-plan');ferme();if(!N)return mot('Sur la télé, « '+f.nom+' » s’ouvre');if(f.appli){coupe();if(!N.ouvrir(f.id))rate()}else if(!N.fonction(f.id))rate()},f.appli&&!f.ouvre?'Active':'']),
+    ...l.map(f=>[f.nom,()=>{if(f.appli&&!f.ouvre)return mot(f.nom+' marche en arrière-plan');ferme();if(!N)return mot('Sur la télé, « '+f.nom+' » s’ouvre');if(f.appli){coupe();if(!N.ouvrir(f.id))rate()}else capture(()=>{if(!N.fonction(f.id))rate()})},f.appli&&!f.ouvre?'Active':'']),
     ['Tous les réglages',reglages],['Ville pour la météo',ville,S.ville||'Aucune'],['Remettre l’accueil à zéro',zero]]);
 }
 function ambiance(){const k=Object.keys(AMB);panneau('Ambiance',k.map(x=>[AMB[x],()=>{S.amb=x;sauve();fond();ambiance()},S.amb===x?'Choisi':'']),k.indexOf(S.amb))}
 /* « Réglages » : les vrais paramètres de la télé, sans menu de Salon avant. */
-function reglages(){p=null;peint();if(!N)mot('Sur la télé, les paramètres de la télé s’ouvrent');else if(!N.reglages())mot('Les paramètres ne s’ouvrent pas')}
+function reglages(){p=null;peint();if(!N)mot('Sur la télé, les paramètres de la télé s’ouvrent');else capture(()=>{if(!N.reglages())mot('Les paramètres ne s’ouvrent pas')})}
 function zero(){panneau('Tout remettre à zéro ?',[['Non',matele],['Oui, remettre à zéro',()=>{S={fav:null,ville:null,amb:'londres',lon:1};soleil=null;sauve();p=null;zone='rang';i=0;charge();dessine();meteo();fond()}]])}
 function ville(){const v=['Aucune',...Object.keys(VILLES)];panneau('Ville',v.map(x=>[x,()=>{S.ville=x==='Aucune'?null:x;soleil=null;sauve();meteo();matele()},(S.ville||'Aucune')===x?'Choisie':'']),v.indexOf(S.ville||'Aucune'))}
 
@@ -442,7 +456,8 @@ window.majApplis=()=>{
 };
 let tliste;window.revient=()=>{clearTimeout(ok);ok=0;if(lancee)return attend(8000); /* l'appli est encore en train de s'ouvrir : on ne relance pas la vidéo */
   horloge();reveil();reprend();clearTimeout(tliste);tliste=setTimeout(()=>{if(!lancee&&!document.hidden){majApplis();meteo()}},1600)};
-window.accueil=()=>{if(lancee){annonceFinie();film()}p=null;bouge=false;zone='rang';i=0;dessine();reveil()};
+/* Touche Maison : depuis une appli, on revient sur la barre, sur la même icône ; déjà dans Salon, on revient au début. */
+window.accueil=retour=>{if(lancee){annonceFinie();film()}p=null;bouge=false;zone='rang';if(!retour)i=0;dessine();reveil()};
 charge();dessine();horloge();meteo();reveil();setInterval(horloge,5000);setInterval(meteo,1200000);
 </script>
 </body>
