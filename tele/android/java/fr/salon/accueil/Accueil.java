@@ -80,7 +80,9 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   void js(String nom) { if (web != null) web.evaluateJavascript("window." + nom + "&&" + nom + "()", null); }
 
   @Override protected void onResume() { super.onResume(); visible = true; if (web != null) { web.onResume(); web.requestFocus(); } js("revient"); }
-  @Override protected void onPause() { visible = false; voulu = null; ferme(); if (web != null) { js("coupe"); web.onPause(); } super.onPause(); }
+  /* Tout s'arrête quand Salon n'est plus visible du tout. Simple pause (réglages affichés par-dessus) : le fond continue. */
+  @Override protected void onStart() { super.onStart(); visible = true; if (web != null) web.onResume(); }
+  @Override protected void onStop() { visible = false; voulu = null; ferme(); if (web != null) { js("coupe"); web.onPause(); } super.onStop(); }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); js("accueil"); }
   @Override public void onBackPressed() { js("retour"); }
   @Override public boolean onKeyUp(int code, KeyEvent e) {
@@ -155,6 +157,11 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     catch (Exception e) { return false; }
   }
 
+  /** Ouvre un écran de réglages dans la pile de Salon : on voit Salon derrière, et Retour y revient. */
+  boolean pose(Intent i) {
+    try { startActivity(i); return true; } catch (Exception e) { return lance(i); }
+  }
+
   Intent intentDe(String id) {
     PackageManager pm = getPackageManager();
     Intent i = pm.getLeanbackLaunchIntentForPackage(id);
@@ -202,10 +209,11 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     }
     @JavascriptInterface public boolean ouvrir(String id) { return lance(intentDe(id)); }
     @JavascriptInterface public boolean infos(String id) {
-      return lance(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", id, null)));
+      return pose(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", id, null)));
     }
     @JavascriptInterface public boolean magasin(String q) { return lance(new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?c=apps&q=" + Uri.encode(q)))); }
-    @JavascriptInterface public boolean reglages() { return lance(new Intent(Settings.ACTION_SETTINGS)); }
+    @JavascriptInterface public boolean fiche(String id) { return lance(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + Uri.encode(id)))); }
+    @JavascriptInterface public boolean reglages() { return pose(new Intent(Settings.ACTION_SETTINGS)); }
 
     @JavascriptInterface public String sources() {
       JSONArray l = new JSONArray();
