@@ -13,6 +13,7 @@ body{font-family:HK,sans-serif;color:#fff;height:100vh;display:grid;place-items:
 #ecran{position:relative;width:192rem;height:108rem;overflow:hidden;background:#0b0f16}
 .fond{position:absolute;inset:0 -3rem;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .fond.vu{opacity:1}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}video.vu{opacity:1}
 #flou{position:absolute;inset:0;background-size:cover;opacity:0;transition:opacity .4s}
 #flou::after{content:"";position:absolute;inset:0;background:rgba(6,9,15,.62)}
 #voile{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,14,.86) 0,rgba(5,8,14,.5) 26%,transparent 54%),linear-gradient(100deg,rgba(5,8,14,.5),transparent 46%);transition:opacity .8s}
@@ -109,7 +110,7 @@ const DEMO=[['CANAL+','#000','#fff'],['Netflix','#0b0b0b','#e50914'],['Prime Vid
  .map(a=>({id:a[0],nom:a[0],f:a[1],c:a[2]}));
 /* Les applis de Matheo, dans son ordre. Une appli pas encore installée apparaît toute seule dès qu'elle l'est. */
 const MIENNES=[[/canal/i,'com.canal.android.canal','canal'],[/netflix/i,'com.netflix.ninja','netflix'],[/prime video/i,'com.amazon.amazonvideo.livingroom','prime'],[/disney/i,'com.disney.disneyplus','disney'],[/^youtube$/i,'com.google.android.youtube.tv','youtube'],[/twitch/i,'tv.twitch.android.app','twitch']];
-const AMB={jn:'Jour et nuit',tourne:'Les photos tournent',auto:'Suit la journée',aube:'Mer de nuages',jour:'Cabane sur le lac',lac:'Barque sur le lac',soir:'Plage au crépuscule',nuit:'Voie lactée',calme:'Sommet bleu nuit'};
+const AMB={jn:'Jour et nuit',cascade:'Cascade animée',aurore:'Aurore animée',tourne:'Les photos tournent',auto:'Suit la journée',aube:'Mer de nuages',jour:'Cabane sur le lac',lac:'Barque sur le lac',soir:'Plage au crépuscule',nuit:'Voie lactée',calme:'Sommet bleu nuit'};
 const VILLES={Ajaccio:[41.93,8.74],Annecy:[45.9,6.13],Besançon:[47.24,6.02],Bordeaux:[44.84,-.58],Brest:[48.39,-4.49],'Chalon-sur-Saône':[46.78,4.85],'Clermont-Ferrand':[45.78,3.08],Dijon:[47.32,5.04],Grenoble:[45.19,5.72],Lille:[50.63,3.06],Limoges:[45.83,1.26],Lyon:[45.76,4.84],Mâcon:[46.31,4.83],Marseille:[43.3,5.37],Metz:[49.12,6.18],Montpellier:[43.61,3.88],Nancy:[48.69,6.18],Nantes:[47.22,-1.55],Nice:[43.7,7.27],Orléans:[47.9,1.9],Paris:[48.86,2.35],Perpignan:[42.69,2.89],Reims:[49.26,4.03],Rennes:[48.11,-1.68],Rouen:[49.44,1.1],Strasbourg:[48.57,7.75],Toulouse:[43.6,1.44],Tours:[47.39,.69]};
 let S={fav:null,ville:null,amb:'jn'};
 try{S=Object.assign(S,JSON.parse(localStorage.salon2||'{}'))}catch(e){}
@@ -159,7 +160,7 @@ const panneau=(titre,l,k=0)=>{p={titre,l,k};peint()}, ferme=()=>{p=null;peint()}
 let tm;function mot(t){$('mot').textContent=t;$('mot').classList.add('o');clearTimeout(tm);tm=setTimeout(()=>$('mot').classList.remove('o'),2600)}
 function ouvre(a){
   if(!N)return mot('Sur la télé, '+a.nom+' s’ouvre ici');
-  $('noir').classList.add('o');setTimeout(()=>{if(!N.ouvrir(a.id)){$('noir').classList.remove('o');mot(a.nom+' ne s’ouvre pas')}},220);
+  $('noir').classList.add('o');setTimeout(()=>{coupe();if(!N.ouvrir(a.id)){film();$('noir').classList.remove('o');mot(a.nom+' ne s’ouvre pas')}},220);
   setTimeout(()=>$('noir').classList.remove('o'),3000);
 }
 function menu(){
@@ -174,7 +175,7 @@ function menu(){
 function sources(){
   let l=[];try{l=N?JSON.parse(N.sources()):[{id:'1',nom:'HDMI 1'},{id:'2',nom:'HDMI 2'},{id:'3',nom:'HDMI 3'},{id:'4',nom:'TNT'}]}catch(e){}
   if(!l.length)return mot('Utilise la touche Source de la télécommande');
-  panneau('Sources',l.map(s=>[s.nom,()=>{ferme();if(!N)mot('Sur la télé, '+s.nom+' s’affiche');else if(!N.source(s.id))mot('Utilise la touche Source de la télécommande')}]));
+  panneau('Sources',l.map(s=>[s.nom,()=>{ferme();if(!N)mot('Sur la télé, '+s.nom+' s’affiche');else if(coupe(),!N.source(s.id))mot('Utilise la touche Source de la télécommande')}]));
 }
 function ambiance(){const k=Object.keys(AMB);panneau('Ambiance',k.map(x=>[AMB[x],()=>{S.amb=x;sauve();fond();ambiance()},S.amb===x?'Choisi':'']),k.indexOf(S.amb))}
 function reglages(){panneau('Réglages',[['Ville pour la météo',ville,S.ville||'Aucune'],['Réglages de la télé',()=>{ferme();N?N.reglages():mot('Sur la télé, les réglages s’ouvrent')}],['Remettre l’accueil à zéro',()=>panneau('Tout remettre à zéro ?',[['Non',reglages],['Oui, remettre à zéro',()=>{S={fav:null,ville:null,amb:'jn'};soleil=null;sauve();p=null;zone='rang';i=0;charge();dessine();meteo();fond()}]])]])}
@@ -182,12 +183,22 @@ function ville(){const v=['Aucune',...Object.keys(VILLES)];panneau('Ville',v.map
 
 /* lever et coucher moyens en France, en minutes, mois par mois (la météo donne l'heure exacte si une ville est choisie) */
 const SOLEIL=[[510,1045],[470,1090],[415,1135],[415,1240],[365,1285],[345,1310],[360,1305],[395,1265],[440,1205],[480,1140],[465,1035],[505,1010]];
-const jourNuit=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes(),[a,z]=soleil||SOLEIL[d.getMonth()];return m>=a&&m<z?'jour':'nuit'};
+const jourNuit=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes(),[a,z]=soleil||SOLEIL[d.getMonth()];return m>=a&&m<z?'cascade':'aurore'};
 function moment(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),[a,z]=soleil||SOLEIL[d.getMonth()];return m<a-50||m>z+50?'nuit':m<a+75?'aube':m>z-75?'soir':'jour'}
 const TOUR=['aube','jour','soir','calme','lac','nuit'];
+/* fonds animés : la photo s'affiche d'abord, la vidéo en boucle prend le relais.
+   La vidéo est coupée dès qu'une appli s'ouvre : la télé a peu de décodeurs, Netflix doit avoir le sien. */
+const FILMS=['cascade','aurore'],blobs={};
+function coupe(){document.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();v.remove()})}
+async function film(){
+  const n=dernier,x=document.querySelector('.fond.vu');if(!FILMS.includes(n)||!x||x.dataset.n!==n||document.hidden||x.querySelector('video'))return;
+  const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.onplaying=()=>v.classList.add('vu');x.append(v);
+  try{if(N)blobs[n]=blobs[n]||URL.createObjectURL(await(await fetch(`img/${n}.mp4`)).blob());if(!v.isConnected)return;v.src=N?blobs[n]:`img/${n}.mp4`;await v.play()}catch(e){v.remove()}
+}
+document.addEventListener('visibilitychange',()=>document.hidden?coupe():film());
 function fond(){
   const n=S.amb==='jn'?jourNuit():S.amb==='auto'?moment():S.amb==='tourne'?TOUR[Math.floor(Date.now()/600000)%TOUR.length]:S.amb;if(n===dernier)return;dernier=n;
-  const im=new Image();im.onload=()=>{if(dernier!==n)return;const v=$('f1').classList.contains('vu'),x=$(v?'f2':'f1');x.style.backgroundImage=`url(img/${n}.jpg)`;x.classList.add('vu');$(v?'f1':'f2').classList.remove('vu');$('flou').style.backgroundImage=`url(img/${n}-flou.jpg)`};im.src=`img/${n}.jpg`;
+  const im=new Image();im.onload=()=>{if(dernier!==n)return;const v=$('f1').classList.contains('vu'),x=$(v?'f2':'f1');x.style.backgroundImage=`url(img/${n}.jpg)`;x.dataset.n=n;x.classList.add('vu');$(v?'f1':'f2').classList.remove('vu');setTimeout(()=>{document.querySelectorAll('.fond:not(.vu) video').forEach(o=>o.remove());film()},1400);$('flou').style.backgroundImage=`url(img/${n}-flou.jpg)`};im.src=`img/${n}.jpg`;
 }
 function horloge(){const d=new Date();$('heure').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');const j=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});$('date').textContent=j[0].toUpperCase()+j.slice(1);fond()}
 const ciel=c=>c===0?'ciel dégagé':c<3?'quelques nuages':c===3?'couvert':c<50?'brouillard':c<58?'bruine':c<68?'pluie':c<78?'neige':c<83?'averses':c<87?'averses de neige':'orage';
@@ -243,7 +254,7 @@ addEventListener('pointerdown',reveil);
 addEventListener('contextmenu',e=>e.preventDefault());
 document.querySelectorAll('#tel button').forEach(x=>x.onclick=()=>joue(x.dataset.k));
 window.retour=()=>joue('Escape');window.menuTele=()=>joue('m');
-window.revient=()=>{clearTimeout(ok);ok=0;$('noir').classList.remove('o');const a=apps.map(x=>x.id).join();charge();if(a!==apps.map(x=>x.id).join())dessine();horloge();meteo();reveil()};
+window.revient=()=>{clearTimeout(ok);ok=0;$('noir').classList.remove('o');const a=apps.map(x=>x.id).join();charge();if(a!==apps.map(x=>x.id).join())dessine();horloge();meteo();reveil();film()};
 window.accueil=()=>{p=null;bouge=false;zone='rang';i=0;dessine();reveil()};
 charge();dessine();horloge();meteo();reveil();setInterval(horloge,5000);setInterval(meteo,1200000);
 </script>
