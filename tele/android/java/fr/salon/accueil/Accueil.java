@@ -104,7 +104,9 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   @Override protected void onResume() { super.onResume(); visible = true; devant = this; if (web != null) { web.onResume(); web.requestFocus(); } js("revient"); }
   /* Tout s'arrête quand Salon n'est plus visible du tout. Simple pause (réglages affichés par-dessus) : le fond continue. */
   @Override protected void onStart() { super.onStart(); visible = true; Bouton.google = false; if (web != null) web.onResume(); }
-  @Override protected void onStop() { visible = false; voulu = null; ferme(); if (web != null) { js("parti"); web.onPause(); } super.onStop(); }
+  @Override protected void onStop() { visible = false; voulu = null; ferme(); if (web != null) { js("parti"); attente.removeCallbacks(pause); attente.postDelayed(pause, 500); } super.onStop(); }
+  /** La page a le temps de se remettre en ordre avant de s'arrêter : au retour, on ne voit pas son ancien état. */
+  final Runnable pause = new Runnable() { public void run() { if (!visible && web != null) web.onPause(); } };
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); js("accueil"); }
   @Override public void onBackPressed() { js("retour"); }
   /** Ce que fait chaque touche spéciale quand Salon est à l'écran. null : la touche suit son chemin normal. */
@@ -164,6 +166,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   @Override public void surfaceDestroyed(SurfaceHolder h) { surface = false; ferme(); }
 
   Thread liberation;
+  final Runnable relance = new Runnable() { public void run() { if (lecteur == null) joue(); } };
   /** Avant d'ouvrir une appli : rend le décodeur 4K sans bloquer l'écran, pour que l'appli l'ait en entier. */
   void libere() {
     final java.util.concurrent.CountDownLatch fini = new java.util.concurrent.CountDownLatch(1);
@@ -199,7 +202,8 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   void joue() {
     ferme();
     if (voulu == null || !surface || !visible) return;
-    if (liberation != null) { try { liberation.join(800); } catch (InterruptedException e) { /* tant pis */ } liberation = null; }
+    if (liberation != null && liberation.isAlive()) { attente.removeCallbacks(relance); attente.postDelayed(relance, 100); return; } // décodeur pas encore rendu : on réessaie, sans bloquer l'écran
+    liberation = null;
     final String film = voulu;
     final MediaPlayer m = new MediaPlayer();
     lecteur = m;
