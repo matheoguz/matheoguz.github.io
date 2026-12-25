@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Installe l'accueil « Salon » sur une Google TV / Android TV, depuis un Mac sur le même Wi-Fi.
 #   bash salon.sh installer <ip>        sauvegarde, installe et ouvre Salon (l'accueil d'origine reste actif)
-#   bash salon.sh accueil <ip>          Salon répond au bouton Accueil (l'accueil d'origine est désactivé, pas supprimé)
+#   bash salon.sh accueil <ip>          le bouton Accueil ouvre Salon, maintenu il ouvre Google TV (rien n'est désactivé)
 #   bash salon.sh applis <ip>           liste les applis actives de la télé
 #   bash salon.sh desactiver <ip> <id>  désactive une appli (réversible, notée dans la liste)
+#   bash salon.sh inventaire <ip>       tout ce que la télé sait faire (dans un fichier, à relire)
 #   bash salon.sh etat <ip>             fiche de la télé : mémoire, place libre, résolution, applis gourmandes
 #   bash salon.sh optimiser <ip>        menus plus rapides (réversible) et caches vidés
 #   bash salon.sh restaurer <ip>        remet tout ce que ce script a changé
@@ -12,7 +13,7 @@ BASE="${SALON_BASE:-https://raw.githubusercontent.com/matheoguz/matheoguz.github
 D="${SALON_DIR:-$HOME/salon-tele}"; mkdir -p "$D"
 PK=fr.salon.accueil
 ACTION="${1:-}"; IP="${2:-}"
-if [ -z "$ACTION" ] || [ -z "$IP" ]; then sed -n '3,9p' "$0"; exit 1; fi
+if [ -z "$ACTION" ] || [ -z "$IP" ]; then sed -n '3,10p' "$0"; exit 1; fi
 case "$IP" in *:*) T="$IP";; *) T="$IP:5555";; esac
 LISTE="$D/desactivees-${IP%%:*}.txt"; touch "$LISTE"
 REGL="$D/reglages-${IP%%:*}.txt"; touch "$REGL"
@@ -48,6 +49,15 @@ restaure() {
   done 3< "$LISTE"
   [ $reste = 0 ] && : > "$LISTE"
   return $reste
+}
+SV="$PK/$PK.Bouton"
+services() { local v; v="$(tv shell settings get secure enabled_accessibility_services | tr -d '\r')"; [ "$v" = null ] || echo "$v"; }
+sans_bouton() { # retire seulement notre service, garde les autres (TalkBack…)
+  local v n; v="$(services)"
+  case ":$v:" in *":$SV:"*) ;; *) return 0;; esac
+  n="$(echo "$v" | tr ':' '\n' | grep -vxF "$SV" | paste -sd: - || true)"
+  if [ -n "$n" ]; then tv shell settings put secure enabled_accessibility_services "$n"
+  else tv shell settings delete secure enabled_accessibility_services >/dev/null; tv shell settings put secure accessibility_enabled 0; fi
 }
 regle() { # réglage global, avec l'ancienne valeur gardée une seule fois
   local v; v="$(tv shell settings get global "$1" | tr -d '\r')"
@@ -86,14 +96,18 @@ installer)
   echo "Salon est ouvert sur la télé (capture : $S/salon.png). Essaie-le. S'il te plaît : bash $0 accueil $IP";;
 accueil)
   actif "$PK" || { echo "Installe d'abord Salon."; exit 1; }
-  tv shell cmd package set-home-activity "$PK/.Accueil" || true
-  tv shell input keyevent KEYCODE_HOME; sleep 2
-  case "$(accueil_actuel)" in "$PK"/*) ;; *)
-    for p in com.google.android.apps.tv.launcherx com.google.android.tvlauncher com.google.android.tungsten.setupwraith; do desactive "$p"; done
-    tv shell cmd package set-home-activity "$PK/.Accueil" || true;; esac
-  H="$(accueil_actuel)"
-  case "$H" in "$PK"/*) tv shell input keyevent KEYCODE_HOME; echo "C'est bon : le bouton Accueil ouvre Salon. Teste-le aussi depuis une appli.";;
-    *) echo "Le bouton Accueil ouvre encore : $H. Je remets tout comme avant."; restaure; exit 1;; esac;;
+  V="$(services)"
+  case ":$V:" in *":$SV:"*) ;; *) tv shell settings put secure enabled_accessibility_services "${V:+$V:}$SV";; esac
+  tv shell settings put secure accessibility_enabled 1; sleep 3
+  if tv shell dumpsys accessibility | tr -d '\r' | grep -A40 -i 'bound services' | grep -E "Bouton|$PK" >/dev/null; then
+    echo "C'est actif. Appuie sur le bouton Accueil de la TÉLÉCOMMANDE : court = Salon, maintenu = Google TV. (Une touche envoyée par adb ne passe pas par ce service.)"
+  else echo "Le service est demandé mais la télé ne l'a pas démarré. Regarde Réglages > Accessibilité > Bouton Accueil de Salon."; exit 1; fi;;
+inventaire)
+  F="$D/inventaire-${IP%%:*}.txt"
+  { echo "## Fonctions"; tv shell pm list features; echo "## Applis système et ajoutées"; tv shell pm list packages -f; echo "## Applis désactivées"; tv shell pm list packages -d
+    echo "## Assistant"; tv shell settings get secure assistant; tv shell cmd package resolve-activity --brief -a android.intent.action.ASSIST
+    echo "## Entrées TV"; tv shell dumpsys tv_input | head -80; echo "## Services d'accessibilité"; tv shell settings get secure enabled_accessibility_services; } | tr -d '\r' > "$F" || true
+  echo "Inventaire : $F ($(wc -l < "$F" | tr -d ' ') lignes)"; grep -iE 'alexa|airplay|homekit|katniss|cast|assistant|tcl' "$F" | head -60 || true;;
 applis) tv shell pm list packages -e | tr -d '\r' | sed 's/^package://' | sort;;
 desactiver) desactive "${3:?identifiant manquant, par exemple com.exemple.pub}";;
 etat) etat | tee "$D/etat-${IP%%:*}.txt";;
@@ -101,6 +115,6 @@ optimiser)
   for k in window_animation_scale transition_animation_scale animator_duration_scale; do regle "$k" 0.5; done
   tv shell pm trim-caches 99999999999 || true
   echo "Menus accélérés et caches vidés. Pour revenir en arrière : bash $0 restaurer $IP"; etat;;
-restaurer) R=0; restaure || R=1; regles_avant || R=1; [ $R = 0 ] || { echo "Une partie n'a pas pu être remise. Relance la même commande."; exit 1; }; tv shell input keyevent KEYCODE_HOME; echo "Tout est remis comme avant. Pour enlever Salon : $ADB -s $T uninstall $PK";;
-*) sed -n '3,9p' "$0"; exit 1;;
+restaurer) R=0; restaure || R=1; regles_avant || R=1; sans_bouton || R=1; [ $R = 0 ] || { echo "Une partie n'a pas pu être remise. Relance la même commande."; exit 1; }; tv shell input keyevent KEYCODE_HOME; echo "Tout est remis comme avant. Pour enlever Salon : $ADB -s $T uninstall $PK";;
+*) sed -n '3,10p' "$0"; exit 1;;
 esac

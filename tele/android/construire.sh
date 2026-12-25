@@ -14,7 +14,7 @@ echo 'package android.webkit; public abstract class RenderProcessGoneDetail {}' 
 mkdir "$T/sc"
 sed 's/^    @Override public boolean onRenderProcessGone/    public boolean onRenderProcessGone/' java/fr/salon/accueil/Accueil.java > "$T/Accueil.java"
 javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath "$J" -d "$T/sc" "$T/stub/android/webkit/RenderProcessGoneDetail.java"
-javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath "$J" -cp "$T/sc" -d "$T/cls" "$T/Accueil.java"
+javac -nowarn -encoding UTF-8 -source 8 -target 8 -bootclasspath "$J" -cp "$T/sc" -d "$T/cls" "$T/Accueil.java" java/fr/salon/accueil/Bouton.java
 aapt package -f -M AndroidManifest.xml -S res -A "$T/assets" -I "$J" -0 jpg -0 mp4 -0 woff2 -0 arsc -F "$T/a.apk"
 dalvik-exchange --dex --min-sdk-version=23 --output="$T/classes.dex" "$T/cls"
 (cd "$T" && aapt add a.apk classes.dex >/dev/null)

@@ -1,8 +1,10 @@
 package fr.salon.accueil;
 
 import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
 import android.content.res.AssetFileDescriptor;
@@ -81,7 +83,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
 
   @Override protected void onResume() { super.onResume(); visible = true; if (web != null) { web.onResume(); web.requestFocus(); } js("revient"); }
   /* Tout s'arrête quand Salon n'est plus visible du tout. Simple pause (réglages affichés par-dessus) : le fond continue. */
-  @Override protected void onStart() { super.onStart(); visible = true; if (web != null) web.onResume(); }
+  @Override protected void onStart() { super.onStart(); visible = true; Bouton.google = false; if (web != null) web.onResume(); }
   @Override protected void onStop() { visible = false; voulu = null; ferme(); if (web != null) { js("coupe"); web.onPause(); } super.onStop(); }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); js("accueil"); }
   @Override public void onBackPressed() { js("retour"); }
@@ -157,6 +159,25 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     catch (Exception e) { return false; }
   }
 
+  static final String[][] FONCTIONS = {
+    {"Image et écran", "android.settings.DISPLAY_SETTINGS"},
+    {"Son", "android.settings.SOUND_SETTINGS"},
+    {"Diffusion (Cast)", "android.settings.CAST_SETTINGS"},
+    {"Notifications", "com.android.tv.action.OPEN_NOTIFICATIONS_PANEL"},
+    {"Lancer l'écran de veille", "com.android.systemui/com.android.systemui.Somnambulator"},
+    {"Régler l'écran de veille", "android.settings.DREAM_SETTINGS"},
+    {"Bluetooth et télécommande", "android.settings.BLUETOOTH_SETTINGS"},
+    {"Wi-Fi", "android.settings.WIFI_SETTINGS"},
+    {"Comptes", "android.settings.SYNC_SETTINGS"},
+    {"Applis installées", "android.settings.MANAGE_APPLICATIONS_SETTINGS"},
+    {"Stockage", "android.settings.INTERNAL_STORAGE_SETTINGS"},
+    {"Accessibilité", "android.settings.ACCESSIBILITY_SETTINGS"},
+    {"À propos de la télé", "android.settings.DEVICE_INFO_SETTINGS"},
+  };
+  static Intent intentFonction(String id) {
+    return id.indexOf('/') > 0 ? new Intent(Intent.ACTION_MAIN).setComponent(ComponentName.unflattenFromString(id)) : new Intent(id);
+  }
+
   /** Ouvre un écran de réglages dans la pile de Salon : on voit Salon derrière, et Retour y revient. */
   boolean pose(Intent i) {
     try { startActivity(i); return true; } catch (Exception e) { return lance(i); }
@@ -215,11 +236,45 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     @JavascriptInterface public boolean fiche(String id) { return lance(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + Uri.encode(id)))); }
     @JavascriptInterface public boolean reglages() { return pose(new Intent(Settings.ACTION_SETTINGS)); }
 
+    /** Assistant ou recherche Google. */
+    @JavascriptInterface public boolean recherche() {
+      return lance(new Intent(Intent.ACTION_ASSIST)) || lance(new Intent(Intent.ACTION_SEARCH_LONG_PRESS)) || lance(new Intent(Intent.ACTION_VOICE_COMMAND));
+    }
+    /** L'accueil Google TV complet : recommandations, profils, bibliothèque. */
+    @JavascriptInterface public boolean google() {
+      Bouton.google = true;
+      if (lance(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(Bouton.GOOGLE))) return true;
+      Bouton.google = false;
+      return false;
+    }
+    /** Ce que cette télé sait vraiment faire : on ne propose que les écrans qui existent. */
+    @JavascriptInterface public String fonctions() {
+      JSONArray l = new JSONArray();
+      PackageManager pm = getPackageManager();
+      for (String[] f : FONCTIONS) {
+        try { if (pm.resolveActivity(intentFonction(f[1]), 0) != null) l.put(new JSONObject().put("nom", f[0]).put("id", f[1])); } catch (Exception e) { /* absente */ }
+      }
+      try {
+        for (ApplicationInfo a : pm.getInstalledApplications(0)) {
+          String nom = String.valueOf(a.loadLabel(pm));
+          if (!(a.packageName + " " + nom).toLowerCase().matches(".*(alexa|airplay|homekit).*")) continue;
+          l.put(new JSONObject().put("nom", nom).put("id", a.packageName).put("appli", true).put("ouvre", intentDe(a.packageName) != null));
+        }
+      } catch (Exception e) { /* liste illisible */ }
+      return l.toString();
+    }
+    @JavascriptInterface public boolean fonction(String id) {
+      for (String[] f : FONCTIONS) if (f[1].equals(id)) return pose(intentFonction(id));
+      return false;
+    }
+
     @JavascriptInterface public String sources() {
       JSONArray l = new JSONArray();
+      boolean tnt = false;
       try {
         TvInputManager m = (TvInputManager) getSystemService(Context.TV_INPUT_SERVICE);
         if (m != null) for (TvInputInfo t : m.getTvInputList()) {
+          if (t.getType() == TvInputInfo.TYPE_TUNER && !tnt) { tnt = true; l.put(new JSONObject().put("id", "tnt").put("nom", "TV en direct (TNT)")); }
           if (!t.isPassthroughInput() || t.getParentId() != null) continue;
           l.put(new JSONObject().put("id", t.getId()).put("nom", String.valueOf(t.loadLabel(Accueil.this))));
         }
@@ -227,6 +282,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
       return l.toString();
     }
     @JavascriptInterface public boolean source(String id) {
+      if ("tnt".equals(id)) return lance(new Intent(Intent.ACTION_VIEW, TvContract.Channels.CONTENT_URI));
       return lance(new Intent(Intent.ACTION_VIEW, TvContract.buildChannelUriForPassthroughInput(id)));
     }
   }

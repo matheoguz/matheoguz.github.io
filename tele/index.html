@@ -183,7 +183,7 @@ function carte(a,clic){
   else{v.style.background=a.f;const m=document.createElement('div');m.className='m';m.style.color=a.c;m.textContent=a.nom;v.append(m)}
   const n=document.createElement('div');n.className='n';n.textContent=a.nom;d.append(v,n);d.onclick=clic;return d;
 }
-const BT=[['Sources',sources],['Ambiance',ambiance],['Réglages',reglages]];
+const BT=[['Recherche',recherche],['Sources',sources],['Ma télé',matele],['Ambiance',ambiance],['Réglages',reglages]];
 BT.forEach(([t],k)=>{const d=document.createElement('div');d.className='bt';d.textContent=t;d.onclick=()=>{zone='haut';b=k;peint();BT[k][1]()};$('boutons').append(d)});
 function dessine(){
   $('rang').replaceChildren(...favs().map((a,k)=>carte(a,()=>{const deja=zone==='rang'&&i===k;zone='rang';i=k;peint();if(deja)ouvre(a)})));
@@ -234,6 +234,15 @@ function sources(){
   let l=[];try{l=N?JSON.parse(N.sources()):[{id:'1',nom:'HDMI 1'},{id:'2',nom:'HDMI 2'},{id:'3',nom:'HDMI 3'},{id:'4',nom:'TNT'}]}catch(e){}
   if(!l.length)return mot('Utilise la touche Source de la télécommande');
   panneau('Sources',l.map(s=>[s.nom,()=>{ferme();if(!N)mot('Sur la télé, '+s.nom+' s’affiche');else if(coupe(),!N.source(s.id))mot('Utilise la touche Source de la télécommande')}]));
+}
+function recherche(){if(!N)return mot('Sur la télé, l’assistant Google s’ouvre');coupe();if(!(N.recherche&&N.recherche())){film();mot('Appuie sur la touche micro de la télécommande')}}
+/* Tout ce que la télé sait faire, y compris l'accueil Google TV d'origine */
+function matele(){
+  let l=[];try{l=N?JSON.parse(N.fonctions()):['Image et écran','Son','Diffusion (Cast)','Écran de veille','Bluetooth et télécommande','Wi-Fi'].map(nom=>({nom,id:nom}))}catch(e){}
+  const rate=()=>{film();mot('Cet écran ne s’ouvre pas sur cette télé')};
+  panneau('Ma télé',[['Google TV complet',()=>{ferme();if(!N)return mot('Sur la télé, l’accueil Google TV s’ouvre');coupe();if(!N.google())rate()}],['Assistant Google',()=>{ferme();recherche()}],
+    ...l.map(f=>[f.nom,()=>{if(f.appli&&!f.ouvre)return mot(f.nom+' marche en arrière-plan');ferme();if(!N)return mot('Sur la télé, « '+f.nom+' » s’ouvre');if(f.appli){coupe();if(!N.ouvrir(f.id))rate()}else if(!N.fonction(f.id))rate()},f.appli&&!f.ouvre?'Active':'']),
+    ['Tous les réglages',()=>{ferme();N?N.reglages():mot('Sur la télé, les réglages s’ouvrent')}]]);
 }
 function ambiance(){const k=Object.keys(AMB);panneau('Ambiance',k.map(x=>[AMB[x],()=>{S.amb=x;sauve();fond();ambiance()},S.amb===x?'Choisi':'']),k.indexOf(S.amb))}
 function reglages(){panneau('Réglages',[['Ville pour la météo',ville,S.ville||'Aucune'],['Réglages de la télé',()=>{ferme();N?N.reglages():mot('Sur la télé, les réglages s’ouvrent')}],['Remettre l’accueil à zéro',()=>panneau('Tout remettre à zéro ?',[['Non',reglages],['Oui, remettre à zéro',()=>{S={fav:null,ville:null,amb:'jn'};soleil=null;sauve();p=null;zone='rang';i=0;charge();dessine();meteo();fond()}]])]])}
@@ -294,7 +303,7 @@ function touche(k){
     if(k==='ArrowUp'){zone='haut';b=1}if(k==='ArrowDown'&&apps.length){zone='tout';g=0}
     if(k==='Escape')i=0;if(k==='Enter'&&favs()[i])return ouvre(favs()[i]);
   }else if(zone==='haut'){
-    if(k==='ArrowLeft')b=Math.max(0,b-1);if(k==='ArrowRight')b=Math.min(2,b+1);
+    if(k==='ArrowLeft')b=Math.max(0,b-1);if(k==='ArrowRight')b=Math.min(BT.length-1,b+1);
     if(k==='ArrowDown'||k==='Escape')zone=favs().length?'rang':k==='ArrowDown'&&apps.length?'tout':'haut';if(k==='Enter')return BT[b][1]();
   }else{
     if(k==='ArrowLeft'&&g%5)g--;if(k==='ArrowRight'&&g%5<4&&g<apps.length-1)g++;
