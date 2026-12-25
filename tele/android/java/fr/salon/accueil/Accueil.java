@@ -5,9 +5,13 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
+import android.content.res.AssetFileDescriptor;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.drawable.Drawable;
+import android.media.MediaCodecList;
+import android.media.MediaFormat;
+import android.media.MediaPlayer;
 import android.media.tv.TvContract;
 import android.media.tv.TvInputInfo;
 import android.media.tv.TvInputManager;
@@ -15,12 +19,15 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
 import android.view.KeyEvent;
+import android.view.SurfaceHolder;
+import android.view.SurfaceView;
 import android.webkit.JavascriptInterface;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
@@ -34,14 +41,19 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 /** Écran d'accueil : affiche index.html (dans l'appli) et lui donne accès aux applis de la télé. */
-public class Accueil extends Activity {
+public class Accueil extends Activity implements SurfaceHolder.Callback {
   static final String BASE = "https://salon.local/";
   WebView web;
+  SurfaceView ecran4k;
+  MediaPlayer lecteur;
+  String voulu;
+  boolean surface, pret, visible;
+  Boolean decodeur;
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     web = new WebView(this);
-    web.setBackgroundColor(0xff000000);
+    web.setBackgroundColor(0);
     web.getSettings().setJavaScriptEnabled(true);
     web.getSettings().setDomStorageEnabled(true);
     web.getSettings().setAllowFileAccess(false);
@@ -51,7 +63,15 @@ public class Accueil extends Activity {
     web.setHorizontalScrollBarEnabled(false);
     web.addJavascriptInterface(new Pont(), "Salon");
     web.setWebViewClient(new Client());
-    setContentView(web);
+    // La vidéo 4K est dessous, la page transparente dessus : l'image garde les 3840 x 2160 points,
+    // alors que l'interface d'une Google TV est souvent dessinée en 1920 x 1080.
+    ecran4k = new SurfaceView(this);
+    ecran4k.setFocusable(false);
+    ecran4k.getHolder().addCallback(this);
+    FrameLayout pile = new FrameLayout(this);
+    pile.addView(ecran4k, new FrameLayout.LayoutParams(-1, -1));
+    pile.addView(web, new FrameLayout.LayoutParams(-1, -1));
+    setContentView(pile);
     web.setFocusable(true);
     web.requestFocus();
     web.loadUrl(BASE + "index.html");
@@ -59,15 +79,75 @@ public class Accueil extends Activity {
 
   void js(String nom) { if (web != null) web.evaluateJavascript("window." + nom + "&&" + nom + "()", null); }
 
-  @Override protected void onResume() { super.onResume(); if (web != null) { web.onResume(); web.requestFocus(); }; js("revient"); }
-  @Override protected void onPause() { if (web != null) { js("coupe"); web.onPause(); } super.onPause(); }
+  @Override protected void onResume() { super.onResume(); visible = true; if (web != null) { web.onResume(); web.requestFocus(); } js("revient"); }
+  @Override protected void onPause() { visible = false; voulu = null; ferme(); if (web != null) { js("coupe"); web.onPause(); } super.onPause(); }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); js("accueil"); }
   @Override public void onBackPressed() { js("retour"); }
   @Override public boolean onKeyUp(int code, KeyEvent e) {
     if (code == KeyEvent.KEYCODE_MENU) { js("menuTele"); return true; }
     return super.onKeyUp(code, e);
   }
-  @Override protected void onDestroy() { if (web != null) { web.destroy(); web = null; } super.onDestroy(); }
+  @Override protected void onDestroy() { voulu = null; ferme(); if (web != null) { web.destroy(); web = null; } super.onDestroy(); }
+
+  @Override public void surfaceCreated(SurfaceHolder h) { surface = true; joue(); }
+  @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int t) { }
+  @Override public void surfaceDestroyed(SurfaceHolder h) { surface = false; ferme(); }
+
+  void ferme() {
+    pret = false;
+    if (lecteur == null) return;
+    MediaPlayer m = lecteur; lecteur = null;
+    try { m.release(); } catch (Exception e) { /* déjà fermé */ }
+  }
+
+  void dit(String nom, String film) { if (web != null) web.evaluateJavascript("window." + nom + "&&" + nom + "('" + film + "')", null); }
+
+  void affiche(MediaPlayer m, String film) {
+    if (m != lecteur || pret) return;
+    pret = true;
+    dit("filmPret", film);
+  }
+
+  /** Lit 4k/<voulu>.mp4 : en boucle pour les fonds animés, une seule fois pour une photo (la dernière image reste). */
+  void joue() {
+    ferme();
+    if (voulu == null || !surface || !visible) return;
+    final String film = voulu;
+    final MediaPlayer m = new MediaPlayer();
+    lecteur = m;
+    try {
+      AssetFileDescriptor a = getAssets().openFd("4k/" + film + ".mp4");
+      try { m.setDataSource(a.getFileDescriptor(), a.getStartOffset(), a.getLength()); } finally { a.close(); }
+      m.setDisplay(ecran4k.getHolder());
+      m.setLooping(film.equals("cascade") || film.equals("aurore"));
+      m.setOnInfoListener(new MediaPlayer.OnInfoListener() {
+        public boolean onInfo(MediaPlayer x, int quoi, int e) { if (quoi == MediaPlayer.MEDIA_INFO_VIDEO_RENDERING_START) affiche(m, film); return false; }
+      });
+      m.setOnErrorListener(new MediaPlayer.OnErrorListener() {
+        public boolean onError(MediaPlayer x, int quoi, int e) { if (m == lecteur) rate(film); return true; }
+      });
+      m.setOnPreparedListener(new MediaPlayer.OnPreparedListener() {
+        public void onPrepared(MediaPlayer x) { if (m == lecteur) m.start(); }
+      });
+      m.prepareAsync();
+    } catch (Exception e) { rate(film); }
+  }
+
+  void rate(String film) { voulu = null; ferme(); dit("filmRate", film); }
+
+  /** Vrai si la télé a une puce qui lit la 4K HEVC 10 bits (le décodeur logiciel d'Android serait trop lent). */
+  boolean lit4k() {
+    if (decodeur == null) {
+      try {
+        MediaFormat f = MediaFormat.createVideoFormat("video/hevc", 3840, 2160);
+        f.setInteger("profile", 2);
+        f.setInteger(MediaFormat.KEY_FRAME_RATE, 30);
+        String n = new MediaCodecList(MediaCodecList.REGULAR_CODECS).findDecoderForFormat(f);
+        decodeur = n != null && !n.startsWith("OMX.google.") && !n.startsWith("c2.android.");
+      } catch (Exception e) { decodeur = false; }
+    }
+    return decodeur;
+  }
 
   boolean lance(Intent i) {
     if (i == null) return false;
@@ -106,6 +186,20 @@ public class Accueil extends Activity {
       return new JSONArray(l).toString();
     }
 
+    /** Demande un fond 4K ("" pour arrêter). Faux : la page garde sa version normale. */
+    @JavascriptInterface public boolean film(final String nom) {
+      final boolean stop = nom == null || nom.isEmpty();
+      if (!stop && (!nom.matches("[a-z]+") || !lit4k())) return false;
+      runOnUiThread(new Runnable() {
+        public void run() {
+          if (stop) { voulu = null; ferme(); return; }
+          if (nom.equals(voulu) && lecteur != null) { if (pret) dit("filmPret", nom); return; }
+          voulu = nom;
+          joue();
+        }
+      });
+      return true;
+    }
     @JavascriptInterface public boolean ouvrir(String id) { return lance(intentDe(id)); }
     @JavascriptInterface public boolean infos(String id) {
       return lance(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", id, null)));

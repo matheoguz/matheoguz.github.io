@@ -14,6 +14,7 @@ body{font-family:HK,sans-serif;color:#fff;height:100vh;display:grid;place-items:
 .fond{position:absolute;inset:0 -3rem;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .fond.vu{opacity:1}
 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}video.vu{opacity:1}
+html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 #flou{position:absolute;inset:0;background-size:cover;opacity:0;transition:opacity .4s}
 #flou::after{content:"";position:absolute;inset:0;background:rgba(6,9,15,.62)}
 #voile{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,8,14,.86) 0,rgba(5,8,14,.5) 26%,transparent 54%),linear-gradient(100deg,rgba(5,8,14,.5),transparent 46%);transition:opacity .8s}
@@ -231,18 +232,25 @@ const jourNuit=()=>{const d=new Date(),m=d.getHours()*60+d.getMinutes(),[a,z]=so
 function moment(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),[a,z]=soleil||SOLEIL[d.getMonth()];return m<a-50||m>z+50?'nuit':m<a+75?'aube':m>z-75?'soir':'jour'}
 const TOUR=['aube','jour','soir','calme','lac','nuit'];
 /* fonds animés : la photo s'affiche d'abord, la vidéo en boucle prend le relais.
-   La vidéo est coupée dès qu'une appli s'ouvre : la télé a peu de décodeurs, Netflix doit avoir le sien. */
-const FILMS=['cascade','aurore'],blobs={};
-function coupe(){document.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();v.remove()})}
+   La vidéo est coupée dès qu'une appli s'ouvre : la télé a peu de décodeurs, Netflix doit avoir le sien.
+   Sur la télé, la 4K est lue par Android derrière la page (Accueil.java) : la page devient transparente quand la première image est là. */
+const FILMS=['cascade','aurore'],blobs={},rates=new Set(),K4=!N&&Math.max(screen.width,screen.height)*devicePixelRatio>2500&&!!document.createElement('video').canPlayType('video/mp4; codecs="hvc1.2.4.L150.B0"');
+if(N&&N.film)document.documentElement.classList.add('tv');
+window.filmPret=n=>{if(n===dernier)E.classList.add('natif')};
+window.filmRate=n=>{rates.add(n);E.classList.remove('natif');film()};
+function coupe(){document.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();v.remove()});if(N&&N.film){N.film('');E.classList.remove('natif')}}
 async function film(){
-  const n=dernier,x=document.querySelector('.fond.vu');if(!FILMS.includes(n)||!x||x.dataset.n!==n||document.hidden||x.querySelector('video'))return;
+  const n=dernier,x=document.querySelector('.fond.vu');if(!x||x.dataset.n!==n||document.hidden||x.querySelector('video'))return;
+  if(N&&N.film&&!rates.has(n)&&N.film(n))return;
+  if(!FILMS.includes(n))return;
   const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.onplaying=()=>v.classList.add('vu');x.append(v);
-  try{if(N)blobs[n]=blobs[n]||URL.createObjectURL(await(await fetch(`img/${n}.mp4`)).blob());if(!v.isConnected)return;v.src=N?blobs[n]:`img/${n}.mp4`;await v.play()}catch(e){v.remove()}
+  try{if(N)blobs[n]=blobs[n]||URL.createObjectURL(await(await fetch(`img/${n}.mp4`)).blob());if(!v.isConnected)return;if(K4)try{v.src=`fonds/4k/${n}.mp4`;await v.play();return}catch(e){if(!v.isConnected)return}
+    v.src=N?blobs[n]:`img/${n}.mp4`;await v.play()}catch(e){v.remove()}
 }
 document.addEventListener('visibilitychange',()=>document.hidden?coupe():film());
 function fond(){
   const n=S.amb==='jn'?jourNuit():S.amb==='auto'?moment():S.amb==='tourne'?TOUR[Math.floor(Date.now()/600000)%TOUR.length]:S.amb;if(n===dernier)return;dernier=n;
-  const im=new Image();im.onload=()=>{if(dernier!==n)return;const v=$('f1').classList.contains('vu'),x=$(v?'f2':'f1');x.style.backgroundImage=`url(img/${n}.jpg)`;x.dataset.n=n;x.classList.add('vu');$(v?'f1':'f2').classList.remove('vu');setTimeout(()=>{document.querySelectorAll('.fond:not(.vu) video').forEach(o=>o.remove());film()},1400);$('flou').style.backgroundImage=`url(img/${n}-flou.jpg)`};im.src=`img/${n}.jpg`;
+  const im=new Image();im.onload=()=>{if(dernier!==n)return;E.classList.remove('natif');const v=$('f1').classList.contains('vu'),x=$(v?'f2':'f1');x.style.backgroundImage=`url(img/${n}.jpg)`;x.dataset.n=n;x.classList.add('vu');$(v?'f1':'f2').classList.remove('vu');setTimeout(()=>{document.querySelectorAll('.fond:not(.vu) video').forEach(o=>o.remove());film()},1400);$('flou').style.backgroundImage=`url(img/${n}-flou.jpg)`};im.src=`img/${n}.jpg`;
 }
 function horloge(){const d=new Date();$('heure').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');const j=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});$('date').textContent=j[0].toUpperCase()+j.slice(1);fond()}
 const ciel=c=>c===0?'ciel dégagé':c<3?'quelques nuages':c===3?'couvert':c<50?'brouillard':c<58?'bruine':c<68?'pluie':c<78?'neige':c<83?'averses':c<87?'averses de neige':'orage';
