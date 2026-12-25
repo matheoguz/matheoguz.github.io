@@ -1,9 +1,11 @@
 package fr.salon.accueil;
 
 import android.app.Activity;
+import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.ResolveInfo;
@@ -85,6 +87,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     web.setFocusable(true);
     web.requestFocus();
     web.loadUrl(BASE + "index.html");
+    ecoute();
   }
 
   void js(String nom) { if (web != null) web.evaluateJavascript("window." + nom + "&&" + nom + "()", null); }
@@ -127,7 +130,19 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     }
     return true;
   }
-  @Override protected void onDestroy() { voulu = null; ferme(); if (web != null) { web.destroy(); web = null; } super.onDestroy(); }
+  /** Une installation se termine pendant que Salon est affiché : l'appli apparaît tout de suite. */
+  final BroadcastReceiver paquets = new BroadcastReceiver() {
+    @Override public void onReceive(Context c, Intent i) { if (visible && !i.getBooleanExtra(Intent.EXTRA_REPLACING, false)) js("majApplis"); }
+  };
+  void ecoute() {
+    IntentFilter f = new IntentFilter(Intent.ACTION_PACKAGE_ADDED);
+    f.addAction(Intent.ACTION_PACKAGE_REMOVED);
+    f.addDataScheme("package");
+    registerReceiver(paquets, f);
+  }
+  @Override protected void onDestroy() {
+    try { unregisterReceiver(paquets); } catch (Exception e) { /* jamais enregistré */ }
+    voulu = null; ferme(); if (web != null) { web.destroy(); web = null; } super.onDestroy(); }
 
   @Override public void surfaceCreated(SurfaceHolder h) { surface = true; joue(); }
   @Override public void surfaceChanged(SurfaceHolder h, int f, int w, int t) { }

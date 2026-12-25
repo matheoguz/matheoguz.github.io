@@ -140,7 +140,7 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
   </div>
   <div id="nom"></div><div id="dock"><div id="rang"></div></div>
   <div id="bas">Bas : Play Store et toutes les applis. OK maintenu : modifier.</div>
-  <div id="tout"><h2>Toutes les applis</h2><div id="fen"><div id="grille"></div></div></div>
+  <div id="tout"><h2 id="titre">Toutes les applis</h2><div id="fen"><div id="grille"></div></div></div>
   <div id="panneau"><h3></h3><div id="lf"><div id="liste"></div></div></div>
   <div id="mot"></div><div id="noir"></div>
 </div>
@@ -177,8 +177,20 @@ function charge(){
   }
   /* Le Play Store est en première place de l'écran du bas, pas dans la barre. */
   const ps=apps.findIndex(magasin);if(ps>0)apps=[apps[ps],...apps.slice(0,ps),...apps.slice(ps+1)];
+  const neuves=range();
   if(S.ps===1){S.fav=(S.fav||[]).filter(x=>x!=='com.android.vending'&&x!=='Play Store');S.ps=2;sauve()}
   if(!S.fav&&apps.length){S.fav=MIENNES.filter(m=>m[2]!=='playstore').map(([n,id])=>(apps.find(a=>a.id===id)||apps.find(a=>n.test(a.nom))||{id}).id);sauve()}
+  return neuves;
+}
+/* Écran du bas : l'ordre choisi par Matheo est gardé, une appli qui vient d'être installée arrive juste après le Play Store. */
+function range(){
+  const la=apps.filter(a=>!a.absente),neuves=S.inst?la.filter(a=>!S.inst.includes(a.id)):[];
+  let o=S.ordre||apps.map(a=>a.id);
+  if(neuves.length){const ids=neuves.map(a=>a.id);o=o.filter(x=>!ids.includes(x));o.splice(o.indexOf('com.android.vending')+1,0,...ids)}
+  for(const a of apps)if(!o.includes(a.id))o.push(a.id);
+  if(la.length&&(!S.inst||neuves.length||o.length!==(S.ordre||[]).length)){S.inst=[...new Set([...(S.inst||[]),...la.map(a=>a.id)])];S.ordre=o;sauve()}
+  apps=[...apps].sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id));
+  return neuves;
 }
 const favs=()=>(S.fav||[]).map(id=>apps.find(a=>a.id===id)).filter(Boolean);
 function carte(a,clic){
@@ -194,7 +206,7 @@ const BT=[['Recherche',recherche],['Sources',sources],['Ma télé',matele],['Amb
 BT.forEach(([t],k)=>{const d=document.createElement('div');d.className='bt';d.textContent=t;d.onclick=()=>{zone='haut';b=k;peint();BT[k][1]()};$('boutons').append(d)});
 function dessine(){
   $('rang').replaceChildren(...favs().map((a,k)=>carte(a,()=>{const deja=zone==='rang'&&i===k;zone='rang';i=k;peint();if(deja)ouvre(a)})));
-  $('grille').replaceChildren(...apps.map((a,k)=>carte(a,()=>{const deja=g===k;g=k;peint();if(deja)ouvre(a)})));
+  $('grille').replaceChildren(...apps.map(a=>carte(a,()=>{const k=apps.indexOf(a),deja=g===k;g=k;peint();if(deja)ouvre(a)})));
   i=Math.max(0,Math.min(i,favs().length-1));g=Math.max(0,Math.min(g,apps.length-1));
   if(!favs().length&&zone==='rang')zone='haut';
   peint();
@@ -205,8 +217,8 @@ let ta;function anime(){clearTimeout(ta);document.querySelectorAll('.c.a').forEa
 function peint(){
   anime();
   E.classList.toggle('t',zone==='tout');
-  [...$('rang').children].forEach((d,k)=>{d.classList.toggle('f',zone==='rang'&&k===i&&!p);d.classList.toggle('bouge',bouge&&k===i)});
-  [...$('grille').children].forEach((d,k)=>d.classList.toggle('f',zone==='tout'&&k===g&&!p));
+  [...$('rang').children].forEach((d,k)=>{d.classList.toggle('f',zone==='rang'&&k===i&&!p);d.classList.toggle('bouge',bouge&&zone==='rang'&&k===i)});
+  [...$('grille').children].forEach((d,k)=>{d.classList.toggle('f',zone==='tout'&&k===g&&!p);d.classList.toggle('bouge',bouge&&zone==='tout'&&k===g)});
   [...$('boutons').children].forEach((d,k)=>d.classList.toggle('f',zone==='haut'&&k===b&&!p));
   const n=favs().length,larg=n*24.98-2.1,max=Math.max(0,larg-172.8);
   $('rang').style.transform=`translateX(${-Math.min(max,Math.max(0,(i-3)*24.98))}rem)`;
@@ -214,6 +226,7 @@ function peint(){
   const dx=n>1?1.6-3.2*i/(n-1):0;if(!N)document.querySelectorAll('.fond').forEach(f=>f.style.transform=`translateX(${dx}rem)`);
   const fa=zone==='rang'&&favs()[i];ecrit('nom',fa?fa.nom+(fa.absente&&fa.nom!=='Apple Music'?' (à installer)':''):'');
   ecrit('bas',bouge?'Gauche et droite : déplacer. OK : poser ici.':'Bas : Play Store et toutes les applis. OK maintenu : modifier.');
+  ecrit('titre',bouge?'Déplace avec les flèches, puis OK':'Toutes les applis');
   if(p){$('panneau').querySelector('h3').textContent=p.titre;
     $('liste').replaceChildren(...p.l.map((x,k)=>{const d=document.createElement('div');d.className='l'+(k===p.k?' f':'');const s=document.createElement('span');s.textContent=x[0];d.append(s);if(x[2]){const m=document.createElement('small');m.textContent=x[2];d.append(m)}d.onclick=()=>{p.k=k;x[1]()};return d}));
     $('liste').style.transform=`translateY(${-Math.max(0,Math.min(p.l.length-10,p.k-5))*7.6}rem)`}
@@ -231,9 +244,9 @@ function ouvre(a){
 function menu(){
   const a=zone==='rang'?favs()[i]:zone==='tout'?apps[g]:null;if(!a)return;
   const l=[['Ouvrir',()=>{ferme();ouvre(a)}]];
-  if(zone==='rang')l.push(['Déplacer',()=>{bouge=true;ferme()}]);
-  if(S.fav.includes(a.id))l.push(['Retirer de l’accueil',()=>{S.fav=S.fav.filter(x=>x!==a.id);sauve();p=null;dessine()}]);
-  else l.push(['Ajouter à l’accueil',()=>{S.fav.push(a.id);sauve();p=null;dessine();mot(a.nom+' est sur l’accueil')}]);
+  l.push(['Déplacer',()=>{bouge=true;ferme()}]);
+  if(S.fav.includes(a.id))l.push(['Retirer de la barre principale',()=>{S.fav=S.fav.filter(x=>x!==a.id);sauve();p=null;dessine()}]);
+  else l.push(['Mettre dans la barre principale',()=>{S.fav.push(a.id);sauve();p=null;dessine();mot(a.nom+' est dans la barre principale')}]);
   if(N&&!a.absente)l.push(['Infos et désinstallation',()=>{ferme();N.infos(a.vers||a.id)}]);
   panneau(a.nom,l);
 }
@@ -299,6 +312,15 @@ function touche(k){
     else if(k==='Enter')return p.l[p.k][1]();else if(k==='Escape'||k==='ArrowLeft')return ferme();
     return peint();
   }
+  if(bouge&&zone==='tout'){
+    const j=Math.max(0,Math.min(apps.length-1,k==='ArrowLeft'?g-1:k==='ArrowRight'?g+1:k==='ArrowUp'?(g<5?g:g-5):k==='ArrowDown'?g+5:g));
+    if(j!==g){
+      const [a]=apps.splice(g,1);apps.splice(j,0,a);
+      const G=$('grille'),d=G.children[g];d.remove();G.insertBefore(d,G.children[j]||null);g=j;S.ordre=apps.map(x=>x.id);sauve();
+    }
+    if(k==='Enter'||k==='Escape')bouge=false;
+    return peint();
+  }
   if(bouge){
     const f=favs().map(a=>a.id),j=k==='ArrowLeft'?i-1:k==='ArrowRight'?i+1:i;
     if(j!==i&&j>=0&&j<f.length){[f[i],f[j]]=[f[j],f[i]];S.fav=f;i=j;sauve();return dessine()}
@@ -353,7 +375,15 @@ window.toucheTele=(t,n,nom)=>{
   else if(t==='inconnue')inconnue(n,nom);
 };
 window.retour=()=>joue('Escape');window.menuTele=()=>joue('m');
-window.revient=()=>{clearTimeout(ok);ok=0;$('noir').classList.remove('o');const liste=()=>apps.map(x=>x.id+!!x.absente).join(),a=liste();charge();if(a!==liste())dessine();horloge();meteo();reveil();film()};
+/* Une appli vient d'être installée ou supprimée : au retour dans Salon, ou en direct si Salon est à l'écran. */
+window.majApplis=()=>{
+  if(bouge)return;
+  const liste=()=>apps.map(x=>x.id+!!x.absente).join(),a=liste(),sel=apps[g],neuves=charge();if(a===liste())return;
+  if(neuves.length)g=apps.indexOf(neuves[0]);else if(sel)g=Math.max(0,apps.findIndex(x=>x.id===sel.id));
+  dessine();
+  if(neuves.length)mot(neuves.length>1?neuves.length+' nouvelles applis installées':neuves[0].nom+' est installée');
+};
+window.revient=()=>{clearTimeout(ok);ok=0;$('noir').classList.remove('o');majApplis();horloge();meteo();reveil();film()};
 window.accueil=()=>{p=null;bouge=false;zone='rang';i=0;dessine();reveil()};
 charge();dessine();horloge();meteo();reveil();setInterval(horloge,5000);setInterval(meteo,1200000);
 </script>
