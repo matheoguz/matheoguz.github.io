@@ -295,7 +295,7 @@ function matele(){
     ['Tous les réglages',()=>{ferme();N?N.reglages():mot('Sur la télé, les réglages s’ouvrent')}]]);
 }
 function ambiance(){const k=Object.keys(AMB);panneau('Ambiance',k.map(x=>[AMB[x],()=>{S.amb=x;sauve();fond();ambiance()},S.amb===x?'Choisi':'']),k.indexOf(S.amb))}
-function reglages(){panneau('Réglages',[['Ville pour la météo',ville,S.ville||'Aucune'],['Réglages de la télé',()=>{ferme();N?N.reglages():mot('Sur la télé, les réglages s’ouvrent')}],...(S.touches&&Object.keys(S.touches).length?[['Oublier les touches apprises',()=>{S.touches={};sauve();reglages();mot('C’est oublié')}]]:[]),['Remettre l’accueil à zéro',()=>panneau('Tout remettre à zéro ?',[['Non',reglages],['Oui, remettre à zéro',()=>{S={fav:null,ville:null,amb:'jn'};soleil=null;sauve();p=null;zone='rang';i=0;charge();dessine();meteo();fond()}]])]])}
+function reglages(){panneau('Réglages',[['Ville pour la météo',ville,S.ville||'Aucune'],['Réglages de la télé',()=>{ferme();N?N.reglages():mot('Sur la télé, les réglages s’ouvrent')}],['Remettre l’accueil à zéro',()=>panneau('Tout remettre à zéro ?',[['Non',reglages],['Oui, remettre à zéro',()=>{S={fav:null,ville:null,amb:'jn'};soleil=null;sauve();p=null;zone='rang';i=0;charge();dessine();meteo();fond()}]])]])}
 function ville(){const v=['Aucune',...Object.keys(VILLES)];panneau('Ville',v.map(x=>[x,()=>{S.ville=x==='Aucune'?null:x;soleil=null;sauve();meteo();reglages()},(S.ville||'Aucune')===x?'Choisie':'']),v.indexOf(S.ville||'Aucune'))}
 
 /* lever et coucher moyens en France, en minutes, mois par mois (la météo donne l'heure exacte si une ville est choisie) */
@@ -392,20 +392,18 @@ const bascule=(t,f)=>()=>{reveil();bouge=false;if(p&&p.titre===t)ferme();else f(
 window.toucheReglages=bascule('Ma télé',matele);window.toucheSources=bascule('Sources',sources);
 /* Touches de la télécommande, envoyées par Accueil.java quand Salon est à l'écran */
 const direct=()=>{coupe();if(!N||!N.source('tnt')){film();mot('La TV en direct ne s’ouvre pas : essaie la touche Source')}};
-function inconnue(code,nom){
-  const id=(S.touches||{})[code],a=id&&apps.find(x=>x.id===id);if(a)return ouvre(a);
-  const range=x=>{S.touches=Object.assign({},S.touches,{[code]:x.id});sauve();ferme();ouvre(x)};
-  panneau('Que doit ouvrir cette touche ?',[...apps.filter(x=>!x.absente).map(x=>[x.nom,()=>range(x)]),['Rien, annuler',ferme]]);
-}
-window.toucheTele=(t,n,nom)=>{
+/* Touche d'une appli (Netflix, YouTube…) : elle s'ouvre directement. */
+function toucheAppli(id){const a=apps.find(x=>x.id===id||x.vers===id);p=null;peint();if(a&&!a.absente)ouvre(a);else mot('Cette appli n’est pas installée')}
+delete S.touches;
+window.toucheTele=(t,n)=>{
   if(lancee)return;
-  const dort=reveil();if(dort&&t!=='chiffre'&&t!=='recherche'&&t!=='direct')return;bouge=false;
+  reveil();bouge=false; /* même en veille, la touche agit du premier coup */
   if(t==='reglages')toucheReglages();else if(t==='sources')toucheSources();else if(t==='recherche'){p=null;peint();recherche()}
   else if(t==='direct')direct();else if(t==='menu'){if(p)ferme();else menu()}
+  else if(t==='appli')toucheAppli(n);
   else if(p)return;
   else if(t==='chiffre'){if(n===0){zone='tout';g=0;return peint()}const a=favs()[n-1];if(a){zone='rang';i=n-1;peint();ouvre(a)}}
   else if(t==='couleur')[recherche,sources,matele,ambiance][n]();
-  else if(t==='inconnue')inconnue(n,nom);
 };
 window.retour=()=>joue('Escape');window.menuTele=()=>joue('m');
 /* Une appli vient d'être installée ou supprimée : au retour dans Salon, ou en direct si Salon est à l'écran. */

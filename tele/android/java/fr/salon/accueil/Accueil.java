@@ -59,7 +59,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   /** Touches Paramètres et Source : prises avant le système quand Salon est devant. Vrai si la touche est pour nous. */
   boolean touche(KeyEvent e) {
     int c = e.getKeyCode();
-    return (c == KeyEvent.KEYCODE_SETTINGS || c == KeyEvent.KEYCODE_TV_INPUT) && dispatchKeyEvent(e);
+    return (c == KeyEvent.KEYCODE_SETTINGS || c == KeyEvent.KEYCODE_NOTIFICATION || c == KeyEvent.KEYCODE_TV_INPUT || c == KeyEvent.KEYCODE_BUTTON_3 || c == 4001 || c == 4062 || c == 4065 || c == 4099) && dispatchKeyEvent(e);
   }
 
   @Override protected void onCreate(Bundle b) {
@@ -106,7 +106,12 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     if (c >= KeyEvent.KEYCODE_NUMPAD_0 && c <= KeyEvent.KEYCODE_NUMPAD_9) return "'chiffre'," + (c - KeyEvent.KEYCODE_NUMPAD_0);
     if (c >= KeyEvent.KEYCODE_PROG_RED && c <= KeyEvent.KEYCODE_PROG_BLUE) return "'couleur'," + (c - KeyEvent.KEYCODE_PROG_RED);
     switch (c) {
-      case KeyEvent.KEYCODE_SETTINGS: return "'reglages'";
+      // Codes propres aux télécommandes TCL (roue, applis, TV) : absents d'Android.
+      case 4062: return "'appli','com.netflix.ninja'";
+      case 4065: case KeyEvent.KEYCODE_BUTTON_3: return "'appli','com.google.android.youtube.tv'";
+      case 4099: return "'appli','com.amazon.amazonvideo.livingroom'";
+      case 4001: return "'direct'";
+      case KeyEvent.KEYCODE_NOTIFICATION: case KeyEvent.KEYCODE_SETTINGS: return "'reglages'";
       case KeyEvent.KEYCODE_TV_INPUT: return "'sources'";
       case KeyEvent.KEYCODE_SEARCH: case KeyEvent.KEYCODE_ASSIST: case KeyEvent.KEYCODE_VOICE_ASSIST: return "'recherche'";
       case KeyEvent.KEYCODE_TV: case KeyEvent.KEYCODE_GUIDE: case KeyEvent.KEYCODE_CHANNEL_UP: case KeyEvent.KEYCODE_CHANNEL_DOWN: case KeyEvent.KEYCODE_LAST_CHANNEL: return "'direct'";
@@ -116,8 +121,9 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
       case KeyEvent.KEYCODE_VOLUME_UP: case KeyEvent.KEYCODE_VOLUME_DOWN: case KeyEvent.KEYCODE_VOLUME_MUTE: case KeyEvent.KEYCODE_MUTE:
       case KeyEvent.KEYCODE_POWER: case KeyEvent.KEYCODE_SLEEP: case KeyEvent.KEYCODE_WAKEUP: case KeyEvent.KEYCODE_TV_POWER: return null;
     }
-    if (e.isSystem() || e.getUnicodeChar() != 0 || KeyEvent.isModifierKey(c)) return null;
-    return "'inconnue'," + c + ",'" + KeyEvent.keyCodeToString(c) + "'";
+    // Touche inconnue : la télé fait ce qu'elle fait d'habitude, Salon n'affiche rien.
+    if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() == 0) android.util.Log.i("Salon", "touche laissée à la télé : " + c + " scan " + e.getScanCode());
+    return null;
   }
 
   /** Avant la page web, qui avale certaines touches sans le dire. */
