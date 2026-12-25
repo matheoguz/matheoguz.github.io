@@ -36,7 +36,7 @@ public class Bouton extends AccessibilityService {
 
   @Override protected boolean onKeyEvent(KeyEvent e) {
     Accueil salon = Accueil.devant;
-    if (e.getKeyCode() != KeyEvent.KEYCODE_HOME) return salon != null && salon.touche(e.getKeyCode(), e.getAction() == KeyEvent.ACTION_UP);
+    if (e.getKeyCode() != KeyEvent.KEYCODE_HOME) return salon != null && salon.touche(e);
     if (e.getAction() == KeyEvent.ACTION_DOWN) {
       if (e.getRepeatCount() == 0) { tenu = false; h.removeCallbacks(maintien); h.postDelayed(maintien, 700); }
     } else {

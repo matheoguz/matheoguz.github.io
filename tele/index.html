@@ -25,15 +25,15 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 #boutons{display:flex;gap:1rem}
 .bt{font:600 2.4rem HK,sans-serif;padding:1.2rem 2.6rem;border-radius:5rem;color:#fff;transition:background .18s,color .18s;cursor:pointer;text-shadow:0 .1rem 1rem rgba(0,0,0,.45)}
 .bt.f{background:#fff;color:#0c1119;text-shadow:none}
-#nom{position:absolute;left:9.6rem;bottom:29.8rem;font-size:4.8rem;font-weight:500;letter-spacing:-.025em;text-shadow:0 .2rem .6rem rgba(0,0,0,.4);transition:opacity .3s}
-#dock{position:absolute;left:6.8rem;right:6.8rem;bottom:8.4rem;height:19.6rem;border-radius:4rem;overflow:hidden;background:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.13));box-shadow:inset 0 0 0 .12rem rgba(255,255,255,.16);transition:opacity .3s}
+#nom{position:absolute;left:9.6rem;bottom:28rem;font-size:4.8rem;font-weight:500;letter-spacing:-.025em;text-shadow:0 .2rem .6rem rgba(0,0,0,.4);transition:opacity .3s}
+#dock{position:absolute;left:6.8rem;right:6.8rem;bottom:8.4rem;height:17.84rem;border-radius:4rem;overflow:hidden;background:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.13));box-shadow:inset 0 0 0 .12rem rgba(255,255,255,.16);transition:opacity .3s}
 #rang{position:absolute;left:2.8rem;top:3.3rem;display:flex;gap:2.1rem;transition:transform .38s cubic-bezier(.2,.75,.25,1)}
-#rang .c{width:22.88rem;height:13rem}#rang .c .v{border-radius:1.6rem;font-size:.753em}#rang .n{display:none}
+#rang .c{width:19.76rem;height:11.24rem}#rang .c .v{border-radius:1.4rem;font-size:.65em}#rang .n{display:none}
 #rang .c.f .v{transform:scale(1.055)}
 .c{position:relative;flex:none;width:30.4rem;height:17.1rem;cursor:pointer}
 .c .v{width:100%;height:100%;border-radius:1.8rem;overflow:hidden;display:grid;place-items:center;transition:transform .2s cubic-bezier(.2,.8,.3,1);background:#1b222d}
 .c::before{content:"";position:absolute;inset:0;border-radius:1.8rem;box-shadow:0 0 0 .4rem #0c1119,0 0 0 .85rem #fff;transform:scale(1.09);opacity:0;transition:opacity .14s}.c.f::before{opacity:1}
-#rang .c::before{border-radius:1.6rem;transform:scale(1.055);will-change:opacity}#rang .c .v{will-change:transform}
+#rang .c::before{border-radius:1.4rem;transform:scale(1.055);will-change:opacity}#rang .c .v{will-change:transform}
 .c .v img{width:100%;height:100%;object-fit:cover}
 .c .v img.ic{width:9rem;height:9rem;object-fit:contain}
 .c .v.l0{position:relative}
@@ -47,6 +47,9 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 .youtube{background:linear-gradient(#fff,#eceef1)!important}.youtube svg{width:72%}
 .twitch{background:linear-gradient(160deg,#a970ff,#7a2ff0)!important}.twitch svg{width:60%}
 .applemusic{background:linear-gradient(150deg,#ff6a7f,#fa2d48 55%,#e0113c)!important}.applemusic svg{width:66%}
+.playstore{background:linear-gradient(#fff,#eef0f3)!important}.playstore svg{width:78%}
+.q4{transform-box:fill-box;transform-origin:center}.a .playstore .q4{animation:q4 3.2s calc(var(--k)*.09s) cubic-bezier(.3,1.5,.5,1) infinite both}
+@keyframes q4{0%{transform:scale(0)}16%,90%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
 .l0>i{position:absolute;pointer-events:none}
 /* Animations : seulement sur l'appli choisie, et seulement transform / opacity / clip-path pour rester fluide sur la télé */
 .l0::before{content:"";position:absolute;z-index:2;inset:-30% auto -30% -45%;width:32%;transform:translateX(0) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);opacity:0}
@@ -70,7 +73,7 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 @keyframes arc{0%{clip-path:inset(-20% 100% -20% 0)}30%,92%{clip-path:inset(-20% -5% -20% 0);opacity:1}100%{clip-path:inset(-20% -5% -20% 0);opacity:0}}
 .etoile{left:50%;top:50%;width:.9rem;height:.9rem;margin:-.45rem;border-radius:50%;background:#fff;box-shadow:0 0 1.4rem .6rem #5fe8ff;opacity:0}
 .a .etoile{animation:etoile 4.2s ease-in-out infinite}
-@keyframes etoile{0%{opacity:0;transform:translate(-4rem,-1.7rem)}3%{opacity:1}8%{transform:translate(-2.3rem,-3.1rem)}15%{transform:translate(.3rem,-3.6rem)}23%{transform:translate(3.4rem,-2.3rem)}30%{opacity:1;transform:translate(5rem,-.3rem) scale(1.5)}40%,100%{opacity:0;transform:translate(5rem,-.3rem) scale(3)}}
+@keyframes etoile{0%{opacity:0;transform:translate(-3.46rem,-1.47rem)}3%{opacity:1}8%{transform:translate(-1.99rem,-2.68rem)}15%{transform:translate(0.26rem,-3.11rem)}23%{transform:translate(2.94rem,-1.99rem)}30%{opacity:1;transform:translate(4.32rem,-0.26rem) scale(1.5)}40%,100%{opacity:0;transform:translate(4.32rem,-0.26rem) scale(3)}}
 .youtube .bouton,.youtube .tri{transform-box:fill-box;transform-origin:center}
 .a .youtube .bouton{animation:bouton 1.9s cubic-bezier(.3,1.6,.5,1) infinite}@keyframes bouton{0%,100%{transform:scale(1)}14%{transform:scale(.8)}34%{transform:scale(1.07)}54%{transform:scale(1)}}
 .barre{left:0;right:0;bottom:0;height:.75rem;background:#f00;transform:scaleX(0);transform-origin:0 0}
@@ -150,11 +153,11 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 <script>
 const $=i=>document.getElementById(i), N=window.Salon||null, E=$('ecran');
 if(!N)document.body.classList.add('demo');
-const DEMO=[['CANAL+','#000','#fff'],['Netflix','#0b0b0b','#e50914'],['Prime Video','#0f79af','#fff'],['Disney+','#0c1c4f','#fff'],['YouTube','#fff','#111'],['Twitch','#7a3ff2','#fff'],['Apple Music','#fa2d48','#fff'],['Spotify','#121212','#1ed760'],['france.tv','#f2f2f2','#141b4d'],['TF1+','#0a1a8c','#fff'],['M6+','#e8433f','#fff'],['ARTE','#fa481c','#fff'],['Crunchyroll','#f47521','#111'],['Apple TV','#1c1c1e','#fff'],['Molotov','#ffd400','#111'],['VLC','#ff8800','#fff'],['Plex','#282a2d','#e5a00d']]
+const DEMO=[['CANAL+','#000','#fff'],['Netflix','#0b0b0b','#e50914'],['Prime Video','#0f79af','#fff'],['Disney+','#0c1c4f','#fff'],['YouTube','#fff','#111'],['Twitch','#7a3ff2','#fff'],['Apple Music','#fa2d48','#fff'],['Play Store','#fff','#222'],['Spotify','#121212','#1ed760'],['france.tv','#f2f2f2','#141b4d'],['TF1+','#0a1a8c','#fff'],['M6+','#e8433f','#fff'],['ARTE','#fa481c','#fff'],['Crunchyroll','#f47521','#111'],['Apple TV','#1c1c1e','#fff'],['Molotov','#ffd400','#111'],['VLC','#ff8800','#fff'],['Plex','#282a2d','#e5a00d']]
  .map(a=>({id:a[0],nom:a[0],f:a[1],c:a[2]}));
 /* Les applis de Matheo, dans son ordre. Une appli pas encore installée apparaît toute seule dès qu'elle l'est. */
-const MIENNES=[[/canal/i,'com.canal.android.canal','canal'],[/netflix/i,'com.netflix.ninja','netflix'],[/prime video/i,'com.amazon.amazonvideo.livingroom','prime'],[/disney/i,'com.disney.disneyplus','disney'],[/^youtube$/i,'com.google.android.youtube.tv','youtube'],[/twitch/i,'tv.twitch.android.app','twitch'],[/^apple music$/i,'com.apple.android.music','applemusic']];
-const NOMS={canal:'CANAL+',netflix:'Netflix',prime:'Prime Video',disney:'Disney+',youtube:'YouTube',twitch:'Twitch',applemusic:'Apple Music'};
+const MIENNES=[[/canal/i,'com.canal.android.canal','canal'],[/netflix/i,'com.netflix.ninja','netflix'],[/prime video/i,'com.amazon.amazonvideo.livingroom','prime'],[/disney/i,'com.disney.disneyplus','disney'],[/^youtube$/i,'com.google.android.youtube.tv','youtube'],[/twitch/i,'tv.twitch.android.app','twitch'],[/^apple music$/i,'com.apple.android.music','applemusic'],[/play store/i,'com.android.vending','playstore']];
+const NOMS={canal:'CANAL+',netflix:'Netflix',prime:'Prime Video',disney:'Disney+',youtube:'YouTube',twitch:'Twitch',applemusic:'Apple Music',playstore:'Play Store'};
 const RAIES=['#e50914','#7a0410','#ff5a36','#b20710','#ff9d2e','#6f2dbd','#2d6bff','#e50914','#ff3d5a','#ff7a2f'];
 const AMB={jn:'Jour et nuit',cascade:'Cascade animée',aurore:'Aurore animée',tourne:'Les photos tournent',auto:'Suit la journée',aube:'Mer de nuages',jour:'Cabane sur le lac',lac:'Barque sur le lac',soir:'Plage au crépuscule',nuit:'Voie lactée',calme:'Sommet bleu nuit'};
 const VILLES={Ajaccio:[41.93,8.74],Annecy:[45.9,6.13],Besançon:[47.24,6.02],Bordeaux:[44.84,-.58],Brest:[48.39,-4.49],'Chalon-sur-Saône':[46.78,4.85],'Clermont-Ferrand':[45.78,3.08],Dijon:[47.32,5.04],Grenoble:[45.19,5.72],Lille:[50.63,3.06],Limoges:[45.83,1.26],Lyon:[45.76,4.84],Mâcon:[46.31,4.83],Marseille:[43.3,5.37],Metz:[49.12,6.18],Montpellier:[43.61,3.88],Nancy:[48.69,6.18],Nantes:[47.22,-1.55],Nice:[43.7,7.27],Orléans:[47.9,1.9],Paris:[48.86,2.35],Perpignan:[42.69,2.89],Reims:[49.26,4.03],Rennes:[48.11,-1.68],Rouen:[49.44,1.1],Strasbourg:[48.57,7.75],Toulouse:[43.6,1.44],Tours:[47.39,.69]};
@@ -171,7 +174,8 @@ function charge(){
     if(a){if(a.id!==id&&S.fav&&S.fav.includes(id)){S.fav=S.fav.includes(a.id)?S.fav.filter(x=>x!==id):S.fav.map(x=>x===id?a.id:x);sauve()}continue}
     const o=logo==='applemusic'&&apps.find(a=>a.id==='com.simpleappsfarm.orchardtv');apps.push({id,nom:NOMS[logo],vers:o?o.id:null,absente:!o});
   }
-  if(!S.fav&&apps.length){S.fav=MIENNES.map(([n,id])=>(apps.find(a=>a.id===id)||apps.find(a=>n.test(a.nom))||{id}).id);sauve()}
+  if(S.fav&&!S.ps){if(!S.fav.includes('com.android.vending'))S.fav.push(N?'com.android.vending':'Play Store');S.ps=1;sauve()}
+  if(!S.fav&&apps.length){S.ps=1;S.fav=MIENNES.map(([n,id])=>(apps.find(a=>a.id===id)||apps.find(a=>n.test(a.nom))||{id}).id);sauve()}
 }
 const favs=()=>(S.fav||[]).map(id=>apps.find(a=>a.id===id)).filter(Boolean);
 function carte(a,clic){
@@ -201,8 +205,8 @@ function peint(){
   [...$('rang').children].forEach((d,k)=>{d.classList.toggle('f',zone==='rang'&&k===i&&!p);d.classList.toggle('bouge',bouge&&k===i)});
   [...$('grille').children].forEach((d,k)=>d.classList.toggle('f',zone==='tout'&&k===g&&!p));
   [...$('boutons').children].forEach((d,k)=>d.classList.toggle('f',zone==='haut'&&k===b&&!p));
-  const n=favs().length,larg=n*24.98-2.1,max=Math.max(0,larg-172.8);
-  $('rang').style.transform=`translateX(${-Math.min(max,Math.max(0,(i-3)*24.98))}rem)`;
+  const n=favs().length,larg=n*21.86-2.1,max=Math.max(0,larg-172.8);
+  $('rang').style.transform=`translateX(${-Math.min(max,Math.max(0,(i-4)*21.86))}rem)`;
   $('grille').style.transform=`translateY(${-Math.max(0,Math.floor(g/5)-1)*24.1}rem)`;
   const dx=n>1?1.6-3.2*i/(n-1):0;if(!N)document.querySelectorAll('.fond').forEach(f=>f.style.transform=`translateX(${dx}rem)`);
   const fa=zone==='rang'&&favs()[i];ecrit('nom',fa?fa.nom+(fa.absente&&fa.nom!=='Apple Music'?' (à installer)':''):'');
@@ -245,7 +249,7 @@ function matele(){
     ['Tous les réglages',()=>{ferme();N?N.reglages():mot('Sur la télé, les réglages s’ouvrent')}]]);
 }
 function ambiance(){const k=Object.keys(AMB);panneau('Ambiance',k.map(x=>[AMB[x],()=>{S.amb=x;sauve();fond();ambiance()},S.amb===x?'Choisi':'']),k.indexOf(S.amb))}
-function reglages(){panneau('Réglages',[['Ville pour la météo',ville,S.ville||'Aucune'],['Réglages de la télé',()=>{ferme();N?N.reglages():mot('Sur la télé, les réglages s’ouvrent')}],['Remettre l’accueil à zéro',()=>panneau('Tout remettre à zéro ?',[['Non',reglages],['Oui, remettre à zéro',()=>{S={fav:null,ville:null,amb:'jn'};soleil=null;sauve();p=null;zone='rang';i=0;charge();dessine();meteo();fond()}]])]])}
+function reglages(){panneau('Réglages',[['Ville pour la météo',ville,S.ville||'Aucune'],['Réglages de la télé',()=>{ferme();N?N.reglages():mot('Sur la télé, les réglages s’ouvrent')}],...(S.touches&&Object.keys(S.touches).length?[['Oublier les touches apprises',()=>{S.touches={};sauve();reglages();mot('C’est oublié')}]]:[]),['Remettre l’accueil à zéro',()=>panneau('Tout remettre à zéro ?',[['Non',reglages],['Oui, remettre à zéro',()=>{S={fav:null,ville:null,amb:'jn'};soleil=null;sauve();p=null;zone='rang';i=0;charge();dessine();meteo();fond()}]])]])}
 function ville(){const v=['Aucune',...Object.keys(VILLES)];panneau('Ville',v.map(x=>[x,()=>{S.ville=x==='Aucune'?null:x;soleil=null;sauve();meteo();reglages()},(S.ville||'Aucune')===x?'Choisie':'']),v.indexOf(S.ville||'Aucune'))}
 
 /* lever et coucher moyens en France, en minutes, mois par mois (la météo donne l'heure exacte si une ville est choisie) */
@@ -329,6 +333,22 @@ addEventListener('contextmenu',e=>e.preventDefault());
 document.querySelectorAll('#tel button').forEach(x=>x.onclick=()=>joue(x.dataset.k));
 const bascule=(t,f)=>()=>{reveil();bouge=false;if(p&&p.titre===t)ferme();else f()};
 window.toucheReglages=bascule('Ma télé',matele);window.toucheSources=bascule('Sources',sources);
+/* Touches de la télécommande, envoyées par Accueil.java quand Salon est à l'écran */
+const direct=()=>{coupe();if(!N||!N.source('tnt')){film();mot('La TV en direct ne s’ouvre pas : essaie la touche Source')}};
+function inconnue(code,nom){
+  const id=(S.touches||{})[code],a=id&&apps.find(x=>x.id===id);if(a)return ouvre(a);
+  const range=x=>{S.touches=Object.assign({},S.touches,{[code]:x.id});sauve();ferme();ouvre(x)};
+  panneau('Que doit ouvrir cette touche ?',[...apps.filter(x=>!x.absente).map(x=>[x.nom,()=>range(x)]),['Rien, annuler',ferme]]);
+}
+window.toucheTele=(t,n,nom)=>{
+  const dort=reveil();if(dort&&t!=='chiffre'&&t!=='recherche'&&t!=='direct')return;bouge=false;
+  if(t==='reglages')toucheReglages();else if(t==='sources')toucheSources();else if(t==='recherche'){p=null;peint();recherche()}
+  else if(t==='direct')direct();else if(t==='menu'){if(p)ferme();else menu()}
+  else if(p)return;
+  else if(t==='chiffre'){if(n===0){zone='tout';g=0;return peint()}const a=favs()[n-1];if(a){zone='rang';i=n-1;peint();ouvre(a)}}
+  else if(t==='couleur')[recherche,sources,matele,ambiance][n]();
+  else if(t==='inconnue')inconnue(n,nom);
+};
 window.retour=()=>joue('Escape');window.menuTele=()=>joue('m');
 window.revient=()=>{clearTimeout(ok);ok=0;$('noir').classList.remove('o');const liste=()=>apps.map(x=>x.id+!!x.absente).join(),a=liste();charge();if(a!==liste())dessine();horloge();meteo();reveil();film()};
 window.accueil=()=>{p=null;bouge=false;zone='rang';i=0;dessine();reveil()};

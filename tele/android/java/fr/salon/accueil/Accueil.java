@@ -54,12 +54,10 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   /** Salon quand il est au premier plan, sinon null. */
   static Accueil devant;
 
-  /** Touches Paramètres et Source : menus de Salon quand Salon est devant. Vrai si la touche est pour nous. */
-  boolean touche(int code, boolean relachee) {
-    String f = code == KeyEvent.KEYCODE_SETTINGS ? "toucheReglages" : code == KeyEvent.KEYCODE_TV_INPUT ? "toucheSources" : null;
-    if (f == null) return false;
-    if (relachee) js(f);
-    return true;
+  /** Touches Paramètres et Source : prises avant le système quand Salon est devant. Vrai si la touche est pour nous. */
+  boolean touche(KeyEvent e) {
+    int c = e.getKeyCode();
+    return (c == KeyEvent.KEYCODE_SETTINGS || c == KeyEvent.KEYCODE_TV_INPUT) && dispatchKeyEvent(e);
   }
 
   @Override protected void onCreate(Bundle b) {
@@ -98,13 +96,37 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   @Override protected void onStop() { visible = false; voulu = null; ferme(); if (web != null) { js("coupe"); web.onPause(); } super.onStop(); }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); js("accueil"); }
   @Override public void onBackPressed() { js("retour"); }
-  @Override public boolean onKeyUp(int code, KeyEvent e) {
-    if (code == KeyEvent.KEYCODE_MENU) { js("menuTele"); return true; }
-    if (touche(code, true)) return true;
-    android.util.Log.i("Salon", "touche sans action : " + KeyEvent.keyCodeToString(code));
-    return super.onKeyUp(code, e);
+  /** Ce que fait chaque touche spéciale quand Salon est à l'écran. null : la touche suit son chemin normal. */
+  static String action(KeyEvent e) {
+    int c = e.getKeyCode();
+    if (c >= KeyEvent.KEYCODE_0 && c <= KeyEvent.KEYCODE_9) return "'chiffre'," + (c - KeyEvent.KEYCODE_0);
+    if (c >= KeyEvent.KEYCODE_NUMPAD_0 && c <= KeyEvent.KEYCODE_NUMPAD_9) return "'chiffre'," + (c - KeyEvent.KEYCODE_NUMPAD_0);
+    if (c >= KeyEvent.KEYCODE_PROG_RED && c <= KeyEvent.KEYCODE_PROG_BLUE) return "'couleur'," + (c - KeyEvent.KEYCODE_PROG_RED);
+    switch (c) {
+      case KeyEvent.KEYCODE_SETTINGS: return "'reglages'";
+      case KeyEvent.KEYCODE_TV_INPUT: return "'sources'";
+      case KeyEvent.KEYCODE_SEARCH: case KeyEvent.KEYCODE_ASSIST: case KeyEvent.KEYCODE_VOICE_ASSIST: return "'recherche'";
+      case KeyEvent.KEYCODE_TV: case KeyEvent.KEYCODE_GUIDE: case KeyEvent.KEYCODE_CHANNEL_UP: case KeyEvent.KEYCODE_CHANNEL_DOWN: case KeyEvent.KEYCODE_LAST_CHANNEL: return "'direct'";
+      case KeyEvent.KEYCODE_MENU: case KeyEvent.KEYCODE_INFO: case KeyEvent.KEYCODE_CAPTIONS: case KeyEvent.KEYCODE_TV_CONTENTS_MENU: return "'menu'";
+      case KeyEvent.KEYCODE_DPAD_UP: case KeyEvent.KEYCODE_DPAD_DOWN: case KeyEvent.KEYCODE_DPAD_LEFT: case KeyEvent.KEYCODE_DPAD_RIGHT: case KeyEvent.KEYCODE_DPAD_CENTER:
+      case KeyEvent.KEYCODE_ENTER: case KeyEvent.KEYCODE_NUMPAD_ENTER: case KeyEvent.KEYCODE_BACK: case KeyEvent.KEYCODE_ESCAPE: case KeyEvent.KEYCODE_DEL: case KeyEvent.KEYCODE_HOME: case KeyEvent.KEYCODE_UNKNOWN:
+      case KeyEvent.KEYCODE_VOLUME_UP: case KeyEvent.KEYCODE_VOLUME_DOWN: case KeyEvent.KEYCODE_VOLUME_MUTE: case KeyEvent.KEYCODE_MUTE:
+      case KeyEvent.KEYCODE_POWER: case KeyEvent.KEYCODE_SLEEP: case KeyEvent.KEYCODE_WAKEUP: case KeyEvent.KEYCODE_TV_POWER: return null;
+    }
+    if (e.isSystem() || e.getUnicodeChar() != 0 || KeyEvent.isModifierKey(c)) return null;
+    return "'inconnue'," + c + ",'" + KeyEvent.keyCodeToString(c) + "'";
   }
-  @Override public boolean onKeyDown(int code, KeyEvent e) { return touche(code, false) || super.onKeyDown(code, e); }
+
+  /** Avant la page web, qui avale certaines touches sans le dire. */
+  @Override public boolean dispatchKeyEvent(KeyEvent e) {
+    String a = action(e);
+    if (a == null) return super.dispatchKeyEvent(e);
+    if (e.getAction() == KeyEvent.ACTION_UP && !e.isCanceled() && web != null) {
+      android.util.Log.i("Salon", "touche " + KeyEvent.keyCodeToString(e.getKeyCode()) + " : " + a);
+      web.evaluateJavascript("window.toucheTele&&toucheTele(" + a + ")", null);
+    }
+    return true;
+  }
   @Override protected void onDestroy() { voulu = null; ferme(); if (web != null) { web.destroy(); web = null; } super.onDestroy(); }
 
   @Override public void surfaceCreated(SurfaceHolder h) { surface = true; joue(); }
@@ -252,7 +274,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
 
     /** Assistant ou recherche Google. */
     @JavascriptInterface public boolean recherche() {
-      return lance(new Intent(Intent.ACTION_ASSIST)) || lance(new Intent(Intent.ACTION_SEARCH_LONG_PRESS)) || lance(new Intent(Intent.ACTION_VOICE_COMMAND));
+      return lance(new Intent(Intent.ACTION_ASSIST).setPackage("com.google.android.katniss")) || lance(new Intent(Intent.ACTION_ASSIST)) || lance(new Intent(Intent.ACTION_SEARCH_LONG_PRESS)) || lance(new Intent(Intent.ACTION_VOICE_COMMAND));
     }
     /** L'accueil Google TV complet : recommandations, profils, bibliothèque. */
     @JavascriptInterface public boolean google() {
@@ -296,7 +318,11 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
       return l.toString();
     }
     @JavascriptInterface public boolean source(String id) {
-      if ("tnt".equals(id)) return lance(new Intent(Intent.ACTION_VIEW, TvContract.Channels.CONTENT_URI));
+      if ("tnt".equals(id)) {
+        if (lance(new Intent(Intent.ACTION_VIEW, TvContract.Channels.CONTENT_URI))) return true;
+        for (String app : new String[] {"com.tcl.tv", "com.mediatek.wwtv.tvcenter", "com.google.android.tv", "com.android.tv"}) if (lance(intentDe(app))) return true;
+        return false;
+      }
       return lance(new Intent(Intent.ACTION_VIEW, TvContract.buildChannelUriForPassthroughInput(id)));
     }
   }
