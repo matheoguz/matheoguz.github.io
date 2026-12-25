@@ -25,8 +25,8 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 #boutons{display:flex;gap:1rem}
 .bt{font:600 2.4rem HK,sans-serif;padding:1.2rem 2.6rem;border-radius:5rem;color:#fff;transition:background .18s,color .18s;cursor:pointer;text-shadow:0 .1rem 1rem rgba(0,0,0,.45)}
 .bt.f{background:#fff;color:#0c1119;text-shadow:none}
-#nom{position:absolute;left:9.6rem;bottom:29.8rem;font-size:4.8rem;font-weight:500;letter-spacing:-.025em;text-shadow:0 .2rem .6rem rgba(0,0,0,.4);transition:opacity .3s}
-#dock{position:absolute;left:6.8rem;right:6.8rem;bottom:8.4rem;height:19.6rem;border-radius:4rem;overflow:hidden;background:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.13));box-shadow:inset 0 0 0 .12rem rgba(255,255,255,.16);transition:opacity .3s}
+#nom{position:absolute;left:9.6rem;bottom:28.2rem;font-size:4.8rem;font-weight:500;letter-spacing:-.025em;text-shadow:0 .2rem .6rem rgba(0,0,0,.4);transition:opacity .3s}
+#dock{position:absolute;left:6.8rem;right:6.8rem;bottom:6.8rem;height:19.6rem;border-radius:4rem;overflow:hidden;background:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.13));box-shadow:inset 0 0 0 .12rem rgba(255,255,255,.16);transition:opacity .3s}
 #rang{position:absolute;left:2.8rem;top:3.3rem;display:flex;gap:2.1rem;transition:transform .38s cubic-bezier(.2,.75,.25,1)}
 #rang .c{width:22.88rem;height:13rem}#rang .c .v{border-radius:1.6rem;font-size:.753em}#rang .n{display:none}
 #rang .c.f .v{transform:scale(1.055)}
@@ -117,7 +117,9 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 #ecran.repos #voile{opacity:.55}
 #mot{position:absolute;left:50%;bottom:4rem;transform:translate(-50%,12rem);background:#fff;color:#0c1119;font-size:2.5rem;font-weight:600;padding:1.8rem 3.4rem;border-radius:5rem;transition:transform .35s;white-space:nowrap}
 #mot.o{transform:translate(-50%,0)}
-#noir{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .25s}
+#noir{position:absolute;inset:0;background:#07090c;opacity:0;pointer-events:none;transition:opacity .16s;display:grid;place-items:center}
+#noir .v{width:46rem;height:26.1rem;border-radius:3rem;overflow:hidden;display:grid;place-items:center;background:#1b222d;font-size:1.5em}#noir .v img{width:100%;height:100%;object-fit:cover}#noir .v img.ic{width:16rem;height:16rem;border-radius:3.2rem;object-fit:contain}#noir .m{font-size:3.7rem;font-weight:700}
+#noir.o .v{animation:arrive .5s cubic-bezier(.2,.8,.2,1) both}@keyframes arrive{from{transform:scale(.72);opacity:.4}}
 #noir.o{opacity:1}
 #tel{display:none}
 @media (pointer:coarse){
@@ -139,7 +141,7 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
     <div id="boutons"></div>
   </div>
   <div id="nom"></div><div id="dock"><div id="rang"></div></div>
-  <div id="bas">Bas : Play Store et toutes les applis. OK maintenu : modifier.</div>
+  <div id="bas"></div>
   <div id="tout"><h2 id="titre">Toutes les applis</h2><div id="fen"><div id="grille"></div></div></div>
   <div id="panneau"><h3></h3><div id="lf"><div id="liste"></div></div></div>
   <div id="mot"></div><div id="noir"></div>
@@ -240,7 +242,7 @@ function peint(){
   $('grille').style.transform=`translateY(${-Math.max(0,Math.floor(g/5)-1)*24.1}rem)`;
   const dx=n>1?1.6-3.2*i/(n-1):0;if(!N)document.querySelectorAll('.fond').forEach(f=>f.style.transform=`translateX(${dx}rem)`);
   const fa=zone==='rang'&&favs()[i];ecrit('nom',fa?fa.nom+(fa.absente&&fa.nom!=='Apple Music'?' (à installer)':''):'');
-  ecrit('bas',bouge?'Gauche et droite : déplacer. OK : poser ici.':'Bas : Play Store et toutes les applis. OK maintenu : modifier.');
+  ecrit('bas',bouge?'Gauche et droite : déplacer. OK : poser ici.':'');
   ecrit('titre',bouge?'Déplace avec les flèches, puis OK':'Toutes les applis');
   if(p){$('panneau').querySelector('h3').textContent=p.titre;
     $('liste').replaceChildren(...p.l.map((x,k)=>{const d=document.createElement('div');d.className='l'+(k===p.k?' f':'');const s=document.createElement('span');s.textContent=x[0];d.append(s);if(x[2]){const m=document.createElement('small');m.textContent=x[2];d.append(m)}d.onclick=()=>{p.k=k;x[1]()};return d}));
@@ -249,12 +251,25 @@ function peint(){
 }
 const panneau=(titre,l,k=0)=>{p={titre,l,k};peint()}, ferme=()=>{p=null;peint()};
 let tm;function mot(t){$('mot').textContent=t;$('mot').classList.add('o');clearTimeout(tm);tm=setTimeout(()=>$('mot').classList.remove('o'),2600)}
+let lancee=null,tl;
+/* Sécurité : si l'appli n'arrive jamais, on rend l'accueil. Si une autre fenêtre est devant, on attend encore. */
+function attend(ms){clearTimeout(tl);tl=setTimeout(()=>{if(!lancee)return;if(!document.hasFocus())return attend(3000);annonceFinie();film()},ms)}
+function annonceFinie(){lancee=null;clearTimeout(tl);$('noir').classList.remove('o')}
+/* Salon n'est plus du tout visible : l'appli est là. */
+window.parti=()=>{coupe();annonceFinie();$('noir').replaceChildren()};
 function ouvre(a){
   if(!N)return mot('Sur la télé, '+a.nom+' s’ouvre ici');
   if(a.absente&&a.nom!=='Apple Music')return panneau(a.nom,[['Installer '+a.nom,()=>{ferme();coupe();if(!(N.fiche&&N.fiche(a.id))&&!N.magasin(a.nom)){film();mot('Le Play Store ne s’ouvre pas')}}],['Pas maintenant',ferme]]);
   if(a.absente)return panneau('Apple Music',[['Diffuser depuis ton téléphone',()=>panneau('Depuis ton téléphone',[['1. Ouvre Apple Music sur le téléphone',ferme],['2. Touche AirPlay ou Diffuser',ferme],['3. Choisis la télé',ferme],['OK, compris',ferme]],3)],['Chercher dans le Play Store',()=>{ferme();if(!N.magasin('Apple Music'))mot('Le Play Store ne s’ouvre pas')}]]);
-  $('noir').classList.add('o');setTimeout(()=>{coupe();if(!N.ouvrir(a.vers||a.id)&&!(magasin(a)&&N.magasin('TV'))){film();$('noir').classList.remove('o');mot(a.nom+' ne s’ouvre pas')}},220);
-  setTimeout(()=>$('noir').classList.remove('o'),3000);
+  /* L'appli reste annoncée à l'écran jusqu'à ce qu'elle soit vraiment affichée : ni écran noir, ni retour à l'accueil. */
+  if(lancee)return;lancee=a;clearTimeout(tl);
+  const v=carte(a).querySelector('.v');$('noir').replaceChildren(v);$('noir').classList.add('o');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{
+    if(lancee!==a)return;
+    if(!N.ouvrir(a.vers||a.id)&&!(magasin(a)&&N.magasin('TV'))){annonceFinie();film();return mot(a.nom+' ne s’ouvre pas')}
+    E.classList.remove('natif');
+    attend(15000);
+  },120)));
 }
 function menu(){
   const a=zone==='rang'?favs()[i]:zone==='tout'?apps[g]:null;if(!a)return;
@@ -297,6 +312,7 @@ window.filmPret=n=>{if(n===dernier)E.classList.add('natif')};
 window.filmRate=n=>{rates.add(n);E.classList.remove('natif');film()};
 function coupe(){document.querySelectorAll('video').forEach(v=>{v.pause();v.removeAttribute('src');v.load();v.remove()});if(N&&N.film){N.film('');E.classList.remove('natif')}}
 async function film(){
+  if(lancee)return;
   const n=dernier,x=document.querySelector('.fond.vu');if(!x||x.dataset.n!==n||document.hidden||x.querySelector('video'))return;
   if(N&&N.film&&!rates.has(n)&&N.film(n))return;
   if(!FILMS.includes(n))return;
@@ -322,6 +338,7 @@ async function meteo(){
 let tr;function reveil(){const r=E.classList.contains('repos');E.classList.remove('repos');clearTimeout(tr);tr=setTimeout(()=>{if(zone!=='tout'&&!p&&!bouge)E.classList.add('repos')},180000);return r}
 
 function touche(k){
+  if(lancee){if(k==='Escape'){annonceFinie();film()}return}
   if(p){
     if(k==='ArrowDown')p.k=Math.min(p.l.length-1,p.k+1);else if(k==='ArrowUp')p.k=Math.max(0,p.k-1);
     else if(k==='Enter')return p.l[p.k][1]();else if(k==='Escape'||k==='ArrowLeft')return ferme();
@@ -381,6 +398,7 @@ function inconnue(code,nom){
   panneau('Que doit ouvrir cette touche ?',[...apps.filter(x=>!x.absente).map(x=>[x.nom,()=>range(x)]),['Rien, annuler',ferme]]);
 }
 window.toucheTele=(t,n,nom)=>{
+  if(lancee)return;
   const dort=reveil();if(dort&&t!=='chiffre'&&t!=='recherche'&&t!=='direct')return;bouge=false;
   if(t==='reglages')toucheReglages();else if(t==='sources')toucheSources();else if(t==='recherche'){p=null;peint();recherche()}
   else if(t==='direct')direct();else if(t==='menu'){if(p)ferme();else menu()}
@@ -398,8 +416,9 @@ window.majApplis=()=>{
   dessine();
   if(neuves.length)mot(neuves.length>1?neuves.length+' nouvelles applis installées':neuves[0].nom+' est installée');
 };
-window.revient=()=>{clearTimeout(ok);ok=0;$('noir').classList.remove('o');majApplis();horloge();meteo();reveil();film()};
-window.accueil=()=>{p=null;bouge=false;zone='rang';i=0;dessine();reveil()};
+window.revient=()=>{clearTimeout(ok);ok=0;if(lancee)return attend(8000); /* l'appli est encore en train de s'ouvrir : on ne relance pas la vidéo */
+  majApplis();horloge();meteo();reveil();film()};
+window.accueil=()=>{if(lancee){annonceFinie();film()}p=null;bouge=false;zone='rang';i=0;dessine();reveil()};
 charge();dessine();horloge();meteo();reveil();setInterval(horloge,5000);setInterval(meteo,1200000);
 </script>
 </body>
