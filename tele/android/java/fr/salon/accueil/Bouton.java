@@ -2,6 +2,7 @@ package fr.salon.accueil;
 
 import android.accessibilityservice.AccessibilityService;
 import android.content.Intent;
+import android.media.AudioManager;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -34,7 +35,32 @@ public class Bouton extends AccessibilityService {
     try { startActivity(new Intent(this, Accueil.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { google = true; }
   }
 
+  /* Volume maintenu. Un service qui écoute la touche Accueil fait perdre à la télé la répétition des touches :
+     le premier cran reste fait par la télé, les suivants sont envoyés d'ici tant que la touche est tenue. */
+  int sens, crans;
+  final Runnable volume = new Runnable() {
+    public void run() {
+      if (sens == 0 || ++crans > 100) { sens = 0; return; } // jamais sans fin, même si le relâchement se perd
+      try { ((AudioManager) getSystemService(AUDIO_SERVICE)).adjustSuggestedStreamVolume(sens, AudioManager.USE_DEFAULT_STREAM_TYPE, AudioManager.FLAG_SHOW_UI); }
+      catch (Exception x) { sens = 0; return; }
+      h.postDelayed(this, 90);
+    }
+  };
+  void volume(KeyEvent e) {
+    int c = e.getKeyCode();
+    boolean plus = c == KeyEvent.KEYCODE_VOLUME_UP, moins = c == KeyEvent.KEYCODE_VOLUME_DOWN;
+    if (e.getAction() == KeyEvent.ACTION_DOWN && e.getRepeatCount() > 0) return;
+    h.removeCallbacks(volume); // relâchement ou autre touche : on s'arrête
+    sens = 0;
+    if ((plus || moins) && e.getAction() == KeyEvent.ACTION_DOWN) {
+      sens = plus ? AudioManager.ADJUST_RAISE : AudioManager.ADJUST_LOWER; crans = 0;
+      h.postDelayed(volume, 450);
+      android.util.Log.i("Salon", "volume " + (plus ? "+" : "-"));
+    }
+  }
+
   @Override protected boolean onKeyEvent(KeyEvent e) {
+    volume(e);
     Accueil salon = Accueil.devant;
     if (Accueil.parametres(e.getKeyCode())) { // jamais retenue : la télé ouvre son panneau, et on ne ramène pas à Salon par-dessus
       calme = SystemClock.elapsedRealtime() + 5000;
@@ -61,5 +87,6 @@ public class Bouton extends AccessibilityService {
     salon();
   }
 
-  @Override public void onInterrupt() { }
+  @Override public void onInterrupt() { sens = 0; h.removeCallbacks(volume); }
+  @Override public boolean onUnbind(Intent i) { onInterrupt(); return super.onUnbind(i); }
 }

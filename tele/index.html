@@ -30,6 +30,8 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 #rang{position:absolute;left:2.8rem;top:3.3rem;display:flex;gap:2.1rem;transition:transform .38s cubic-bezier(.2,.75,.25,1)}
 #rang .c{width:22.88rem;height:13rem}#rang .c .v{border-radius:1.6rem;font-size:.753em}#rang .n{display:none}
 #rang .c.f .v{transform:scale(1.055)}
+#rang .c::after{content:"";position:absolute;z-index:-1;inset:-6rem -9rem -9rem;background:radial-gradient(closest-side,var(--h,#ffd9b0) 30%,transparent);opacity:.72;transition:opacity .35s;pointer-events:none}#rang .c.f::after{opacity:1}
+.h-canal{--h:#ffcf96}.h-netflix{--h:#ff1420}.h-prime{--h:#1f8dff}.h-disney{--h:#1fb6e8}.h-youtube{--h:#ff4a3d}.h-twitch{--h:#9d4dff}.h-applemusic{--h:#ff3f78}.h-playstore{--h:#2fd08f}
 .c{position:relative;flex:none;width:30.4rem;height:17.1rem;cursor:pointer}
 .c .v{width:100%;height:100%;border-radius:1.8rem;overflow:hidden;display:grid;place-items:center;transition:transform .2s cubic-bezier(.2,.8,.3,1);background:#1b222d}
 .c::before{content:"";position:absolute;inset:0;border-radius:1.8rem;box-shadow:0 0 0 .4rem #0c1119,0 0 0 .85rem #fff;transform:scale(1.09);opacity:0;transition:opacity .14s}.c.f::before{opacity:1}
@@ -40,57 +42,62 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 .c .v.l0::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 .14rem 0 rgba(255,255,255,.22),inset 0 0 0 .1rem rgba(255,255,255,.09)}
 .c .v.l0 img{object-fit:contain;height:auto}
 .l0 svg{position:relative;z-index:1;display:block;overflow:visible}
-.canal{background:#000!important}.canal svg{width:80%}
-.netflix{background:radial-gradient(120% 90% at 50% 125%,#7d0610,#1a0406 62%,#0b0506)!important}.netflix svg{width:68%}
+.canal{background:radial-gradient(120% 90% at 50% 130%,#6b4a2a,#150f0a 60%,#000)!important}.canal svg{width:80%}
+.netflix{background:radial-gradient(120% 90% at 50% 125%,#c40a17,#3a060b 60%,#120506)!important}.netflix svg{width:68%}
 .prime{background:linear-gradient(160deg,#1a8bff,#0062e0)!important}.prime svg{width:66%}
-.disney{background:radial-gradient(130% 120% at 50% -10%,#0d6b8c,#0a2a5e 48%,#050f33)!important}.disney svg{width:60%}
-.youtube{background:linear-gradient(#fff,#eceef1)!important}.youtube svg{width:72%}
+.disney{background:radial-gradient(130% 120% at 50% -10%,#1590b8,#0d3a80 50%,#081a52)!important}.disney svg{width:60%}
+.youtube{background:linear-gradient(#fff 45%,#ffd9d4)!important}.youtube svg{width:72%}
 .twitch{background:linear-gradient(160deg,#a970ff,#7a2ff0)!important}.twitch svg{width:60%}
 .applemusic{background:linear-gradient(150deg,#ff6a7f,#fa2d48 55%,#e0113c)!important}.applemusic svg{width:66%}
 .playstore{background:linear-gradient(#fff,#eef0f3)!important}.playstore svg{width:78%}
-.q4{transform-box:fill-box;transform-origin:center}.a .playstore .q4{animation:q4 3.2s calc(var(--k)*.09s) cubic-bezier(.3,1.5,.5,1) infinite both}
-@keyframes q4{0%{transform:scale(0)}16%,90%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
+.q4{transform-box:fill-box;transform-origin:center}.a .playstore .q4{animation:q4 3.2s calc(var(--k)*.09s) cubic-bezier(.3,1.5,.5,1) 1 both}
+@keyframes q4{0%{transform:scale(0)}16%,100%{transform:scale(1)}}
 .l0>i{position:absolute;pointer-events:none}
 /* Animations : seulement sur l'appli choisie, et seulement transform / opacity / clip-path pour rester fluide sur la télé */
 .l0::before{content:"";position:absolute;z-index:2;inset:-30% auto -30% -45%;width:32%;transform:translateX(0) skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);opacity:0}
-.a .canal::before,.a .disney::before{animation:reflet 4.2s .5s ease-in-out infinite}
-@keyframes reflet{0%{opacity:0;transform:translateX(0) skewX(-18deg)}6%{opacity:1}32%,100%{opacity:1;transform:translateX(620%) skewX(-18deg)}}
-.a .canal svg{animation:canal 4.2s cubic-bezier(.2,.8,.2,1) infinite}
-@keyframes canal{0%{clip-path:inset(0 50% 0 50%);transform:scale(1.35)}16%,90%{clip-path:inset(0);transform:scale(1)}97%,100%{clip-path:inset(0 50% 0 50%);transform:scale(.92)}}
+.a .canal::before{animation:reflet 4.2s .5s ease-in-out 1}
+@keyframes reflet{0%{opacity:0;transform:translateX(0) skewX(-18deg)}6%{opacity:1}32%,100%{opacity:0;transform:translateX(620%) skewX(-18deg)}}
+.a .canal svg{animation:canal 4.2s cubic-bezier(.2,.8,.2,1) 1}
+@keyframes canal{0%{clip-path:inset(0 50% 0 50%);transform:scale(1.35)}16%,100%{clip-path:inset(0);transform:scale(1)}}
 .netflix .let{transform-box:fill-box;transform-origin:50% 100%}
-.a .netflix .let{animation:lettre 4.4s calc(var(--k)*.07s) cubic-bezier(.2,.9,.25,1) infinite both}
-@keyframes lettre{0%{transform:scaleY(0)}14%,88%{transform:scaleY(1);opacity:1}96%,100%{transform:scaleY(1);opacity:0}}
+.a .netflix .let{animation:lettre 4.4s calc(var(--k)*.07s) cubic-bezier(.2,.9,.25,1) 1 both}
+@keyframes lettre{0%,6%{transform:scaleY(0)}20%,100%{transform:scaleY(1)}}
 .raies{inset:0;z-index:2;display:flex;opacity:0}.raies b{flex:1;transform:scaleY(0);background:var(--c)}
-.a .raies{animation:raies 4.4s infinite}.a .raies b{animation:raie 4.4s calc(var(--k)*.035s) cubic-bezier(.3,.7,.2,1) infinite}
-@keyframes raies{0%,86%{opacity:0}89%,97%{opacity:.95}100%{opacity:0}}
-@keyframes raie{0%,86%{transform:scaleY(0)}94%,100%{transform:scaleY(1)}}
-.a .prime .sourire{animation:sourire 3.8s ease-in-out infinite}
-@keyframes sourire{0%{clip-path:inset(0 100% 0 0)}24%,92%{clip-path:inset(0);opacity:1}100%{clip-path:inset(0);opacity:0}}
-.prime .fleche{transform-box:fill-box;transform-origin:20% 90%}.a .prime .fleche{animation:fleche 3.8s infinite}
-@keyframes fleche{0%,18%{transform:scale(0)}27%{transform:scale(1.45)}33%,92%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:0}}
-.a .prime .mots{animation:mots 3.8s ease-in-out infinite}@keyframes mots{0%,18%,46%,100%{transform:none}30%{transform:translateY(-1.6px)}}
-.a .disney .arc{animation:arc 4.2s ease-in-out infinite}
-@keyframes arc{0%{clip-path:inset(-20% 100% -20% 0)}30%,92%{clip-path:inset(-20% -5% -20% 0);opacity:1}100%{clip-path:inset(-20% -5% -20% 0);opacity:0}}
-.etoile{left:50%;top:50%;width:.9rem;height:.9rem;margin:-.45rem;border-radius:50%;background:#fff;box-shadow:0 0 1.4rem .6rem #5fe8ff;opacity:0}
-.a .etoile{animation:etoile 4.2s ease-in-out infinite}
-@keyframes etoile{0%{opacity:0;transform:translate(-4rem,-1.7rem)}3%{opacity:1}8%{transform:translate(-2.3rem,-3.1rem)}15%{transform:translate(.3rem,-3.6rem)}23%{transform:translate(3.4rem,-2.3rem)}30%{opacity:1;transform:translate(5rem,-.3rem) scale(1.5)}40%,100%{opacity:0;transform:translate(5rem,-.3rem) scale(3)}}
+.a .raies{animation:raies 4.4s 1}.a .raies b{animation:raie 4.4s calc(var(--k)*.035s) cubic-bezier(.3,.7,.2,1) 1}
+@keyframes raies{0%{opacity:0}3%,8%{opacity:.95}20%,100%{opacity:0}}
+@keyframes raie{0%{transform:scaleY(0)}7%,100%{transform:scaleY(1)}}
+.a .prime .sourire{animation:sourire 3.8s ease-in-out 1}
+@keyframes sourire{0%{clip-path:inset(0 100% 0 0)}24%,100%{clip-path:inset(0)}}
+.prime .fleche{transform-box:fill-box;transform-origin:20% 90%}.a .prime .fleche{animation:fleche 3.8s 1}
+@keyframes fleche{0%,18%{transform:scale(0)}27%{transform:scale(1.45)}33%,100%{transform:scale(1)}}
+.a .prime .mots{animation:mots 3.8s ease-in-out 1}@keyframes mots{0%,18%,46%,100%{transform:none}30%{transform:translateY(-1.6px)}}
+.a .disney .ld{animation:ld 3s calc(var(--k)*.07s) cubic-bezier(.2,.8,.2,1) 1 both}@keyframes ld{0%{opacity:0;transform:translateY(34px)}22%,100%{opacity:1;transform:none}}
+.a .disney .arc{animation:arc 3s linear 1}
+@keyframes arc{0%{clip-path:inset(-20% 100% -20% 0)}22.00%{clip-path:inset(-20% 99.5% -20% 0)}24.25%{clip-path:inset(-20% 96.1% -20% 0)}26.50%{clip-path:inset(-20% 91.7% -20% 0)}28.75%{clip-path:inset(-20% 86.3% -20% 0)}31.00%{clip-path:inset(-20% 80.1% -20% 0)}33.25%{clip-path:inset(-20% 73.3% -20% 0)}35.50%{clip-path:inset(-20% 66.0% -20% 0)}37.75%{clip-path:inset(-20% 58.4% -20% 0)}40.00%{clip-path:inset(-20% 50.7% -20% 0)}42.25%{clip-path:inset(-20% 42.9% -20% 0)}44.50%{clip-path:inset(-20% 35.3% -20% 0)}46.75%{clip-path:inset(-20% 28.1% -20% 0)}49.00%{clip-path:inset(-20% 21.3% -20% 0)}51.25%{clip-path:inset(-20% 15.1% -20% 0)}53.50%{clip-path:inset(-20% 9.7% -20% 0)}55.75%{clip-path:inset(-20% 5.2% -20% 0)}58%,100%{clip-path:inset(-20% -5% -20% 0)}}
+.comete,.plusd,.ec{opacity:0}.a .comete{animation:comete 3s linear 1,comvue 3s linear 1}
+@keyframes comete{22.00%{transform:translate(223px,151px) scale(.6)}24.25%{transform:translate(248px,124px) scale(1.15)}26.50%{transform:translate(280px,96px) scale(1.15)}28.75%{transform:translate(320px,70px) scale(1.15)}31.00%{transform:translate(365px,47px) scale(1.15)}33.25%{transform:translate(416px,28px) scale(1.15)}35.50%{transform:translate(469px,16px) scale(1.15)}37.75%{transform:translate(525px,10px) scale(1.15)}40.00%{transform:translate(582px,11px) scale(1.15)}42.25%{transform:translate(639px,19px) scale(1.15)}44.50%{transform:translate(695px,35px) scale(1.15)}46.75%{transform:translate(748px,57px) scale(1.15)}49.00%{transform:translate(799px,88px) scale(1.15)}51.25%{transform:translate(844px,124px) scale(1.15)}53.50%{transform:translate(884px,169px) scale(1.15)}55.75%{transform:translate(916px,220px) scale(1.15)}58.00%{transform:translate(941px,274px) scale(.6)}}
+@keyframes comvue{0%,21%{opacity:0}25%,56%{opacity:1}62%,100%{opacity:0}}
+.plusd,.ec{transform-box:fill-box;transform-origin:center}.a .plusd{animation:plusd 3s ease-out 1}
+@keyframes plusd{0%,55%{opacity:0;transform:scale(.2)}63%{opacity:.95;transform:scale(1)}90%,100%{opacity:0;transform:scale(1.35)}}
+.a .ec{animation:ec 1.15s calc(.7s + var(--k)*1.05s) ease-out 1}
+@keyframes ec{0%{opacity:0;transform:scale(0)}30%{opacity:1;transform:scale(1.15) rotate(20deg)}100%{opacity:0;transform:translateY(26px) scale(.2) rotate(70deg)}}
 .youtube .bouton,.youtube .tri{transform-box:fill-box;transform-origin:center}
-.a .youtube .bouton{animation:bouton 1.9s cubic-bezier(.3,1.6,.5,1) infinite}@keyframes bouton{0%,100%{transform:scale(1)}14%{transform:scale(.8)}34%{transform:scale(1.07)}54%{transform:scale(1)}}
+.a .youtube .bouton{animation:bouton 1.9s cubic-bezier(.3,1.6,.5,1) 1}@keyframes bouton{0%,100%{transform:scale(1)}14%{transform:scale(.8)}34%{transform:scale(1.07)}54%{transform:scale(1)}}
 .barre{left:0;right:0;bottom:0;height:.75rem;background:#f00;transform:scaleX(0);transform-origin:0 0}
-.a .barre{animation:barre 5.7s linear infinite}@keyframes barre{0%{transform:scaleX(0);opacity:1}92%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.a .barre{animation:barre 3s linear 1}@keyframes barre{0%{transform:scaleX(0);opacity:1}92%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
 .twitch .fx{opacity:0}
-.a .twitch svg{animation:saut 2.6s infinite}@keyframes saut{0%,34%,100%{transform:none}5%{transform:scale(1.1,.86)}13%{transform:translateY(-1.7rem) scale(.95,1.07)}22%{transform:scale(1.09,.88)}28%{transform:scale(.98,1.03)}}
-.a .twitch .fx{animation:fxa 2.6s steps(1) infinite}.a .twitch .fx.b{animation-name:fxb}
+.a .twitch svg{animation:saut 2.6s 1}@keyframes saut{0%,34%,100%{transform:none}5%{transform:scale(1.1,.86)}13%{transform:translateY(-1.7rem) scale(.95,1.07)}22%{transform:scale(1.09,.88)}28%{transform:scale(.98,1.03)}}
+.a .twitch .fx{animation:fxa 2.6s steps(1) 1}.a .twitch .fx.b{animation-name:fxb}
 @keyframes fxa{0%,54%,74%,100%{opacity:0}56%{opacity:.9;transform:translate(-44px,10px)}60%{opacity:.9;transform:translate(30px,-14px)}64%{opacity:0}68%{opacity:.9;transform:translate(-24px,-8px)}}
 @keyframes fxb{0%,54%,74%,100%{opacity:0}56%{opacity:.9;transform:translate(44px,-10px)}60%{opacity:.9;transform:translate(-30px,14px)}64%{opacity:0}68%{opacity:.9;transform:translate(24px,8px)}}
 .egal{left:0;right:0;bottom:0;height:52%;display:flex;align-items:flex-end;gap:.28rem;padding:0 .9rem;opacity:0;transition:opacity .3s}
 .egal b{flex:1;height:100%;background:rgba(255,255,255,.34);border-radius:.3rem .3rem 0 0;transform:scaleY(.12);transform-origin:50% 100%}
-.a .egal{opacity:1}.a .egal b{animation:egal .92s calc(var(--k)*-.13s) ease-in-out infinite alternate}
+.a .egal{animation:egalvu 3.68s 1}@keyframes egalvu{0%,100%{opacity:0}10%,85%{opacity:1}}.a .egal b{animation:egal .92s calc(var(--k)*-.13s) ease-in-out 6 alternate}
 @keyframes egal{0%{transform:scaleY(.1)}30%{transform:scaleY(.62)}55%{transform:scaleY(.28)}80%{transform:scaleY(.95)}100%{transform:scaleY(.4)}}
-.a .applemusic svg{animation:pulse .92s ease-in-out infinite alternate}@keyframes pulse{to{transform:scale(1.06) translateY(-.3rem)}}
+.a .applemusic svg{animation:pulse .92s ease-in-out 4 alternate}@keyframes pulse{to{transform:scale(1.06) translateY(-.3rem)}}
 .c .m{font-size:3.7rem;font-weight:700;letter-spacing:-.03em;text-align:center;padding:0 1.5rem}
 .c .n{position:absolute;top:calc(100% + 2.3rem);left:0;right:0;text-align:center;font-size:2.4rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .2s}
-.c.f{z-index:2}
+.c.f{z-index:2}#rang .c.f{z-index:auto}
 .c.f .v{transform:scale(1.09)}
 .c.f .n{opacity:1}
 .c.bouge .v{transform:scale(1.02) rotate(-1.6deg)}
@@ -208,15 +215,16 @@ function teinte(im,v){
     const d=x.getImageData(0,0,16,16).data;let r=0,g=0,b=0,t=0;
     for(let k=0;k<d.length;k+=4){const p=d[k+3]/255*(12+Math.max(d[k],d[k+1],d[k+2])-Math.min(d[k],d[k+1],d[k+2]));r+=d[k]*p;g+=d[k+1]*p;b+=d[k+2]*p;t+=p}
     if(t)v.style.background=`linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.42)),rgb(${r/t|0},${g/t|0},${b/t|0})`;
+    if(t&&v.parentNode)v.parentNode.style.setProperty('--h',`rgb(${r/t|0},${g/t|0},${b/t|0})`);
   }catch(e){}
 }
 function carte(a,clic){
   const d=document.createElement('div');d.className='c';
   const v=document.createElement('div');v.className='v';
   const mien=MIENNES.find(([n,id])=>a.id===id||n.test(a.nom));
-  if(mien){v.classList.add('l0',mien[2]);v.innerHTML=(mien[2]==='netflix'?'<i class="raies">'+RAIES.map((c,k)=>`<b style="--c:${c};--k:${k}"></b>`).join('')+'</i>':'')+LOGOS[mien[2]]}
+  if(mien){d.classList.add('h-'+mien[2]);v.classList.add('l0',mien[2]);v.innerHTML=(mien[2]==='netflix'?'<i class="raies">'+RAIES.map((c,k)=>`<b style="--c:${c};--k:${k}"></b>`).join('')+'</i>':'')+LOGOS[mien[2]]}
   else if(N)v.append(vraie(a,v));
-  else{v.style.background=a.f;const m=document.createElement('div');m.className='m';m.style.color=a.c;m.textContent=a.nom;v.append(m)}
+  else{v.style.background=a.f;d.style.setProperty('--h',a.f);const m=document.createElement('div');m.className='m';m.style.color=a.c;m.textContent=a.nom;v.append(m)}
   const n=document.createElement('div');n.className='n';n.textContent=a.nom;d.append(v,n);d.onclick=clic;return d;
 }
 const BT=[['Recherche',recherche],['Sources',sources],['Ma télé',matele],['Ambiance',ambiance],['Réglages',reglages]];
@@ -229,10 +237,9 @@ function dessine(){
   peint();
 }
 const ecrit=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
-/* l'animation d'une icône attend que la sélection se pose : rien ne tourne pendant qu'on se déplace */
-let ta;function anime(){clearTimeout(ta);document.querySelectorAll('.c.a').forEach(x=>x.classList.remove('a'));ta=setTimeout(()=>document.querySelectorAll('.c.f').forEach(x=>x.classList.add('a')),320)}
+/* l'animation d'une icône attend que la sélection se pose : rien ne tourne pendant qu'on se déplace. Elle joue une seule fois, puis le logo reste en place. */
+let ta,vue=null;function anime(){if(p)return;const c=document.querySelector('.c.f');if(c===vue)return;vue=c;clearTimeout(ta);document.querySelectorAll('.c.a').forEach(x=>x.classList.remove('a'));if(c)ta=setTimeout(()=>c.classList.add('a'),320)}
 function peint(){
-  anime();
   E.classList.toggle('t',zone==='tout');
   [...$('rang').children].forEach((d,k)=>{d.classList.toggle('f',zone==='rang'&&k===i&&!p);d.classList.toggle('bouge',bouge&&zone==='rang'&&k===i)});
   [...$('grille').children].forEach((d,k)=>{d.classList.toggle('f',zone==='tout'&&k===g&&!p);d.classList.toggle('bouge',bouge&&zone==='tout'&&k===g)});
@@ -248,6 +255,7 @@ function peint(){
     $('liste').replaceChildren(...p.l.map((x,k)=>{const d=document.createElement('div');d.className='l'+(k===p.k?' f':'');const s=document.createElement('span');s.textContent=x[0];d.append(s);if(x[2]){const m=document.createElement('small');m.textContent=x[2];d.append(m)}d.onclick=()=>{p.k=k;x[1]()};return d}));
     $('liste').style.transform=`translateY(${-Math.max(0,Math.min(p.l.length-10,p.k-5))*7.6}rem)`}
   $('panneau').classList.toggle('o',!!p);
+  anime();
 }
 const panneau=(titre,l,k=0)=>{p={titre,l,k};peint()}, ferme=()=>{p=null;peint()};
 let tm;function mot(t){$('mot').textContent=t;$('mot').classList.add('o');clearTimeout(tm);tm=setTimeout(()=>$('mot').classList.remove('o'),2600)}
