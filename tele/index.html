@@ -161,9 +161,9 @@ const DEMO=[['CANAL+','#000','#fff'],['Netflix','#0b0b0b','#e50914'],['Prime Vid
 const MIENNES=[[/canal/i,'com.canal.android.canal','canal'],[/netflix/i,'com.netflix.ninja','netflix'],[/prime video/i,'com.amazon.amazonvideo.livingroom','prime'],[/disney/i,'com.disney.disneyplus','disney'],[/^youtube$/i,'com.google.android.youtube.tv','youtube'],[/twitch/i,'tv.twitch.android.app','twitch'],[/^apple music$/i,'com.apple.android.music','applemusic'],[/play store/i,'com.android.vending','playstore']];
 const NOMS={canal:'CANAL+',netflix:'Netflix',prime:'Prime Video',disney:'Disney+',youtube:'YouTube',twitch:'Twitch',applemusic:'Apple Music',playstore:'Play Store'};
 const RAIES=['#e50914','#7a0410','#ff5a36','#b20710','#ff9d2e','#6f2dbd','#2d6bff','#e50914','#ff3d5a','#ff7a2f'];
-const AMB={jn:'Jour et nuit',cascade:'Cascade animée',aurore:'Aurore animée',tourne:'Les photos tournent',auto:'Suit la journée',aube:'Mer de nuages',jour:'Cabane sur le lac',lac:'Barque sur le lac',soir:'Plage au crépuscule',nuit:'Voie lactée',calme:'Sommet bleu nuit'};
+const AMB={londres:'Londres la nuit',jn:'Jour et nuit',cascade:'Cascade animée',aurore:'Aurore animée',tourne:'Les photos tournent',auto:'Suit la journée',aube:'Mer de nuages',jour:'Cabane sur le lac',lac:'Barque sur le lac',soir:'Plage au crépuscule',nuit:'Voie lactée',calme:'Sommet bleu nuit'};
 const VILLES={Ajaccio:[41.93,8.74],Annecy:[45.9,6.13],Besançon:[47.24,6.02],Bordeaux:[44.84,-.58],Brest:[48.39,-4.49],'Chalon-sur-Saône':[46.78,4.85],'Clermont-Ferrand':[45.78,3.08],Dijon:[47.32,5.04],Grenoble:[45.19,5.72],Lille:[50.63,3.06],Limoges:[45.83,1.26],Lyon:[45.76,4.84],Mâcon:[46.31,4.83],Marseille:[43.3,5.37],Metz:[49.12,6.18],Montpellier:[43.61,3.88],Nancy:[48.69,6.18],Nantes:[47.22,-1.55],Nice:[43.7,7.27],Orléans:[47.9,1.9],Paris:[48.86,2.35],Perpignan:[42.69,2.89],Reims:[49.26,4.03],Rennes:[48.11,-1.68],Rouen:[49.44,1.1],Strasbourg:[48.57,7.75],Toulouse:[43.6,1.44],Tours:[47.39,.69]};
-let S={fav:null,ville:null,amb:'jn'};
+let S={fav:null,ville:null,amb:'londres'};
 try{S=Object.assign(S,JSON.parse(localStorage.salon3||'{}'))}catch(e){}
 const sauve=()=>{try{localStorage.salon3=JSON.stringify(S)}catch(e){}};
 let apps=[],zone='rang',i=0,g=0,b=0,p=null,bouge=false,soleil=null,dernier='';
@@ -295,7 +295,7 @@ function matele(){
     ['Tous les réglages',()=>{ferme();N?N.reglages():mot('Sur la télé, les réglages s’ouvrent')}]]);
 }
 function ambiance(){const k=Object.keys(AMB);panneau('Ambiance',k.map(x=>[AMB[x],()=>{S.amb=x;sauve();fond();ambiance()},S.amb===x?'Choisi':'']),k.indexOf(S.amb))}
-function reglages(){panneau('Réglages',[['Ville pour la météo',ville,S.ville||'Aucune'],['Réglages de la télé',()=>{ferme();N?N.reglages():mot('Sur la télé, les réglages s’ouvrent')}],['Remettre l’accueil à zéro',()=>panneau('Tout remettre à zéro ?',[['Non',reglages],['Oui, remettre à zéro',()=>{S={fav:null,ville:null,amb:'jn'};soleil=null;sauve();p=null;zone='rang';i=0;charge();dessine();meteo();fond()}]])]])}
+function reglages(){panneau('Réglages',[['Ville pour la météo',ville,S.ville||'Aucune'],['Réglages de la télé',()=>{ferme();N?N.reglages():mot('Sur la télé, les réglages s’ouvrent')}],['Remettre l’accueil à zéro',()=>panneau('Tout remettre à zéro ?',[['Non',reglages],['Oui, remettre à zéro',()=>{S={fav:null,ville:null,amb:'londres',lon:1};soleil=null;sauve();p=null;zone='rang';i=0;charge();dessine();meteo();fond()}]])]])}
 function ville(){const v=['Aucune',...Object.keys(VILLES)];panneau('Ville',v.map(x=>[x,()=>{S.ville=x==='Aucune'?null:x;soleil=null;sauve();meteo();reglages()},(S.ville||'Aucune')===x?'Choisie':'']),v.indexOf(S.ville||'Aucune'))}
 
 /* lever et coucher moyens en France, en minutes, mois par mois (la météo donne l'heure exacte si une ville est choisie) */
@@ -395,6 +395,8 @@ const direct=()=>{coupe();if(!N||!N.source('tnt')){film();mot('La TV en direct n
 /* Touche d'une appli (Netflix, YouTube…) : elle s'ouvre directement. */
 function toucheAppli(id){const a=apps.find(x=>x.id===id||x.vers===id);p=null;peint();if(a&&!a.absente)ouvre(a);else mot('Cette appli n’est pas installée')}
 delete S.touches;
+/* Londres devient le fond par défaut, une seule fois : ensuite le choix fait dans Ambiance est gardé. */
+if(!S.lon){S.lon=1;S.amb='londres';sauve()}
 window.toucheTele=(t,n)=>{
   if(lancee)return;
   reveil();bouge=false; /* même en veille, la touche agit du premier coup */
