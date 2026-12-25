@@ -51,6 +51,16 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   String voulu;
   boolean surface, pret, visible;
   Boolean decodeur;
+  /** Salon quand il est au premier plan, sinon null. */
+  static Accueil devant;
+
+  /** Touches Paramètres et Source : menus de Salon quand Salon est devant. Vrai si la touche est pour nous. */
+  boolean touche(int code, boolean relachee) {
+    String f = code == KeyEvent.KEYCODE_SETTINGS ? "toucheReglages" : code == KeyEvent.KEYCODE_TV_INPUT ? "toucheSources" : null;
+    if (f == null) return false;
+    if (relachee) js(f);
+    return true;
+  }
 
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
@@ -81,7 +91,8 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
 
   void js(String nom) { if (web != null) web.evaluateJavascript("window." + nom + "&&" + nom + "()", null); }
 
-  @Override protected void onResume() { super.onResume(); visible = true; if (web != null) { web.onResume(); web.requestFocus(); } js("revient"); }
+  @Override protected void onPause() { if (devant == this) devant = null; super.onPause(); }
+  @Override protected void onResume() { super.onResume(); visible = true; devant = this; if (web != null) { web.onResume(); web.requestFocus(); } js("revient"); }
   /* Tout s'arrête quand Salon n'est plus visible du tout. Simple pause (réglages affichés par-dessus) : le fond continue. */
   @Override protected void onStart() { super.onStart(); visible = true; Bouton.google = false; if (web != null) web.onResume(); }
   @Override protected void onStop() { visible = false; voulu = null; ferme(); if (web != null) { js("coupe"); web.onPause(); } super.onStop(); }
@@ -89,8 +100,11 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   @Override public void onBackPressed() { js("retour"); }
   @Override public boolean onKeyUp(int code, KeyEvent e) {
     if (code == KeyEvent.KEYCODE_MENU) { js("menuTele"); return true; }
+    if (touche(code, true)) return true;
+    android.util.Log.i("Salon", "touche sans action : " + KeyEvent.keyCodeToString(code));
     return super.onKeyUp(code, e);
   }
+  @Override public boolean onKeyDown(int code, KeyEvent e) { return touche(code, false) || super.onKeyDown(code, e); }
   @Override protected void onDestroy() { voulu = null; ferme(); if (web != null) { web.destroy(); web = null; } super.onDestroy(); }
 
   @Override public void surfaceCreated(SurfaceHolder h) { surface = true; joue(); }

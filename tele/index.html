@@ -327,6 +327,8 @@ addEventListener('keyup',e=>{if(e.key==='Enter'&&ok){clearTimeout(ok);ok=0;if(!l
 addEventListener('pointerdown',reveil);
 addEventListener('contextmenu',e=>e.preventDefault());
 document.querySelectorAll('#tel button').forEach(x=>x.onclick=()=>joue(x.dataset.k));
+const bascule=(t,f)=>()=>{reveil();bouge=false;if(p&&p.titre===t)ferme();else f()};
+window.toucheReglages=bascule('Ma télé',matele);window.toucheSources=bascule('Sources',sources);
 window.retour=()=>joue('Escape');window.menuTele=()=>joue('m');
 window.revient=()=>{clearTimeout(ok);ok=0;$('noir').classList.remove('o');const liste=()=>apps.map(x=>x.id+!!x.absente).join(),a=liste();charge();if(a!==liste())dessine();horloge();meteo();reveil();film()};
 window.accueil=()=>{p=null;bouge=false;zone='rang';i=0;dessine();reveil()};
