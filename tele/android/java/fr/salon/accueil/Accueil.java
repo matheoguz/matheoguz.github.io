@@ -158,7 +158,7 @@ public class Accueil extends Activity {
       try {
         if (p.startsWith("image/")) return new WebResourceResponse("image/png", null, new ByteArrayInputStream(image(p.substring(6))));
         InputStream s = getAssets().open(p);
-        String t = p.endsWith(".html") ? "text/html" : p.endsWith(".jpg") ? "image/jpeg" : "font/woff2";
+        String t = p.endsWith(".html") ? "text/html" : p.endsWith(".jpg") ? "image/jpeg" : p.endsWith(".svg") ? "image/svg+xml" : "font/woff2";
         return new WebResourceResponse(t, p.endsWith(".html") ? "utf-8" : null, s);
       } catch (Exception e) {
         return new WebResourceResponse("text/plain", "utf-8", 404, "Introuvable", null, new ByteArrayInputStream(new byte[0]));

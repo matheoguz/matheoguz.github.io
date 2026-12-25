@@ -32,6 +32,15 @@ body{font-family:HK,sans-serif;color:#fff;height:100vh;display:grid;place-items:
 .c .v{width:100%;height:100%;border-radius:1.8rem;overflow:hidden;display:grid;place-items:center;transition:transform .24s cubic-bezier(.2,.8,.3,1),box-shadow .24s;background:#1b222d;box-shadow:0 .8rem 2.4rem rgba(0,0,0,.28)}
 .c .v img{width:100%;height:100%;object-fit:cover}
 .c .v img.ic{width:9rem;height:9rem;object-fit:contain}
+.c .v.l0{position:relative}
+.c .v.l0::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 .14rem 0 rgba(255,255,255,.22),inset 0 0 0 .1rem rgba(255,255,255,.09)}
+.c .v.l0 img{object-fit:contain;height:auto}
+.canal{background:#000!important}.canal img{width:88%!important}
+.netflix{background:radial-gradient(120% 90% at 50% 125%,#7d0610,#1a0406 62%,#0b0506)!important}.netflix img{width:66%!important}
+.prime{background:linear-gradient(160deg,#1a8bff,#0062e0)!important}.prime img{width:64%!important;filter:brightness(0) invert(1)}
+.disney{background:radial-gradient(130% 120% at 50% -10%,#0d6b8c,#0a2a5e 48%,#050f33)!important}.disney img{width:58%!important}
+.youtube{background:linear-gradient(#fff,#eceef1)!important}.youtube img{width:70%!important}
+.twitch{background:linear-gradient(160deg,#a970ff,#7a2ff0)!important}.twitch img{width:58%!important}
 .c .m{font-size:3.7rem;font-weight:700;letter-spacing:-.03em;text-align:center;padding:0 1.5rem}
 .c .n{position:absolute;top:calc(100% + 2.3rem);left:0;right:0;text-align:center;font-size:2.4rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .2s}
 .c.f{z-index:2}
@@ -99,7 +108,7 @@ if(!N)document.body.classList.add('demo');
 const DEMO=[['CANAL+','#000','#fff'],['Netflix','#0b0b0b','#e50914'],['Prime Video','#0f79af','#fff'],['Disney+','#0c1c4f','#fff'],['YouTube','#fff','#111'],['Twitch','#7a3ff2','#fff'],['Spotify','#121212','#1ed760'],['france.tv','#f2f2f2','#141b4d'],['TF1+','#0a1a8c','#fff'],['M6+','#e8433f','#fff'],['ARTE','#fa481c','#fff'],['Crunchyroll','#f47521','#111'],['Apple TV','#1c1c1e','#fff'],['Molotov','#ffd400','#111'],['VLC','#ff8800','#fff'],['Plex','#282a2d','#e5a00d']]
  .map(a=>({id:a[0],nom:a[0],f:a[1],c:a[2]}));
 /* Les applis de Matheo, dans son ordre. Une appli pas encore installée apparaît toute seule dès qu'elle l'est. */
-const MIENNES=[[/canal/i,'com.canal.android.canal'],[/netflix/i,'com.netflix.ninja'],[/prime video/i,'com.amazon.amazonvideo.livingroom'],[/disney/i,'com.disney.disneyplus'],[/^youtube$/i,'com.google.android.youtube.tv'],[/twitch/i,'tv.twitch.android.app']];
+const MIENNES=[[/canal/i,'com.canal.android.canal','canal'],[/netflix/i,'com.netflix.ninja','netflix'],[/prime video/i,'com.amazon.amazonvideo.livingroom','prime'],[/disney/i,'com.disney.disneyplus','disney'],[/^youtube$/i,'com.google.android.youtube.tv','youtube'],[/twitch/i,'tv.twitch.android.app','twitch']];
 const AMB={jn:'Jour et nuit',tourne:'Les photos tournent',auto:'Suit la journée',aube:'Mer de nuages',jour:'Cabane sur le lac',lac:'Barque sur le lac',soir:'Plage au crépuscule',nuit:'Voie lactée',calme:'Sommet bleu nuit'};
 const VILLES={Ajaccio:[41.93,8.74],Annecy:[45.9,6.13],Besançon:[47.24,6.02],Bordeaux:[44.84,-.58],Brest:[48.39,-4.49],'Chalon-sur-Saône':[46.78,4.85],'Clermont-Ferrand':[45.78,3.08],Dijon:[47.32,5.04],Grenoble:[45.19,5.72],Lille:[50.63,3.06],Limoges:[45.83,1.26],Lyon:[45.76,4.84],Mâcon:[46.31,4.83],Marseille:[43.3,5.37],Metz:[49.12,6.18],Montpellier:[43.61,3.88],Nancy:[48.69,6.18],Nantes:[47.22,-1.55],Nice:[43.7,7.27],Orléans:[47.9,1.9],Paris:[48.86,2.35],Perpignan:[42.69,2.89],Reims:[49.26,4.03],Rennes:[48.11,-1.68],Rouen:[49.44,1.1],Strasbourg:[48.57,7.75],Toulouse:[43.6,1.44],Tours:[47.39,.69]};
 let S={fav:null,ville:null,amb:'jn'};
@@ -115,7 +124,9 @@ const favs=()=>(S.fav||[]).map(id=>apps.find(a=>a.id===id)).filter(Boolean);
 function carte(a,clic){
   const d=document.createElement('div');d.className='c';
   const v=document.createElement('div');v.className='v';
-  if(N){const im=new Image();im.src='https://salon.local/image/'+a.id;if(!a.banniere)im.className='ic';v.append(im)}
+  const mien=MIENNES.find(([n,id])=>a.id===id||n.test(a.nom));
+  if(mien){v.classList.add('l0',mien[2]);const im=new Image();im.alt=a.nom;im.src=`logos/${mien[2]}.svg`;v.append(im)}
+  else if(N){const im=new Image();im.src='https://salon.local/image/'+a.id;if(!a.banniere)im.className='ic';v.append(im)}
   else{v.style.background=a.f;const m=document.createElement('div');m.className='m';m.style.color=a.c;m.textContent=a.nom;v.append(m)}
   const n=document.createElement('div');n.className='n';n.textContent=a.nom;d.append(v,n);d.onclick=clic;return d;
 }
