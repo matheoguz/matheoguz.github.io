@@ -19,7 +19,7 @@ public class Bouton extends AccessibilityService {
   final Handler h = new Handler(Looper.getMainLooper());
   boolean tenu;
   int retours;
-  long premier;
+  long premier, calme;
 
   final Runnable maintien = new Runnable() {
     public void run() { tenu = true; google = true; performGlobalAction(GLOBAL_ACTION_HOME); }
@@ -36,6 +36,11 @@ public class Bouton extends AccessibilityService {
 
   @Override protected boolean onKeyEvent(KeyEvent e) {
     Accueil salon = Accueil.devant;
+    if (Accueil.parametres(e.getKeyCode())) { // jamais retenue : la télé ouvre son panneau, et on ne ramène pas à Salon par-dessus
+      calme = SystemClock.elapsedRealtime() + 5000;
+      if (salon != null && e.getAction() == KeyEvent.ACTION_UP) salon.surveille();
+      return false;
+    }
     if (e.getKeyCode() != KeyEvent.KEYCODE_HOME) return salon != null && salon.touche(e);
     if (e.getAction() == KeyEvent.ACTION_DOWN) {
       if (e.getRepeatCount() == 0) { tenu = false; h.removeCallbacks(maintien); h.postDelayed(maintien, 700); }
@@ -48,7 +53,7 @@ public class Bouton extends AccessibilityService {
 
   /** Secours : l'accueil Google s'affiche sans avoir été demandé (démarrage, sortie de veille). Recherche et Assistant ne sont pas concernés. */
   @Override public void onAccessibilityEvent(AccessibilityEvent e) {
-    if (google || e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
+    if (google || SystemClock.elapsedRealtime() < calme || e.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
     if (!GOOGLE.contentEquals(String.valueOf(e.getPackageName())) || !String.valueOf(e.getClassName()).startsWith(GOOGLE + ".home.")) return;
     long t = SystemClock.elapsedRealtime();
     if (t - premier > 10000) { premier = t; retours = 0; }

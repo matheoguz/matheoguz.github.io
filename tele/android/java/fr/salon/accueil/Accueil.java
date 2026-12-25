@@ -56,10 +56,18 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   /** Salon quand il est au premier plan, sinon null. */
   static Accueil devant;
 
-  /** Touches Paramètres et Source : prises avant le système quand Salon est devant. Vrai si la touche est pour nous. */
+  /** Secours de la touche Paramètres : si la télé n'a rien affiché devant Salon, on ouvre ses paramètres. */
+  final android.os.Handler attente = new android.os.Handler(android.os.Looper.getMainLooper());
+  final Runnable secours = new Runnable() {
+    public void run() { if (devant == Accueil.this && hasWindowFocus()) { android.util.Log.i("Salon", "paramètres ouverts par Salon"); pose(new Intent(Settings.ACTION_SETTINGS)); } }
+  };
+  static boolean parametres(int c) { return c == KeyEvent.KEYCODE_SETTINGS || c == KeyEvent.KEYCODE_NOTIFICATION; }
+  void surveille() { attente.removeCallbacks(secours); attente.postDelayed(secours, 1000); }
+
+  /** Touches Source et applis : prises avant le système quand Salon est devant. Vrai si la touche est pour nous. */
   boolean touche(KeyEvent e) {
     int c = e.getKeyCode();
-    return (c == KeyEvent.KEYCODE_SETTINGS || c == KeyEvent.KEYCODE_NOTIFICATION || c == KeyEvent.KEYCODE_TV_INPUT || c == KeyEvent.KEYCODE_BUTTON_3 || c == 4001 || c == 4062 || c == 4065 || c == 4099) && dispatchKeyEvent(e);
+    return (c == KeyEvent.KEYCODE_TV_INPUT || c == KeyEvent.KEYCODE_BUTTON_3 || c == 4001 || c == 4062 || c == 4065 || c == 4099) && dispatchKeyEvent(e);
   }
 
   @Override protected void onCreate(Bundle b) {
@@ -111,7 +119,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
       case 4065: case KeyEvent.KEYCODE_BUTTON_3: return "'appli','com.google.android.youtube.tv'";
       case 4099: return "'appli','com.amazon.amazonvideo.livingroom'";
       case 4001: return "'direct'";
-      case KeyEvent.KEYCODE_NOTIFICATION: case KeyEvent.KEYCODE_SETTINGS: return "'reglages'";
+      case KeyEvent.KEYCODE_NOTIFICATION: case KeyEvent.KEYCODE_SETTINGS: return null; // Paramètres : c'est la télé qui répond
       case KeyEvent.KEYCODE_TV_INPUT: return "'sources'";
       case KeyEvent.KEYCODE_SEARCH: case KeyEvent.KEYCODE_ASSIST: case KeyEvent.KEYCODE_VOICE_ASSIST: return "'recherche'";
       case KeyEvent.KEYCODE_TV: case KeyEvent.KEYCODE_GUIDE: case KeyEvent.KEYCODE_CHANNEL_UP: case KeyEvent.KEYCODE_CHANNEL_DOWN: case KeyEvent.KEYCODE_LAST_CHANNEL: return "'direct'";
@@ -128,6 +136,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
 
   /** Avant la page web, qui avale certaines touches sans le dire. */
   @Override public boolean dispatchKeyEvent(KeyEvent e) {
+    if (parametres(e.getKeyCode()) && e.getAction() == KeyEvent.ACTION_UP) surveille();
     String a = action(e);
     if (a == null) return super.dispatchKeyEvent(e);
     if (e.getAction() == KeyEvent.ACTION_UP && !e.isCanceled() && web != null) {
