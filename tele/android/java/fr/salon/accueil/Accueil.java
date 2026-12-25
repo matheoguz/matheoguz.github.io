@@ -64,12 +64,6 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   static boolean parametres(int c) { return c == KeyEvent.KEYCODE_SETTINGS || c == KeyEvent.KEYCODE_NOTIFICATION; }
   void surveille() { attente.removeCallbacks(secours); attente.postDelayed(secours, 1000); }
 
-  /** Touches Source et applis : prises avant le système quand Salon est devant. Vrai si la touche est pour nous. */
-  boolean touche(KeyEvent e) {
-    int c = e.getKeyCode();
-    return (c == KeyEvent.KEYCODE_TV_INPUT || c == KeyEvent.KEYCODE_BUTTON_3 || c == 4001 || c == 4062 || c == 4065 || c == 4099) && dispatchKeyEvent(e);
-  }
-
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     web = new WebView(this);
@@ -101,7 +95,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
   void js(String nom) { if (web != null) web.evaluateJavascript("window." + nom + "&&" + nom + "()", null); }
 
   @Override protected void onPause() { if (devant == this) devant = null; super.onPause(); }
-  @Override protected void onResume() { super.onResume(); visible = true; devant = this; if (web != null) { web.onResume(); web.requestFocus(); } js("revient"); }
+  @Override protected void onResume() { super.onResume(); visible = true; devant = this; Bouton.retours = 0; if (web != null) { web.onResume(); web.requestFocus(); } js("revient"); }
   /* Tout s'arrête quand Salon n'est plus visible du tout. Simple pause (réglages affichés par-dessus) : le fond continue. */
   @Override protected void onStart() { super.onStart(); visible = true; Bouton.google = false; if (web != null) web.onResume(); }
   @Override protected void onStop() { visible = false; voulu = null; ferme(); if (web != null) { js("parti"); attente.removeCallbacks(pause); attente.postDelayed(pause, 500); } super.onStop(); }
@@ -138,7 +132,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
 
   /** Avant la page web, qui avale certaines touches sans le dire. */
   @Override public boolean dispatchKeyEvent(KeyEvent e) {
-    if (parametres(e.getKeyCode()) && e.getAction() == KeyEvent.ACTION_UP) surveille();
+    if (parametres(e.getKeyCode())) { Bouton.calme = android.os.SystemClock.elapsedRealtime() + 5000; if (e.getAction() == KeyEvent.ACTION_UP) surveille(); }
     String a = action(e);
     if (a == null) return super.dispatchKeyEvent(e);
     if (e.getAction() == KeyEvent.ACTION_UP && !e.isCanceled() && web != null) {

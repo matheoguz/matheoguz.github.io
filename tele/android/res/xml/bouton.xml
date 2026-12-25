@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Le strict minimum : la touche Accueil, et savoir quand l'accueil Google s'affiche. Le contenu de l'écran n'est jamais lu. -->
+<!-- Le strict minimum : savoir quand l'accueil Google s'affiche. Le contenu de l'écran n'est jamais lu. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
   android:description="@string/bouton"
   android:accessibilityEventTypes="typeWindowStateChanged"
   android:accessibilityFeedbackType="feedbackGeneric"
-  android:accessibilityFlags="flagRequestFilterKeyEvents"
-  android:canRequestFilterKeyEvents="true"
   android:canRetrieveWindowContent="false"
-  android:notificationTimeout="50"
+  android:notificationTimeout="0"
   android:packageNames="com.google.android.apps.tv.launcherx"/>

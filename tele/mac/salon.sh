@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installe l'accueil « Salon » sur une Google TV / Android TV, depuis un Mac sur le même Wi-Fi.
 #   bash salon.sh installer <ip>        sauvegarde, installe et ouvre Salon (l'accueil d'origine reste actif)
-#   bash salon.sh accueil <ip>          le bouton Accueil ouvre Salon, maintenu il ouvre Google TV (rien n'est désactivé)
+#   bash salon.sh accueil <ip>          le bouton Accueil ouvre Salon (rien n'est désactivé)
 #   bash salon.sh applis <ip>           liste les applis actives de la télé
 #   bash salon.sh desactiver <ip> <id>  désactive une appli (réversible, notée dans la liste)
 #   bash salon.sh inventaire <ip>       tout ce que la télé sait faire (dans un fichier, à relire)
@@ -100,7 +100,7 @@ accueil)
   case ":$V:" in *":$SV:"*) ;; *) tv shell settings put secure enabled_accessibility_services "${V:+$V:}$SV";; esac
   tv shell settings put secure accessibility_enabled 1; sleep 3
   if tv shell dumpsys accessibility | tr -d '\r' | grep -A40 -i 'bound services' | grep -E "Bouton|$PK" >/dev/null; then
-    echo "C'est actif. Appuie sur le bouton Accueil de la TÉLÉCOMMANDE : court = Salon, maintenu = Google TV. (Une touche envoyée par adb ne passe pas par ce service.)"
+    echo "C'est actif. Appuie sur le bouton Accueil de la télécommande : Salon s'ouvre. Le volume maintenu doit marcher normalement."
   else echo "Le service est demandé mais la télé ne l'a pas démarré. Regarde Réglages > Accessibilité > Bouton Accueil de Salon."; exit 1; fi;;
 inventaire)
   F="$D/inventaire-${IP%%:*}.txt"
