@@ -117,7 +117,7 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
       case 4001: return "'direct'";
       case KeyEvent.KEYCODE_NOTIFICATION: case KeyEvent.KEYCODE_SETTINGS: return null; // Paramètres : c'est la télé qui répond
       case KeyEvent.KEYCODE_TV_INPUT: return "'sources'";
-      case KeyEvent.KEYCODE_SEARCH: case KeyEvent.KEYCODE_ASSIST: case KeyEvent.KEYCODE_VOICE_ASSIST: return "'recherche'";
+      case KeyEvent.KEYCODE_SEARCH: case KeyEvent.KEYCODE_ASSIST: case KeyEvent.KEYCODE_VOICE_ASSIST: return null; // micro : c'est la télé qui répond
       case KeyEvent.KEYCODE_TV: case KeyEvent.KEYCODE_GUIDE: case KeyEvent.KEYCODE_CHANNEL_UP: case KeyEvent.KEYCODE_CHANNEL_DOWN: case KeyEvent.KEYCODE_LAST_CHANNEL: return "'direct'";
       case KeyEvent.KEYCODE_MENU: case KeyEvent.KEYCODE_INFO: case KeyEvent.KEYCODE_CAPTIONS: case KeyEvent.KEYCODE_TV_CONTENTS_MENU: return "'menu'";
       case KeyEvent.KEYCODE_DPAD_UP: case KeyEvent.KEYCODE_DPAD_DOWN: case KeyEvent.KEYCODE_DPAD_LEFT: case KeyEvent.KEYCODE_DPAD_RIGHT: case KeyEvent.KEYCODE_DPAD_CENTER:
@@ -323,10 +323,6 @@ public class Accueil extends Activity implements SurfaceHolder.Callback {
     @JavascriptInterface public boolean fiche(String id) { return lance(new Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=" + Uri.encode(id)))); }
     @JavascriptInterface public boolean reglages() { return pose(new Intent(Settings.ACTION_SETTINGS)); }
 
-    /** Assistant ou recherche Google. */
-    @JavascriptInterface public boolean recherche() {
-      return lance(new Intent(Intent.ACTION_ASSIST).setPackage("com.google.android.katniss")) || lance(new Intent(Intent.ACTION_ASSIST)) || lance(new Intent(Intent.ACTION_SEARCH_LONG_PRESS)) || lance(new Intent(Intent.ACTION_VOICE_COMMAND));
-    }
     /** L'accueil Google TV complet : recommandations, profils, bibliothèque. */
     @JavascriptInterface public boolean google() {
       Bouton.google = true;
