@@ -25,15 +25,15 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 #boutons{display:flex;gap:1rem}
 .bt{font:600 2.4rem HK,sans-serif;padding:1.2rem 2.6rem;border-radius:5rem;color:#fff;transition:background .18s,color .18s;cursor:pointer;text-shadow:0 .1rem 1rem rgba(0,0,0,.45)}
 .bt.f{background:#fff;color:#0c1119;text-shadow:none}
-#nom{position:absolute;left:9.6rem;bottom:28rem;font-size:4.8rem;font-weight:500;letter-spacing:-.025em;text-shadow:0 .2rem .6rem rgba(0,0,0,.4);transition:opacity .3s}
-#dock{position:absolute;left:6.8rem;right:6.8rem;bottom:8.4rem;height:17.84rem;border-radius:4rem;overflow:hidden;background:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.13));box-shadow:inset 0 0 0 .12rem rgba(255,255,255,.16);transition:opacity .3s}
+#nom{position:absolute;left:9.6rem;bottom:29.8rem;font-size:4.8rem;font-weight:500;letter-spacing:-.025em;text-shadow:0 .2rem .6rem rgba(0,0,0,.4);transition:opacity .3s}
+#dock{position:absolute;left:6.8rem;right:6.8rem;bottom:8.4rem;height:19.6rem;border-radius:4rem;overflow:hidden;background:linear-gradient(rgba(255,255,255,.24),rgba(255,255,255,.13));box-shadow:inset 0 0 0 .12rem rgba(255,255,255,.16);transition:opacity .3s}
 #rang{position:absolute;left:2.8rem;top:3.3rem;display:flex;gap:2.1rem;transition:transform .38s cubic-bezier(.2,.75,.25,1)}
-#rang .c{width:19.76rem;height:11.24rem}#rang .c .v{border-radius:1.4rem;font-size:.65em}#rang .n{display:none}
+#rang .c{width:22.88rem;height:13rem}#rang .c .v{border-radius:1.6rem;font-size:.753em}#rang .n{display:none}
 #rang .c.f .v{transform:scale(1.055)}
 .c{position:relative;flex:none;width:30.4rem;height:17.1rem;cursor:pointer}
 .c .v{width:100%;height:100%;border-radius:1.8rem;overflow:hidden;display:grid;place-items:center;transition:transform .2s cubic-bezier(.2,.8,.3,1);background:#1b222d}
 .c::before{content:"";position:absolute;inset:0;border-radius:1.8rem;box-shadow:0 0 0 .4rem #0c1119,0 0 0 .85rem #fff;transform:scale(1.09);opacity:0;transition:opacity .14s}.c.f::before{opacity:1}
-#rang .c::before{border-radius:1.4rem;transform:scale(1.055);will-change:opacity}#rang .c .v{will-change:transform}
+#rang .c::before{border-radius:1.6rem;transform:scale(1.055);will-change:opacity}#rang .c .v{will-change:transform}
 .c .v img{width:100%;height:100%;object-fit:cover}
 .c .v img.ic{width:9rem;height:9rem;object-fit:contain}
 .c .v.l0{position:relative}
@@ -73,7 +73,7 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
 @keyframes arc{0%{clip-path:inset(-20% 100% -20% 0)}30%,92%{clip-path:inset(-20% -5% -20% 0);opacity:1}100%{clip-path:inset(-20% -5% -20% 0);opacity:0}}
 .etoile{left:50%;top:50%;width:.9rem;height:.9rem;margin:-.45rem;border-radius:50%;background:#fff;box-shadow:0 0 1.4rem .6rem #5fe8ff;opacity:0}
 .a .etoile{animation:etoile 4.2s ease-in-out infinite}
-@keyframes etoile{0%{opacity:0;transform:translate(-3.46rem,-1.47rem)}3%{opacity:1}8%{transform:translate(-1.99rem,-2.68rem)}15%{transform:translate(0.26rem,-3.11rem)}23%{transform:translate(2.94rem,-1.99rem)}30%{opacity:1;transform:translate(4.32rem,-0.26rem) scale(1.5)}40%,100%{opacity:0;transform:translate(4.32rem,-0.26rem) scale(3)}}
+@keyframes etoile{0%{opacity:0;transform:translate(-4rem,-1.7rem)}3%{opacity:1}8%{transform:translate(-2.3rem,-3.1rem)}15%{transform:translate(.3rem,-3.6rem)}23%{transform:translate(3.4rem,-2.3rem)}30%{opacity:1;transform:translate(5rem,-.3rem) scale(1.5)}40%,100%{opacity:0;transform:translate(5rem,-.3rem) scale(3)}}
 .youtube .bouton,.youtube .tri{transform-box:fill-box;transform-origin:center}
 .a .youtube .bouton{animation:bouton 1.9s cubic-bezier(.3,1.6,.5,1) infinite}@keyframes bouton{0%,100%{transform:scale(1)}14%{transform:scale(.8)}34%{transform:scale(1.07)}54%{transform:scale(1)}}
 .barre{left:0;right:0;bottom:0;height:.75rem;background:#f00;transform:scaleX(0);transform-origin:0 0}
@@ -139,7 +139,7 @@ html.tv,html.tv #ecran{background:transparent}#ecran.natif .fond{opacity:0}
     <div id="boutons"></div>
   </div>
   <div id="nom"></div><div id="dock"><div id="rang"></div></div>
-  <div id="bas">Bas : toutes les applis. OK maintenu : modifier.</div>
+  <div id="bas">Bas : Play Store et toutes les applis. OK maintenu : modifier.</div>
   <div id="tout"><h2>Toutes les applis</h2><div id="fen"><div id="grille"></div></div></div>
   <div id="panneau"><h3></h3><div id="lf"><div id="liste"></div></div></div>
   <div id="mot"></div><div id="noir"></div>
@@ -166,16 +166,19 @@ try{S=Object.assign(S,JSON.parse(localStorage.salon3||'{}'))}catch(e){}
 const sauve=()=>{try{localStorage.salon3=JSON.stringify(S)}catch(e){}};
 let apps=[],zone='rang',i=0,g=0,b=0,p=null,bouge=false,soleil=null,dernier='';
 
+const magasin=a=>a.id==='com.android.vending'||a.nom==='Play Store';
 function charge(){
   try{apps=N?JSON.parse(N.applis()):DEMO}catch(e){apps=[]}
   /* Les sept applis de Matheo sont toujours là : celle qui manque sur la télé propose de s'installer. */
   if(N)for(const [n,id,logo] of MIENNES){
     const a=apps.find(a=>a.id===id)||apps.find(a=>n.test(a.nom));
     if(a){if(a.id!==id&&S.fav&&S.fav.includes(id)){S.fav=S.fav.includes(a.id)?S.fav.filter(x=>x!==id):S.fav.map(x=>x===id?a.id:x);sauve()}continue}
-    const o=logo==='applemusic'&&apps.find(a=>a.id==='com.simpleappsfarm.orchardtv');apps.push({id,nom:NOMS[logo],vers:o?o.id:null,absente:!o});
+    const o=logo==='applemusic'&&apps.find(a=>a.id==='com.simpleappsfarm.orchardtv');apps.push({id,nom:NOMS[logo],vers:o?o.id:null,absente:!o&&logo!=='playstore'});
   }
-  if(S.fav&&!S.ps){if(!S.fav.includes('com.android.vending'))S.fav.push(N?'com.android.vending':'Play Store');S.ps=1;sauve()}
-  if(!S.fav&&apps.length){S.ps=1;S.fav=MIENNES.map(([n,id])=>(apps.find(a=>a.id===id)||apps.find(a=>n.test(a.nom))||{id}).id);sauve()}
+  /* Le Play Store est en première place de l'écran du bas, pas dans la barre. */
+  const ps=apps.findIndex(magasin);if(ps>0)apps=[apps[ps],...apps.slice(0,ps),...apps.slice(ps+1)];
+  if(S.ps===1){S.fav=(S.fav||[]).filter(x=>x!=='com.android.vending'&&x!=='Play Store');S.ps=2;sauve()}
+  if(!S.fav&&apps.length){S.fav=MIENNES.filter(m=>m[2]!=='playstore').map(([n,id])=>(apps.find(a=>a.id===id)||apps.find(a=>n.test(a.nom))||{id}).id);sauve()}
 }
 const favs=()=>(S.fav||[]).map(id=>apps.find(a=>a.id===id)).filter(Boolean);
 function carte(a,clic){
@@ -205,12 +208,12 @@ function peint(){
   [...$('rang').children].forEach((d,k)=>{d.classList.toggle('f',zone==='rang'&&k===i&&!p);d.classList.toggle('bouge',bouge&&k===i)});
   [...$('grille').children].forEach((d,k)=>d.classList.toggle('f',zone==='tout'&&k===g&&!p));
   [...$('boutons').children].forEach((d,k)=>d.classList.toggle('f',zone==='haut'&&k===b&&!p));
-  const n=favs().length,larg=n*21.86-2.1,max=Math.max(0,larg-172.8);
-  $('rang').style.transform=`translateX(${-Math.min(max,Math.max(0,(i-4)*21.86))}rem)`;
+  const n=favs().length,larg=n*24.98-2.1,max=Math.max(0,larg-172.8);
+  $('rang').style.transform=`translateX(${-Math.min(max,Math.max(0,(i-3)*24.98))}rem)`;
   $('grille').style.transform=`translateY(${-Math.max(0,Math.floor(g/5)-1)*24.1}rem)`;
   const dx=n>1?1.6-3.2*i/(n-1):0;if(!N)document.querySelectorAll('.fond').forEach(f=>f.style.transform=`translateX(${dx}rem)`);
   const fa=zone==='rang'&&favs()[i];ecrit('nom',fa?fa.nom+(fa.absente&&fa.nom!=='Apple Music'?' (à installer)':''):'');
-  ecrit('bas',bouge?'Gauche et droite : déplacer. OK : poser ici.':'Bas : toutes les applis. OK maintenu : modifier.');
+  ecrit('bas',bouge?'Gauche et droite : déplacer. OK : poser ici.':'Bas : Play Store et toutes les applis. OK maintenu : modifier.');
   if(p){$('panneau').querySelector('h3').textContent=p.titre;
     $('liste').replaceChildren(...p.l.map((x,k)=>{const d=document.createElement('div');d.className='l'+(k===p.k?' f':'');const s=document.createElement('span');s.textContent=x[0];d.append(s);if(x[2]){const m=document.createElement('small');m.textContent=x[2];d.append(m)}d.onclick=()=>{p.k=k;x[1]()};return d}));
     $('liste').style.transform=`translateY(${-Math.max(0,Math.min(p.l.length-10,p.k-5))*7.6}rem)`}
@@ -222,7 +225,7 @@ function ouvre(a){
   if(!N)return mot('Sur la télé, '+a.nom+' s’ouvre ici');
   if(a.absente&&a.nom!=='Apple Music')return panneau(a.nom,[['Installer '+a.nom,()=>{ferme();coupe();if(!(N.fiche&&N.fiche(a.id))&&!N.magasin(a.nom)){film();mot('Le Play Store ne s’ouvre pas')}}],['Pas maintenant',ferme]]);
   if(a.absente)return panneau('Apple Music',[['Diffuser depuis ton téléphone',()=>panneau('Depuis ton téléphone',[['1. Ouvre Apple Music sur le téléphone',ferme],['2. Touche AirPlay ou Diffuser',ferme],['3. Choisis la télé',ferme],['OK, compris',ferme]],3)],['Chercher dans le Play Store',()=>{ferme();if(!N.magasin('Apple Music'))mot('Le Play Store ne s’ouvre pas')}]]);
-  $('noir').classList.add('o');setTimeout(()=>{coupe();if(!N.ouvrir(a.vers||a.id)){film();$('noir').classList.remove('o');mot(a.nom+' ne s’ouvre pas')}},220);
+  $('noir').classList.add('o');setTimeout(()=>{coupe();if(!N.ouvrir(a.vers||a.id)&&!(magasin(a)&&N.magasin('TV'))){film();$('noir').classList.remove('o');mot(a.nom+' ne s’ouvre pas')}},220);
   setTimeout(()=>$('noir').classList.remove('o'),3000);
 }
 function menu(){
