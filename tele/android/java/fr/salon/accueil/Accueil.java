@@ -110,6 +110,7 @@ public class Accueil extends Activity {
     @JavascriptInterface public boolean infos(String id) {
       return lance(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", id, null)));
     }
+    @JavascriptInterface public boolean magasin(String q) { return lance(new Intent(Intent.ACTION_VIEW, Uri.parse("market://search?c=apps&q=" + Uri.encode(q)))); }
     @JavascriptInterface public boolean reglages() { return lance(new Intent(Settings.ACTION_SETTINGS)); }
 
     @JavascriptInterface public String sources() {
@@ -160,7 +161,7 @@ public class Accueil extends Activity {
       try {
         if (p.startsWith("image/")) return new WebResourceResponse("image/png", null, new ByteArrayInputStream(image(p.substring(6))));
         InputStream s = getAssets().open(p);
-        String t = p.endsWith(".html") ? "text/html" : p.endsWith(".jpg") ? "image/jpeg" : p.endsWith(".mp4") ? "video/mp4" : p.endsWith(".svg") ? "image/svg+xml" : "font/woff2";
+        String t = p.endsWith(".html") ? "text/html" : p.endsWith(".jpg") ? "image/jpeg" : p.endsWith(".js") ? "text/javascript" : p.endsWith(".mp4") ? "video/mp4" : p.endsWith(".svg") ? "image/svg+xml" : "font/woff2";
         return new WebResourceResponse(t, p.endsWith(".html") ? "utf-8" : null, s);
       } catch (Exception e) {
         return new WebResourceResponse("text/plain", "utf-8", 404, "Introuvable", null, new ByteArrayInputStream(new byte[0]));
